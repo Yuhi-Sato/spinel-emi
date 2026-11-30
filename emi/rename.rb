@@ -148,7 +148,7 @@ end
 def rename_method(src, v, rng)
   choices = v.defs.select do |name, locs|
     locs.size == 1 && name =~ /\A[a-z_][a-z0-9_]*[?!]?\z/ && name != 'initialize' && name !~ /\A(method_missing|respond_to_missing\?|to_s|inspect|each|<=>|==|hash|eql\?|call|coerce|to_[a-z]+)\z/ &&
-      src !~ /[:"']#{Regexp.escape(name)}\b/ && !v.calls[name].empty?
+      src !~ /[:"']#{Regexp.escape(name)}(?![\w?!=])/ && !v.calls[name].empty?
   end.keys
   return nil if choices.empty?
   name = choices.sample(random: rng)

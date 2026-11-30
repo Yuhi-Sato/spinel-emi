@@ -1,0 +1,73 @@
+# Reduce the mutants of an output directory with Spinel's `spinel-reduce`, keeping the kind of difference.
+#
+# ruby emi/reduce.rb [--spinel PATH] out/pollute/wrong/foo-0 [more case dirs]
+#
+# Each case dir's `mutant.rb` is reduced to `min.rb` in the same dir. The candidate stays interesting while CRuby runs it
+# cleanly and Spinel still differs the same way as the case's tier:
+#   wrong    Spinel's build runs and prints other than CRuby
+#   build    the C does not compile, with the case's first C error message
+#   crash    Spinel's build dies of a signal
+#   timeout  Spinel's build hangs where CRuby does not
+#
+# `spinel-reduce` is the one next to the compiler (bin/spinel-reduce of the checkout).
+require 'tmpdir'
+require_relative 'harness'
+
+# The oracle `spinel-reduce` runs on each candidate: exit 0 while it is still interesting.
+def check(tier, file, spinel)
+  ro, re, rs = EMI.run([*EMI::RUBY, file], 20)
+  return false if rs == :timeout || !rs.success? || re =~ /warning/
+  Dir.mktmpdir('emi-reduce') do |d|
+    bin = File.join(d, 'm')
+    _, ce, cs = EMI.run([spinel, file, '-o', bin], 120)
+    return false if cs == :timeout
+    built = cs.success? && File.exist?(bin)
+    if tier == 'build'
+      pat = ENV['EMI_REDUCE_ERROR'].to_s
+      return !built && ce !~ /^spinel: \S+\.rb:\d+:/ && ce.include?(pat)
+    end
+    return false unless built
+    so, _, ss = EMI.run([bin], tier == 'timeout' ? 20 : 30)
+    case tier
+    when 'timeout' then ss == :timeout
+    when 'crash' then ss != :timeout && ss.signaled?
+    else ss != :timeout && !ss.signaled? && so != ro
+    end
+  end
+end
+
+# The message of the case's first C error, without the file and line that change as the program shrinks.
+def build_error(dir)
+  line = File.read(File.join(dir, 'err.txt')).lines.grep(/ error: /).first.to_s
+  line.split(' error: ', 2)[1].to_s.strip
+end
+
+def reduce(dir, spinel)
+  tier = File.basename(File.dirname(dir))
+  abort "#{dir}: no reduction for tier #{tier}" unless %w[wrong build crash timeout].include?(tier)
+  reducer = File.join(File.dirname(spinel), 'spinel-reduce')
+  abort "#{reducer} not found" unless File.executable?(reducer)
+  ENV['EMI_REDUCE_ERROR'] = build_error(dir) if tier == 'build'
+  oracle = "ruby #{File.expand_path(__FILE__)} --check #{tier} --spinel #{File.expand_path(spinel)} {}"
+  mutant = File.join(dir, 'mutant.rb')
+  min = File.join(dir, 'min.rb')
+  abort "#{dir}: mutant.rb is not interesting now" unless check(tier, mutant, spinel)
+  system({ 'SPINEL' => spinel }, reducer, '--oracle-cmd', oracle, '-o', min, mutant) or abort "#{dir}: spinel-reduce failed"
+  puts "#{dir}: #{File.readlines(mutant).size} -> #{File.readlines(min).size} lines"
+end
+
+args = ARGV.dup
+spinel = nil
+tier = nil
+dirs = []
+until args.empty?
+  case (a = args.shift)
+  when '--spinel' then spinel = args.shift
+  when '--check' then tier = args.shift
+  else dirs << a
+  end
+end
+spinel ||= EMI.default_spinel or abort 'spinel not found: pass --spinel PATH or set SPINEL'
+exit(check(tier, dirs.first, spinel) ? 0 : 1) if tier
+abort 'usage: ruby emi/reduce.rb [--spinel PATH] CASE_DIR...' if dirs.empty?
+dirs.each { |d| reduce(d.chomp('/'), spinel) }
