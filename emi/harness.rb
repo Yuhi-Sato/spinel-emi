@@ -137,6 +137,8 @@ module EMI
 
   def one_seed(f, opt, work, stats, lock, prefilter)
     base = File.basename(f, '.rb')
+    mine = Hash.new(0)
+    bump = ->(k) { lock.synchronize { stats[k] += 1; mine[k] += 1 } }
     dir = File.join(work, base)
     FileUtils.mkdir_p(dir)
     src = File.read(f, encoding: 'UTF-8')
@@ -146,7 +148,7 @@ module EMI
     ctx[:dir] = dir
     ctx[:opt] = opt
     if prefilter && !prefilter.call(src, ctx)
-      lock.synchronize { stats[:seed_filtered] += 1 }
+      bump[:seed_filtered]
       return
     end
     # The local CRuby must agree with `.expected` (written by a newer CRuby): otherwise coverage and the meaning check
@@ -154,24 +156,24 @@ module EMI
     expected = File.read("#{f}.expected")
     r0, _, rs0 = run([*RUBY, o0], 20)
     if rs0 == :timeout || r0 != expected
-      lock.synchronize { stats[:seed_ruby_mismatch] += 1 }
+      bump[:seed_ruby_mismatch]
       return
     end
     _, _, cs = run([opt[:spinel], o0, '-o', File.join(dir, 'orig')], 120)
     unless cs != :timeout && cs.success?
-      lock.synchronize { stats[:seed_nobuild] += 1 }
+      bump[:seed_nobuild]
       return
     end
     out0, _, rs = run([File.join(dir, 'orig')], 20)
     if rs == :timeout || out0 != expected
-      lock.synchronize { stats[:seed_mismatch] += 1 }
+      bump[:seed_mismatch]
       return
     end
     rng = Random.new(opt[:seed] * 100_003 + base.sum)
     opt[:mutants].times do |mi|
       m, edits = yield(src, rng, ctx)
       unless m
-        lock.synchronize { stats[:no_mutant] += 1 }
+        bump[:no_mutant]
         next
       end
       next if m == src
@@ -179,7 +181,7 @@ module EMI
       File.write(mp, m)
       rm, = run([*RUBY, mp], 20)
       if rm != r0
-        lock.synchronize { stats[:mut_bad] += 1 }
+        bump[:mut_bad]
         next
       end
       mb = File.join(dir, "m#{mi}")
@@ -197,7 +199,7 @@ module EMI
           else :ok
           end
         end
-      lock.synchronize { stats[tier] += 1 }
+      bump[tier]
       next if %i[ok refused].include?(tier)
 
       d = File.join(opt[:out], tier.to_s, "#{base}-#{mi}")
@@ -212,6 +214,14 @@ module EMI
     end
   ensure
     FileUtils.rm_rf(dir) if dir
+    # one line per seed: what happened to it and to its mutants, for reports per seed (fix_report.rb)
+    if mine
+      lock.synchronize do
+        FileUtils.mkdir_p(opt[:out])
+        line = "#{f}\t#{mine.sort_by { |k, _| k.to_s }.map { |k, v| "#{k}=#{v}" }.join(' ')}"
+        File.open(File.join(opt[:out], 'seeds.tsv'), 'a') { |fh| fh.puts line }
+      end
+    end
   end
 
   # Build `src` with Spinel and run it; [stdout, stderr] or nil when it does not build / run.
