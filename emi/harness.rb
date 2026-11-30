@@ -14,7 +14,6 @@ require 'rbconfig'
 
 module EMI
   RUBY = ['ruby', '--enable-frozen-string-literal'].freeze
-  ROOT = File.expand_path('..', __dir__)
   SKIP_SRC = /ARGV|require|__FILE__|__LINE__|\$0|caller|STDIN|gets|backtrace|source_location|__method__|ObjectSpace|GC\.|Coverage|TracePoint|binding|local_variables|RUBY_ENGINE|RUBY_VERSION|RUBY_PLATFORM|RUBY_DESCRIPTION|RUBY_PATCHLEVEL/
   SKIP_SIDE = %w[.args .stdin .threads .wrap .wasm_abort].freeze
 
@@ -59,8 +58,7 @@ module EMI
   end
 
   def parse_opts(argv, extra = {})
-    opt = { tests: File.join(ROOT, 'spinel-new/test/*.rb'), limit: 100, mutants: 3, jobs: 4, seed: 1, edits: 2,
-            out: nil, spinel: File.join(ROOT, 'spinel-new/spinel') }.merge(extra)
+    opt = { tests: nil, limit: 100, mutants: 3, jobs: 4, seed: 1, edits: 2, out: nil, spinel: nil }.merge(extra)
     a = argv.dup
     until a.empty?
       k = a.shift
@@ -69,7 +67,23 @@ module EMI
       v = a.shift
       opt[key] = opt[key].is_a?(Integer) ? Integer(v) : v
     end
+    opt[:spinel] ||= default_spinel or abort 'spinel not found: pass --spinel PATH or set SPINEL'
+    opt[:tests] ||= default_tests(opt[:spinel])
+    abort "no seeds match #{opt[:tests]}: pass --tests GLOB or set SPINEL_TESTS" if Dir.glob(opt[:tests]).empty?
     opt
+  end
+
+  # The compiler: $SPINEL, else `spinel` on PATH.
+  def default_spinel
+    return ENV['SPINEL'] unless ENV['SPINEL'].to_s.empty?
+    ENV['PATH'].to_s.split(File::PATH_SEPARATOR).map { |d| File.join(d, 'spinel') }.find { |f| File.executable?(f) }
+  end
+
+  # The seeds: $SPINEL_TESTS, else test/*.rb of the checkout the compiler lives in (`spinel` and `bin/spinel` both
+  # resolve to <checkout>/bin/spinel).
+  def default_tests(spinel)
+    return ENV['SPINEL_TESTS'] unless ENV['SPINEL_TESTS'].to_s.empty?
+    File.join(File.dirname(File.dirname(File.realpath(spinel))), 'test', '*.rb')
   end
 
   def seeds(opt)
