@@ -12,6 +12,8 @@ require 'fileutils'
 require 'json'
 require 'rbconfig'
 
+Encoding.default_external = 'UTF-8'
+
 module EMI
   RUBY = ['ruby', '--enable-frozen-string-literal'].freeze
   ROOT = File.expand_path('..', __dir__)
