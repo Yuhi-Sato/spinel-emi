@@ -26,6 +26,7 @@ different path (boxed or poly values instead of typed ones). Any change in Spine
 | `emi/reorder.rb` | Swap two adjacent definitions of one body (`def`, `class`, `module`, `attr_*`, `alias`, `include` / `prepend` / `extend`, visibility words, constant writes of literals). Exercises when Spinel decides a definition takes effect (its load model). |
 | `emi/rename.rb` | Rename one local, method or class everywhere to a fresh name that collides with C: keywords (`int`, `struct`), libc and macro names (`main`, `errno`, `printf`, `NULL`, `FILE`), the runtime's prefixes (`sp_int`, `lv_x`), very long and non-ASCII names. |
 | `emi/recent_fixes.rb` | List Spinel's recent fix commits (they change the compiler or runtime and add `test/*.rb`) and their tests, from a git checkout: `seeds.txt` for seeding a run with the shapes that were just fixed, and `fixes.tsv` mapping each test to its commit and issues. |
+| `emi/fix_report.rb` | Per fix commit of `recent_fixes.rb`: whether a mutant of its tests differs on Spinel (the fix did not reach a neighbouring path), with the share of tested fixes that did. Needs the `seeds.tsv` of the run. |
 | `emi/harness.rb` | Shared driver: picks seeds, builds each one with Spinel and checks it against `.expected`, checks that CRuby prints the same for each mutant, then builds and runs the mutant with Spinel. |
 | `emi/triage.rb` | One line per case of an output directory: the edits and the first difference or C error. |
 
@@ -50,6 +51,7 @@ ruby emi/live.rb --limit 300 --mutants 4 --mode ident|wrap|mix --out out/live
 ruby emi/reorder.rb --limit 400 --mutants 3 --edits 2 --out out/reorder
 ruby emi/rename.rb --limit 400 --mutants 3 --kind local|method|class|mix --out out/rename
 ruby emi/recent_fixes.rb --repo ~/src/spinel-git --since 2026-11-01 --out out/recent
+ruby emi/fix_report.rb out/recent/fixes.tsv out/widen-recent
 ruby emi/triage.rb out/delete
 ```
 
