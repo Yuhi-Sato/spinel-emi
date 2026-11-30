@@ -9,7 +9,10 @@
 # visibility words with arguments, `private def ...`, and constant writes of literals. A swap needs both statements to be
 # movable and adjacent (nothing that runs code between them).
 #
-# ruby emi/reorder.rb --limit 300 --mutants 4 [--edits 2] [--jobs 4] [--seed 1] [--out out/reorder]
+# --mode split instead cuts a class or module body in two at a statement boundary (`end; class Name`), turning the
+# rest of the body into a reopening; --mode mix (default) picks swap or split per mutant.
+#
+# ruby emi/reorder.rb --limit 300 --mutants 4 [--mode swap|split|mix] [--edits 2] [--jobs 4] [--seed 1] [--out out/reorder]
 require_relative 'harness'
 
 DEF_CALLS = %w[attr_reader attr_writer attr_accessor attr alias_method include prepend extend private public protected
@@ -29,10 +32,32 @@ def movable?(n)
 end
 
 class Bodies < Prism::Visitor
-  attr_reader :pairs
+  attr_reader :pairs, :splits
 
   def initialize
     @pairs = [] # [node_a, node_b]
+    @splits = [] # [class_node, offset of a statement to start a reopening at]
+    super
+  end
+
+  # A class / module body can be cut in two at a statement boundary: `end; class Name` reopens it there.
+  def split_points(n)
+    body = n.body
+    return unless body.is_a?(Prism::StatementsNode) && body.body.size >= 2
+    return unless n.constant_path.is_a?(Prism::ConstantReadNode) || n.constant_path.is_a?(Prism::ConstantPathNode)
+    body.body.each_cons(2) do |a, b|
+      next if a.location.end_line == b.location.start_line
+      @splits << [n, b.location.start_offset, b.location.start_line]
+    end
+  end
+
+  def visit_class_node(n)
+    split_points(n)
+    super
+  end
+
+  def visit_module_node(n)
+    split_points(n)
     super
   end
 
@@ -51,7 +76,19 @@ def mutate(src, rng, opt)
   return nil unless res.success?
   v = Bodies.new
   res.value.accept(v)
-  return nil if v.pairs.empty?
+  mode = opt[:mode] == 'mix' ? %w[swap split].sample(random: rng) : opt[:mode]
+  mode = 'swap' if mode == 'split' && v.splits.empty?
+  mode = 'split' if mode == 'swap' && v.pairs.empty?
+  return nil if v.pairs.empty? && v.splits.empty?
+  if mode == 'split'
+    cls, off, line = v.splits.sample(random: rng)
+    kw = cls.is_a?(Prism::ModuleNode) ? 'module' : 'class'
+    # The reopening names the class as the definition did, without the superclass.
+    t = "end; #{kw} #{cls.constant_path.slice}\n"
+    m = EMI.splice(src, [[off, 0, t]])
+    return nil unless Prism.parse(m).success?
+    return [m, ["split #{kw} #{cls.constant_path.slice} before line #{line}"]]
+  end
   picks = v.pairs.sample(1 + rng.rand(opt[:edits]), random: rng)
   used = []
   edits = []
@@ -74,7 +111,7 @@ def mutate(src, rng, opt)
 end
 
 if $0 == __FILE__
-  opt = EMI.parse_opts(ARGV, mutants: 4)
-  opt[:out] ||= File.join(EMI::ROOT, 'out', 'reorder')
+  opt = EMI.parse_opts(ARGV, mutants: 4, mode: 'mix')
+  opt[:out] ||= File.join(EMI::ROOT, 'out', "reorder-#{opt[:mode]}")
   EMI.drive(opt, 'reorder') { |src, rng, _ctx| mutate(src, rng, opt) }
 end
