@@ -10,6 +10,56 @@ It works well on Spinel because Spinel's type inference sees code that never run
 `x = nil if ARGV.size > 99` never runs, but it widens the type of `x`, so the same program is compiled along a
 different path (boxed or poly values instead of typed ones). Any change in Spinel's output is a bug.
 
+## What EMI is
+
+EMI was introduced by Le, Afshari and Su for testing C compilers (PLDI 2014, see [Papers](#papers)).
+
+Take a program `P` and an input `I`. Programs `P` and `P'` are *equivalent modulo `I`* when they produce the same
+output on `I`, even though they may differ on other inputs. Running `P` on `I` with a profiler shows which code runs.
+Code that does not run on `I` can be deleted, inserted or changed freely, and the result is still equivalent to `P`
+modulo `I`. Each such `P'` is a new test case:
+
+1. Run `P` on `I` and record its output and which code runs.
+2. Make variants `P'` by editing only code that does not run on `I` (or by edits known to keep the result on `I`).
+3. Compile each `P'` with the compiler under test and run it on `I`.
+4. If the output differs from that of `P`, the compiler has miscompiled `P` or `P'`.
+
+The compiler cannot know which code runs on `I`, so it must treat each `P'` as a different program. Its analyses
+and optimizations (here: Spinel's type inference) take different decisions, while the expected output stays fixed.
+Compared with other approaches:
+
+- Differential testing (as in Csmith) needs two or more compilers that agree. EMI needs only one compiler.
+- Random program generators need programs free of undefined behavior. EMI starts from any existing program, so every
+  test of the compiler becomes a seed that yields many variants.
+
+The papers made EMI in three steps, and each tool here follows one of them:
+
+| Paper | Edit | Here |
+|---|---|---|
+| Orion (PLDI 2014) | Randomly delete statements that do not run on `I`. | `emi/delete.rb` |
+| Athena (OOPSLA 2015) | Insert and delete code in regions that do not run, guided by MCMC search toward variants that differ more. | `emi/emi.rb` (insertion, random rather than MCMC) |
+| Hermes (OOPSLA 2016) | Insert code into regions that *do* run, made so that it does not change the result. | `emi/live.rb` |
+
+### Applied to Spinel
+
+Spinel's tests take no input, so `I` is "no arguments". A guard such as `ARGV.size > 99` is false on `I`, but Spinel
+cannot decide it at compile time, so it compiles the code under it. Since Spinel infers types over the whole program,
+code that never runs still changes the types of locals, ivars and method returns, which makes this a sharper test
+than for C compilers, where dead code mostly affects optimization.
+
+The papers trust the profiler to say that an edit keeps the result. Here CRuby checks it instead: every mutant is run
+with CRuby, and it is kept only if CRuby prints the same as for the original program. This also covers edits that
+coverage alone cannot justify (for example `raise` under a guard or a renamed method).
+
+### Papers
+
+- Vu Le, Mehrdad Afshari, Zhendong Su. *Compiler Validation via Equivalence Modulo Inputs.* PLDI 2014.
+  [doi:10.1145/2594291.2594334](https://doi.org/10.1145/2594291.2594334) (the original EMI paper, Orion)
+- Vu Le, Chengnian Sun, Zhendong Su. *Finding Deep Compiler Bugs via Guided Stochastic Program Mutation.*
+  OOPSLA 2015. [doi:10.1145/2814270.2814319](https://doi.org/10.1145/2814270.2814319) (Athena)
+- Chengnian Sun, Vu Le, Zhendong Su. *Finding Compiler Bugs via Live Code Mutation.* OOPSLA 2016.
+  [doi:10.1145/2983990.2984038](https://doi.org/10.1145/2983990.2984038) (Hermes)
+
 ## Requirements
 
 - CRuby 3.3 or later (uses the bundled `prism` and `coverage`). CRuby is used to check that each mutant still means
