@@ -32,7 +32,6 @@ Each mutant is kept only if CRuby's output is unchanged. A kept mutant whose Spi
 tier: `wrong` (output differs), `build` (the C does not compile), `crash`, `timeout` or `refused` (Spinel refuses the
 program; counted only).
 
-
 Each case is written to `OUT/<tier>/<seed>-<n>/`. A run appends its totals to `OUT/summary.tsv`, and one line per seed
 (the seed path and what happened to it and to its mutants) to `OUT/seeds.tsv`.
 
