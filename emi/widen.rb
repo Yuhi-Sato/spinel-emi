@@ -10,19 +10,43 @@
 #   dead    `(emi_w0 = E; emi_w0 = nil if ARGV.size > 99; emi_w0)`   a local that dead code also assigns nil
 #   array   `[E, <other>][0]`                                         an element of a mixed Array
 #   hash    `{ k: E, j: <other> }[:k]`                                a value of a mixed Hash
+#   ivar    `EmiBox.new(E).v`                                         an ivar that dead code also sets to a String
+#   param   `emi_id(E)`                                               a parameter a dead call also passes a String
+#   block   `emi_y(E) { |emi_v| emi_v }`                              a block parameter a dead call also yields a String
+# The last three use helpers (PRELUDES) put at the top of the program, after its leading comments.
 #
 # --exhaustive fills the table (call x position x path) of each seed instead of sampling: mutant i is entry i of the
 # table in a fixed shuffled order, one widening per mutant, so --mutants caps the table. Without it, a mutant takes
 # 1..--edits random entries that do not overlap.
 #
-# ruby emi/widen.rb --limit 300 --mutants 4 [--path dead|array|hash|mix] [--exhaustive yes] [--out out/widen]
+# ruby emi/widen.rb --limit 300 --mutants 4 [--path dead|array|hash|ivar|param|block|mix] [--exhaustive yes] [--out out/widen]
 require_relative 'harness'
 
 OTHERS = ['nil', '"emi"', ':emi', '2.5', '[]'].freeze
 PATHS = {
   'dead' => ->(e, k, _r) { "(emi_w#{k} = #{e}; emi_w#{k} = nil if ARGV.size > 99; emi_w#{k})" },
   'array' => ->(e, _k, r) { "[#{e}, #{OTHERS.sample(random: r)}][0]" },
-  'hash' => ->(e, _k, r) { "{ k: #{e}, j: #{OTHERS.sample(random: r)} }[:k]" }
+  'hash' => ->(e, _k, r) { "{ k: #{e}, j: #{OTHERS.sample(random: r)} }[:k]" },
+  'ivar' => ->(e, _k, _r) { "EmiBox.new(#{e}).v" },
+  'param' => ->(e, _k, _r) { "emi_id(#{e})" },
+  'block' => ->(e, _k, _r) { "emi_y(#{e}) { |emi_v| emi_v }" }
+}.freeze
+PRELUDES = {
+  'ivar' => <<~RUBY,
+    class EmiBox
+      def initialize(v) = @v = v
+      def v = @v
+    end
+    EmiBox.new("emi") if ARGV.size > 99
+  RUBY
+  'param' => <<~RUBY,
+    def emi_id(v) = v
+    emi_id("emi") if ARGV.size > 99
+  RUBY
+  'block' => <<~RUBY
+    def emi_y(v) = yield(v)
+    emi_y("emi") { |emi_v| emi_v } if ARGV.size > 99
+  RUBY
 }.freeze
 ATTRS = %w[attr_reader attr_writer attr_accessor attr].freeze
 # Argument nodes that are not a plain expression in their position.
@@ -75,6 +99,11 @@ def edit(src, (pos, call, node, path), k, rng)
    "#{path} #{pos} line #{call.location.start_line}: .#{call.name} #{e[0, 40].inspect}"]
 end
 
+# After the leading comment lines (magic comments must stay first).
+def prelude_offset(src)
+  src.b.match(/\A(?:[ \t]*#[^\n]*\n)*/)[0].bytesize
+end
+
 def mutate(src, rng, ctx, opt)
   cov = ctx[:coverage]
   return nil unless cov
@@ -96,6 +125,9 @@ def mutate(src, rng, ctx, opt)
   end
   edits, desc = picks.each_with_index.map { |en, k| edit(src, en, k, rng) }.transpose
   m = EMI.splice(src, edits)
+  # the edits start at or after the leading comments, so the offset is the same in m
+  prelude = picks.map { |en| PRELUDES[en[3]] }.compact.uniq.join
+  m = EMI.splice(m, [[prelude_offset(src), 0, prelude]]) unless prelude.empty?
   return nil unless Prism.parse(m).success?
   [m, desc]
 end
