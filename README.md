@@ -10,6 +10,56 @@ It works well on Spinel because Spinel's type inference sees code that never run
 `x = nil if ARGV.size > 99` never runs, but it widens the type of `x`, so the same program is compiled along a
 different path (boxed or poly values instead of typed ones). Any change in Spinel's output is a bug.
 
+## What EMI is
+
+EMI was introduced by Le, Afshari and Su for testing C compilers (PLDI 2014, see [Papers](#papers)).
+
+Take a program `P` and an input `I`. Programs `P` and `P'` are *equivalent modulo `I`* when they produce the same
+output on `I`, even though they may differ on other inputs. Running `P` on `I` with a profiler shows which code runs.
+Code that does not run on `I` can be deleted, inserted or changed freely, and the result is still equivalent to `P`
+modulo `I`. Each such `P'` is a new test case:
+
+1. Run `P` on `I` and record its output and which code runs.
+2. Make variants `P'` by editing only code that does not run on `I` (or by edits known to keep the result on `I`).
+3. Compile each `P'` with the compiler under test and run it on `I`.
+4. If the output differs from that of `P`, the compiler has miscompiled `P` or `P'`.
+
+The compiler cannot know which code runs on `I`, so it must treat each `P'` as a different program. Its analyses
+and optimizations (here: Spinel's type inference) take different decisions, while the expected output stays fixed.
+Compared with other approaches:
+
+- Differential testing (as in Csmith) needs two or more compilers that agree. EMI needs only one compiler.
+- Random program generators need programs free of undefined behavior. EMI starts from any existing program, so every
+  test of the compiler becomes a seed that yields many variants.
+
+The papers made EMI in three steps, and each tool here follows one of them:
+
+| Paper | Edit | Here |
+|---|---|---|
+| Orion (PLDI 2014) | Randomly delete statements that do not run on `I`. | `emi/delete.rb` |
+| Athena (OOPSLA 2015) | Insert and delete code in regions that do not run, guided by MCMC search toward variants that differ more. | `emi/emi.rb` (insertion, random rather than MCMC) |
+| Hermes (OOPSLA 2016) | Insert code into regions that *do* run, made so that it does not change the result. | `emi/live.rb` |
+
+### Applied to Spinel
+
+Spinel's tests take no input, so `I` is "no arguments". A guard such as `ARGV.size > 99` is false on `I`, but Spinel
+cannot decide it at compile time, so it compiles the code under it. Since Spinel infers types over the whole program,
+code that never runs still changes the types of locals, ivars and method returns, which makes this a sharper test
+than for C compilers, where dead code mostly affects optimization.
+
+The papers trust the profiler to say that an edit keeps the result. Here CRuby checks it instead: every mutant is run
+with CRuby, and it is kept only if CRuby prints the same as for the original program. This also covers edits that
+coverage alone cannot justify (for example `raise` under a guard or a renamed method).
+
+### Papers
+
+- Vu Le, Mehrdad Afshari, Zhendong Su. *Compiler Validation via Equivalence Modulo Inputs.* PLDI 2014.
+  [doi:10.1145/2594291.2594334](https://doi.org/10.1145/2594291.2594334) (the original EMI paper, Orion)
+- Vu Le, Chengnian Sun, Zhendong Su. *Finding Deep Compiler Bugs via Guided Stochastic Program Mutation.*
+  OOPSLA 2015. [doi:10.1145/2814270.2814319](https://doi.org/10.1145/2814270.2814319) (Athena)
+- Chengnian Sun, Vu Le, Zhendong Su. *Finding Compiler Bugs via Live Code Mutation.* OOPSLA 2016.
+  [doi:10.1145/2983990.2984038](https://doi.org/10.1145/2983990.2984038) (Hermes)
+
 ## Requirements
 
 - CRuby 3.3 or later (uses the bundled `prism` and `coverage`). CRuby is used to check that each mutant still means
@@ -25,19 +75,25 @@ different path (boxed or poly values instead of typed ones). Any change in Spine
 | `emi/live.rb` | Semantics-preserving edits to code that runs: identities on locals (`x = [x][0]`, ...) and wrappers that still run a statement once (`if ARGV.size < 100`, `begin ... ensure`, `1.times`, a lambda, ...). Hermes, Sun et al., OOPSLA 2016. |
 | `emi/reorder.rb` | Swap two adjacent definitions of one body (`def`, `class`, `module`, `attr_*`, `alias`, `include` / `prepend` / `extend`, visibility words, constant writes of literals). Exercises when Spinel decides a definition takes effect (its load model). |
 | `emi/rename.rb` | Rename one local, method or class everywhere to a fresh name that collides with C: keywords (`int`, `struct`), libc and macro names (`main`, `errno`, `printf`, `NULL`, `FILE`), the runtime's prefixes (`sp_int`, `lv_x`), very long and non-ASCII names. |
+| `emi/pollute.rb` | Append classes that are never instantiated, with methods named like built-in ones (`=~`, `==`, `each`, `to_s`, `[]`, `+`, ...) or like methods the seed calls. CRuby never calls them; Spinel resolves calls over the whole program partly by name, so they can change how calls on built-in values are compiled. |
 | `emi/recent_fixes.rb` | List Spinel's recent fix commits (they change the compiler or runtime and add `test/*.rb`) and their tests, from a git checkout: `seeds.txt` for seeding a run with the shapes that were just fixed, and `fixes.tsv` mapping each test to its commit and issues. |
 | `emi/fix_report.rb` | Per fix commit of `recent_fixes.rb`: whether a mutant of its tests differs on Spinel (the fix did not reach a neighbouring path), with the share of tested fixes that did. Needs the `seeds.tsv` of the run. |
 | `emi/harness.rb` | Shared driver: picks seeds, builds each one with Spinel and checks it against `.expected`, checks that CRuby prints the same for each mutant, then builds and runs the mutant with Spinel. |
+| `emi/reduce.rb` | Reduce the mutant of a case directory to `min.rb` with Spinel's `spinel-reduce`, keeping the kind of difference (the tier, and for `build` the C error message). |
 | `emi/triage.rb` | One line per case of an output directory: the edits and the first difference or C error. |
 
 Each mutant is kept only if CRuby's output is unchanged. A kept mutant whose Spinel build differs is sorted into a
 tier: `wrong` (output differs), `build` (the C does not compile), `crash`, `timeout` or `refused` (Spinel refuses the
 program; counted only).
 
+Each case is written to `OUT/<tier>/<seed>-<n>/`. A run appends its totals to `OUT/summary.tsv`, and one line per seed
+(the seed path and what happened to it and to its mutants) to `OUT/seeds.tsv`.
+
 ## Usage
 
-The compiler is `--spinel PATH`, else `$SPINEL`, else `spinel` on `PATH`. The seeds are `--tests GLOB`, else
-`$SPINEL_TESTS`, else `test/*.rb` of the Spinel checkout (built with `make`) that the compiler lives in.
+The compiler is `--spinel PATH`, else `$SPINEL`, else `spinel` on `PATH`. The seeds are `--tests GLOB` (or
+`--tests @FILE`, a file with one path per line), else `$SPINEL_TESTS`, else `test/*.rb` of the Spinel checkout (built
+with `make`) that the compiler lives in.
 
 ```sh
 export SPINEL=~/src/spinel/spinel     # seeds: ~/src/spinel/test/*.rb
@@ -50,14 +106,16 @@ ruby emi/delete.rb --limit 12100 --mutants 4 --jobs 4 --seed 2 --out out/delete
 ruby emi/live.rb --limit 300 --mutants 4 --mode ident|wrap|mix --out out/live
 ruby emi/reorder.rb --limit 400 --mutants 3 --edits 2 --out out/reorder
 ruby emi/rename.rb --limit 400 --mutants 3 --kind local|method|class|mix --out out/rename
+ruby emi/pollute.rb --limit 300 --mutants 3 --edits 2 --names builtin|seed|mix --out out/pollute
 ruby emi/recent_fixes.rb --repo ~/src/spinel-git --since 2026-11-01 --out out/recent
 ruby emi/fix_report.rb out/recent/fixes.tsv out/widen-recent
+ruby emi/reduce.rb out/delete/wrong/foo-0 [more case dirs]
 ruby emi/triage.rb out/delete
 ```
 
-`reorder.rb` and `rename.rb` are metamorphic relations rather than EMI in the strict sense (the edit is not tied to the
-input), but they use the same driver and the same check: CRuby's output must not change, and then Spinel's must not
-either.
+`reorder.rb`, `rename.rb` and `pollute.rb` are metamorphic relations rather than EMI in the strict sense (the edit
+is not tied to the input), but they use the same driver and the same check: CRuby's output must not change, and then
+Spinel's must not either.
 
 `--seed` picks the seeds and the edits, so a run can be repeated.
 
@@ -70,7 +128,7 @@ From late November 2026, these tools found 50 bugs that were filed on matz/spine
 
 Before filing a candidate:
 
-- reduce it,
+- reduce it (`emi/reduce.rb`),
 - check that removing the inserted line (or putting back the deleted one) makes Spinel right again,
 - check that the difference is not one of Spinel's documented limitations (`docs/limitations.md`).
 
