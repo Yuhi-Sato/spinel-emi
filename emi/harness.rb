@@ -1,0 +1,212 @@
+# Shared driver for the EMI tools (emi.rb, delete.rb, live.rb).
+#
+# For each seed (one of Spinel's own tests): build it with Spinel, check its output matches `.expected`, then ask the
+# mutator for mutants. A mutant is kept only when CRuby prints the same as for the seed (so the mutation preserves
+# meaning on this input); then any change in Spinel's output (or a failed build / crash / hang) is a bug candidate.
+#
+# A mutator is a block: (src, rng, ctx) -> [mutant_src, [edit descriptions]] or nil.
+# ctx[:coverage] lazily gives CRuby line coverage of the seed ({line_number => count}, nil for non-code lines).
+require 'prism'
+require 'open3'
+require 'fileutils'
+require 'json'
+require 'rbconfig'
+
+module EMI
+  RUBY = ['ruby', '--enable-frozen-string-literal'].freeze
+  ROOT = File.expand_path('..', __dir__)
+  SKIP_SRC = /ARGV|require|__FILE__|__LINE__|\$0|caller|STDIN|gets|backtrace|source_location|__method__|ObjectSpace|GC\.|Coverage|TracePoint|binding|local_variables|RUBY_ENGINE|RUBY_VERSION|RUBY_PLATFORM|RUBY_DESCRIPTION|RUBY_PATCHLEVEL/
+  SKIP_SIDE = %w[.args .stdin .threads .wrap .wasm_abort].freeze
+
+  module_function
+
+  def run(cmd, t, chdir: nil)
+    opts = { pgroup: true }
+    opts[:chdir] = chdir if chdir
+    Open3.popen3(*cmd, **opts) do |i, so, se, th|
+      i.close
+      a = Thread.new { so.read }
+      b = Thread.new { se.read }
+      unless th.join(t)
+        Process.kill('KILL', -th.pid) rescue nil
+        th.join
+        return [a.value, b.value, :timeout]
+      end
+      [a.value, b.value, th.value]
+    end
+  end
+
+  # CRuby line coverage of `path` (the program's own stdout is discarded).
+  COV_WRAPPER = <<~'RUBY'
+    require 'coverage'
+    require 'json'
+    out, prog = ARGV.shift(2)
+    Coverage.start(lines: true)
+    at_exit { File.write(out, JSON.dump(Coverage.result.fetch(File.expand_path(prog), {})[:lines])) }
+    load prog
+  RUBY
+
+  def coverage(path, dir)
+    w = File.join(dir, 'cov_wrapper.rb')
+    File.write(w, COV_WRAPPER) unless File.exist?(w)
+    out = File.join(dir, 'cov.json')
+    File.delete(out) if File.exist?(out)
+    run([*RUBY, w, out, path], 30)
+    return nil unless File.exist?(out)
+    lines = JSON.parse(File.read(out))
+    return nil unless lines
+    lines.each_with_index.to_h { |c, i| [i + 1, c] }
+  end
+
+  def parse_opts(argv, extra = {})
+    opt = { tests: File.join(ROOT, 'spinel-new/test/*.rb'), limit: 100, mutants: 3, jobs: 4, seed: 1, edits: 2,
+            out: nil, spinel: File.join(ROOT, 'spinel-new/spinel') }.merge(extra)
+    a = argv.dup
+    until a.empty?
+      k = a.shift
+      raise "unknown option #{k}" unless k.start_with?('--')
+      key = k.delete_prefix('--').tr('-', '_').to_sym
+      v = a.shift
+      opt[key] = opt[key].is_a?(Integer) ? Integer(v) : v
+    end
+    opt
+  end
+
+  def seeds(opt)
+    files = Dir.glob(opt[:tests]).sort.select do |f|
+      next false unless File.exist?("#{f}.expected")
+      next false if SKIP_SIDE.any? { |x| File.exist?("#{f}#{x}") }
+      s = File.read(f, encoding: 'UTF-8')
+      s.valid_encoding? && s !~ SKIP_SRC
+    end
+    files.shuffle(random: Random.new(opt[:seed])).first(opt[:limit])
+  end
+
+  # prefilter: optional ->(src, ctx) { bool }, run before the seed is built (cheap checks such as "has dead code")
+  def drive(opt, tool, prefilter: nil, &mutator)
+    files = seeds(opt)
+    work = File.join(ENV['TMPDIR'] || '/tmp', "emi-#{tool}-#{Process.pid}")
+    FileUtils.mkdir_p(work)
+    q = Queue.new
+    files.each { |f| q << f }
+    stats = Hash.new(0)
+    lock = Mutex.new
+    Array.new(opt[:jobs]) do
+      Thread.new do
+        while (f = (q.pop(true) rescue nil))
+          begin
+            one_seed(f, opt, work, stats, lock, prefilter, &mutator)
+          rescue StandardError => e
+            lock.synchronize { stats[:tool_error] += 1; warn "#{f}: #{e.class}: #{e.message}" }
+          end
+        end
+      end
+    end.each(&:join)
+    $stderr.puts
+    FileUtils.mkdir_p(opt[:out])
+    summary = stats.sort_by { |k, _| k.to_s }.map { |k, v| "#{k}=#{v}" }.join(' ')
+    puts summary
+    File.open(File.join(opt[:out], 'summary.tsv'), 'a') do |fh|
+      fh.puts "#{Time.now}\t#{tool}\tseed=#{opt[:seed]}\tlimit=#{opt[:limit]}\t#{opt.slice(:mode, :guard, :payload).compact.map { |k, v| "#{k}=#{v}" }.join(' ')}\t#{summary}"
+    end
+    FileUtils.rm_rf(work)
+  end
+
+  def one_seed(f, opt, work, stats, lock, prefilter)
+    base = File.basename(f, '.rb')
+    dir = File.join(work, base)
+    FileUtils.mkdir_p(dir)
+    src = File.read(f, encoding: 'UTF-8')
+    o0 = File.join(dir, 'orig.rb')
+    File.write(o0, src)
+    ctx = Hash.new { |h, k| h[k] = (k == :coverage ? coverage(o0, dir) : nil) }
+    ctx[:dir] = dir
+    ctx[:opt] = opt
+    if prefilter && !prefilter.call(src, ctx)
+      lock.synchronize { stats[:seed_filtered] += 1 }
+      return
+    end
+    # The local CRuby must agree with `.expected` (written by a newer CRuby): otherwise coverage and the meaning check
+    # describe another program than the one Spinel's output is compared against.
+    expected = File.read("#{f}.expected")
+    r0, _, rs0 = run([*RUBY, o0], 20)
+    if rs0 == :timeout || r0 != expected
+      lock.synchronize { stats[:seed_ruby_mismatch] += 1 }
+      return
+    end
+    _, _, cs = run([opt[:spinel], o0, '-o', File.join(dir, 'orig')], 120)
+    unless cs != :timeout && cs.success?
+      lock.synchronize { stats[:seed_nobuild] += 1 }
+      return
+    end
+    out0, _, rs = run([File.join(dir, 'orig')], 20)
+    if rs == :timeout || out0 != expected
+      lock.synchronize { stats[:seed_mismatch] += 1 }
+      return
+    end
+    rng = Random.new(opt[:seed] * 100_003 + base.sum)
+    opt[:mutants].times do |mi|
+      m, edits = yield(src, rng, ctx)
+      unless m
+        lock.synchronize { stats[:no_mutant] += 1 }
+        next
+      end
+      next if m == src
+      mp = File.join(dir, "m#{mi}.rb")
+      File.write(mp, m)
+      rm, = run([*RUBY, mp], 20)
+      if rm != r0
+        lock.synchronize { stats[:mut_bad] += 1 }
+        next
+      end
+      mb = File.join(dir, "m#{mi}")
+      _, ce, cs = run([opt[:spinel], mp, '-o', mb], 120)
+      so = se = nil
+      tier =
+        if cs == :timeout then :compile_timeout
+        elsif !cs.success? || !File.exist?(mb)
+          ce =~ /^spinel: \S+\.rb:\d+:/ && ce !~ / error: / ? :refused : :build
+        else
+          so, se, ss = run([mb], 20)
+          if ss == :timeout then :timeout
+          elsif ss.signaled? then :crash
+          elsif so != out0 then :wrong
+          else :ok
+          end
+        end
+      lock.synchronize { stats[tier] += 1 }
+      next if %i[ok refused].include?(tier)
+
+      d = File.join(opt[:out], tier.to_s, "#{base}-#{mi}")
+      FileUtils.mkdir_p(d)
+      FileUtils.cp(f, File.join(d, 'orig.rb'))
+      File.write(File.join(d, 'mutant.rb'), m)
+      File.write(File.join(d, 'edits.txt'), edits.join("\n") + "\n")
+      File.write(File.join(d, 'err.txt'), ce.to_s + (se ? "\n--- stderr\n#{se}" : ''))
+      File.write(File.join(d, 'expected.txt'), out0)
+      File.write(File.join(d, 'got.txt'), so.to_s) if so
+      lock.synchronize { $stderr.print "[#{base}:#{tier}]" }
+    end
+  ensure
+    FileUtils.rm_rf(dir) if dir
+  end
+
+  # Build `src` with Spinel and run it; [stdout, stderr] or nil when it does not build / run.
+  def spinel_run(src, dir, name, opt)
+    path = File.join(dir, "#{name}.rb")
+    File.write(path, src)
+    bin = File.join(dir, name)
+    _, _, cs = run([opt[:spinel], path, '-o', bin], 120)
+    return nil unless cs != :timeout && cs.success? && File.exist?(bin)
+    so, se, ss = run([bin], 20)
+    return nil if ss == :timeout
+    [so, se]
+  end
+
+  # Apply [offset, length, replacement] edits (byte offsets into src).
+  def splice(src, edits)
+    out = src.b.dup
+    edits.sort_by { |o, _, _| -o }.each { |o, len, t| out[o, len] = t.b }
+    out.force_encoding('UTF-8')
+  end
+end
