@@ -22,7 +22,7 @@
 # Run without arguments, the inserted code never runs, so Spinel's output must not change.
 #
 # ruby emi/emi.rb --limit 200 --mutants 3 [--jobs 4] [--seed 1] [--guard if|...|mix] [--payload classic|new|all]
-#                 [--tests 'spinel-new/test/*.rb'] [--out emi/out-x]
+#                 [--spinel PATH] [--tests 'SPINEL_CHECKOUT/test/*.rb'] [--out emi/out-x]
 require_relative 'harness'
 
 VALUES = ['nil', '"s"', '""', '7', '-1', '2.5', ':sym', '[1, 2]', '["a"]', '[]', '{}', '{ "k" => 1 }', 'true', '1..3',

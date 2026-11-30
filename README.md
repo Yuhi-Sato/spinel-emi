@@ -32,8 +32,12 @@ program; counted only).
 
 ## Usage
 
-Until the paths are configurable, the tools expect a Spinel checkout (built with `make`) at `spinel-new/` next to
-`emi/`; a symlink works. `--spinel` and `--tests` override the compiler and the seed glob.
+The compiler is `--spinel PATH`, else `$SPINEL`, else `spinel` on `PATH`. The seeds are `--tests GLOB`, else
+`$SPINEL_TESTS`, else `test/*.rb` of the Spinel checkout (built with `make`) that the compiler lives in.
+
+```sh
+export SPINEL=~/src/spinel/spinel     # seeds: ~/src/spinel/test/*.rb
+```
 
 ```sh
 ruby emi/emi.rb --limit 400 --mutants 3 --jobs 4 --seed 2 --out out/insert
