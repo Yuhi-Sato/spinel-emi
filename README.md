@@ -26,6 +26,7 @@ different path (boxed or poly values instead of typed ones). Any change in Spine
 | `emi/reorder.rb` | Swap two adjacent definitions of one body (`def`, `class`, `module`, `attr_*`, `alias`, `include` / `prepend` / `extend`, visibility words, constant writes of literals). Exercises when Spinel decides a definition takes effect (its load model). |
 | `emi/rename.rb` | Rename one local, method or class everywhere to a fresh name that collides with C: keywords (`int`, `struct`), libc and macro names (`main`, `errno`, `printf`, `NULL`, `FILE`), the runtime's prefixes (`sp_int`, `lv_x`), very long and non-ASCII names. |
 | `emi/harness.rb` | Shared driver: picks seeds, builds each one with Spinel and checks it against `.expected`, checks that CRuby prints the same for each mutant, then builds and runs the mutant with Spinel. |
+| `emi/reduce.rb` | Reduce the mutant of a case directory to `min.rb` with Spinel's `spinel-reduce`, keeping the kind of difference (the tier, and for `build` the C error message). |
 | `emi/triage.rb` | One line per case of an output directory: the edits and the first difference or C error. |
 
 Each mutant is kept only if CRuby's output is unchanged. A kept mutant whose Spinel build differs is sorted into a
@@ -48,6 +49,7 @@ ruby emi/delete.rb --limit 12100 --mutants 4 --jobs 4 --seed 2 --out out/delete
 ruby emi/live.rb --limit 300 --mutants 4 --mode ident|wrap|mix --out out/live
 ruby emi/reorder.rb --limit 400 --mutants 3 --edits 2 --out out/reorder
 ruby emi/rename.rb --limit 400 --mutants 3 --kind local|method|class|mix --out out/rename
+ruby emi/reduce.rb out/delete/wrong/foo-0 [more case dirs]
 ruby emi/triage.rb out/delete
 ```
 
@@ -66,7 +68,7 @@ From late November 2026, these tools found 50 bugs that were filed on matz/spine
 
 Before filing a candidate:
 
-- reduce it,
+- reduce it (`emi/reduce.rb`),
 - check that removing the inserted line (or putting back the deleted one) makes Spinel right again,
 - check that the difference is not one of Spinel's documented limitations (`docs/limitations.md`).
 
