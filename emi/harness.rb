@@ -71,8 +71,15 @@ module EMI
     end
     opt[:spinel] ||= default_spinel or abort 'spinel not found: pass --spinel PATH or set SPINEL'
     opt[:tests] ||= default_tests(opt[:spinel])
-    abort "no seeds match #{opt[:tests]}: pass --tests GLOB or set SPINEL_TESTS" if Dir.glob(opt[:tests]).empty?
+    abort "no seeds match #{opt[:tests]}: pass --tests GLOB or set SPINEL_TESTS" if test_files(opt[:tests]).empty?
     opt
+  end
+
+  # A glob, or `@FILE` naming a file with one seed path per line (relative paths are relative to FILE).
+  def test_files(spec)
+    return Dir.glob(spec) unless spec.start_with?('@')
+    list = spec.delete_prefix('@')
+    File.readlines(list, chomp: true).reject(&:empty?).map { |l| File.expand_path(l, File.dirname(list)) }.uniq
   end
 
   # The compiler: $SPINEL, else `spinel` on PATH.
@@ -89,7 +96,7 @@ module EMI
   end
 
   def seeds(opt)
-    files = Dir.glob(opt[:tests]).sort.select do |f|
+    files = test_files(opt[:tests]).sort.select do |f|
       next false unless File.exist?("#{f}.expected")
       next false if SKIP_SIDE.any? { |x| File.exist?("#{f}#{x}") }
       s = File.read(f, encoding: 'UTF-8')
