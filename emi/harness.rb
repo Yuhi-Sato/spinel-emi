@@ -12,6 +12,8 @@ require 'fileutils'
 require 'json'
 require 'rbconfig'
 
+Encoding.default_external = 'UTF-8'
+
 module EMI
   RUBY = ['ruby', '--enable-frozen-string-literal'].freeze
   SKIP_SRC = /ARGV|require|__FILE__|__LINE__|\$0|caller|STDIN|gets|backtrace|source_location|__method__|ObjectSpace|GC\.|Coverage|TracePoint|binding|local_variables|RUBY_ENGINE|RUBY_VERSION|RUBY_PLATFORM|RUBY_DESCRIPTION|RUBY_PATCHLEVEL/
