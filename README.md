@@ -34,8 +34,9 @@ program; counted only).
 
 ## Usage
 
-The compiler is `--spinel PATH`, else `$SPINEL`, else `spinel` on `PATH`. The seeds are `--tests GLOB`, else
-`$SPINEL_TESTS`, else `test/*.rb` of the Spinel checkout (built with `make`) that the compiler lives in.
+The compiler is `--spinel PATH`, else `$SPINEL`, else `spinel` on `PATH`. The seeds are `--tests GLOB` (or
+`--tests @FILE`, a file with one path per line), else `$SPINEL_TESTS`, else `test/*.rb` of the Spinel checkout (built
+with `make`) that the compiler lives in.
 
 ```sh
 export SPINEL=~/src/spinel/spinel     # seeds: ~/src/spinel/test/*.rb
