@@ -75,8 +75,8 @@ coverage alone cannot justify (for example `raise` under a guard or a renamed me
 | `emi/live.rb` | Semantics-preserving edits to code that runs: identities on locals (`x = [x][0]`, ...) and wrappers that still run a statement once (`if ARGV.size < 100`, `begin ... ensure`, `1.times`, a lambda, ...). Hermes, Sun et al., OOPSLA 2016. |
 | `emi/reorder.rb` | Swap two adjacent definitions of one body (`def`, `class`, `module`, `attr_*`, `alias`, `include` / `prepend` / `extend`, visibility words, constant writes of literals). Exercises when Spinel decides a definition takes effect (its load model). |
 | `emi/rename.rb` | Rename one local, method or class everywhere to a fresh name that collides with C: keywords (`int`, `struct`), libc and macro names (`main`, `errno`, `printf`, `NULL`, `FILE`), the runtime's prefixes (`sp_int`, `lv_x`), very long and non-ASCII names. |
-| `emi/recent_fixes.rb` | List Spinel's recent fix commits (they change the compiler or runtime and add `test/*.rb`) and their tests, from a git checkout: `seeds.txt` for seeding a run with the shapes that were just fixed, and `fixes.tsv` mapping each test to its commit and issues. |
 | `emi/pollute.rb` | Append classes that are never instantiated, with methods named like built-in ones (`=~`, `==`, `each`, `to_s`, `[]`, `+`, ...) or like methods the seed calls. CRuby never calls them; Spinel resolves calls over the whole program partly by name, so they can change how calls on built-in values are compiled. |
+| `emi/recent_fixes.rb` | List Spinel's recent fix commits (they change the compiler or runtime and add `test/*.rb`) and their tests, from a git checkout: `seeds.txt` for seeding a run with the shapes that were just fixed, and `fixes.tsv` mapping each test to its commit and issues. |
 | `emi/harness.rb` | Shared driver: picks seeds, builds each one with Spinel and checks it against `.expected`, checks that CRuby prints the same for each mutant, then builds and runs the mutant with Spinel. |
 | `emi/reduce.rb` | Reduce the mutant of a case directory to `min.rb` with Spinel's `spinel-reduce`, keeping the kind of difference (the tier, and for `build` the C error message). |
 | `emi/triage.rb` | One line per case of an output directory: the edits and the first difference or C error. |
@@ -105,8 +105,8 @@ ruby emi/delete.rb --limit 12100 --mutants 4 --jobs 4 --seed 2 --out out/delete
 ruby emi/live.rb --limit 300 --mutants 4 --mode ident|wrap|mix --out out/live
 ruby emi/reorder.rb --limit 400 --mutants 3 --edits 2 --out out/reorder
 ruby emi/rename.rb --limit 400 --mutants 3 --kind local|method|class|mix --out out/rename
-ruby emi/recent_fixes.rb --repo ~/src/spinel-git --since 2026-11-01 --out out/recent
 ruby emi/pollute.rb --limit 300 --mutants 3 --edits 2 --names builtin|seed|mix --out out/pollute
+ruby emi/recent_fixes.rb --repo ~/src/spinel-git --since 2026-11-01 --out out/recent
 ruby emi/reduce.rb out/delete/wrong/foo-0 [more case dirs]
 ruby emi/triage.rb out/delete
 ```
