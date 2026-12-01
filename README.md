@@ -87,6 +87,13 @@ Each mutant is kept only if CRuby's output is unchanged. A kept mutant whose Spi
 tier: `wrong` (output differs), `build` (the C does not compile), `crash`, `timeout` or `refused` (Spinel refuses the
 program; counted only).
 
+With `--gc-stress yes`, a build that answers right is run once more under Spinel's GC stress
+(`SPINEL_GC_STRESS=2 SPINEL_GC_VERIFY=1`: a collection at every allocation, with what it frees poisoned), where it must
+print the same and end the same way. If it does not, the tier is `stress_crash` or `stress_wrong`; `stress_timeout` is
+counted only. A plain run mostly answers right even when the collector frees an object that is still in use, so this
+is what shows a value missing from the GC roots. A seed that fails this run without any mutation is counted as
+`seed_stress_crash`, `seed_stress_wrong` or `seed_stress_timeout`, and its mutants get the plain check only.
+
 Each case is written to `OUT/<tier>/<seed>-<n>/`. A run appends its totals to `OUT/summary.tsv`, and one line per seed
 (the seed path and what happened to it and to its mutants) to `OUT/seeds.tsv`.
 
@@ -119,7 +126,8 @@ ruby emi/triage.rb out/delete
 is not tied to the input), but they use the same driver and the same check: CRuby's output must not change, and then
 Spinel's must not either.
 
-`--seed` picks the seeds and the edits, so a run can be repeated.
+`--seed` picks the seeds and the edits, so a run can be repeated. `--gc-stress yes` adds the run under GC stress to
+any of the mutators.
 
 ## Results
 

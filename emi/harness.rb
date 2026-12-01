@@ -3,6 +3,7 @@
 # For each seed (one of Spinel's own tests): build it with Spinel, check its output matches `.expected`, then ask the
 # mutator for mutants. A mutant is kept only when CRuby prints the same as for the seed (so the mutation preserves
 # meaning on this input); then any change in Spinel's output (or a failed build / crash / hang) is a bug candidate.
+# With `--gc-stress yes`, a build that answers right is run once more under Spinel's GC stress and must answer the same.
 #
 # A mutator is a block: (src, rng, ctx) -> [mutant_src, [edit descriptions]] or nil.
 # ctx[:coverage] lazily gives CRuby line coverage of the seed ({line_number => count}, nil for non-code lines).
@@ -21,10 +22,10 @@ module EMI
 
   module_function
 
-  def run(cmd, t, chdir: nil)
+  def run(cmd, t, chdir: nil, env: {})
     opts = { pgroup: true }
     opts[:chdir] = chdir if chdir
-    Open3.popen3(*cmd, **opts) do |i, so, se, th|
+    Open3.popen3(env, *cmd, **opts) do |i, so, se, th|
       i.close
       a = Thread.new { so.read }
       b = Thread.new { se.read }
@@ -59,8 +60,27 @@ module EMI
     lines.each_with_index.to_h { |c, i| [i + 1, c] }
   end
 
+  # Spinel's GC stress (its docs/internals/gc.md): a collection at every allocation, what it frees poisoned and kept out
+  # of reuse, and the collector's own checks on.
+  GC_STRESS = { 'SPINEL_GC_STRESS' => '2', 'SPINEL_GC_VERIFY' => '1' }.freeze
+
+  # Run once more, under GC stress, a build whose plain run printed `out` and ended with `status`: it must print the
+  # same and end the same way. A plain run mostly answers right even when a collection frees an object that is still
+  # in use (a value missing from the GC roots); this run does not. Returns [tier or nil, stdout, stderr]. A timeout is
+  # not a difference, since every allocation now costs a collection.
+  def gc_stress(bin, out, status)
+    so, se, ss = run([bin], 60, env: GC_STRESS)
+    tier =
+      if ss == :timeout then :stress_timeout
+      elsif ss.signaled? && !status.signaled? then :stress_crash
+      elsif so != out || ss.to_i != status.to_i then :stress_wrong
+      end
+    [tier, so, se]
+  end
+
   def parse_opts(argv, extra = {})
-    opt = { tests: nil, limit: 100, mutants: 3, jobs: 4, seed: 1, edits: 2, out: nil, spinel: nil }.merge(extra)
+    opt = { tests: nil, limit: 100, mutants: 3, jobs: 4, seed: 1, edits: 2, out: nil, spinel: nil,
+            gc_stress: nil }.merge(extra)
     a = argv.dup
     until a.empty?
       k = a.shift
@@ -130,7 +150,7 @@ module EMI
     summary = stats.sort_by { |k, _| k.to_s }.map { |k, v| "#{k}=#{v}" }.join(' ')
     puts summary
     File.open(File.join(opt[:out], 'summary.tsv'), 'a') do |fh|
-      fh.puts "#{Time.now}\t#{tool}\tseed=#{opt[:seed]}\tlimit=#{opt[:limit]}\t#{opt.slice(:mode, :guard, :payload).compact.map { |k, v| "#{k}=#{v}" }.join(' ')}\t#{summary}"
+      fh.puts "#{Time.now}\t#{tool}\tseed=#{opt[:seed]}\tlimit=#{opt[:limit]}\t#{opt.slice(:mode, :guard, :payload, :gc_stress).compact.map { |k, v| "#{k}=#{v}" }.join(' ')}\t#{summary}"
     end
     FileUtils.rm_rf(work)
   end
@@ -169,6 +189,12 @@ module EMI
       bump[:seed_mismatch]
       return
     end
+    # GC stress is a check of the mutants only when the seed itself passes it; otherwise they get the plain check only
+    stress = false
+    if opt[:gc_stress] == 'yes'
+      st, = gc_stress(File.join(dir, 'orig'), out0, rs)
+      st ? bump[:"seed_#{st}"] : stress = true
+    end
     rng = Random.new(opt[:seed] * 100_003 + base.sum)
     opt[:mutants].times do |mi|
       m, edits = yield(src, rng, ctx)
@@ -199,8 +225,12 @@ module EMI
           else :ok
           end
         end
+      if tier == :ok && stress
+        st, sso, sse = gc_stress(mb, so, ss)
+        tier, so, se = st, sso, sse if st
+      end
       bump[tier]
-      next if %i[ok refused].include?(tier)
+      next if %i[ok refused stress_timeout].include?(tier)
 
       d = File.join(opt[:out], tier.to_s, "#{base}-#{mi}")
       FileUtils.mkdir_p(d)

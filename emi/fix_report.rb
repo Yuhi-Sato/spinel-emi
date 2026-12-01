@@ -9,8 +9,8 @@
 #
 # A case reduced by reduce.rb has a min.rb; cases with the same min.rb count once in "distinct".
 Encoding.default_external = 'UTF-8'
-CASE_TIERS = %w[wrong build crash timeout compile_timeout].freeze
-KEPT = CASE_TIERS + %w[ok refused]
+CASE_TIERS = %w[wrong build crash timeout compile_timeout stress_crash stress_wrong].freeze
+KEPT = CASE_TIERS + %w[ok refused stress_timeout]
 
 fixes_tsv, *outs = ARGV
 abort 'usage: ruby emi/fix_report.rb FIXES_TSV OUT...' if outs.empty?

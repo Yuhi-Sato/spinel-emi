@@ -7,7 +7,7 @@ ARGV.each do |out|
     edits = File.read(File.join(d, 'edits.txt')).scrub.lines.map(&:strip).join(' | ')
     detail =
       case tier
-      when 'wrong'
+      when 'wrong', 'stress_wrong'
         exp = File.read(File.join(d, 'expected.txt')).lines
         got = File.read(File.join(d, 'got.txt')).lines
         i = exp.zip(got).index { |a, b| a != b } || [exp.size, got.size].min
@@ -15,7 +15,8 @@ ARGV.each do |out|
       when 'build', 'compile_timeout'
         File.read(File.join(d, 'err.txt')).lines.grep(/error:|^spinel:/).first.to_s.strip[0, 140]
       else
-        File.read(File.join(d, 'err.txt')).split("--- stderr\n", 2)[1].to_s.lines.first.to_s.strip[0, 140]
+        # the first line that says something: the report of Spinel's GC checks starts with an empty one
+        File.read(File.join(d, 'err.txt')).split("--- stderr\n", 2)[1].to_s.lines.grep(/\S/).first.to_s.strip[0, 140]
       end
     puts "#{tier}\t#{File.basename(d)}\t#{detail}\n\t\t#{edits[0, 300]}"
   end
