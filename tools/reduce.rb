@@ -1,6 +1,6 @@
 # Reduce the mutants of an output directory with Spinel's `spinel-reduce`, keeping the kind of difference.
 #
-# ruby emi/reduce.rb [--spinel PATH] out/pollute/wrong/foo-0 [more case dirs]
+# ruby tools/reduce.rb [--spinel PATH] out/pollute/wrong/foo-0 [more case dirs]
 #
 # Each case dir's `mutant.rb` is reduced to `min.rb` in the same dir. The candidate stays interesting while CRuby runs it
 # cleanly and Spinel still differs the same way as the case's tier:
@@ -11,7 +11,7 @@
 #
 # `spinel-reduce` is the one next to the compiler (bin/spinel-reduce of the checkout).
 require 'tmpdir'
-require_relative 'harness'
+require_relative '../lib/harness'
 
 # The oracle `spinel-reduce` runs on each candidate: exit 0 while it is still interesting.
 def check(tier, file, spinel)
@@ -69,5 +69,5 @@ until args.empty?
 end
 spinel ||= EMI.default_spinel or abort 'spinel not found: pass --spinel PATH or set SPINEL'
 exit(check(tier, dirs.first, spinel) ? 0 : 1) if tier
-abort 'usage: ruby emi/reduce.rb [--spinel PATH] CASE_DIR...' if dirs.empty?
+abort 'usage: ruby tools/reduce.rb [--spinel PATH] CASE_DIR...' if dirs.empty?
 dirs.each { |d| reduce(d.chomp('/'), spinel) }

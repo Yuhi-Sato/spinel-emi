@@ -4,7 +4,7 @@
 # adds tests (test/*.rb). Its tests pin the shape that was fixed; mutating them (widen.rb, live.rb, ...) asks whether
 # the shape is fixed along the other paths too.
 #
-# ruby emi/recent_fixes.rb --repo SPINEL_GIT_CHECKOUT [--since 2026-11-01] [--max-tests 5] [--out out/recent]
+# ruby tools/recent_fixes.rb --repo SPINEL_GIT_CHECKOUT [--since 2026-11-01] [--max-tests 5] [--out out/recent]
 #
 # Writes, under --out:
 #   seeds.txt   one seed per line, for `--tests @out/recent/seeds.txt`
@@ -12,7 +12,7 @@
 # The seeds are the tests of the Spinel checkout that $SPINEL (or --spinel) lives in, which must contain the commits;
 # --repo is only read for its history. A commit adding more than --max-tests tests (a bulk import) is skipped.
 require 'fileutils'
-require_relative 'harness'
+require_relative '../lib/harness'
 
 opt = { repo: nil, since: '2026-11-01', max_tests: 5, out: 'out/recent', spinel: nil }
 args = ARGV.dup

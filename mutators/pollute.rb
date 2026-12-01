@@ -8,8 +8,8 @@
 # Each mutant appends 1..--edits classes, each with 1..4 methods. A method takes the arity of the name (or of a call
 # to it in the seed) and returns a value of another type than the built-in one.
 #
-# ruby emi/pollute.rb --limit 300 --mutants 3 [--edits 2] [--names builtin|seed|mix] [--jobs 4] [--seed 1] [--out out/pollute]
-require_relative 'harness'
+# ruby mutators/pollute.rb --limit 300 --mutants 3 [--edits 2] [--names builtin|seed|mix] [--jobs 4] [--seed 1] [--out out/pollute]
+require_relative '../lib/harness'
 
 # name => arity (-1: takes *args); a block-taking name gets `&blk` too.
 BUILTIN_NAMES = {

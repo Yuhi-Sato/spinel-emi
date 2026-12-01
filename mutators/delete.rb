@@ -3,7 +3,7 @@
 #
 # Deleting code removes evidence for Spinel's whole-program type inference (fewer writes, fewer call sites, fewer
 # methods), so locals and parameters get narrower types and different C. That is the opposite direction from the
-# insertion in emi.rb.
+# insertion in insert.rb.
 #
 # Candidates (all lines of the node have count 0 or are not code):
 #   stmt   a statement of a StatementsNode (method / block / branch / class body)
@@ -15,8 +15,8 @@
 # Seeds without dead code are skipped before they are built, so --limit can be large (about 1 seed in 7 of Spinel's
 # tests has some).
 #
-# ruby emi/delete.rb --limit 2000 --mutants 4 [--jobs 4] [--seed 1] [--out out/delete]
-require_relative 'harness'
+# ruby mutators/delete.rb --limit 2000 --mutants 4 [--jobs 4] [--seed 1] [--out out/delete]
+require_relative '../lib/harness'
 
 P = [0.2, 0.5, 1.0].freeze
 

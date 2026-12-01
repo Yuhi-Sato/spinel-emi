@@ -25,8 +25,8 @@
 # receiver is also what Spinel most often refuses or compiles another way, since it reads a chain such as
 # `x.lazy.map { }` or `"a b".split << 1` by its shape; so mutant 0 leaves the receivers alone.
 #
-# ruby emi/safepoint.rb --limit 300 --mutants 3 [--gc-stress no] [--jobs 4] [--seed 1] [--out out/safepoint]
-require_relative 'harness'
+# ruby mutators/safepoint.rb --limit 300 --mutants 3 [--gc-stress no] [--jobs 4] [--seed 1] [--out out/safepoint]
+require_relative '../lib/harness'
 
 ALLOCS = ['Object.new', '"emi".dup'].freeze
 OPERANDS = [Prism::LocalVariableReadNode, Prism::InstanceVariableReadNode, Prism::CallNode, Prism::StringNode,

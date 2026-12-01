@@ -1,6 +1,6 @@
 # EMI by live-code mutation (Hermes, Sun et al. OOPSLA 2016): insert semantics-preserving code into code that runs.
 #
-# Unlike dead code (emi.rb), these edits run, so they reach codegen and the runtime (boxing, GC, value
+# Unlike dead code (insert.rb), these edits run, so they reach codegen and the runtime (boxing, GC, value
 # representation), not only inference. Sites are statements that CRuby's line coverage says ran.
 #
 # Mutations (--mode ident|wrap|mix, default mix):
@@ -14,8 +14,8 @@
 #          (the loop / block / lambda forms only for a statement whose value is not used)
 # The opaque condition (`ARGV.size < 100`, `ARGV.empty?`) is true at run time but not at compile time.
 #
-# ruby emi/live.rb --limit 200 --mutants 4 [--mode mix] [--jobs 4] [--seed 1] [--out out/live]
-require_relative 'harness'
+# ruby mutators/live.rb --limit 200 --mutants 4 [--mode mix] [--jobs 4] [--seed 1] [--out out/live]
+require_relative '../lib/harness'
 
 TRUE_CONDS = ['ARGV.size < 100', 'ARGV.empty?', '!ARGV.any?'].freeze
 OTHER_VALUES = ['nil', '"s"', '7', '2.5', ':sym', '[1]', '{}', 'Object.new', 'true', '[]'].freeze

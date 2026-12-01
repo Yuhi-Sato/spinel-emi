@@ -1,4 +1,4 @@
-# Shared driver for the EMI tools (emi.rb, delete.rb, live.rb).
+# Shared driver for the mutators (mutators/*.rb).
 #
 # For each seed (one of Spinel's own tests): build it with Spinel, check its output matches `.expected`, then ask the
 # mutator for mutants. A mutant is kept only when CRuby prints the same as for the seed (so the mutation preserves

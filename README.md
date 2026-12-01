@@ -36,9 +36,9 @@ The papers made EMI in three steps, and each tool here follows one of them:
 
 | Paper | Edit | Here |
 |---|---|---|
-| Orion (PLDI 2014) | Randomly delete statements that do not run on `I`. | `emi/delete.rb` |
-| Athena (OOPSLA 2015) | Insert and delete code in regions that do not run, guided by MCMC search toward variants that differ more. | `emi/emi.rb` (insertion, random rather than MCMC) |
-| Hermes (OOPSLA 2016) | Insert code into regions that *do* run, made so that it does not change the result. | `emi/live.rb` |
+| Orion (PLDI 2014) | Randomly delete statements that do not run on `I`. | `mutators/delete.rb` |
+| Athena (OOPSLA 2015) | Insert and delete code in regions that do not run, guided by MCMC search toward variants that differ more. | `mutators/insert.rb` (insertion, random rather than MCMC) |
+| Hermes (OOPSLA 2016) | Insert code into regions that *do* run, made so that it does not change the result. | `mutators/live.rb` |
 
 ### Applied to Spinel
 
@@ -68,21 +68,30 @@ coverage alone cannot justify (for example `raise` under a guard or a renamed me
 
 ## Tools
 
-| Tool | Strategy |
+`mutators/` has one file per strategy, each run on its own:
+
+| Mutator | Strategy |
 |---|---|
-| `emi/emi.rb` | Insert code that never runs, under a guard Spinel cannot decide at compile time (`if ARGV.size > 99`, `unless`, `while`, `case`, `&&`, `ARGV.each { }`, an empty `rescue`, ...). Payloads: assignments of another type, `<<`, calls with other argument types, `x = nil`, `def` of an existing name, `include` / `prepend`, `raise` / `return` / `break`, wrong arity, ... |
-| `emi/delete.rb` | Delete code that CRuby's line coverage says never ran (statements, uncalled `def`s, `else` / `when` / `in` / `rescue` arms). Orion, Le et al., PLDI 2014. |
-| `emi/live.rb` | Semantics-preserving edits to code that runs: identities on locals (`x = [x][0]`, ...) and wrappers that still run a statement once (`if ARGV.size < 100`, `begin ... ensure`, `1.times`, a lambda, ...). Hermes, Sun et al., OOPSLA 2016. |
-| `emi/reorder.rb` | Swap two adjacent definitions of one body (`def`, `class`, `module`, `attr_*`, `alias`, `include` / `prepend` / `extend`, visibility words, constant writes of literals). Exercises when Spinel decides a definition takes effect (its load model). |
-| `emi/rename.rb` | Rename one local, method or class everywhere to a fresh name that collides with C: keywords (`int`, `struct`), libc and macro names (`main`, `errno`, `printf`, `NULL`, `FILE`), the runtime's prefixes (`sp_int`, `lv_x`), very long and non-ASCII names. |
-| `emi/widen.rb` | Widen one value of a built-in call that ran (the receiver, an argument or the answer) so that Spinel compiles it boxed: a local that dead code also assigns `nil`, an element of a mixed Array, a value of a mixed Hash, an ivar, a parameter or a block parameter that dead code also gives a String. `--exhaustive yes` fills the table call x position x path instead of sampling. |
-| `emi/pollute.rb` | Append classes that are never instantiated, with methods named like built-in ones (`=~`, `==`, `each`, `to_s`, `[]`, `+`, ...) or like methods the seed calls. CRuby never calls them; Spinel resolves calls over the whole program partly by name, so they can change how calls on built-in values are compiled. |
-| `emi/safepoint.rb` | Put an allocation in front of an operand that ran: `x.m(a)` -> `x.m((Object.new; a))`, and likewise a receiver, an Array element, a Hash or keyword value. Values and types stay the same; what changes is that a collection may now run while the earlier operands sit in C temporaries. Runs with `--gc-stress yes` unless told otherwise, so a temporary that is not a GC root is freed there. |
-| `emi/recent_fixes.rb` | List Spinel's recent fix commits (they change the compiler or runtime and add `test/*.rb`) and their tests, from a git checkout: `seeds.txt` for seeding a run with the shapes that were just fixed, and `fixes.tsv` mapping each test to its commit and issues. |
-| `emi/fix_report.rb` | Per fix commit of `recent_fixes.rb`: whether a mutant of its tests differs on Spinel (the fix did not reach a neighbouring path), with the share of tested fixes that did. Needs the `seeds.tsv` of the run. |
-| `emi/harness.rb` | Shared driver: picks seeds, builds each one with Spinel and checks it against `.expected`, checks that CRuby prints the same for each mutant, then builds and runs the mutant with Spinel. |
-| `emi/reduce.rb` | Reduce the mutant of a case directory to `min.rb` with Spinel's `spinel-reduce`, keeping the kind of difference (the tier, and for `build` the C error message). |
-| `emi/triage.rb` | One line per case of an output directory: the edits and the first difference or C error. |
+| `mutators/insert.rb` | Insert code that never runs, under a guard Spinel cannot decide at compile time (`if ARGV.size > 99`, `unless`, `while`, `case`, `&&`, `ARGV.each { }`, an empty `rescue`, ...). Payloads: assignments of another type, `<<`, calls with other argument types, `x = nil`, `def` of an existing name, `include` / `prepend`, `raise` / `return` / `break`, wrong arity, ... |
+| `mutators/delete.rb` | Delete code that CRuby's line coverage says never ran (statements, uncalled `def`s, `else` / `when` / `in` / `rescue` arms). Orion, Le et al., PLDI 2014. |
+| `mutators/live.rb` | Semantics-preserving edits to code that runs: identities on locals (`x = [x][0]`, ...) and wrappers that still run a statement once (`if ARGV.size < 100`, `begin ... ensure`, `1.times`, a lambda, ...). Hermes, Sun et al., OOPSLA 2016. |
+| `mutators/reorder.rb` | Swap two adjacent definitions of one body (`def`, `class`, `module`, `attr_*`, `alias`, `include` / `prepend` / `extend`, visibility words, constant writes of literals). Exercises when Spinel decides a definition takes effect (its load model). |
+| `mutators/rename.rb` | Rename one local, method or class everywhere to a fresh name that collides with C: keywords (`int`, `struct`), libc and macro names (`main`, `errno`, `printf`, `NULL`, `FILE`), the runtime's prefixes (`sp_int`, `lv_x`), very long and non-ASCII names. |
+| `mutators/widen.rb` | Widen one value of a built-in call that ran (the receiver, an argument or the answer) so that Spinel compiles it boxed: a local that dead code also assigns `nil`, an element of a mixed Array, a value of a mixed Hash, an ivar, a parameter or a block parameter that dead code also gives a String. `--exhaustive yes` fills the table call x position x path instead of sampling. |
+| `mutators/pollute.rb` | Append classes that are never instantiated, with methods named like built-in ones (`=~`, `==`, `each`, `to_s`, `[]`, `+`, ...) or like methods the seed calls. CRuby never calls them; Spinel resolves calls over the whole program partly by name, so they can change how calls on built-in values are compiled. |
+| `mutators/safepoint.rb` | Put an allocation in front of an operand that ran: `x.m(a)` -> `x.m((Object.new; a))`, and likewise a receiver, an Array element, a Hash or keyword value. Values and types stay the same; what changes is that a collection may now run while the earlier operands sit in C temporaries. Runs with `--gc-stress yes` unless told otherwise, so a temporary that is not a GC root is freed there. |
+
+They share one driver, `lib/harness.rb`: it picks seeds, builds each one with Spinel and checks it against `.expected`,
+checks that CRuby prints the same for each mutant, then builds and runs the mutant with Spinel.
+
+`tools/` has what prepares a run or works on its output:
+
+| Tool | What it does |
+|---|---|
+| `tools/recent_fixes.rb` | List Spinel's recent fix commits (they change the compiler or runtime and add `test/*.rb`) and their tests, from a git checkout: `seeds.txt` for seeding a run with the shapes that were just fixed, and `fixes.tsv` mapping each test to its commit and issues. |
+| `tools/fix_report.rb` | Per fix commit of `recent_fixes.rb`: whether a mutant of its tests differs on Spinel (the fix did not reach a neighbouring path), with the share of tested fixes that did. Needs the `seeds.tsv` of the run. |
+| `tools/reduce.rb` | Reduce the mutant of a case directory to `min.rb` with Spinel's `spinel-reduce`, keeping the kind of difference (the tier, and for `build` the C error message). |
+| `tools/triage.rb` | One line per case of an output directory: the edits and the first difference or C error. |
 
 Each mutant is kept only if CRuby's output is unchanged. A kept mutant whose Spinel build differs is sorted into a
 tier: `wrong` (output differs), `build` (the C does not compile), `crash`, `timeout` or `refused` (Spinel refuses the
@@ -110,19 +119,19 @@ export SPINEL=~/src/spinel/spinel     # seeds: ~/src/spinel/test/*.rb
 ```
 
 ```sh
-ruby emi/emi.rb --limit 400 --mutants 3 --jobs 4 --seed 2 --out out/insert
-ruby emi/emi.rb --payload new|classic|all --guard if|unless|modifier|while|case|and|each|rescue|false|mix ...
-ruby emi/delete.rb --limit 12100 --mutants 4 --jobs 4 --seed 2 --out out/delete
-ruby emi/live.rb --limit 300 --mutants 4 --mode ident|wrap|mix --out out/live
-ruby emi/reorder.rb --limit 400 --mutants 3 --edits 2 --out out/reorder
-ruby emi/rename.rb --limit 400 --mutants 3 --kind local|method|class|mix --out out/rename
-ruby emi/widen.rb --limit 300 --mutants 4 --path dead|array|hash|ivar|param|block|mix [--exhaustive yes] --out out/widen
-ruby emi/pollute.rb --limit 300 --mutants 3 --edits 2 --names builtin|seed|mix --out out/pollute
-ruby emi/safepoint.rb --limit 300 --mutants 3 [--gc-stress no] --out out/safepoint
-ruby emi/recent_fixes.rb --repo ~/src/spinel-git --since 2026-11-01 --out out/recent
-ruby emi/fix_report.rb out/recent/fixes.tsv out/widen-recent
-ruby emi/reduce.rb out/delete/wrong/foo-0 [more case dirs]
-ruby emi/triage.rb out/delete
+ruby mutators/insert.rb --limit 400 --mutants 3 --jobs 4 --seed 2 --out out/insert
+ruby mutators/insert.rb --payload new|classic|all --guard if|unless|modifier|while|case|and|each|rescue|false|mix ...
+ruby mutators/delete.rb --limit 12100 --mutants 4 --jobs 4 --seed 2 --out out/delete
+ruby mutators/live.rb --limit 300 --mutants 4 --mode ident|wrap|mix --out out/live
+ruby mutators/reorder.rb --limit 400 --mutants 3 --edits 2 --out out/reorder
+ruby mutators/rename.rb --limit 400 --mutants 3 --kind local|method|class|mix --out out/rename
+ruby mutators/widen.rb --limit 300 --mutants 4 --path dead|array|hash|ivar|param|block|mix [--exhaustive yes] --out out/widen
+ruby mutators/pollute.rb --limit 300 --mutants 3 --edits 2 --names builtin|seed|mix --out out/pollute
+ruby mutators/safepoint.rb --limit 300 --mutants 3 [--gc-stress no] --out out/safepoint
+ruby tools/recent_fixes.rb --repo ~/src/spinel-git --since 2026-11-01 --out out/recent
+ruby tools/fix_report.rb out/recent/fixes.tsv out/widen-recent
+ruby tools/reduce.rb out/delete/wrong/foo-0 [more case dirs]
+ruby tools/triage.rb out/delete
 ```
 
 `reorder.rb`, `rename.rb` and `pollute.rb` are metamorphic relations rather than EMI in the strict sense (the edit
@@ -141,7 +150,7 @@ From late November 2026, these tools found 50 bugs that were filed on matz/spine
 
 Before filing a candidate:
 
-- reduce it (`emi/reduce.rb`),
+- reduce it (`tools/reduce.rb`),
 - check that removing the inserted line (or putting back the deleted one) makes Spinel right again,
 - check that the difference is not one of Spinel's documented limitations (`docs/limitations.md`).
 

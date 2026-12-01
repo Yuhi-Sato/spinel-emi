@@ -1,6 +1,6 @@
 # Per fix commit: were the neighbours of the fix fixed too?
 #
-# ruby emi/fix_report.rb out/recent/fixes.tsv OUT [more OUT dirs]
+# ruby tools/fix_report.rb out/recent/fixes.tsv OUT [more OUT dirs]
 #
 # Reads the fixes.tsv of recent_fixes.rb and, in each OUT of a run seeded with its seeds.txt, seeds.tsv (what happened
 # to each seed) and the case dirs. A fix counts as tested when one of its tests gave a kept mutant (CRuby printed the
@@ -13,7 +13,7 @@ CASE_TIERS = %w[wrong build crash timeout compile_timeout stress_crash stress_wr
 KEPT = CASE_TIERS + %w[ok refused stress_timeout]
 
 fixes_tsv, *outs = ARGV
-abort 'usage: ruby emi/fix_report.rb FIXES_TSV OUT...' if outs.empty?
+abort 'usage: ruby tools/fix_report.rb FIXES_TSV OUT...' if outs.empty?
 
 fixes = Hash.new { |h, k| h[k] = { tests: [] } } # commit => { date:, issues:, subject:, tests: }
 File.readlines(fixes_tsv, chomp: true).each do |l|

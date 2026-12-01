@@ -13,8 +13,8 @@
 #   class   a class or module the program defines, with its references (CRuby's output often names classes, so many
 #           mutants are rejected by the meaning check)
 #
-# ruby emi/rename.rb --limit 300 --mutants 4 [--kind mix] [--jobs 4] [--seed 1] [--out out/rename]
-require_relative 'harness'
+# ruby mutators/rename.rb --limit 300 --mutants 4 [--kind mix] [--jobs 4] [--seed 1] [--out out/rename]
+require_relative '../lib/harness'
 
 C_LOCALS = %w[int char long short double float auto register static extern volatile signed unsigned struct union enum
               typedef const goto switch default sizeof void inline restrict main errno stdout stderr stdin printf

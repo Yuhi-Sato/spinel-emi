@@ -21,9 +21,9 @@
 #
 # Run without arguments, the inserted code never runs, so Spinel's output must not change.
 #
-# ruby emi/emi.rb --limit 200 --mutants 3 [--jobs 4] [--seed 1] [--guard if|...|mix] [--payload classic|new|all]
-#                 [--spinel PATH] [--tests 'SPINEL_CHECKOUT/test/*.rb'] [--out out/insert]
-require_relative 'harness'
+# ruby mutators/insert.rb --limit 200 --mutants 3 [--jobs 4] [--seed 1] [--guard if|...|mix] [--payload classic|new|all]
+#                         [--spinel PATH] [--tests 'SPINEL_CHECKOUT/test/*.rb'] [--out out/insert]
+require_relative '../lib/harness'
 
 VALUES = ['nil', '"s"', '""', '7', '-1', '2.5', ':sym', '[1, 2]', '["a"]', '[]', '{}', '{ "k" => 1 }', 'true', '1..3',
           'Object.new', '"x\0y".b', '[nil]', '[1, "a"]'].freeze

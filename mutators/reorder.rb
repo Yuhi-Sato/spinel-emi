@@ -12,8 +12,8 @@
 # --mode split instead cuts a class or module body in two at a statement boundary (`end; class Name`), turning the
 # rest of the body into a reopening; --mode mix (default) picks swap or split per mutant.
 #
-# ruby emi/reorder.rb --limit 300 --mutants 4 [--mode swap|split|mix] [--edits 2] [--jobs 4] [--seed 1] [--out out/reorder]
-require_relative 'harness'
+# ruby mutators/reorder.rb --limit 300 --mutants 4 [--mode swap|split|mix] [--edits 2] [--jobs 4] [--seed 1] [--out out/reorder]
+require_relative '../lib/harness'
 
 DEF_CALLS = %w[attr_reader attr_writer attr_accessor attr alias_method include prepend extend private public protected
                module_function private_constant private_class_method public_class_method].freeze

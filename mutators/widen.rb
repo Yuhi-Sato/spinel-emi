@@ -19,8 +19,8 @@
 # table in a fixed shuffled order, one widening per mutant, so --mutants caps the table. Without it, a mutant takes
 # 1..--edits random entries that do not overlap.
 #
-# ruby emi/widen.rb --limit 300 --mutants 4 [--path dead|array|hash|ivar|param|block|mix] [--exhaustive yes] [--out out/widen]
-require_relative 'harness'
+# ruby mutators/widen.rb --limit 300 --mutants 4 [--path dead|array|hash|ivar|param|block|mix] [--exhaustive yes] [--out out/widen]
+require_relative '../lib/harness'
 
 OTHERS = ['nil', '"emi"', ':emi', '2.5', '[]'].freeze
 PATHS = {
