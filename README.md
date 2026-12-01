@@ -96,7 +96,8 @@ is what shows a value missing from the GC roots. A seed that fails this run with
 `seed_stress_crash`, `seed_stress_wrong` or `seed_stress_timeout`, and its mutants get the plain check only.
 
 Each case is written to `OUT/<tier>/<seed>-<n>/`. A run appends its totals to `OUT/summary.tsv`, and one line per seed
-(the seed path and what happened to it and to its mutants) to `OUT/seeds.tsv`.
+(the seed path and what happened to it and to its mutants) to `OUT/seeds.tsv`. `OUT` is `--out DIR`, else `out/<tool>`
+of this checkout, with the tool's mode where it has one (`out/live-mix`); git ignores `out/`.
 
 ## Usage
 

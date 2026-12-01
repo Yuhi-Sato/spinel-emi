@@ -1,5 +1,5 @@
 # Summarise an EMI output directory: one line per case with its edits and the first difference / C error.
-# ruby emi/triage.rb emi/out-delete [more dirs]
+# ruby emi/triage.rb out/delete [more dirs]
 Encoding.default_external = 'UTF-8'
 ARGV.each do |out|
   Dir.glob(File.join(out, '*/*/')).sort.each do |d|

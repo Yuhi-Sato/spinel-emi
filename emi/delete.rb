@@ -15,7 +15,7 @@
 # Seeds without dead code are skipped before they are built, so --limit can be large (about 1 seed in 7 of Spinel's
 # tests has some).
 #
-# ruby emi/delete.rb --limit 2000 --mutants 4 [--jobs 4] [--seed 1] [--out emi/out-delete]
+# ruby emi/delete.rb --limit 2000 --mutants 4 [--jobs 4] [--seed 1] [--out out/delete]
 require_relative 'harness'
 
 P = [0.2, 0.5, 1.0].freeze
@@ -147,6 +147,6 @@ end
 
 if $0 == __FILE__
   opt = EMI.parse_opts(ARGV, mutants: 4)
-  opt[:out] ||= File.join(__dir__, 'out-delete')
+  opt[:out] ||= File.join(EMI::ROOT, 'out', 'delete')
   EMI.drive(opt, 'delete', prefilter: ->(src, ctx) { !candidates(src, ctx).empty? }) { |src, rng, ctx| mutate(src, rng, ctx) }
 end

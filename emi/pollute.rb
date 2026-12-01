@@ -81,6 +81,6 @@ end
 
 if $0 == __FILE__
   opt = EMI.parse_opts(ARGV, names: 'mix')
-  opt[:out] ||= File.join(__dir__, "out-pollute-#{opt[:names]}")
+  opt[:out] ||= File.join(EMI::ROOT, 'out', "pollute-#{opt[:names]}")
   EMI.drive(opt, 'pollute') { |src, rng, _ctx| mutate(src, rng, opt) }
 end

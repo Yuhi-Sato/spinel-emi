@@ -134,6 +134,6 @@ end
 
 if $0 == __FILE__
   opt = EMI.parse_opts(ARGV, path: 'mix', exhaustive: nil, mutants: 4)
-  opt[:out] ||= File.join(__dir__, "out-widen-#{opt[:path]}")
+  opt[:out] ||= File.join(EMI::ROOT, 'out', "widen-#{opt[:path]}")
   EMI.drive(opt, 'widen') { |src, rng, ctx| mutate(src, rng, ctx, opt) }
 end

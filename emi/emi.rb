@@ -22,7 +22,7 @@
 # Run without arguments, the inserted code never runs, so Spinel's output must not change.
 #
 # ruby emi/emi.rb --limit 200 --mutants 3 [--jobs 4] [--seed 1] [--guard if|...|mix] [--payload classic|new|all]
-#                 [--spinel PATH] [--tests 'SPINEL_CHECKOUT/test/*.rb'] [--out emi/out-x]
+#                 [--spinel PATH] [--tests 'SPINEL_CHECKOUT/test/*.rb'] [--out out/insert]
 require_relative 'harness'
 
 VALUES = ['nil', '"s"', '""', '7', '-1', '2.5', ':sym', '[1, 2]', '["a"]', '[]', '{}', '{ "k" => 1 }', 'true', '1..3',
@@ -226,6 +226,6 @@ end
 
 if $0 == __FILE__
   opt = EMI.parse_opts(ARGV, guard: 'if', payload: 'classic')
-  opt[:out] ||= File.join(__dir__, "out-#{opt[:payload]}-#{opt[:guard]}")
+  opt[:out] ||= File.join(EMI::ROOT, 'out', "insert-#{opt[:payload]}-#{opt[:guard]}")
   EMI.drive(opt, 'insert') { |src, rng, _ctx| mutate(src, rng, 1 + rng.rand(opt[:edits]), opt) }
 end

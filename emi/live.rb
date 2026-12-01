@@ -14,7 +14,7 @@
 #          (the loop / block / lambda forms only for a statement whose value is not used)
 # The opaque condition (`ARGV.size < 100`, `ARGV.empty?`) is true at run time but not at compile time.
 #
-# ruby emi/live.rb --limit 200 --mutants 4 [--mode mix] [--jobs 4] [--seed 1] [--out emi/out-live]
+# ruby emi/live.rb --limit 200 --mutants 4 [--mode mix] [--jobs 4] [--seed 1] [--out out/live]
 require_relative 'harness'
 
 TRUE_CONDS = ['ARGV.size < 100', 'ARGV.empty?', '!ARGV.any?'].freeze
@@ -213,6 +213,6 @@ end
 
 if $0 == __FILE__
   opt = EMI.parse_opts(ARGV, mode: 'mix', mutants: 4)
-  opt[:out] ||= File.join(__dir__, "out-live-#{opt[:mode]}")
+  opt[:out] ||= File.join(EMI::ROOT, 'out', "live-#{opt[:mode]}")
   EMI.drive(opt, 'live') { |src, rng, ctx| mutate(src, rng, ctx, opt) }
 end

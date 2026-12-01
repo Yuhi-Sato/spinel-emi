@@ -16,6 +16,8 @@ require 'rbconfig'
 Encoding.default_external = 'UTF-8'
 
 module EMI
+  # This checkout. A run writes to ROOT/out/<tool> unless --out names another place.
+  ROOT = File.expand_path('..', __dir__)
   RUBY = ['ruby', '--enable-frozen-string-literal'].freeze
   SKIP_SRC = /ARGV|require|__FILE__|__LINE__|\$0|caller|STDIN|gets|backtrace|source_location|__method__|ObjectSpace|GC\.|Coverage|TracePoint|binding|local_variables|RUBY_ENGINE|RUBY_VERSION|RUBY_PLATFORM|RUBY_DESCRIPTION|RUBY_PATCHLEVEL/
   SKIP_SIDE = %w[.args .stdin .threads .wrap .wasm_abort].freeze

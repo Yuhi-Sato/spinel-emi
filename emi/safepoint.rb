@@ -93,6 +93,6 @@ end
 
 if $0 == __FILE__
   opt = EMI.parse_opts(ARGV, gc_stress: 'yes')
-  opt[:out] ||= File.join(__dir__, 'out-safepoint')
+  opt[:out] ||= File.join(EMI::ROOT, 'out', 'safepoint')
   EMI.drive(opt, 'safepoint') { |src, rng, ctx| mutate(src, rng, ctx) }
 end
