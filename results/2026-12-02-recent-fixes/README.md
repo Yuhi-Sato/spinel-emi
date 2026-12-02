@@ -59,3 +59,14 @@ Safepoint mostly found the same groups as widen. Wrapping a receiver in `(Object
 call: `Enumerator.new { |y| (Object.new; y).yield(1) }.to_a` raises NoMethodError on Spinel, while the same without the
 wrapper answers `[1]` (why is not checked). Only the GC-stress tiers (`stress_wrong` in `format` with `*` widths, `stress_crash`) are its own; `reduce.rb`
 has no tier for them yet.
+
+## Rechecked (2026-12-02)
+
+- The `**` / Bignum group is not a bug: Spinel's default `--int-overflow=raise` makes a Bignum only from a constant power
+  (docs/int-overflow.md), and widening the base or the exponent makes the power non-constant. Under
+  `--int-overflow=promote` five of those seven programs print what CRuby does; `big_rational_to_f_rounding` (promote is
+  experimental) and `bignum_bit_length_reopen` still differ.
+- The GC-stress cases are reduced too (`reduce.rb` now has `stress_wrong` and `stress_crash`): `reduced/safepoint-stress_*`.
+  Three are one bug (`issues/01-...`); `struct_aset_unbounded_box_fixed_member` and
+  `uncaught_signal_exception_dies_quietly` stop with "the mark reached a freed slot" and are not drafted yet.
+- `issues/` has drafts for matz/spinel, each rechecked by hand and searched for upstream.

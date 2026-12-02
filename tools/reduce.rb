@@ -8,6 +8,9 @@
 #   build    the C does not compile, with the case's first C error message
 #   crash    Spinel's build dies of a signal
 #   timeout  Spinel's build hangs where CRuby does not
+#   stress_crash, stress_wrong
+#            the plain run answers right, and the run under GC stress (EMI::GC_STRESS) dies of a signal, or prints or
+#            ends otherwise
 #
 # `spinel-reduce` is the one next to the compiler (bin/spinel-reduce of the checkout).
 require 'tmpdir'
@@ -35,6 +38,12 @@ def check(tier, file, spinel)
     case tier
     when 'timeout' then ss == :timeout
     when 'crash' then ss != :timeout && ss.signaled?
+    when 'stress_crash', 'stress_wrong'
+      # The plain run answers right; only the run under GC stress does not (as EMI.gc_stress sorts it).
+      return false if ss == :timeout || ss.signaled? || unaddressed(so) != unaddressed(ro)
+      go, _, gs = EMI.run([bin], 60, env: EMI::GC_STRESS)
+      next false if gs == :timeout
+      tier == 'stress_crash' ? gs.signaled? : !gs.signaled? && (go != so || gs.to_i != ss.to_i)
     else ss != :timeout && !ss.signaled? && unaddressed(so) != unaddressed(ro)
     end
   end
@@ -49,7 +58,7 @@ end
 # Answers whether min.rb was written; a case that cannot be reduced is reported and the next one is tried.
 def reduce(dir, spinel, reducer)
   tier = File.basename(File.dirname(dir))
-  return warn("#{dir}: no reduction for tier #{tier}") unless %w[wrong build crash timeout].include?(tier)
+  return warn("#{dir}: no reduction for tier #{tier}") unless %w[wrong build crash timeout stress_crash stress_wrong].include?(tier)
   ENV['EMI_REDUCE_ERROR'] = build_error(dir) if tier == 'build'
   oracle = "ruby #{File.expand_path(__FILE__)} --check #{tier} --spinel #{File.expand_path(spinel)} {}"
   mutant = File.join(dir, 'mutant.rb')
