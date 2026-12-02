@@ -26,3 +26,13 @@ matz/spinel. Each file's first line is the title.
 | `18-map-range-from-array-nil-answer.md` | `[(0..2), 1][0].map { nil-or-Integer }`: TypeError | |
 
 `08-comment-on-12994.md` also has `[%i(a b), 1][0].each(&method(:attr_accessor))`.
+| `19-compiler-segfault-reopen-constant-from-call.md` | the compiler segfaults on `A = id(1).class; class A; end` | from `../../2026-12-02-tests-widen` |
+| `20-class-value-frozen.md` | `[String, []][0].frozen?` answers true | from tests-widen |
+| `21-object-const-defined-module-constant.md` | `Object.const_defined?(:CC)` / `const_get` find a constant of Comparable / Enumerable | from tests-widen; no mutation needed |
+| `22-symbol-compare-boxed-argument.md` | `:abc <=> [:abd, "x"][0]` answers nil | from tests-widen |
+| `23-safe-nav-on-cause-from-array-build.md` | `[c.cause, 1][0]&.message` in a rescue: C does not build | from tests-widen |
+| `24-struct-dig-boxed-index-build.md` | `Struct#dig(:items, [0, "x"][0])`: C does not build | from tests-widen |
+| `25-blockless-rindex-nilable-build.md` | blockless `rindex` on a nilable Array: C does not build | from tests-widen |
+| `26-comment-on-13452.md` | a comment for #13452: `new` on Struct and Enumerator held in a Class value | #13452 |
+
+Draft 12 also covers `Data.define` with a non-literal member, and draft 15 also `Dir.glob`, `Process.pid`, `singleton_methods`, `singleton_class?` and `Data.define` on a value (both from tests-widen).

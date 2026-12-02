@@ -29,3 +29,5 @@ CRuby prints `{x: nil, y: 5}`; Spinel raises `unknown keywords: y (ArgumentError
 Found by EMI: reading a value out of `[v, other][0]` does not change what the program does.
 
 Closed #11342 was `Struct.new(*names, keyword_init: true)` with names built at run time; this is a single name read out of an Array.
+
+`Data.define` does the same: with `n = [:x, 1][0]; P = Data.define(n, :y)`, `P.new(1)` answers `#<data P y=1>` where CRuby raises ArgumentError (missing keyword `x`).

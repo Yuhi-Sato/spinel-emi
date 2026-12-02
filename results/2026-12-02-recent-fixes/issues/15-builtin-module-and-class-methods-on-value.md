@@ -1,4 +1,4 @@
-Title: Methods of a builtin module or class held in a value raise: `Math` functions, `IO` / `File` constants by `const_get`, `Process.const_defined?`, `class_eval`
+Title: Methods of a builtin module or class held in a value raise: `Math` functions, `const_get` of `IO` / `File` constants, `Process.const_defined?` / `pid`, `Dir.glob`, `Data.define`, `class_eval`, `singleton_methods`
 
 Each program on its own; CRuby 4.0.10 prints the first column, Spinel (`13ec4862e`) the second.
 
@@ -10,6 +10,11 @@ Each program on its own; CRuby 4.0.10 prints the first column, Spinel (`13ec4862
 | `p [File, 1][0].const_get(:RDONLY) == File::RDONLY` | `true` | `uninitialized constant RDONLY (NameError)` |
 | `p [Process, 1][0].const_defined?(:WNOHANG)` | `true` | `undefined method 'const_defined?' for module Process (NoMethodError)` |
 | `class C; end; p [C, 1][0].class_eval { 42 }` | `42` | `undefined method 'class_eval' for class C (NoMethodError)` |
+| `p [Dir, 1][0].glob("/nonexistent*")` | `[]` | `undefined method 'glob' for class Dir (NoMethodError)` |
+| `p [Process, 1][0].pid.is_a?(Integer)` | `true` | `undefined method 'pid' for module Process (NoMethodError)` |
+| `class C; def self.s = 1; end; p [C, 1][0].singleton_methods` | `[:s]` | `undefined method 'singleton_methods' for class C (NoMethodError)` |
+| `module M; end; p [M, 1][0].singleton_class?` | `false` | `undefined method 'singleton_class?' for module M (NoMethodError)` |
+| `p [Data, 1][0].define(:a).new(a: 1).a` | `1` | `undefined method 'define' for class Data (NoMethodError)` |
 
 Through other paths: `def id(v) = v; p id(IO).const_get(:SEEK_SET)` raises the same NameError,
 `p id(Process).const_defined?(:WNOHANG)` answers `false`, `k = C; k = nil if ARGV.size > 99; p k.class_eval { 42 }`

@@ -1,0 +1,67 @@
+build/array_index_blockless_enum-1	build	build		incompatible type for argument 1 of 'sp_box_int'
+build/const_aliased_class_reopen_include-0	build	build		
+build/frozen_exception_no_implicit_cause-1	build	build		'_b15' undeclared (first use in this function)
+build/parentheses_struct_nil_target-2	build	build		initialization of 'const char *' from incompatible pointer type 'sp_String *' {aka 'struct sp_String_s *'} [-Werror=inco
+build/string_upto_and_range-1	build	build		incompatible types when assigning to type 'sp_RbVal' from type 'const char *'
+build/struct_dig_paths-1	build	build		incompatible type for argument 2 of 'sp_PolyArray_get'
+crash/string_hash_chained_index_observed-1	crash	same
+wrong/array_aset_boxed_index_widens-0	wrong	diff(rc=0)	["y", 2]	[1, 2]
+wrong/array_fill_string_alias-1	wrong	diff(rc=1)	[["x", "x", "x"], true]	cannot store String into an Array[Integer]: a typed array holds one kind of element (TypeError)
+wrong/array_fresh_frozen_push-0	wrong	diff(rc=1)	["a", "b", 1, :x]	cannot store Integer into an Array[String]: a typed array holds one kind of element (TypeError)
+wrong/bigint_poly_container-1	wrong	diff(rc=1)	[1, "x", 1]	integer overflow in * (RangeError)
+wrong/bigint_small_and_large_results-1	wrong	diff(rc=1)	kept: 0	integer overflow in * (RangeError)
+wrong/bignum_downto_upto_to_a-0	wrong	diff(rc=1)	[1267650600228229401496703205376, 1267650600228229401496703205377, 1267650600228229401496703205378]	bignum too big to convert into 'long' (RangeError)
+wrong/boxed_index_or_write_no_aref-0	wrong	diff(rc=1)	1	undefined method 'new' for class Struct (NoMethodError)
+wrong/call_operand_conditional_in_order-1	wrong	diff(rc=1)	#<struct Pair left=1, right=0>	struct size differs (ArgumentError)
+wrong/class_maker_through_send-0	wrong	diff(rc=0)	#<struct S a=1, b=2>	#<struct a=1, b=2>
+wrong/class_row_own_method-2	wrong	diff(rc=1)	nil	undefined method 'inherited' for class Plain (NoMethodError)
+wrong/class_singleton_class_p-1	wrong	diff(rc=1)	false	undefined method 'singleton_class?' for module M (NoMethodError)
+wrong/computed_send_at_arm_class_index-2	wrong	diff(rc=0)		nil
+wrong/const_defined_object_ancestors-2	wrong	diff(rc=0)	false	true
+wrong/const_defined_runtime_name_lookup-0	wrong	diff(rc=1)	false	undefined method 'const_defined?' for class M::Inner (NoMethodError)
+wrong/const_get_builtin-2	wrong	diff(rc=1)	Infinity	undefined method 'emi_id' for main (NoMethodError)
+wrong/data_define_duplicate_member-2	wrong	diff(rc=1)	"argerr"	undefined method 'new' for class Struct (NoMethodError)
+wrong/data_new_validation-1	wrong	diff(rc=0)	"argerror"	"no error"
+wrong/data_no_struct_iterators-1	wrong	diff(rc=1)	[:a, 1]	unknown keyword: :x (ArgumentError)
+wrong/data_with_nil_member-1	wrong	diff(rc=1)	3	undefined method 'new' for class Struct (NoMethodError)
+wrong/dir_glob_patterns-2	wrong	diff(rc=1)	[]	undefined method 'glob' for class Dir (NoMethodError)
+wrong/each_with_object_seed_widens-0	wrong	diff(rc=1)	51	cannot store Float into an Array[Integer]: a typed array holds one kind of element (TypeError)
+wrong/enum_reopen_builtin_unowned_names_mixin-1	wrong	diff(rc=1)	[2]	private method 'select' called for an instance of S (NoMethodError)
+wrong/enumerable_multi_value_yield-2	wrong	diff(rc=1)	{}	undefined method 'to_h' for an instance of Pairs (NoMethodError)
+wrong/enumerator_each_two_params_scalar_step-2	wrong	diff(rc=1)	[[1, 2], 0]	undefined method 'new' for class Enumerator (NoMethodError)
+wrong/exc_kwsplat_attrs_construct-0	wrong	diff(rc=1)	:rr	undefined method 'new' for class NameError (NoMethodError)
+wrong/exception_builtin_below_reopen_initialize_guards-0	wrong	diff(rc=0)	"ArgumentError"	"a"
+wrong/hash_mixed_key_writes-0	wrong	diff(rc=1)	{1 => 2, "x" => 3}	cannot store a String key with a Integer value into a hash Spinel typed as Integer-keyed with Integer values (
+wrong/hash_store_stored_value_read_back-0	wrong	diff(rc=1)	{"y" => {"n" => "two"}}	cannot store a String key with a String value into a hash Spinel typed as String-keyed with Integer values (th
+wrong/implicit_alloc_site_holder_specialization-0	wrong	diff(rc=1)	beta	struct size differs (ArgumentError)
+wrong/implied_site_undef_operators-0	wrong	diff(rc=1)	#<CB:0x00007f2ec108b820>	comparison of L with K failed (ArgumentError)
+wrong/instance_eval_class_body_self-1	wrong	diff(rc=1)	[]	uninitialized constant A::COLLECTED (NameError)
+wrong/io_file_constants_reflection-1	wrong	diff(rc=1)	"/"	uninitialized constant SEPARATOR (NameError)
+wrong/issue_3082-1	wrong	diff(rc=1)	"ll"	no implicit conversion of String into Integer (TypeError)
+wrong/issue_3101-1	wrong	diff(rc=0)	false	true
+wrong/issue_3213-1	wrong	diff(rc=1)	[1]	no implicit conversion of Array into String (TypeError)
+wrong/issue_3304_method_reflection-1	wrong	diff(rc=1)	nil	undefined method 'box' for an instance of Method (NoMethodError)
+wrong/masgn_attr_long_value-2	wrong	diff(rc=1)	#<struct Pair a=nil, b=nil>	undefined method 'new' for class Struct (NoMethodError)
+wrong/matchdata_object_method-0	wrong	diff(rc=1)	nil	undefined method 'last_match' for class Regexp (NoMethodError)
+wrong/math_lgamma_exact-1	wrong	diff(rc=1)	[0.0, 1]	undefined method 'lgamma' for module Math (NoMethodError)
+wrong/method_call_shared_string_index_arity-0	wrong	diff(rc=1)	"e"	wrong number of arguments (given 2, expected 1..2) (ArgumentError)
+wrong/method_defined_struct_member_private_section-1	wrong	diff(rc=1)	false	undefined method 'new' for class Struct (NoMethodError)
+wrong/method_defined_struct_splat_members-1	wrong	diff(rc=1)	1	undefined method 'new' for class #<Class:0x0000556c057982c0> (NoMethodError)
+wrong/method_obj_comparable-1	wrong	diff(rc=1)	Comparable	undefined method 'method' for an instance of String (NoMethodError)
+wrong/nil_receiver_integer_argument_converted_after-1	wrong	diff(rc=0)	nil byteslice(2):  -> NoMethodError undefined method 'byteslice' for nil	nil byteslice(2):  -> TypeError no implicit conversion from nil to integer
+wrong/poly_named_division_collision-0	wrong	diff(rc=1)	[393530540239137101141, 1]	integer overflow in ** (RangeError)
+wrong/process_last_status-1	wrong	diff(rc=1)	3	undefined method 'last_status' for module Process (NoMethodError)
+wrong/process_spawn_exec_failure_reaped-2	wrong	diff(rc=1)	nil	private method 'spawn' called for module Process (NoMethodError)
+wrong/prune_unnamed_keyword_alias-0	wrong	diff(rc=1)	false	undefined method 'rt' for an instance of T (NoMethodError)
+wrong/random_inspect-0	wrong	diff(rc=1)	true	undefined method 'new' for class Random (NoMethodError)
+wrong/rational_nil_components-0	wrong	diff(rc=0)	[TypeError, "can't convert nil into Rational"]	[RangeError, "integer overflow in **"]
+wrong/singleton_methods_accessor_after_list-2	wrong	diff(rc=1)	[]	undefined method 'singleton_methods' for class C4 (NoMethodError)
+wrong/string_to_s_receiver_rebind-0	wrong	diff(rc=0)	"ab"	"bb"
+wrong/struct_dig_multi_key-2	wrong	diff(rc=0)	#<struct Node001 val=2, kids=[]>	#<struct val=2, kids=[]>
+wrong/struct_member_block_param_store-0	wrong	diff(rc=1)	"x"	undefined method 'new' for class Struct (NoMethodError)
+wrong/struct_superclass_member_super-2	wrong	diff(rc=1)	7	unknown keywords: a (ArgumentError)
+wrong/symbol_embedded_nul-0	wrong	diff(rc=0)	-1	nil
+wrong/thread_handle_scoped_and_inspect-1	wrong	diff(rc=0)	#<Thread::Mutex	
+wrong/time_range_review-2	wrong	diff(rc=1)	:range_subject_no	can't iterate from NilClass (TypeError)
+wrong/typed_elem_store_slot_read_ran_first-2	wrong	diff(rc=0)	["x", nil, "w"]	["x", "i2", "w"]
+wrong/undef_method_literal_in_class_body-1	wrong	diff(rc=0)	NoMethodError	

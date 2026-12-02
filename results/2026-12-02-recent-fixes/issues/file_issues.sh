@@ -18,12 +18,28 @@ run "$1" gh issue create -R matz/spinel --title "A Struct class assigned to a co
 tail -n +2 14-method-missing-super-args-lost.md > /tmp/spinel-issue-body.md
 run "$1" gh issue create -R matz/spinel --title "\`super(name, arg)\` in \`method_missing\` passes no arguments when the name is a parenthesized expression or an Array element" --body-file /tmp/spinel-issue-body.md
 tail -n +2 15-builtin-module-and-class-methods-on-value.md > /tmp/spinel-issue-body.md
-run "$1" gh issue create -R matz/spinel --title "Methods of a builtin module or class held in a value raise: \`Math\` functions, \`IO\` / \`File\` constants by \`const_get\`, \`Process.const_defined?\`, \`class_eval\`" --body-file /tmp/spinel-issue-body.md
+run "$1" gh issue create -R matz/spinel --title "Methods of a builtin module or class held in a value raise: \`Math\` functions, \`const_get\` of \`IO\` / \`File\` constants, \`Process.const_defined?\` / \`pid\`, \`Dir.glob\`, \`Data.define\`, \`class_eval\`, \`singleton_methods\`" --body-file /tmp/spinel-issue-body.md
 tail -n +2 16-enumerator-feed-nilable.md > /tmp/spinel-issue-body.md
 run "$1" gh issue create -R matz/spinel --title "\`Enumerator#feed\` on an Enumerator in a local that may be nil raises NoMethodError" --body-file /tmp/spinel-issue-body.md
 tail -n +2 17-initialize-clone-class-value.md > /tmp/spinel-issue-body.md
 run "$1" gh issue create -R matz/spinel --title "\`clone\` skips the program's \`initialize_clone\` for an instance made by \`new\` on a Class value" --body-file /tmp/spinel-issue-body.md
 tail -n +2 18-map-range-from-array-nil-answer.md > /tmp/spinel-issue-body.md
 run "$1" gh issue create -R matz/spinel --title "\`map\` over a Range read out of an Array raises TypeError when the block answers nil" --body-file /tmp/spinel-issue-body.md
+tail -n +2 19-compiler-segfault-reopen-constant-from-call.md > /tmp/spinel-issue-body.md
+run "$1" gh issue create -R matz/spinel --title "The compiler segfaults on \`class A\` when \`A\` was assigned \`id(1).class\`" --body-file /tmp/spinel-issue-body.md
+tail -n +2 20-class-value-frozen.md > /tmp/spinel-issue-body.md
+run "$1" gh issue create -R matz/spinel --title "\`frozen?\` on a Class or Module read out of an Array answers true" --body-file /tmp/spinel-issue-body.md
+tail -n +2 21-object-const-defined-module-constant.md > /tmp/spinel-issue-body.md
+run "$1" gh issue create -R matz/spinel --title "\`Object.const_defined?\` and \`Object.const_get\` find a constant of a module Object does not include (Comparable, Enumerable)" --body-file /tmp/spinel-issue-body.md
+tail -n +2 22-symbol-compare-boxed-argument.md > /tmp/spinel-issue-body.md
+run "$1" gh issue create -R matz/spinel --title "\`Symbol#<=>\` with a Symbol read out of a mixed Array answers nil" --body-file /tmp/spinel-issue-body.md
+tail -n +2 23-safe-nav-on-cause-from-array-build.md > /tmp/spinel-issue-body.md
+run "$1" gh issue create -R matz/spinel --title "\`[c.cause, 1][0]&.message\` in a \`rescue => c\`: the C does not build" --body-file /tmp/spinel-issue-body.md
+tail -n +2 24-struct-dig-boxed-index-build.md > /tmp/spinel-issue-body.md
+run "$1" gh issue create -R matz/spinel --title "\`Struct#dig\` with an Integer index read out of a mixed Array: the C does not build" --body-file /tmp/spinel-issue-body.md
+tail -n +2 25-blockless-rindex-nilable-build.md > /tmp/spinel-issue-body.md
+run "$1" gh issue create -R matz/spinel --title "Blockless \`rindex\` on an Array that may be nil: the C does not build" --body-file /tmp/spinel-issue-body.md
 tail -n +3 08-comment-on-12994.md > /tmp/spinel-issue-body.md
 run "$1" gh issue comment 12994 -R matz/spinel --body-file /tmp/spinel-issue-body.md
+tail -n +3 26-comment-on-13452.md > /tmp/spinel-issue-body.md
+run "$1" gh issue comment 13452 -R matz/spinel --body-file /tmp/spinel-issue-body.md
