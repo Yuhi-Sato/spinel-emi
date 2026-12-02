@@ -1,0 +1,349 @@
+254a0e82c9	2026-12-02	#12958	next_empty_container_beside_nil.rb	Answer an empty [] or {} a block nexts early beside nil as the container
+fc80cfd69f	2026-12-02	#13067	yield_next_value_raise_tail_recv.rb	Give a yield the block's next value when the block ends in raise
+5f4d7dbc9b	2026-12-02	#13369	nested_index_op_assign_rational_rhs.rb	Store a Rational, Float or Complex op-assign result into a table row
+49c520c4d5	2026-12-02	#12959	reduce_block_answers_nil.rb	Answer nil from a seeded reduce whose block answers nil
+487d1f9bde	2026-12-02	#13387	for_in_call_array_rooted.rb	Root the Array a for loop walks
+dd99b84fda	2026-12-02	#13363	case_when_io_kind.rb	Match a class below IO in when and in on an IO handle at run time
+70a60cd6fa	2026-12-02	#13365	socket_recv_flags.rb	Accept the flags argument of recv and recvfrom on a socket
+43e780f6a2	2026-12-02	#13382	ctor_yield_initialize_splat_kwsplat.rb	Bind keywords from a ** hash in new(*args, **kw) on a yielding initialize
+a977fc7193	2026-12-02	#13386	block_return_yield_ensure_mixed.rb	Box a block's return of another type through a yielding method's ensure
+f1d3b1b2ce	2026-12-01		enumerator_window_streaming.rb	Stream Enumerator each_slice and each_cons blocks lazily
+3d99337bb2	2026-12-02		struct_aset_boxed_member_widen.rb	Widen Struct members on boxed []= when class facts include the Struct
+84f34d7c42	2026-12-01		call_arg_struct_box_rooted.rb	Root a struct argument boxed for a poly parameter
+c948438b83	2026-12-02		boxed_top_def_fallback.rb	Dispatch boxed calls and subclass public words to public top-level defs
+1bc69111fe	2026-12-01		send_kernel_readline_basic_object.rb	Read ARGF for a send's gets and readline in a program that names BasicObject
+4060ed71e0	2026-12-01		send_kernel_fn_builtin_receiver.rb	Run Kernel's function for a send to a receiver whose class has no method of the name
+4060ed71e0	2026-12-01		send_kernel_fn_program_object.rb	Run Kernel's function for a send to a receiver whose class has no method of the name
+b846c7bc61	2026-12-01		respond_to_nil_receiver.rb	Answer respond_to? on a receiver that may be nil as nil does
+52d285aa06	2026-12-01		method_missing_keyword_rest_super.rb	Split a method_missing that takes keywords and calls super
+cd249df4cc	2026-12-01		explicit_kernel_fn_method_missing.rb	Send a call closed to Kernel's function to the receiver's method_missing
+f918914a49	2026-12-01		hash_struct_key_box_rooted.rb	Root a Hash key boxed beside a value that allocates
+4e7f9f70c4	2026-12-02		platform_case_rbconfig_and_write.rb	A platform regexp guard runs in a frame that reads the match state; a case under a reopened core === runs; compound index writes to RbConfig::CONFIG are writes
+4e7f9f70c4	2026-12-02		platform_case_rbconfig_masgn_target.rb	A platform regexp guard runs in a frame that reads the match state; a case under a reopened core === runs; compound index writes to RbConfig::CONFIG are writes
+4e7f9f70c4	2026-12-02		platform_case_rbconfig_op_write.rb	A platform regexp guard runs in a frame that reads the match state; a case under a reopened core === runs; compound index writes to RbConfig::CONFIG are writes
+4e7f9f70c4	2026-12-02		platform_guard_match_state.rb	A platform regexp guard runs in a frame that reads the match state; a case under a reopened core === runs; compound index writes to RbConfig::CONFIG are writes
+da0f07467d	2026-12-02		runtime_visibility_words.rb	Track runtime visibility words across method-body public_send, main loops, and Kernel reflection
+4e20368b93	2026-12-02	#13333	send_private_new.rb	A send(:new) reaches a private class method, as send reaches any
+74d6263e19	2026-12-01		builtin_and_block_method_missing_private_topdef.rb	Dispatch reopened builtin and literal-block calls on private top-level defs to method_missing
+be6df95493	2026-12-02		case_when_engine_constant.rb	`when RUBY_ENGINE`, and the other bare builtin constants that hold a value, compare by value
+d4d09c91d5	2026-12-01		nil_instance_eval_main_singleton.rb	Bind self on receiverless calls in nil and ivar-bearing builtin instance_eval
+e9a558cee9	2026-12-01		public_send_kernel_private.rb	Refuse public_send of private Kernel functions in top-level defs and statements
+efaab4c1ca	2026-12-02		json_to_json_keywords.rb	x.to_json(key: v) keeps its keywords for a program's own to_json
+6d050c5856	2026-11-30		thread_boxed_setters_beside_user.rb	Fix name=, priority and wakeup on a boxed Thread
+6d050c5856	2026-11-30		thread_boxed_setters_order.rb	Fix name=, priority and wakeup on a boxed Thread
+6d050c5856	2026-11-30		thread_boxed_setters_wakeup.rb	Fix name=, priority and wakeup on a boxed Thread
+efe3b03823	2026-12-01		numeric_rb_poly_float_builtin.rb	json: core subclasses' #to_json / #to_s, key #to_s; two compiler fixes
+efe3b03823	2026-12-01		oint_local_write_unresolved_expr.rb	json: core subclasses' #to_json / #to_s, key #to_s; two compiler fixes
+af73993d77	2026-12-01		boxed_enumerator_item_steps.rb	Preserve empty-step yield arity for item-yielding Enumerable methods on boxed Enumerators
+312b7de0d2	2026-12-01		chunk_key_equality.rb	Probe deferred Enumerator callbacks and compare chunk keys as prev == cur
+d3aa877714	2026-12-01		raising_send_yield_value.rb	Recognize void and always-raising cplan_user targets on non-object receivers
+d6fc9079ff	2026-12-01		bigint_negate_rooted.rb	Root the operand of a Bignum negation
+0dbed639f8	2026-12-02		class_literal_respond_to_runtime_name.rb	respond_to? on a class or module literal takes a name the run gives; the Kernel module answers its module functions
+2ea7a9cb73	2026-11-30		queue_keyword_hash_shapes.rb	Fix keyword arguments of Queue#pop and SizedQueue#push
+3278cf70d7	2026-12-01		builtin_ie_self_safe_nav_kernel_fn.rb	Keep self Kernel function and conversion calls on non-object instance_eval path
+23deac3f6c	2026-12-01		gvar_hash_default_alias.rb	Recognize local-aliased empty Hash and Hash.new(default) in global/constant/cvar inference
+d631ad492c	2026-12-02		class_macro_after_call_of_marshal_load.rb	Marshal.load is no file load
+3ad251086c	2026-12-01		basicobject_new_object_methods.rb	Guard Object/Kernel methods and defined? on bare BasicObject.new instances
+387c51fc27	2026-12-01		boxed_ie_kernel_name_dispatch.rb	Dispatch Kernel-named self calls in boxed instance_eval without leaking lexical class
+d42a7d6f17	2026-12-01		method_missing_beside_builtin_literal.rb	Fix builtin calls beside a method_missing class
+d42a7d6f17	2026-12-01		method_missing_beside_builtin_literal_hook.rb	Fix builtin calls beside a method_missing class
+d42a7d6f17	2026-12-01		method_missing_beside_builtin_literal_hook_module.rb	Fix builtin calls beside a method_missing class
+dededb8ab0	2026-12-01		enumerator_derived_feed.rb	Forward Enumerator#feed through derived direct pulls and clear feed on materialized next
+f52acafc30	2026-12-01		kernel_conv_nullable_string_nil.rb	Raise TypeError for Float(nil)/Complex(nil) and honor exception: false in Rational()
+89b7a8c5e5	2026-12-01		boxed_random_rand_root_reopen.rb	Fix boxed Random#rand/bytes inference and raise-guard slot mismatch with Object reopen
+f8c59c3b90	2026-12-01		class_method_itself.rb	Skip itself identity shortcut when constant binds a class method
+76a50b8ca9	2026-12-01		struct_aset_unbounded_box_fixed_member.rb	A String stored by `[]=` through a box nothing bounds is not refused for a Struct member of a tested kind
+2d67247820	2026-12-01		instance_eval_own_require.rb	fix(desugar): resolve receiverless require/require_relative in instance_eval against receiver class
+dc45766abd	2026-12-01		synth_itself_ignores_user_override.rb	fix(call): mark synthetic itself wrappers builtin_only and respect class-method itself
+cb763edf2f	2026-12-01		numeric_subclass_int_own_method.rb	A boxed Integer or Float keeps its own method over the Numeric reopening's
+4d00749f1a	2026-12-01		top_def_runtime_capitalized_names.rb	fix(build): include capitalized sp_ runtime prefixes in SP_RT_PREFIXES
+fc0fbac44b	2026-12-01		boxed_blank_slate_object_methods.rb	fix(call): guard boxed BasicObject subclass calls to Object/Kernel methods
+0983a58b61	2026-12-01		public_send_private_cmethod.rb	fix(vis): enforce private_class_method visibility in public_send and dynamic new
+00301a2dde	2026-12-01		send_builtin_precedence_over_top.rb	fix(call): honor NilClass/bool/Regexp/Rational/Complex/Exception methods ahead of top-level defs in send
+6574dda3db	2026-12-01		self_kernel_conv_top_def.rb	fix(call): honor top-level defs ahead of Kernel conversions on self/object receivers
+e9744d5be4	2026-12-01		boxed_block_index_name.rb	Check a block index on a boxed value as index
+cfe586f8ea	2026-12-01		platform_case_host_os.rb	A case on the host OS, and a regexp of plain alternatives against the platform, are decided at compile time
+cfe586f8ea	2026-12-01		platform_case_own_rbconfig.rb	A case on the host OS, and a regexp of plain alternatives against the platform, are decided at compile time
+6cba41eab9	2026-12-01		time_ctor_kwsplat_reopen.rb	Time's **hash split reads positionals first and checks the count first
+4decaf8be2	2026-12-02	#12985	range_percent_date_boxed.rb	Range#% on a boxed Range of Dates steps as its step(n) does
+9ceb8b8b77	2026-12-01		boxed_own_class.rb	fix(codegen): dispatch boxed .class through poly method dispatch when overridden
+eef404d1a2	2026-12-01		splat_gather_eval_order.rb	fix(codegen): emit per-argument prelude in place in emit_gather_call_args
+6b515448b9	2026-12-01		boxed_own_bang.rb	fix(codegen): dispatch boxed unary ! through poly method dispatch when overridden
+1becbf1e58	2026-12-01		autoload_when_cmethod_eq.rb	fix(codegen): trigger constant autoload prefix before class === in case/when
+bac255a7ea	2026-12-01		method_missing_split_raise_arm.rb	Fix a C compile error when method_missing calls super
+f7ae0a9cb9	2026-12-01		cmethod_method_missing_super.rb	fix(desugar): rewrite super in class and module method_missing to BasicObject error
+a7f846ea1b	2026-12-01		blank_slate_const_alias.rb	fix(elab): resolve blank-slate BasicObject roots through load-record constant paths
+ce326de39b	2026-12-02		class_name_reader_handle.rb	A class value's name reader read as a handle renders the handle of its name
+2411b7e5f4	2026-11-30		time_ctor_kwsplat.rb	A **hash into Time.new, Time.at or Time.now passes its keys as keywords
+8e74d4f750	2026-12-01		puts_self_containing_array.rb	puts of a self-containing Array prints [...] once, not its elements again
+0afc2e1b1a	2026-12-01		gc_headroom_bounds_small_live_set.rb	SPINEL_GC_HEADROOM_KB bounds the threshold when fewer bytes survive than the headroom
+b0a1d413f0	2026-12-01		struct_subclass_keyword_init.rb	fix(struct): inherit keyword_init flag in Struct subclass merge
+038b9add2a	2026-11-30		array_new_nil_block_arg.rb	Array.new with a nil-typed &expr runs it and builds as with no block
+b72b451f2e	2026-11-30		splat_new_on_reopened_builtin_singleton.rb	Spread a builtin new's splat past another module's self.new
+b72b451f2e	2026-11-30		splat_new_root_const_in_shadow_module.rb	Spread a builtin new's splat past another module's self.new
+9473b573de	2026-11-30		splat_ctor_block_arg_expr.rb	A splat into a fixed-arity builtin evaluates its &expr once, in turn
+5ffa94efdf	2026-12-01		kernel_conv_receiver_class_defines.rb	A Kernel conversion on a nil, boxed or untyped receiver stands down where any class of the program defines it
+8090fa48ca	2026-12-01		instance_eval_kernel_call_owner.rb	Inference asks the block's receiver class who owns a bare Kernel call, as emission does
+5680b91231	2026-12-01	#13281	kernel_fn_row_many_args.rb	A Kernel function's row of any argument count takes a call of more than 127 arguments
+3f5988f211	2026-12-02		fork_process.rb	Process.fork, Kernel.fork and a blockless fork are Kernel#fork too
+4c266b27e8	2026-12-01		cmethod_copy_explicit_return_base.rb	An inherited class method's copy with an explicit return keeps it in its return type
+543edc0bdc	2026-12-02	#13015	ivar_array_parent_literal_subclass_push.rb	A push in a subclass method widens the Array its parent's ivar is written
+775e972264	2026-12-01		regexp_grapheme_cluster.rb	\X, an extended grapheme cluster, as far as the engine reads one
+98286c31f0	2026-12-01		late_interned_proc_param_symbols.rb	fix(codegen): emit static symbol table after body emission
+36d44304ce	2026-12-01		defined_frozen_strings.rb	fix(codegen): emit frozen strings for defined? answers (G476)
+785ea67962	2026-12-01		bigint_recursive_division.rb	Divide large Integers recursively
+68c5a50e8b	2026-12-01		errno_constants_nested_fold.rb	Fix constants of a nested Errno module
+0bf540f901	2026-12-01		poly_int_fast_ops.rb	Inline boxed Integer arithmetic and comparisons
+0bf540f901	2026-12-01		poly_int_reopened_ops.rb	Inline boxed Integer arithmetic and comparisons
+0bf540f901	2026-12-01		promote_poly_int_fast_overflow.rb	Inline boxed Integer arithmetic and comparisons
+8b667fcbf9	2026-12-01		bignum_bit_length_direct.rb	Call sp_bigint_bit_length for a Bignum receiver
+8b667fcbf9	2026-12-01		bignum_bit_length_reopen.rb	Call sp_bigint_bit_length for a Bignum receiver
+1568a037f4	2026-12-02	#13160	numeric_subclass_builtin_methods.rb	A subclass of Numeric gets Numeric's own methods, from builtins/numeric.rb
+8f39b8da22	2026-12-02	#13160	numeric_reopen_subclass_boxed_self.rb	A reopened Numeric's methods take a program subclass's instance boxed
+6c9ebc3481	2026-12-02	#13068	string_match_op_nilable_pattern_user_eqtilde.rb	A String's =~ against a boxed pattern is typed whatever =~ a class defines
+78b08508bf	2026-12-02	#13006	hash_str_int_store_nilable_value_local_key.rb	A String-keyed Integer Hash store holds a nilable value as an oint
+6f358a374d	2026-12-01		boxed_io_hash_walks.rb	Raise for each_pair on an IO read out of an Array
+9155da7bea	2026-12-02		delegators_loop_single_line.rb	The delegator loop reads one plain table ahead of it, self in a body only, and a one-line block
+47e4260229	2026-12-01		delegators_loop_over_nested_constant.rb	Delegators from a class body's loop over a table of names, and self as the accessor
+47e4260229	2026-12-01		delegators_self_accessor.rb	Delegators from a class body's loop over a table of names, and self as the accessor
+e78be7bdf6	2026-12-01		string_utf8_validate_dfa.rb	UTF-8 validation and length take a shift DFA
+5bc22f17b5	2026-12-01		integer_pow_mod_31bit.rb	Integer#pow(e, m) multiplies 32-bit residues in 64 bits
+a671479e08	2026-12-01		enum_own_arm_typed_receiver_void.rb	The to_json hook takes a boxed self; a one-kind receiver's own arm answers its method
+a671479e08	2026-12-01		to_json_hook_boxed_self.rb	The to_json hook takes a boxed self; a one-kind receiver's own arm answers its method
+a96dd575f6	2026-12-01	#13249	poly_operator_nesting_depth.rb	A call's operand ordering that declined is not attempted again (#13249)
+38abd058b8	2026-12-01		class_attr_loop_method_block.rb	A class body's attribute loop over a constant table, and the method-block form
+38abd058b8	2026-12-01		class_attr_loop_over_constant.rb	A class body's attribute loop over a constant table, and the method-block form
+1249d33d4b	2026-12-01		poly_arm_held_argument.rb	A boxed call's arm reads an argument a later one writes from the dispatch's temp
+d70dc94093	2026-12-01	#13108	class_value_spawn_without_arguments.rb	cvb_split makes no spawn or exec arm for a call with no argument
+8777b9ef2a	2026-11-30		errno_constants_list.rb	Use CRuby's errno list for Errno constants
+8777b9ef2a	2026-11-30		errno_constants_nested.rb	Use CRuby's errno list for Errno constants
+8777b9ef2a	2026-11-30		errno_constants_private.rb	Use CRuby's errno list for Errno constants
+8777b9ef2a	2026-11-30		errno_constants_reopened.rb	Use CRuby's errno list for Errno constants
+66a5968360	2026-12-01		block_pair_param_narrowed_receiver.rb	A block over a method parameter leaves its element's spread to run time
+35bb6faa68	2026-12-01		instance_eval_root_reopen_builtin_name.rb	A boxed self or receiver reaches the program's root method of a builtin name
+476e26bd90	2026-12-01	#12861	class_value_ivar_each_args.rb	A Class value's class method named like an iterator gets the call's arguments
+8d71af334e	2026-12-01	#13163	big_rational_to_f_rounding.rb	Float#to_r past the word raises RangeError, and is exact under promote
+8d71af334e	2026-12-01	#13163	promote_float_to_r_exact.rb	Float#to_r past the word raises RangeError, and is exact under promote
+8a26247c55	2026-12-01	#13219	class_compare_beside_flat_array.rb	Keep the class machinery for a poly value; only flat Arrays drop it
+278c3a0836	2026-12-01		ffi_namespace_module_with_array.rb	A namespace module beside an Array keeps no class machinery
+c54a9a3306	2026-12-01	#13151	regexp_once_flag.rb	An interpolated Regexp with the o flag is built once
+d9b9730888	2026-12-01	#13152	poly_regexp_matchdata_eq.rb	Boxed == compares a Regexp by its source and a MatchData by its match
+c50a039b5b	2026-12-01	#13157	data_initialize_kwrest_zsuper.rb	A bare super in a Data's initialize(**kw) passes the keywords on
+a97c701309	2026-12-01	#13158	dup_clone_initialize_dup_clone.rb	dup and clone call a program's initialize_dup and initialize_clone
+51acb21faa	2026-12-01	#13168	int_bitop_boxed_bignum_operand.rb	An Integer's &, | and ^ with an operand that may be a Bignum answer the Bignum
+3ee8f57496	2026-12-01	#13164	array_class_aref_splat.rb	Array[*a] makes the Array of a run-time splat's elements
+b4a16485f6	2026-12-01	#13167	range_nil_end_literal_arg.rb	A literal Range's end written as nil is nil where a method takes it
+7c0161596d	2026-12-01	#13169	integer_round_negative_digits_bignum.rb	Integer rounding to a negative digit count answers a Bignum past the word
+76e5574753	2026-12-01	#13170	complex_mul_infinite_part.rb	Complex#* takes an infinite part times a zero as the zero
+762ca014da	2026-12-01	#13153	format_nonfinite_flags_width.rb	format pads Inf and NaN to the width and signs them by the flags
+0890d3e4dc	2026-12-01	#13159	hash_each_delete_current_key.rb	A Hash walk that deletes the key it was given yields every entry
+d68853859c	2026-12-01	#13165	array_cycle_block_empties.rb	Array#cycle ends when a round finds the Array empty
+5e0785b1b4	2026-12-01	#13174	array_reverse_each_shrinking.rb	reverse_each steps from the length the block leaves
+7c53fce28f	2026-12-01	#13175	pack_template_comments.rb	A `#` in a pack template starts a comment to the end of the line
+0638e0a597	2026-12-01	#13150	matchdata_match_length_chars.rb	MatchData#match_length counts characters
+df33883f9c	2026-11-30		lazy_chain_in_block_param_default.rb	Declare a lazy chain's locals in a param default
+449ee4b205	2026-11-30		elsif_ladder_nil_arm_meet.rb	Walk an elsif chain in one frame in nn_visit
+12a9316153	2026-11-30		enum_send_with_index_label.rb	Label a blockless Enumerable call through a send
+9cc0ce299d	2026-11-30		boxed_io_enumerable.rb	Walk a boxed IO's lines in its Enumerable calls
+b2a36904ce	2026-11-30		masgn_attr_targets_past_64.rb	Store nil past 64 targets of a multiple assignment
+f0bafdf904	2026-12-01	#13172	array_slice_bang_range_before_start.rb	Array#slice! with a Range starting before the first element answers nil
+0bb503f66c	2026-11-30		io_fcntl_clear_nonblock_before_write.rb	Leave O_NONBLOCK clear after a clear before the first write
+21ae70c4ff	2026-11-30		lazy_chain_in_instance_eval_block.rb	Read a lazy chain's self in an instance_eval block
+b0c6792a14	2026-11-30		rooted_class_local_in_shadow.rb	A call on a local holding ::X reaches the top-level X, not a nested X
+b0c6792a14	2026-11-30		rooted_class_local_nested_object.rb	A call on a local holding ::X reaches the top-level X, not a nested X
+60c2ad9975	2026-12-01		self_call_of_toplevel_def.rb	A `self.` call of a top-level def is the bare call of it
+4feba0dc1d	2026-12-01		explicit_private_topdef_method_missing.rb	An explicit-receiver call of a private top-level def reaches the receiver's method_missing
+4feba0dc1d	2026-12-01		self_call_class_and_module_selves.rb	An explicit-receiver call of a private top-level def reaches the receiver's method_missing
+5559c03afb	2026-12-01		kernel_def_reflect_vis_at_query.rb	Kernel reflection reads a reopened Kernel def's visibility at the query
+199abbed17	2026-12-01		bare_call_public_send_main_singleton_vis.rb	A public_send onto main reads main's singleton method's visibility
+610f23ba68	2026-12-01		kernel_private_builtin_name_self_call.rb	A call that enforces no visibility reaches a private root method of a builtin's name
+9b463b60b7	2026-12-01		bare_dispatch_nested_in_arguments.rb	A bare call's dispatch nested in another's arguments writes its own arms
+7052d622c2	2026-11-30		builtin_class_var_new_splat.rb	A splat into new through a builtin-class local spreads its arguments
+ef177f38df	2026-12-01		ctor_initialize_redef_elsewhere.rb	A constructor calls a versioned initialize by its spelled name
+044f1b0415	2026-11-30		io_const_get_own_reopen.rb	Fix IO.const_get for File::Constants names
+044f1b0415	2026-11-30		io_file_constants_reflection.rb	Fix IO.const_get for File::Constants names
+595007bfd1	2026-12-01		boxed_own_object_id.rb	A boxed receiver's object_id runs a program class's own object_id
+ef2041fe04	2026-11-30		yield_block_tail_proc_to_boxed_iter.rb	Fix a block ending in map(&proc) on a boxed value
+03fffbd6d0	2026-12-01	#13166	range_beginless_each_no_param.rb	A beginless Range's each with a parameterless block raises TypeError
+10cf0cc371	2026-12-01	#13171	integer_remainder_infinite.rb	Integer#remainder by an infinite Float of the other sign answers the receiver
+545fe00fc6	2026-11-30		builtin_path_beside_nested_namesake_write.rb	Read a builtin's constant beside a nested namesake
+1e438bc15d	2026-12-01	#13079	bare_call_self_safe_nav_nil_override.rb	A self&. Kernel call tests self for nil without calling nil?
+9b05159ec9	2026-11-30		sized_queue_push_timeout_nil.rb	Fix calls on the nil from a timed SizedQueue#push
+b4b87e3c7e	2026-11-30		lazy_chain_in_thread_block.rb	Declare a lazy chain's block locals in a Thread body
+fa3d3f9864	2026-11-30		mutex_released_at_thread_end.rb	Release a dead thread's Mutexes
+f2447f031c	2026-11-30		defined_process_rlimit_guard.rb	Check Process::RLIMIT_* guards at run time
+62665f0e41	2026-11-30		method_missing_super_proc_write.rb	Fix method_missing super name after a proc write
+38430b7e0e	2026-11-30		errno_module_const.rb	Read a program's constant under a module named Errno
+38430b7e0e	2026-11-30		errno_module_const_nested.rb	Read a program's constant under a module named Errno
+edc268d27d	2026-12-01		io_close_standard_streams.rb	Closing a standard stream closes the handle, as CRuby does
+56db71ea35	2026-12-01		uncaught_signal_exception_dies_quietly.rb	An uncaught SignalException ends by its signal and prints nothing
+7211366ade	2026-12-01		bare_call_main_singleton_object_method.rb	Split a bare call in an Object method on whether self is main
+7211366ade	2026-12-01		bare_call_main_singleton_object_mm.rb	Split a bare call in an Object method on whether self is main
+ac51c6ed8f	2026-12-01		array_zip_forwarded_block.rb	Array#zip takes a forwarded block
+dbcfe62377	2026-12-01		remove_class_variable.rb	remove_class_variable answers the value and leaves the variable unset
+5969ab96a0	2026-12-01		remove_method_class_body.rb	remove_method in a class body takes the class's own method away
+7e28c69b34	2026-11-30		queue_closed_full_plain_errors.rb	Fix Queue errors on closed and plain queues
+7e28c69b34	2026-11-30		sized_queue_push_closed_negative_timeout.rb	Fix Queue errors on closed and plain queues
+ae93890f9a	2026-11-30		method_missing_op_assign.rb	Call method_missing for an op-assign on an attribute
+626538d0b7	2026-11-30		core_module_bare_read.rb	Read Errno, FileTest and Warning as modules
+095aeac815	2026-11-30		enum_stored_with_index_value.rb	Fix with_index's value on a stored Enumerator
+880efdb8e4	2026-12-01	#13050	integer_ceildiv_coerce.rb	Integer#ceildiv is CRuby's -div(0 - other)
+d6c8a96860	2026-12-01		lazy_each_slice_then_stage.rb	A lazy stage after each_slice or each_cons over an Array runs
+c04574e893	2026-11-30		trap_pipe_at_write.rb	Run a SIGPIPE trap in the failed write
+3725d48e68	2026-12-01		thread_fiber_optional_param_string.rb	A String handed to a Thread or a Fiber's optional parameter is the caller's
+7c01d8b925	2026-12-01		lazy_stage_string_mutation.rb	A lazy stage's block changes the String element itself
+7c01d8b925	2026-12-01		lazy_stage_string_mutation_stages.rb	A lazy stage's block changes the String element itself
+60f7f35407	2026-11-30		sized_queue_max_writer_value.rb	Return the argument from SizedQueue#max= as a value
+c89a67a419	2026-12-01		undef_method_from_where_it_runs.rb	An undef_method takes a method away from where it runs
+19eaf92372	2026-12-01	#11391	string_method_object_mutator.rb	A Method bound to a String's in-place mutator changes the String
+19eaf92372	2026-12-01	#11391	string_method_object_mutator_routes.rb	A Method bound to a String's in-place mutator changes the String
+de7e832ed1	2026-11-30		thread_block_write_kinds.rb	Fix locals assigned in Thread and Fiber blocks
+0f9477e8ce	2026-11-30		boxed_private_method_block_pass.rb	Fix a private block call on a boxed receiver
+f34e1a97f7	2026-12-01		class_macro_after_call_of_an_alias_of_a_core_name.rb	An alias that copies the program's method copies no builtin
+f85736f8a3	2026-11-30		defined_lowered_answers_frozen.rb	The lowerings write the literals they read themselves frozen
+2784be1fdd	2026-11-30		const_get_name_check_rooted.rb	const_get's lowering writes its own literals frozen, as the parser does
+a7b2e73dc4	2026-12-01		method_inspect_builtin.rb	A builtin's Method inspects as CRuby writes it
+6a72f6b0bd	2026-11-30		boxed_private_method_args_first.rb	Run the arguments before a private method raises
+963b370a73	2026-11-30		boxed_writer_value_private_undef.rb	Raise for a private or removed writer in value form
+068f20845d	2026-12-01	#12997	io_read_nil_length_boxed.rb	read(nil) on a boxed File reads to the end
+77dd33c358	2026-11-30		method_missing_masgn_writer.rb	Call method_missing for a multiple assignment writer
+93eb06fb46	2026-11-30		boxed_writer_receiver_rooted_across_value.rb	Root the receiver of a boxed writer statement
+e789875e76	2026-11-30		warning_category_boxed.rb	Take a boxed Symbol in Warning[] and Warning[]=
+7bfb538adc	2026-11-30		sized_queue_max_writer_receiver_to_int.rb	Fix SizedQueue#max= receiver and to_int conversion
+7bfb538adc	2026-11-30		sized_queue_max_writer_splat_to_int.rb	Fix SizedQueue#max= receiver and to_int conversion
+c780c5137f	2026-11-30		call_or_write_undefined_value.rb	Compile ||= of an undefined call through a writer
+d31d7e0d6a	2026-11-30		cvar_read_after_raising_operand.rb	Hold an operand that can raise ahead of a class variable read that raises
+82ce832d8c	2026-11-30		string_prepend_incompatible_message.rb	Fix the encoding order in String#prepend's error
+9a7f8f022b	2026-12-01		class_macro_after_a_deep_call_chain.rb	The load record follows a call chain 256 methods deep
+0cf0d9fb38	2026-12-01	#13059	range_step_noarg_boxed.rb	step with no argument on a boxed Range steps by 1
+b5ab6d6dfd	2026-12-01	#13013	hash_merge_boxed_to_hash_order.rb	merge on a boxed Hash copies the receiver before to_hash runs
+d433896cd8	2026-11-30		hash_boxed_each_new_key.rb	Raise for a new key in a boxed Hash's each
+9e46de2879	2026-11-30		mutex_monitor_non_owner_messages.rb	Fix ThreadError messages of an unlock by a non-owner
+df6de4dadd	2026-11-30		argf_read_nul.rb	Fix ARGF.read dropping the bytes after a NUL
+669b6ad27f	2026-11-30		boxed_queue_respond_to.rb	Return true from respond_to? on a boxed Queue
+bb12c3c4ae	2026-11-28		typed_elem_store_slot_read_ran_first.rb	A typed element store takes a slot read that ran first from its temp
+a90b00b782	2026-11-28		file_open_encoding_cvar_unset.rb	A class variable read that raises runs in its call's operand order
+ca38af31e7	2026-11-23		string_slot_element_hold.rb	Store a String slot's read as a typed element by its own handle
+ac1304ffa9	2026-11-30		public_send_boxed_private_attr_writer.rb	Raise for a private attr_writer on a boxed receiver
+ebbae2e329	2026-11-30		bare_call_method_capture_self.rb	Count a Method's name among the names a method may run under on another self
+ac5805ae08	2026-11-30		bare_call_self_safe_nav.rb	Keep a self&. Kernel call's nil guard where self may be nil
+dcbb420da0	2026-11-30		io_gets_sets_last_line_poly.rb	gets / readline on an IO, ARGF or StringIO set $_ where the method reads it
+dcbb420da0	2026-11-30		io_gets_sets_last_line_stdin.rb	gets / readline on an IO, ARGF or StringIO set $_ where the method reads it
+1a117c4e2d	2026-12-01	#13067	yield_to_s_next_value.rb	yield.to_s routes only a String next through the String chain
+7f70affef8	2026-11-30		sized_queue_boxed_max_writer.rb	Fix SizedQueue#max= on a boxed SizedQueue
+7f70affef8	2026-11-30		sized_queue_boxed_max_writer_attr.rb	Fix SizedQueue#max= on a boxed SizedQueue
+7f70affef8	2026-11-30		sized_queue_boxed_max_writer_def.rb	Fix SizedQueue#max= on a boxed SizedQueue
+ddc572f307	2026-11-30		p_lone_empty_array_literal.rb	p of a lone empty Array literal prints [], not {}
+27ae9adc98	2026-12-01		method_owner_on_class_value.rb	Method#owner of a Method made on a class value held in a variable, or on a boxed receiver
+ade8ab526a	2026-11-30		warning_categories.rb	Add Warning.categories
+e911da90e1	2026-12-01	#13084	struct_super_unknown_keyword.rb	A Struct or Data super checks for keywords naming no member
+e959bb2d0b	2026-12-01	#13085	exc_super_kwsplat_message.rb	An exception's super(**opts) passes no message for no keywords
+bf1855c6ab	2026-12-01	#13060	begin_value_in_rescue_method.rb	A begin's value is checked against its own slot's kind
+d04f9a875f	2026-12-01	#13066	masgn_attr_long_value.rb	A multiple assignment holds a long right side in a temp
+4cfadf0fe7	2026-12-01	#13069	format_star_numbered.rb	format takes a numbered width or precision, *N$
+690c72f7ca	2026-12-01	#13070	math_lgamma_exact.rb	Math.lgamma answers the C library's lgamma_r
+cee0d28bce	2026-12-01	#13061	struct_to_h_block_pair_value.rb	Struct#to_h's block may answer its pair any way
+ee521a2650	2026-12-01	#13063	named_capture_boxed_local.rb	A named capture stores into a local of another kind
+4c23697979	2026-12-01	#13064	array_fill_bignum_offset.rb	Array#fill with a Bignum start or length raises RangeError
+7848c89b1a	2026-12-01	#13062	dup_underscore_keyword_param.rb	A keyword repeating an earlier _-parameter's name builds
+287aad91d1	2026-11-30		method_missing_module_copy_super.rb	A module's method_missing copied into a class rewrites its own super
+c4cf9c1ccc	2026-11-30		super_object_method_two_splats.rb	A super into an Object method spreads every splat it passes
+781e19b297	2026-11-30		mixin_cond_guard_faces.rb	A guarded call's ask records whether it is variable-like
+7c45592329	2026-11-30		mixin_cond_include_order_rows.rb	A module's prepended modules take a conditional include's condition
+ef4770cffa	2026-11-30		mixin_cond_bare_call_other_class.rb	A bare call counts against a reopened method_missing only where its self may be that class
+3365691eb3	2026-11-30		method_missing_super_operands.rb	A super into method_missing reads the hook's reason once
+3813612eec	2026-11-30		class_body_send_constants_at_point.rb	List a class body's constants at a send's point, as a constants call there does
+2c81bd2d91	2026-11-30	#12845	bare_call_top_def_reads_self.rb	Hold a Kernel name a top-level def reading self answers off another self
+819c9f42e6	2026-11-30		bare_call_public_send_private.rb	Raise for a public_send onto self of a method only private there
+003bb4a74c	2026-11-30		bare_call_instance_eval_vcall.rb	Take the dispatch default's raise from the bare-call owner
+3ff2e50216	2026-11-30		bare_call_program_kernel_name.rb	Let a program's loop, open and eval answer their bare calls
+3ff2e50216	2026-11-30		bare_call_public_send_kernel_function.rb	Let a program's loop, open and eval answer their bare calls
+1076e48071	2026-11-30		bare_call_main_singleton_other_self.rb	Leave main's singleton method to main in a program class's method
+52875f68ae	2026-11-30		bare_call_raise_names_self.rb	Raise for a bare call every self misses instead of refusing it
+977c42e8f9	2026-11-30		bare_call_top_include_self.rb	Run a method a top-level include brings with the caller's self
+7988177cb1	2026-11-30		bare_call_self_kernel_function.rb	Lower self.puts and the other Kernel functions on self as their bare call
+c7ced33733	2026-11-30		class_body_send_object_names.rb	Add the bare-call owner, which answers a bare call per self in CRuby's order
+34c1155378	2026-11-30		kernel_reopen_worded_def.rb	Hoist a worded def in a reopened Kernel as a bare def is hoisted
+94e438e78e	2026-12-01	#13055	boxed_data_dup_frozen.rb	A boxed Data's dup stays frozen
+8778f71671	2026-12-01	#13054	proc_of_boxed_block_arg.rb	proc(&x) of a boxed Proc answers it as it is
+90e905e787	2026-12-01	#13058	boxed_matchdata_values_at_range.rb	A boxed MatchData's values_at takes a Range
+117a1d0ede	2026-12-01	#13050	int_bitop_coerce_operand.rb	Integer's &, | and ^ coerce an object operand
+99332dc02e	2026-12-01	#13053,#13065	pm_deconstruct_non_array.rb	An array pattern checks a deconstruct answer that may be no Array
+d7501ed658	2026-12-01	#13056	boxed_proc_call_empty_array.rb	A boxed Proc called with an empty [] builds
+f628763047	2026-12-01	#13051	loop_break_splat_value.rb	loop's value is the Array a splat or multi-value break builds
+913ed1cf95	2026-12-01	#13052	throw_as_value.rb	A throw read as a value builds
+45390eb8fb	2026-12-01	#13032	cond_def_module_function_lone_if.rb	A def under a run-time if after module_function is the module's too
+546f8185d8	2026-12-01	#13031	find_pattern_rest_boxed_local.rb	A find pattern's rests bind boxed into a local of another kind too
+cf96cf34c3	2026-12-01	#13034	arith_on_no_arith_kind.rb	Arithmetic on an Exception, a Range, a Regexp or a Proc raises NoMethodError
+4750739901	2026-12-01	#13036	boxed_sub_hash_replacement.rb	sub and gsub take a boxed Hash replacement as a Hash
+a7553727b7	2026-12-01	#13033	boxed_hash_filter_pair_params.rb	A boxed Hash's filters bind |k, v| to the key and the value
+26aa182377	2026-12-01	#13028	boxed_array_to_a_identity.rb	A boxed Array's to_a, to_ary and deconstruct answer the Array itself
+ba3f61a085	2026-12-01	#13072	poly_user_operator_nested_arg.rb	Builtin-only answers are inferred once per outermost ask
+bb9ed28fa2	2026-12-01	#13029	boxed_proc_dup_unfrozen.rb	A boxed Proc's dup is an unfrozen copy
+bd35433001	2026-12-01	#13026	boxed_bignum_to_r.rb	A boxed Bignum answers to_r and rationalize
+47ca3dbf26	2026-12-01	#13030	boxed_signal_exception_signo.rb	A boxed SignalException answers signo and signm
+a624cca49b	2026-12-01	#13025	boxed_hash_subset_compare.rb	A boxed Hash's < <= > >= are the subset and superset tests
+3d6dac636a	2026-12-01	#13027	time_add_rational_exact.rb	Time + Rational is exact to the nanosecond
+917c8950c1	2026-11-22		signal_emt.rb	Add SIGEMT to Signal.list
+1e50c46df8	2026-11-22		file_share_delete.rb	Add File::SHARE_DELETE
+c1f7089d43	2026-11-30		enumerator_lazy_yield_arity.rb	Preserve yield arity through fused lazy steps
+4fbcf935bc	2026-11-30		enumerator_peek_pair.rb	Keep yielded Enumerator pairs private
+c74358ac6a	2026-11-30		slice_when_predicate_rewind.rb	Keep the resumed Enumerator fiber across rewind
+4a99385e8b	2026-11-30		mixin_cond_include_guard_count.rb	A guard entry's call at a count its methods do not take raises their ArgumentError
+2b1fc2d99d	2026-11-30		mixin_cond_include_mm_defined_later.rb	A guard entry's arm runs no subclass method_missing a later reopening makes for a bare call
+ccde5a7d74	2026-11-30		mixin_cond_include_extend_rtm.rb	A class body's conditional include keeps master's handling where a singleton's respond_to_missing? may answer
+8098166f6c	2026-11-30		mixin_cond_include_respond_to_runtime_name.rb	A respond_to? of a name only the run knows reads a guard entry's cells
+b50b96a5e4	2026-11-30		mixin_cond_include_respond_to_mm.rb	A respond_to? reads the cells unless a respond_to_missing? may answer for its receiver
+abcf3c3b41	2026-11-29		mixin_cond_include_mm_module_super.rb	A guard entry's arm runs no subclass method_missing the split would not run
+719c2b1540	2026-11-29		method_missing_super_reason.rb	A method_missing's super into BasicObject's raises the error its call's reason names
+f16b49db8f	2026-11-29		boxed_name_of_send_reached_error.rb	A boxed value's name is a NameError's only where code that may run names one
+251c251c36	2026-11-29		mixin_cond_include_missing_call.rb	A call behind a mixin that did not run raises its own error where nothing answers
+6ec2e81c66	2026-11-29		mixin_super_keep_site_only.rb	Only the super site in a method an open history's else arm reaches keeps the last version
+0ed7ec8cc1	2026-11-29		mixin_may_def_object_else_routes.rb	An entry's Object else arm is the builtin-only call a super into Object lowers to
+864d5cfa61	2026-11-29		mixin_may_def_text_else.rb	An entry's else arm runs the builtin every object answers past versions of any visibility and count
+415f884af8	2026-11-29		later_def_call_count_misfit.rb	A call before a class's later def meets no version where a module's def behind it has not run
+415f884af8	2026-11-29		mixin_may_def_before_later_class_def.rb	A call before a class's later def meets no version where a module's def behind it has not run
+415f884af8	2026-11-29		mixin_may_def_before_later_class_def_mm.rb	A call before a class's later def meets no version where a module's def behind it has not run
+b779ae0d0c	2026-11-29		method_inspect_inherited_receiver.rb	A bound Method of an inherited def inspects with its receiver's class ahead
+ca93b6a2c6	2026-11-28		method_bind_only_unbound.rb	A Method's bind or bind_call raises NoMethodError as CRuby's does
+caf96166ab	2026-11-28		mixin_cond_super_method_nil_readers.rb	A version entry's Method reader raises NoMethodError for a nil Method
+55b220a0b9	2026-11-28		mixin_cond_builtin_method_readers.rb	A yielding builtin's Method behind a guard's copies is the builtin's through its proc form
+d27304259a	2026-11-28		mixin_cond_builtin_behind_params.rb	A send the guard's stand-in hands on reaches the builtin send
+d27304259a	2026-11-28		mixin_cond_send_of_send.rb	A send the guard's stand-in hands on reaches the builtin send
+d2e0b3c6ca	2026-11-28		mixin_cond_builtin_behind_counts.rb	The method behind a guard's copies takes the parameters of the builtin that answers
+f70e1d6f89	2026-11-24		mixin_cond_include_super_guard.rb	A super into an include's guarded copy behind the class's own def goes through the copy's guard
+c8a57ee8a3	2026-11-24		mixin_may_own_list_class_value_settled.rb	A method list of a class value whose methods a mixin that may not have run changes is refused
+d8d2e1a380	2026-11-24		mixin_may_own_list_class_value.rb	A mixin's copy in a class is not one of the class's own methods to the load record
+2517f186c1	2026-11-24		mixin_cond_include_then_plain.rb	An include or prepend under a condition in a class body mixes the module in where it runs
+b80ea1e7aa	2026-11-24		capture_absent_subclass_receiver.rb	A Method's maker of a versioned method of a class others inherit from names the receiver's class in its NameError
+801e9ad967	2026-11-24		mixin_lone_def_reflected.rb	A reflected name's lone def beside an open history stays late, and its readers read the layer's cells
+6cbe438e91	2026-11-24		nested_body_in_value_frame.rb	A form in a placed body in a value takes the frame facts its statement of the body has
+a3824392f7	2026-11-30		slice_when_predicate_restart.rb	Restart external Enumerator runs after an exception
+ab197c81c7	2026-11-30		slice_when_lazy_take.rb	Stop lazy take before the next source read
+f3394e1588	2026-11-30		slice_when_deferred.rb	Defer stored Array grouping predicates
+3f69879e13	2026-11-24		protected_later_module_behind_cond_def.rb	A later module's protected def behind a class's def under a condition is protected from outside
+48d90f6b4e	2026-11-24		instance_methods_own_behind_prepend_cond.rb	A class's own list leaves out a module's def behind a condition in the module's body
+48d90f6b4e	2026-11-24		instance_methods_own_cond_module_def.rb	A class's own list leaves out a module's def behind a condition in the module's body
+68b9787b80	2026-11-24		mixin_cond_def_before_later_module_def.rb	A lone def behind a module the run may leave without one orders a call against it
+ffc3996d30	2026-11-24		mixin_guarded_presence_nothing_behind.rb	A later include's or prepend's method with nothing behind it is present only where the mixin has run
+38c194ebf4	2026-11-28		super_builtin_rest_counts.rb	A super whose count the run gives into a builtin of bounded counts switches on that count
+9a2a43f66a	2026-11-30		super_yield_rescue_kept.rb	Fix the rescue around a yield reached by super
+cad6ae941d	2026-11-30		poly_cold_bivar_user_obj.rb	Keep sp_bivar_set in spinel_rt.h for SP_TU_BIVAR_USER and check it in poly_cold_check.rb
+cbbba62af4	2026-11-25		io_closed_empty_write.rb	Return 0 from an empty write to a closed IO
+e45fbb9e15	2026-11-30		int_pow_negative_bignum.rb	Fix Integer ** a Bignum exponent
+b5d0bfa620	2026-11-30		method_name_error_unicode_normalize.rb	Count a boot library's own requires as boot
+a2514fca1e	2026-11-30	#12962	case_in_deconstruct_keys_maybe_nil.rb	case/in reads a boxed deconstruct_keys answer as its Hash
+f1081e6fa7	2026-11-30	#13001,#13004	poly_cold_open_orange_and_nul_tls.rb	Fix open ObjRange walk, NUL TLS keys, Proc#ruby2_keywords, and tool paths from #13001/#13004
+89aa238c57	2026-11-22		errno_elast.rb	Fix Errno::ELAST on macOS
+70e8d2cab7	2026-11-24		called_equal_p.rb	Leave an uncalled equal? out of the build
+70e8d2cab7	2026-11-24		kernel_raise_initialize_versions.rb	Leave an uncalled equal? out of the build
+70e8d2cab7	2026-11-24		uncalled_equal_p.rb	Leave an uncalled equal? out of the build
+d0877f45c1	2026-11-22		process_clock_raw.rb	Add the Process::CLOCK_*_RAW constants
+2a818993ef	2026-11-22		fifo_open_kill_closes.rb	Close the FIFO descriptor of a killed File.open
+c327209038	2026-11-30	#12966	boxed_obj_own_method_defined.rb	A boxed instance's own method_defined? and const_get are called
+498792e840	2026-11-30	#12992	then_next_scalar_beside_array_tail.rb	A then block's Array tail beside a scalar next answers boxed
+5a3f6e3b38	2026-11-30	#12996	enum_hop_nil_recv_raises.rb	The compiler's to_a hop raises nil's NoMethodError for the call
+7567d173cc	2026-11-30	#12980	float_from_int_local_clamp.rb	A boxed Float passed to a Float parameter is unboxed
+d2a6522f0e	2026-11-30	#12993	boxed_anon_struct_name_nil.rb	A boxed anonymous Struct or Data class's name is nil
+9ae25409c7	2026-11-30	#12991	class_value_class_variables.rb	Module#class_variables answers for a Class value known at run time
+a2fff466ae	2026-11-30	#12982,#12983	native_func_argument_count.rb	A native_func call with the wrong count of arguments raises ArgumentError

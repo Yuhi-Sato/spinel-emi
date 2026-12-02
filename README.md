@@ -157,3 +157,7 @@ Before filing a candidate:
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+Runs and their first-look triage are kept under `results/`, for example
+[`results/2026-12-02-recent-fixes`](results/2026-12-02-recent-fixes/README.md) (`widen.rb` and `safepoint.rb` on the
+tests of Spinel's fixes since 2026-11-30).

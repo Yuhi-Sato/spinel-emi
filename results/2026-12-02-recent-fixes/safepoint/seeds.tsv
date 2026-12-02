@@ -1,0 +1,209 @@
+/home/user/spinel-r4/test/errno_module_const.rb	ok=3
+/home/user/spinel-r4/test/struct_subclass_keyword_init.rb	ok=1 refused=2
+/home/user/spinel-r4/test/class_compare_beside_flat_array.rb	ok=3
+/home/user/spinel-r4/test/cmethod_method_missing_super.rb	ok=3
+/home/user/spinel-r4/test/builtin_class_var_new_splat.rb	ok=1 refused=2
+/home/user/spinel-r4/test/boxed_top_def_fallback.rb	ok=3
+/home/user/spinel-r4/test/int_pow_negative_bignum.rb	ok=3
+/home/user/spinel-r4/test/struct_to_h_block_pair_value.rb	ok=3
+/home/user/spinel-r4/test/p_lone_empty_array_literal.rb	ok=3
+/home/user/spinel-r4/test/errno_constants_nested.rb	ok=3
+/home/user/spinel-r4/test/array_slice_bang_range_before_start.rb	ok=3
+/home/user/spinel-r4/test/class_macro_after_call_of_marshal_load.rb	ok=2 refused=1
+/home/user/spinel-r4/test/regexp_grapheme_cluster.rb	seed_ruby_mismatch=1
+/home/user/spinel-r4/test/queue_closed_full_plain_errors.rb	ok=3
+/home/user/spinel-r4/test/slice_when_lazy_take.rb	ok=1 refused=2
+/home/user/spinel-r4/test/string_method_object_mutator.rb	ok=1 wrong=2
+/home/user/spinel-r4/test/uncalled_equal_p.rb	ok=3
+/home/user/spinel-r4/test/basicobject_new_object_methods.rb	ok=3
+/home/user/spinel-r4/test/defined_lowered_answers_frozen.rb	ok=3
+/home/user/spinel-r4/test/boxed_writer_value_private_undef.rb	ok=3
+/home/user/spinel-r4/test/call_or_write_undefined_value.rb	ok=3
+/home/user/spinel-r4/test/boxed_queue_respond_to.rb	ok=3
+/home/user/spinel-r4/test/loop_break_splat_value.rb	ok=3
+/home/user/spinel-r4/test/defined_process_rlimit_guard.rb	ok=3
+/home/user/spinel-r4/test/bare_call_program_kernel_name.rb	ok=3
+/home/user/spinel-r4/test/chunk_key_equality.rb	ok=2 wrong=1
+/home/user/spinel-r4/test/splat_ctor_block_arg_expr.rb	ok=3
+/home/user/spinel-r4/test/struct_super_unknown_keyword.rb	ok=3
+/home/user/spinel-r4/test/raising_send_yield_value.rb	ok=3
+/home/user/spinel-r4/test/lazy_chain_in_thread_block.rb	ok=1 refused=2
+/home/user/spinel-r4/test/boxed_private_method_args_first.rb	ok=3
+/home/user/spinel-r4/test/trap_pipe_at_write.rb	ok=3
+/home/user/spinel-r4/test/sized_queue_max_writer_value.rb	ok=3
+/home/user/spinel-r4/test/bare_call_top_def_reads_self.rb	ok=3
+/home/user/spinel-r4/test/boxed_ie_kernel_name_dispatch.rb	ok=3
+/home/user/spinel-r4/test/ivar_array_parent_literal_subclass_push.rb	ok=3
+/home/user/spinel-r4/test/super_object_method_two_splats.rb	ok=3
+/home/user/spinel-r4/test/string_utf8_validate_dfa.rb	ok=3
+/home/user/spinel-r4/test/range_nil_end_literal_arg.rb	ok=3
+/home/user/spinel-r4/test/yield_to_s_next_value.rb	ok=3
+/home/user/spinel-r4/test/time_ctor_kwsplat.rb	refused=3
+/home/user/spinel-r4/test/lazy_stage_string_mutation_stages.rb	ok=1 refused=2
+/home/user/spinel-r4/test/io_const_get_own_reopen.rb	wrong=3
+/home/user/spinel-r4/test/method_missing_masgn_writer.rb	ok=3
+/home/user/spinel-r4/test/super_yield_rescue_kept.rb	ok=3
+/home/user/spinel-r4/test/method_bind_only_unbound.rb	ok=1 refused=2
+/home/user/spinel-r4/test/boxed_enumerator_item_steps.rb	ok=1 wrong=2
+/home/user/spinel-r4/test/next_empty_container_beside_nil.rb	ok=3
+/home/user/spinel-r4/test/enumerator_peek_pair.rb	ok=1 refused=2
+/home/user/spinel-r4/test/public_send_kernel_private.rb	ok=3
+/home/user/spinel-r4/test/matchdata_match_length_chars.rb	ok=3
+/home/user/spinel-r4/test/format_nonfinite_flags_width.rb	ok=2 stress_wrong=1
+/home/user/spinel-r4/test/nested_body_in_value_frame.rb	ok=1 wrong=2
+/home/user/spinel-r4/test/bare_call_self_safe_nav.rb	ok=3
+/home/user/spinel-r4/test/thread_boxed_setters_beside_user.rb	ok=3
+/home/user/spinel-r4/test/elsif_ladder_nil_arm_meet.rb	ok=3
+/home/user/spinel-r4/test/sized_queue_boxed_max_writer.rb	ok=3
+/home/user/spinel-r4/test/called_equal_p.rb	ok=1 refused=2
+/home/user/spinel-r4/test/sized_queue_push_timeout_nil.rb	ok=3
+/home/user/spinel-r4/test/regexp_once_flag.rb	ok=3
+/home/user/spinel-r4/test/undef_method_from_where_it_runs.rb	ok=3
+/home/user/spinel-r4/test/begin_value_in_rescue_method.rb	ok=3
+/home/user/spinel-r4/test/integer_ceildiv_coerce.rb	ok=3
+/home/user/spinel-r4/test/string_match_op_nilable_pattern_user_eqtilde.rb	ok=3
+/home/user/spinel-r4/test/ctor_yield_initialize_splat_kwsplat.rb	build=3
+/home/user/spinel-r4/test/data_initialize_kwrest_zsuper.rb	ok=3
+/home/user/spinel-r4/test/hash_struct_key_box_rooted.rb	ok=1 wrong=2
+/home/user/spinel-r4/test/method_inspect_inherited_receiver.rb	ok=1 refused=2
+/home/user/spinel-r4/test/kernel_private_builtin_name_self_call.rb	ok=3
+/home/user/spinel-r4/test/typed_elem_store_slot_read_ran_first.rb	ok=3
+/home/user/spinel-r4/test/const_get_name_check_rooted.rb	ok=3
+/home/user/spinel-r4/test/autoload_when_cmethod_eq.rb	seed_ruby_mismatch=1
+/home/user/spinel-r4/test/class_attr_loop_over_constant.rb	refused=3
+/home/user/spinel-r4/test/integer_pow_mod_31bit.rb	ok=3
+/home/user/spinel-r4/test/io_file_constants_reflection.rb	ok=3
+/home/user/spinel-r4/test/class_method_itself.rb	ok=3
+/home/user/spinel-r4/test/bare_dispatch_nested_in_arguments.rb	ok=3
+/home/user/spinel-r4/test/reduce_block_answers_nil.rb	ok=3
+/home/user/spinel-r4/test/sized_queue_max_writer_receiver_to_int.rb	ok=3
+/home/user/spinel-r4/test/method_missing_super_proc_write.rb	wrong=3
+/home/user/spinel-r4/test/ctor_initialize_redef_elsewhere.rb	ok=3
+/home/user/spinel-r4/test/enumerator_derived_feed.rb	ok=2 wrong=1
+/home/user/spinel-r4/test/kernel_raise_initialize_versions.rb	ok=3
+/home/user/spinel-r4/test/platform_case_own_rbconfig.rb	ok=3
+/home/user/spinel-r4/test/kernel_reopen_worded_def.rb	ok=3
+/home/user/spinel-r4/test/slice_when_predicate_restart.rb	ok=3
+/home/user/spinel-r4/test/string_prepend_incompatible_message.rb	seed_ruby_mismatch=1
+/home/user/spinel-r4/test/method_missing_super_operands.rb	wrong=3
+/home/user/spinel-r4/test/masgn_attr_long_value.rb	ok=3
+/home/user/spinel-r4/test/top_def_runtime_capitalized_names.rb	ok=3
+/home/user/spinel-r4/test/bare_call_public_send_private.rb	ok=3
+/home/user/spinel-r4/test/sized_queue_boxed_max_writer_def.rb	ok=3
+/home/user/spinel-r4/test/send_builtin_precedence_over_top.rb	ok=3
+/home/user/spinel-r4/test/puts_self_containing_array.rb	ok=3
+/home/user/spinel-r4/test/hash_each_delete_current_key.rb	ok=3
+/home/user/spinel-r4/test/sized_queue_boxed_max_writer_attr.rb	ok=3
+/home/user/spinel-r4/test/bare_call_raise_names_self.rb	mut_bad=2 ok=1
+/home/user/spinel-r4/test/poly_int_reopened_ops.rb	ok=3
+/home/user/spinel-r4/test/hash_merge_boxed_to_hash_order.rb	ok=3
+/home/user/spinel-r4/test/yield_next_value_raise_tail_recv.rb	ok=3
+/home/user/spinel-r4/test/class_macro_after_a_deep_call_chain.rb	ok=1 refused=2
+/home/user/spinel-r4/test/struct_aset_boxed_member_widen.rb	ok=3
+/home/user/spinel-r4/test/struct_aset_unbounded_box_fixed_member.rb	ok=2 stress_crash=1
+/home/user/spinel-r4/test/slice_when_predicate_rewind.rb	ok=3
+/home/user/spinel-r4/test/builtin_path_beside_nested_namesake_write.rb	ok=3
+/home/user/spinel-r4/test/lazy_each_slice_then_stage.rb	ok=1 refused=2
+/home/user/spinel-r4/test/thread_boxed_setters_order.rb	ok=3
+/home/user/spinel-r4/test/sized_queue_max_writer_splat_to_int.rb	ok=3
+/home/user/spinel-r4/test/self_kernel_conv_top_def.rb	ok=3
+/home/user/spinel-r4/test/method_missing_beside_builtin_literal_hook.rb	ok=3
+/home/user/spinel-r4/test/method_missing_op_assign.rb	ok=3
+/home/user/spinel-r4/test/yield_block_tail_proc_to_boxed_iter.rb	ok=3
+/home/user/spinel-r4/test/nested_index_op_assign_rational_rhs.rb	wrong=3
+/home/user/spinel-r4/test/exc_super_kwsplat_message.rb	ok=3
+/home/user/spinel-r4/test/bigint_negate_rooted.rb	ok=3
+/home/user/spinel-r4/test/string_method_object_mutator_routes.rb	ok=2 wrong=1
+/home/user/spinel-r4/test/integer_remainder_infinite.rb	ok=3
+/home/user/spinel-r4/test/array_fill_bignum_offset.rb	ok=3
+/home/user/spinel-r4/test/errno_constants_nested_fold.rb	ok=3
+/home/user/spinel-r4/test/self_call_class_and_module_selves.rb	ok=3
+/home/user/spinel-r4/test/instance_eval_root_reopen_builtin_name.rb	ok=1 wrong=2
+/home/user/spinel-r4/test/bare_call_instance_eval_vcall.rb	ok=3
+/home/user/spinel-r4/test/numeric_reopen_subclass_boxed_self.rb	ok=3
+/home/user/spinel-r4/test/method_owner_on_class_value.rb	ok=1 refused=1 wrong=1
+/home/user/spinel-r4/test/array_class_aref_splat.rb	ok=3
+/home/user/spinel-r4/test/method_missing_beside_builtin_literal.rb	ok=3
+/home/user/spinel-r4/test/send_kernel_fn_builtin_receiver.rb	ok=3
+/home/user/spinel-r4/test/class_macro_after_call_of_an_alias_of_a_core_name.rb	ok=1 refused=2
+/home/user/spinel-r4/test/respond_to_nil_receiver.rb	ok=3
+/home/user/spinel-r4/test/errno_module_const_nested.rb	ok=3
+/home/user/spinel-r4/test/integer_round_negative_digits_bignum.rb	ok=3
+/home/user/spinel-r4/test/range_beginless_each_no_param.rb	ok=3
+/home/user/spinel-r4/test/enum_stored_with_index_value.rb	ok=3
+/home/user/spinel-r4/test/promote_poly_int_fast_overflow.rb	seed_mismatch=1
+/home/user/spinel-r4/test/bare_call_method_capture_self.rb	ok=1 wrong=2
+/home/user/spinel-r4/test/boxed_random_rand_root_reopen.rb	ok=3
+/home/user/spinel-r4/test/int_bitop_coerce_operand.rb	ok=3
+/home/user/spinel-r4/test/hash_str_int_store_nilable_value_local_key.rb	ok=3
+/home/user/spinel-r4/test/send_private_new.rb	ok=2 refused=1
+/home/user/spinel-r4/test/poly_cold_open_orange_and_nul_tls.rb	ok=3
+/home/user/spinel-r4/test/lazy_chain_in_block_param_default.rb	ok=1 refused=2
+/home/user/spinel-r4/test/nil_instance_eval_main_singleton.rb	ok=3
+/home/user/spinel-r4/test/bignum_bit_length_direct.rb	ok=3
+/home/user/spinel-r4/test/numeric_rb_poly_float_builtin.rb	ok=3
+/home/user/spinel-r4/test/bare_call_main_singleton_other_self.rb	ok=3
+/home/user/spinel-r4/test/lazy_stage_string_mutation.rb	ok=1 refused=2
+/home/user/spinel-r4/test/rooted_class_local_nested_object.rb	mut_bad=2 ok=1
+/home/user/spinel-r4/test/for_in_call_array_rooted.rb	ok=3
+/home/user/spinel-r4/test/thread_boxed_setters_wakeup.rb	ok=3
+/home/user/spinel-r4/test/throw_as_value.rb	build=2 ok=1
+/home/user/spinel-r4/test/poly_cold_bivar_user_obj.rb	ok=3
+/home/user/spinel-r4/test/method_inspect_builtin.rb	ok=3
+/home/user/spinel-r4/test/class_attr_loop_method_block.rb	ok=2 wrong=1
+/home/user/spinel-r4/test/bare_call_self_safe_nav_nil_override.rb	ok=3
+/home/user/spinel-r4/test/sized_queue_push_closed_negative_timeout.rb	ok=3
+/home/user/spinel-r4/test/enum_send_with_index_label.rb	ok=3
+/home/user/spinel-r4/test/math_lgamma_exact.rb	ok=3
+/home/user/spinel-r4/test/complex_mul_infinite_part.rb	ok=3
+/home/user/spinel-r4/test/gvar_hash_default_alias.rb	ok=3
+/home/user/spinel-r4/test/bignum_bit_length_reopen.rb	ok=3
+/home/user/spinel-r4/test/block_return_yield_ensure_mixed.rb	ok=3
+/home/user/spinel-r4/test/float_from_int_local_clamp.rb	ok=3
+/home/user/spinel-r4/test/class_body_send_constants_at_point.rb	ok=3
+/home/user/spinel-r4/test/class_name_reader_handle.rb	ok=2 refused=1
+/home/user/spinel-r4/test/array_reverse_each_shrinking.rb	ok=3
+/home/user/spinel-r4/test/splat_gather_eval_order.rb	ok=3
+/home/user/spinel-r4/test/pack_template_comments.rb	ok=3
+/home/user/spinel-r4/test/time_ctor_kwsplat_reopen.rb	ok=3
+/home/user/spinel-r4/test/named_capture_boxed_local.rb	ok=3
+/home/user/spinel-r4/test/boxed_private_method_block_pass.rb	ok=3
+/home/user/spinel-r4/test/method_missing_beside_builtin_literal_hook_module.rb	ok=3
+/home/user/spinel-r4/test/bare_call_main_singleton_object_mm.rb	ok=3
+/home/user/spinel-r4/test/string_slot_element_hold.rb	wrong=3
+/home/user/spinel-r4/test/dup_clone_initialize_dup_clone.rb	ok=3
+/home/user/spinel-r4/test/numeric_subclass_int_own_method.rb	ok=3
+/home/user/spinel-r4/test/array_cycle_block_empties.rb	ok=3
+/home/user/spinel-r4/test/defined_frozen_strings.rb	ok=3
+/home/user/spinel-r4/test/dup_underscore_keyword_param.rb	ok=3
+/home/user/spinel-r4/test/queue_keyword_hash_shapes.rb	ok=3
+/home/user/spinel-r4/test/bigint_recursive_division.rb	ok=3
+/home/user/spinel-r4/test/enum_own_arm_typed_receiver_void.rb	ok=3
+/home/user/spinel-r4/test/warning_categories.rb	ok=1 stress_wrong=2
+/home/user/spinel-r4/test/poly_user_operator_nested_arg.rb	ok=3
+/home/user/spinel-r4/test/int_bitop_boxed_bignum_operand.rb	ok=3
+/home/user/spinel-r4/test/bare_call_main_singleton_object_method.rb	ok=3
+/home/user/spinel-r4/test/kernel_def_reflect_vis_at_query.rb	ok=1 wrong=2
+/home/user/spinel-r4/test/promote_float_to_r_exact.rb	seed_mismatch=1
+/home/user/spinel-r4/test/cmethod_copy_explicit_return_base.rb	ok=3
+/home/user/spinel-r4/test/remove_class_variable.rb	ok=3
+/home/user/spinel-r4/test/remove_method_class_body.rb	ok=3
+/home/user/spinel-r4/test/lazy_chain_in_instance_eval_block.rb	ok=1 refused=2
+/home/user/spinel-r4/test/public_send_private_cmethod.rb	ok=3
+/home/user/spinel-r4/test/big_rational_to_f_rounding.rb	ok=3
+/home/user/spinel-r4/test/poly_operator_nesting_depth.rb	ok=3
+/home/user/spinel-r4/test/splat_new_on_reopened_builtin_singleton.rb	ok=3
+/home/user/spinel-r4/test/enumerator_window_streaming.rb	ok=2 wrong=1
+/home/user/spinel-r4/test/blank_slate_const_alias.rb	ok=3
+/home/user/spinel-r4/test/oint_local_write_unresolved_expr.rb	ok=3
+/home/user/spinel-r4/test/poly_arm_held_argument.rb	ok=3
+/home/user/spinel-r4/test/errno_constants_private.rb	ok=3
+/home/user/spinel-r4/test/format_star_numbered.rb	ok=1 stress_wrong=2
+/home/user/spinel-r4/test/synth_itself_ignores_user_override.rb	ok=3
+/home/user/spinel-r4/test/pm_deconstruct_non_array.rb	ok=3
+/home/user/spinel-r4/test/uncaught_signal_exception_dies_quietly.rb	stress_wrong=3
+/home/user/spinel-r4/test/errno_constants_reopened.rb	ok=3
+/home/user/spinel-r4/test/public_send_boxed_private_attr_writer.rb	ok=3
+/home/user/spinel-r4/test/poly_regexp_matchdata_eq.rb	ok=3
+/home/user/spinel-r4/test/poly_int_fast_ops.rb	ok=3
+/home/user/spinel-r4/test/call_arg_struct_box_rooted.rb	ok=3
