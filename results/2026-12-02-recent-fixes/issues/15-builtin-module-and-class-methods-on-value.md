@@ -17,3 +17,5 @@ raises the same NoMethodError, and `p id(Math).sqrt(4.0)` is refused at compile 
 defines a class method 'sqrt'"); `m = Math; m = nil if ARGV.size > 99; p m.sqrt(4.0)` is right. Written on the constant (`Math.sqrt(4.0)`, `IO.const_get(:SEEK_SET)`, `C.class_eval { 42 }`) each is right. docs/limitations.md says `::CONST` and `const_get` on a class value work.
 
 Found by EMI: reading a value out of `[v, other][0]` does not change what the program does.
+
+Related: #13049 (`Array[...]` / `Hash[...]` through a Class value) and #12967 (a program class method on a Class value); this is other builtin modules and methods.

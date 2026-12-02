@@ -1,24 +1,10 @@
 #!/bin/bash
-# File the drafts on matz/spinel with your own gh login. Run from this directory:
+# File the drafts on matz/spinel with your own gh login (01-07 are filed as #13450-#13456 and left out).
 #   bash file_issues.sh          # prints the commands only
 #   bash file_issues.sh --run    # files them
 set -e
 cd "$(dirname "$0")"
 run() { if [ "$1" == --run ]; then shift; "$@"; else shift; printf "%q " "$@"; echo; fi; }
-tail -n +2 01-gc-format-array-argument.md > /tmp/spinel-issue-body.md
-run "$1" gh issue create -R matz/spinel --title "The Array argument of \`String#%\` is collected while the receiver is built, when the receiver is a \`( ...; \"fmt\")\` expression" --body-file /tmp/spinel-issue-body.md
-tail -n +2 02-yielder-yield-boxed.md > /tmp/spinel-issue-body.md
-run "$1" gh issue create -R matz/spinel --title "\`Enumerator::Yielder#yield\` raises NoMethodError when the yielder is read back from an Array or a \`( ...; y)\` expression" --body-file /tmp/spinel-issue-body.md
-tail -n +2 03-class-value-new-builtin.md > /tmp/spinel-issue-body.md
-run "$1" gh issue create -R matz/spinel --title "\`new\` on \`Random\`, \`BasicObject\` or \`Thread::SizedQueue\` held in a Class value raises NoMethodError" --body-file /tmp/spinel-issue-body.md
-tail -n +2 04-class-value-name-with-singleton-name.md > /tmp/spinel-issue-body.md
-run "$1" gh issue create -R matz/spinel --title "\`name\` on a Class value raises NoMethodError when a program class defines its own \`self.name\`" --body-file /tmp/spinel-issue-body.md
-tail -n +2 05-reopened-integer-method-boxed-bignum.md > /tmp/spinel-issue-body.md
-run "$1" gh issue create -R matz/spinel --title "A reopened \`Integer#bit_length\` is skipped for a Bignum read out of an Array or a Hash" --body-file /tmp/spinel-issue-body.md
-tail -n +2 06-catch-throw-sum-build.md > /tmp/spinel-issue-body.md
-run "$1" gh issue create -R matz/spinel --title "\`1 + (x; throw(:z, 3))\` inside \`catch\`: the C does not build" --body-file /tmp/spinel-issue-body.md
-tail -n +2 07-lazy-with-index-nilable-build.md > /tmp/spinel-issue-body.md
-run "$1" gh issue create -R matz/spinel --title "\`map\` on a \`lazy.with_index\` of Strings held in a local that may be nil: the C does not build" --body-file /tmp/spinel-issue-body.md
 tail -n +2 09-kernel-module-function-boxed-kernel.md > /tmp/spinel-issue-body.md
 run "$1" gh issue create -R matz/spinel --title "A Kernel module function sent to a \`Kernel\` value that may be nil: \`public_send(:Array, x)\` raises \"private method\", \`send(:Array, x)\` answers nil" --body-file /tmp/spinel-issue-body.md
 tail -n +2 10-send-private-kernel-method-boxed-integer.md > /tmp/spinel-issue-body.md

@@ -24,4 +24,4 @@ nil
 
 Found by EMI: reading a value out of `[v, other][0]` does not change what the program does.
 
-Closed #13158 (`dup` and `clone` never called `initialize_dup` / `initialize_clone`) fixed the constant receiver; a Class value is not reached.
+Closed #13158 (`dup` and `clone` never called `initialize_dup` / `initialize_clone`) fixed the constant receiver; a Class value is not reached. Closed #13055 was `dup` of a Data instance made through a class value.

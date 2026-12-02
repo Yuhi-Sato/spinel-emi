@@ -1,0 +1,191 @@
+#13456	open	`map` on a `lazy.with_index` of Strings held in a local that may be nil: the C does not build
+#13455	open	`1 + (x; throw(:z, 3))` inside `catch`: the C does not build
+#13454	open	A reopened `Integer#bit_length` is skipped for a Bignum read out of an Array or a Hash
+#13453	open	`name` on a Class value raises NoMethodError when a program class defines its own `self.name`
+#13452	open	`new` on `Random`, `BasicObject` or `Thread::SizedQueue` held in a Class value raises NoMethodError
+#13451	open	`Enumerator::Yielder#yield` raises NoMethodError when the yielder is read back from an Array or a `( ...; y)` expression
+#13450	open	The Array argument of `String#%` is collected while the receiver is built, when the receiver is a `( ...; "fmt")` expression
+#13390	open	An operand written `(f; x)` leaves another operand of the call unrooted while `f` allocates: `first`, `MatchData#[]`, Bignum `*`, Hash `[]`, String `<=` and `*`, Array `&`, an Array literal
+#13389	open	A receiver that a call answers is collected while an interpolated String or Symbol argument is built: Hash `[]` / `key?` / `delete`, `MatchData#[]`, `Array#fill`, String `<` / `<=`
+#13388	open	Two Rational, Complex or Range locals passed to parameters that take more than one kind: the first box is collected while the second is allocated, and a plain run answers wrong
+#13387	closed	`for x in` an Array that a call answers (`mk`, `a.sort`, `h.keys`) does not root it: a collection in the body frees it, and a plain run reads other values
+#13177	closed	`lazy.map { |*args| }` over an `each` that does `yield(*ary)` packs the values once more
+#13176	closed	`Set#select!`, `reject!`, `classify`, `map!`, `delete_if`, `keep_if` and `filter!` without a block raise LocalJumpError instead of answering an Enumerator
+#13175	closed	`pack` and `unpack` do not skip `#` comments in the template
+#13174	closed	`Array#reverse_each` keeps reading old positions after the block shrinks the Array
+#13173	open	Conversion methods of a program object are not used: `to_ary` in a multiple assignment, `Array.try_convert`, `Hash.try_convert`, `Regexp.try_convert`, and `dig` through it
+#13172	closed	`Array#slice!(range)` with a begin before the start removes and answers elements instead of nil
+#13171	closed	`Integer#remainder(Float::INFINITY)` with a negative receiver answers NaN
+#13170	closed	`Complex#*` with an infinite component answers NaN in the other component
+#13169	closed	`Integer#ceil` / `floor` with digits whose result passes 2**63 answer 0
+#13168	closed	Integer `^`, `|` and `&` with a Bignum held in a value of several kinds use only its low 64 bits
+#13167	closed	`(0..nil).end` passed to a method raises "no implicit conversion from nil to integer"
+#13166	closed	`(..1).each { }` never returns instead of raising TypeError
+#13165	closed	`Array#cycle` whose block empties the Array never returns
+#13164	closed	`Array[*a]` raises ArgumentError when `a` has more than two elements and its length is not known at compile time
+#13163	closed	`Float#to_r` answers 0/1 or a rounded Rational when the exact denominator does not fit 64 bits, and `Rational(1, 10**23).to_f` is off
+#13160	closed	A subclass of Numeric does not get Numeric's own methods (`abs`, `negative?`, `to_int`, ...), and `Numeric.new` raises NoMethodError
+#13159	closed	Deleting the current key inside `Hash#each` or `each_key` skips the next entry
+#13158	closed	`dup` and `clone` never call `initialize_dup` or `initialize_clone`
+#13157	closed	A bare `super` from `initialize(**kw)` in a Data or keyword_init Struct sets every member to nil
+#13153	closed	`format` ignores the width and the `+` / space flags for Infinity and NaN
+#13152	closed	`==` on a Regexp or MatchData held in a parameter that may hold either compares identity
+#13151	closed	An interpolated Regexp with the `o` flag (`/#{x}/o`) is built again on every evaluation
+#13150	closed	`MatchData#match_length` answers the length in bytes, not characters
+#13149	open	`select`, `map` and `each_slice` on a class that includes Enumerable run the whole `each` before the first block call
+#13070	closed	`Math.lgamma` is off in the last two or three digits (`Math.lgamma(3.0)[0]` is 0.6931471805599505, log(2) is 0.6931471805599453)
+#13069	closed	`format` / `String#%` raise "malformed format string - %$" for a width or precision taken from a numbered argument (`%1$*2$s`, `%*1$d`)
+#13068	closed	In a program that defines its own `=~`, `str.strip =~ pattern` with a pattern parameter that may be nil answers nil for a match (and may crash)
+#13067	closed	`yield.to_s` answers "" when the block ends with `next 2`, and the C does not build for `next 1.5`, `next [1]`, or when the yield's value is the receiver of a program method
+#13066	closed	A multiple assignment to attribute writers (`o.a, o.b = rhs`) whose single right-hand value is a long expression aborts the compiler: "a bound node's text is ... over the 159 a slot holds (ARGOV_TEXT_LEN)"
+#13065	closed	A `deconstruct` that may answer nil beside its Array, or answers a non-Array, used by an array pattern: the C does not build (the Array side of #12962)
+#13064	closed	`Array#fill(obj, start, length)` with a Bignum length: the C does not build (CRuby raises RangeError)
+#13063	closed	`/(?<name>...)/ =~ str` where the local `name` already holds an Integer, Float or Symbol: the C does not build
+#13062	closed	A keyword parameter named like another parameter that starts with `_` (`def m(_, _: nil)`, `proc { |_, _:| }`): the C does not build
+#13061	closed	`Struct#to_h` and `Data#to_h` with a block whose value is not an Array literal (a conditional, a local, a method call): the C does not build
+#13060	closed	A method that adds to a Set in a block given to a method with `rescue => e; return e` segfaults when the Set local was rebound with `s = begin; s; end`
+#13059	closed	`Range#step` with no argument on a Range held in a local or parameter that may also hold another value raises NoMethodError
+#13058	closed	`MatchData#values_at` with a Range on a MatchData held in a local or parameter that may also hold another value answers `[whole match]`
+#13057	open	`first` and `lazy...first` on a program Enumerable held in a local that may also hold an Integer or a String run `each` to the end
+#13056	closed	`pr.call([])` on a Proc held in a local that may also hold another value: the C does not build
+#13055	closed	`dup` of a Data instance made through a class value that may also hold another class answers an unfrozen object
+#13054	closed	`proc(&l)` and `Proc.new(&l)` of a lambda held in a local that may also hold another value answer a non-lambda Proc, and `call([1, 2])` on it answers nil
+#13053	closed	A `deconstruct` or `deconstruct_keys` that answers nil (or another non-Array / non-Hash): the C does not build instead of raising TypeError
+#13052	closed	`throw` inside a String interpolation: the C does not build
+#13051	closed	`loop do break *ary end` used as a value: the C does not build
+#13050	closed	Integer `&`, `|`, `^` and `ceildiv` with a Rational or an object that defines `coerce`: the C does not build
+#13049	open	Array[...] / Hash[...] through a Class value in an instance variable, parameter or Array element answers nil or raises NoMethodError
+#13036	closed	`sub` and `gsub` with a Hash replacement held in a local or parameter that may also hold another kind raise "no implicit conversion of Hash into String"
+#13035	open	In a class that includes Comparable, Enumerable or Kernel, a `def` in a method's default argument replaces the method from the start
+#13034	closed	`*`, `-` or `/` with a Float operand on an Exception, a Range, a Regexp or a Proc emits C that does not build (with an Integer operand it is refused)
+#13033	closed	The value parameter of a `reject!`, `reject`, `select!`, `keep_if` or `delete_if` block is nil for a Hash filled in a block, when the local may also hold an Array
+#13032	closed	A `def` under a run-time `if` after a bare `module_function` is refused as "unsupported call ... `twice#__cond1`"
+#13031	closed	A `*pre` / `*post` local bound by a find pattern (`in [*pre, 2, *post]`) and written another kind in the arm: the C does not build
+#13030	closed	`signo` and `signm` of a SignalException or Interrupt held in a local that may also hold a String or a Float raise NoMethodError
+#13029	closed	`dup` of a frozen Proc or lambda held in a local that may also hold another kind answers a frozen Proc
+#13028	closed	`to_a`, `to_ary` and `deconstruct` on an Array held in a local that may also hold another kind answer an object that is not `equal?` to the Array
+#13027	closed	`Time#+` and `Time#-` with a Rational go through a Float: `(Time.at(0) + Rational(123456789, 10**9)).nsec` is 123456788
+#13026	closed	`to_r` and `rationalize` on a Bignum held in a local or parameter that may also hold another kind raise NoMethodError
+#13025	closed	`Hash#<`, `<=`, `>` and `>=` raise "comparison of Hash with Hash failed" when the Hash is held in a local or parameter that may also hold another kind
+#13015	closed	A push in a subclass method onto the Array instance variable that the parent's `initialize` set raises "cannot store String into an Array[Integer]"
+#13014	open	A push through `Object.const_get(name)` with a run-time name still raises "cannot store Integer into an Array[String]" (#10058), unless the program also pushes through `instance_variable_get`
+#13013	closed	`merge` on a boxed Hash calls the argument's `to_hash` before it copies the receiver, so changes that `to_hash` makes to the receiver show up in the result
+#13012	open	A parameter declared `Integer` by --rbs and given a Bignum raises "wrong argument type Integer (expected Integer)", and --emit-rbs writes that signature
+#13011	open	An instance variable an --rbs seed declares `Array[untyped]` or `Hash[untyped, untyped]` keeps its literal typed by the elements: a Float Array is refused as a contradiction, and a Hash raises TypeError on a store of another kind
+#13010	open	--emit-rbs writes `-> Array[Integer]` for a method that passes its `&blk` to `map` or `select`, though without a block it answers an Enumerator, and with --rbs the blockless call breaks
+#13009	closed	--emit-rbs writes a class-level instance variable as an instance variable of the class's objects (`@origin: String` for `self.@origin`), and with --rbs those objects inspect with `@origin=nil`
+#13008	open	--rbs cannot read a class or method name with a non-ASCII letter (`class Révision`, `def café`), which --emit-rbs writes
+#13007	closed	--emit-rbs writes classes the program never named (`Lone::::sg::2`, `Class::::reopen`, `StructAnon::3r0pvl251a0pvl251`), and --rbs cannot parse them
+#13006	closed	In a method, `h[k] = a[0]` into a String-keyed Integer Hash, with a String local as the key, emits C that does not build (sp_oint held in sp_int)
+#12999	open	A seeded `inject` / `reduce` whose block may answer another kind than the seed: the answer is converted to the seed's kind (`"5"`, `:""`), or the C does not build
+#12998	open	`self.w = obj` whose value is used, in a class whose subclass's `w=` answers another kind: the C does not build
+#12997	closed	`StringIO#read(nil)` raises TypeError instead of reading to the end (and so does `IO#read(nil)` on a File held with another kind)
+#12996	closed	A block parameter also written an Enumerator answers `count` 0 and `map` [] when it holds nil, and raises "undefined method 'to_a'" when it holds an Integer
+#12995	open	`Method#to_proc` read from a local that may be nil, or out of an Array, reads an argument of another kind as raw bits
+#12994	open	A bound builtin Method (`[10, 20].method(:[])`, `h.method(:fetch)`, `s.method(:index)`) read from a local that may be nil, or out of an Array, raises NoMethodError on `call`
+#12993	closed	`name` of an anonymous Struct or Data class held in a local that may also hold another value answers "#<Class:0x...>" instead of nil
+#12992	open	A `then`, `sort_by` or `instance_exec` block that `next`s a String, Float or Integer beside an Array tail: the C does not build
+#12991	closed	`class_variables` on a Class value that may also be nil or another class raises NoMethodError
+#12990	closed	`split`, `chars`, `bytes`, `codepoints` and `grapheme_clusters` with a block raise NoMethodError on a String held in a local that may also hold another kind
+#12988	closed	csv: CSV::Row#to_h keeps the last field of a duplicated header, where CRuby keeps the first
+#12987	closed	csv: the :integer, :float and :numeric converters leave "0x10", " 7", "1_000" and " 2.5" as Strings
+#12986	closed	StringIO#seek with a negative offset and no whence answers 0 instead of raising Errno::EINVAL
+#12985	open	step, % and minmax on a Range of Dates raise NoMethodError
+#12984	closed	On a subclass of Set, |, &, -, ^, flatten, classify and divide answer a Set instead of the subclass
+#12983	open	Extra arguments to a native_func package function, and keywords to StringScanner.new, are dropped instead of raising (as #6336)
+#12982	closed	A package function bound with native_func, called with fewer arguments than it takes, emits C that does not build
+#12981	closed	Zlib::Inflate.inflate, Zlib.gunzip and GzipReader#read raise Zlib::DataError when bytes follow the end of the compressed stream
+#12980	closed	--int-overflow=promote: `clamp` / `between?` on a Float computed from an Integer local emits C that does not build (sp_RbVal passed as sp_float)
+#12979	closed	--emit-rbs writes one `def` per definition of a redefined method, and --rbs refuses the file as declaring the method twice
+#12978	closed	--emit-rbs writes `class A::::Item` for two classes of one name in different modules, and --rbs cannot parse it
+#12977	closed	--emit-rbs writes the compiler's own helper methods (`__enum_any?__0`, `self.__spinel_cg_L`); fed back with --rbs they do not parse, break the C build, or change the answer
+#12976	open	Enumerable methods on a class whose each passes &blk to Hash#each_value raise NoMethodError for a method the element has
+#12975	closed	A class that includes Enumerable (or Comparable) but defines no `each` (`<=>`) answers false to `respond_to?(:map)` / `method_defined?(:map)`
+#12974	closed	A constant assigned a call of a method defined nowhere (`X = zz`) runs on without NameError
+#12973	open	A method `yield ... rescue FrozenError` with an empty rescue, called with frozen-Array mutator blocks: the C does not build (void expression)
+#12972	closed	`return yield(x)` inside `Mutex#synchronize { each { } }`, with a block that `return`s an Array: the C does not build
+#12971	closed	An `||=` through a program writer with a body, whose right side names a method defined nowhere: the C does not build
+#12970	closed	Integer `==` a program object whose `==` answers nil: the C does not build
+#12969	open	A new Array a builtin answers (map, Array.new, to_a, sort, +), passed straight to a parameter that may also be nil and that stores another kind, raises TypeError
+#12968	open	An operator a String, Array or Hash subclass defines (<<, +, *, -, %) is skipped on a boxed instance: the builtin's runs
+#12967	open	A class method named like a builtin method (count, first, take, sum) is not reached on a Class value that may be nil or another kind: wrong answers or NoMethodError
+#12966	closed	A program class's own `method_defined?`, `public_method_defined?` or `const_get` on a boxed instance is answered by Module's reflection
+#12965	closed	`a[start, len]` with start out of range answers `[]` (or the wrong slice) instead of nil when `a` may also be nil or another value
+#12964	open	In a class that prepends Comparable, Enumerable or Kernel, a method defined by a later reopening answers from the start
+#12963	open	A `def` in the body of a top-level method replaces the top-level method from the program's start, before (or without) that body running
+#12962	closed	A `deconstruct_keys` that may answer nil or a Hash, used by `case`/`in {x:}`: the C does not build
+#12961	open	A builtin call on `yield`'s answer (`yield.succ`, `yield.slice!`) breaks once one block answers a value that may be of a third kind or nil: the C does not build, or the answer is nil
+#12960	closed	The compiler segfaults on `m = m` inside a block given to `m.call`, `m` a Method
+#12959	closed	`reduce` / `inject` whose block answers nil: the C does not build, or the seed comes back
+#12958	closed	An empty `[]` or `{}` that a method returns or a block `next`s early, beside `nil` on the other path, answers nil
+#12957	open	An `include`, `prepend` or `attr_reader` / `attr_accessor` under a run-time condition in a class body is dropped even when the condition holds
+#12868	closed	Without packages/ffi/sp_ffi.o, `require "ffi"` falls back silently and an `attach_function ... :pointer` call emits C that does not compile
+#12825	closed	Integer#fdiv rounds the receiver to a Float first, so it answers a different Float above 2**53
+#12824	closed	String#to_i without a base reads "0d24" as 0
+#12823	closed	to_proc on a Symbol read out of an Array or a Hash raises NoMethodError
+#12822	closed	format("%.Na") rounds the hex digits differently from CRuby
+#12821	closed	BINARY Strings come back as UTF-8, or are read as UTF-8 characters, in undump, format, chop and succ (more of #11847)
+#12820	closed	sub and gsub with a block drop what follows a NUL after the last match, and raise on a BINARY tail
+#12819	closed	`StringIO#truncate` to a length past the end does not extend the String with NUL bytes (again, #816)
+#12818	closed	On a nil-defaulted parameter given a Class elsewhere, `x == nil` is false and `x&.then { }` runs its block when the parameter is nil (as #11851)
+#12817	closed	`StringIO#to_set` and `Set.new(stringio)` raise "undefined method 'to_a' for an instance of StringIO"
+#12816	closed	`case x when nil` on a Class value fails the C build
+#12815	closed	`&.then { }` on what a `&b` block's `call` answers fails the C build when the block answers an Integer or a Float
+#12808	closed	A fresh String compared with `<`, `<=`, `>` or `>=` against a parenthesized allocating String can be collected before the compare
+#12806	closed	The Hash that `to_h` with a block makes from an empty Array literal raises NoMethodError for `filter_map`, `flat_map` and `min_by`
+#12805	closed	`.to_s` on the answer of a yielding call is skipped when the String is stored or returned
+#12804	closed	map with a break on a boxed endless Enumerator never returns
+#12803	closed	A break out of scan's block emits C that does not build when a String subclass defines scan
+#12802	closed	A never-run `h << x` on a Hash types the local as a String Array, and the C does not build
+#12801	closed	downto(...).to_a and .size on a boxed Bignum raise "bignum too big to convert into 'long'"
+#12800	closed	freeze on a boxed Queue freezes it instead of raising TypeError
+#12799	closed	prepend or concat with a block on a boxed Array raises NoMethodError
+#12798	open	each on a map, index or gsub! Enumerator raises NotImplementedError once the local holding it is also written another value
+#12797	closed	map over a boxed program Enumerable packs each multi-value yield into an Array
+#12796	closed	A block made from a boxed Symbol local raises "undefined method 'call' for an instance of Symbol"
+#12795	closed	A chain of seven block_given? methods answers nil when one link is also called with another argument type
+#12794	closed	values_at with no arguments on a boxed Struct raises NoMethodError
+#12793	closed	p of a boxed object whose inspect holds a NUL byte stops at the NUL
+#12792	closed	detect in a parameter default walks a whole Range of objects when the parameter can hold another kind
+#12791	closed	Object#<=> stops asking the program's == once == is called with an argument of another class
+#12790	closed	String#clamp and Integer#clamp raise NoMethodError when the Range argument is boxed
+#12789	closed	defined?(obj.freeze) answers "method" for a boxed object of a BasicObject subclass
+#12788	closed	A boxed Thread raises NoMethodError for keys, fetch and the thread_variable methods
+#12781	closed	A Float compared with an Array, or an Array minus an Integer used as a value, emits C that does not build instead of raising
+#12780	closed	A block parameter reassigned in an inner block to Integer#gcd of a boxed value is declared sp_Bigint *, and the C fails to build
+#12779	closed	A yielding method inlined at its call site reads a block parameter's Array element without the conversion, and the C fails to build
+#12775	closed	Appending to the String of `0.0.to_s`, `-0.0.to_s`, `Infinity` or `NaN` loses its text
+#12774	closed	`String#crypt` hashes only the bytes before a NUL, and answers a UTF-8 String
+#12773	closed	`[].chunk_while { }.map(&:size)` answers an Array without `partition`, `take_while` and `drop_while`
+#12772	closed	A Hash made by `Hash.new.tap { }` raises "undefined method 'new' for class Hash" on `[]=`
+#12771	closed	A call without a block of a method that does proc(&b) emits C that reads an undeclared lv_b
+#12770	open	A Method taken from a boxed receiver calls a later definition or prepend
+#12769	closed	inject(init, op) on a boxed Array raises NoMethodError when op is a Symbol local
+#12768	closed	An include of a constant assigned a Module.new local is dropped when the local is also written another value
+#12767	closed	An override in a subclass that is never instantiated makes the C fail to build
+#11853	closed	`Hash#dig` with two keys of another type than the Hash's fails the C build
+#11852	closed	`Integer#modulo` with a Bignum argument fails the C build, and `Integer#divmod` raises RangeError
+#11851	closed	`x&.` on a nil-defaulted parameter that is given a Regexp, a Proc or an Exception elsewhere does not answer nil (as #11343)
+#11850	closed	Three methods answer a frozen object where CRuby answers a new one (as #11341)
+#11849	closed	`Hash[h]` answers `h` itself, so the copy follows the original (as #11348)
+#11848	closed	`format`, `String#%` and `Time#strftime` stop at a NUL in the format String
+#11847	closed	BINARY Strings come back as UTF-8, or are read as UTF-8 characters, in seven more methods (the rest of #11344)
+#11846	closed	`Array#sort` of a boxed Array and `String#crypt` are not thread-safe (more of #11352)
+#11845	closed	`Marshal.load` from several threads at once segfaults or hangs
+#11363	closed	Compile-time `ffi_lib`: a library file name becomes `-l<file>` and an Array emits no link flag
+#11362	closed	ffi package: a literal `attach_function` call goes through `__ffi_call` and libffi on every call (1.4x CRuby ffi gem, ~60x `ffi_func`)
+#11352	closed	`Time#strftime` is not thread-safe: concurrent calls return another thread's result
+#11351	closed	`TCPServer.new` on a port in use raises `Errno::ECONNREFUSED` instead of `Errno::EADDRINUSE`
+#11350	closed	ffi package: `attach_function ..., blocking: true` ignores `blocking:`, so a collection waits for the call
+#11349	closed	`s << t` used as a value cuts `t` at its first NUL byte
+#11348	closed	`Digest::SHA256#dup` and `#clone` share the digest state with the original
+#11347	closed	Feature request: `Net::HTTPGenericRequest` in the bundled net/http
+#11346	closed	A connection accepted from a `UNIXServer` is a `TCPSocket`
+#11345	closed	Feature request: `String#downcase` / `upcase` beyond Latin-1 and Latin Extended-A, and `downcase(:fold)` on non-ASCII text
+#11344	closed	`StringIO#read` on a binary StringIO answers a UTF-8 String
+#11343	closed	An optional parameter defaulting to nil that another call passes a Time is typed Time: `if t` is always true and the call without it segfaults
+#11342	closed	`Struct.new(*names, keyword_init: true)` with names built at run time gets no members
+#11341	closed	ffi package: `FFI::Pointer#read_bytes(0)` answers a frozen String
+#10210	closed	A program that never creates a thread pays for the threaded runtime when it mentions `Thread` or calls `Signal.trap`
+#9934	closed	`Socket.unix` / `Socket.tcp` build without a warning and raise NoMethodError at run time
+#9933	closed	`each_slice` with `map` in the block fails the C build when the Array is boxed
