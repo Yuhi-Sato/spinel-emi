@@ -1,0 +1,70 @@
+safepoint/build/ctor_yield_initialize_splat_kwsplat-0	build	build		'_t88' undeclared (first use in this function); did you mean '_t84'?
+safepoint/build/throw_as_value-0	build	build		incompatible types when initializing type 'sp_int' {aka 'long int'} using type 'sp_RbVal'
+safepoint/wrong/bare_call_method_capture_self-1	wrong	diff(rc=1)	:bh	undefined method 'call' for nil (NoMethodError)
+safepoint/wrong/boxed_enumerator_item_steps-1	wrong	diff(rc=1)	[:find_empty, nil, [[]]]	undefined method 'yield' for an instance of Enumerator::Yielder (NoMethodError)
+safepoint/wrong/chunk_key_equality-1	wrong	diff(rc=1)	[[#<ChunkKey:0x00007fcd88aabbc8>, [[:a, 1]]], [#<ChunkKey:0x00007fcd88aabb00>, [[:b, 2]]], [#<ChunkKey:0x00007	undefined method 'chunk' for an instance of Hash (NoMethodError)
+safepoint/wrong/class_attr_loop_method_block-1	wrong	diff(rc=1)	false	undefined method 'attr_accessor' for an instance of Object (NoMethodError)
+safepoint/wrong/enumerator_derived_feed-1	wrong	diff(rc=1)	[:wi1, [:a, 0]]	undefined method 'yield' for an instance of Enumerator::Yielder (NoMethodError)
+safepoint/wrong/enumerator_window_streaming-2	wrong	diff(rc=0)	[:range_slice_each, "#<Enumerator: 1..5:each>"]	[:range_slice_each, "[1, 2, 3, 4, 5]"]
+safepoint/wrong/hash_struct_key_box_rooted-1	wrong	diff(rc=1)	{(-1/4) => (6/7)}	no implicit conversion of nil into String (TypeError)
+safepoint/wrong/instance_eval_root_reopen_builtin_name-1	wrong	diff(rc=1)	pr v	private method 'print' called for nil (NoMethodError)
+safepoint/wrong/io_const_get_own_reopen-0	wrong	diff(rc=1)	7	uninitialized constant Outer::Inner::DEEP (NameError)
+safepoint/wrong/kernel_def_reflect_vis_at_query-0	wrong	diff(rc=0)	[true, false]	[false, false]
+safepoint/wrong/method_missing_super_operands-0	wrong	diff(rc=0)	[NoMethodError, :foo, "undefined method 'foo' for an instance of A", [:changed]]	[NoMethodError, :foo, "undefined method 'foo' for an instance of A", []]
+safepoint/wrong/method_missing_super_proc_write-0	wrong	diff(rc=0)	[:foo, "undefined method 'foo' for an instance of C", [1, 5]]	[:foo, "undefined method 'foo' for an instance of C", []]
+safepoint/wrong/method_owner_on_class_value-2	wrong	diff(rc=0)	false	true
+safepoint/wrong/nested_body_in_value_frame-1	wrong	diff(rc=1)	[1, 2]	undefined method 'source' for an instance of EachK (NoMethodError)
+safepoint/wrong/nested_index_op_assign_rational_rhs-0	wrong	diff(rc=1)	(10/3)	cannot store Rational into an Array[Integer]: a typed array holds one kind of element (TypeError)
+safepoint/wrong/string_method_object_mutator-1	wrong	diff(rc=1)	"abc!"	undefined method 'call' for an instance of Method (NoMethodError)
+safepoint/wrong/string_method_object_mutator_routes-1	wrong	diff(rc=1)	"hi!"	undefined method 'call' for an instance of Method (NoMethodError)
+safepoint/wrong/string_slot_element_hold-0	wrong	diff(rc=0)	["i1", true]	["i", false]
+widen/build/lazy_chain_in_instance_eval_block-3	build	build		incompatible types when initializing type 'sp_int' {aka 'long int'} using type 'sp_RbVal'
+widen/build/lazy_stage_string_mutation_stages-3	build	build		incompatible types when assigning to type 'sp_StrArray *' from type 'sp_RbVal'
+widen/build/synth_itself_ignores_user_override-3	build	build		incompatible type for argument 1 of 'sp_box_sym'
+widen/wrong/array_class_aref_splat-0	wrong	diff(rc=1)	[1, 2, 3]	wrong number of arguments (given 3, expected 1..2) (ArgumentError)
+widen/wrong/bare_call_instance_eval_vcall-1	wrong	diff(rc=0)	"undefined local variable or method 'zz' for an instance of Cell"	"undefined local variable or method 'zz' for main"
+widen/wrong/bare_call_method_capture_self-0	wrong	diff(rc=1)	:a	undefined method 'call' for nil (NoMethodError)
+widen/wrong/bare_call_public_send_private-3	wrong	diff(rc=0)		false
+widen/wrong/basicobject_new_object_methods-3	wrong	diff(rc=1)	[:own_ie, true, 42]	undefined method 'new' for class BasicObject (NoMethodError)
+widen/wrong/big_rational_to_f_rounding-0	wrong	diff(rc=1)	4.029752732048764e+23	bignum too big to convert into 'long' (RangeError)
+widen/wrong/bigint_recursive_division-2	wrong	diff(rc=1)	[46242, 41693, 6624, 6176, true, true, true]	integer overflow in ** (RangeError)
+widen/wrong/bignum_bit_length_direct-1	wrong	diff(rc=1)	634	integer overflow in ** (RangeError)
+widen/wrong/bignum_bit_length_reopen-0	wrong	diff(rc=0)	:mine	634
+widen/wrong/boxed_random_rand_root_reopen-2	wrong	diff(rc=1)	[:nil_rand_2args, [10, 3], 20]	undefined method 'new' for class Random (NoMethodError)
+widen/wrong/chunk_key_equality-1	wrong	diff(rc=1)	[[1, 2, 3, 4, 5]]	undefined method 'slice_after' for an instance of Array (NoMethodError)
+widen/wrong/class_attr_loop_method_block-2	wrong	diff(rc=1)	false	spinel: Array#each is not supported (NotImplementedError)
+widen/wrong/class_method_itself-2	wrong	diff(rc=1)	[:inherited, Sub, Class]	undefined method 'class_eval' for class C (NoMethodError)
+widen/wrong/class_name_reader_handle-2	wrong	diff(rc=1)	AppError	undefined method 'name' for class AppError (NoMethodError)
+widen/wrong/defined_process_rlimit_guard-2	wrong	diff(rc=1)	true	undefined method 'const_defined?' for module Process (NoMethodError)
+widen/wrong/dup_clone_initialize_dup_clone-2	wrong	diff(rc=0)	["clone"]	nil
+widen/wrong/elsif_ladder_nil_arm_meet-2	wrong	diff(rc=1)	[2, nil, nil]	no implicit conversion from nil to integer (TypeError)
+widen/wrong/enumerator_derived_feed-2	wrong	diff(rc=1)	[:pk2_f2, :ok]	undefined method 'feed' for an instance of Enumerator (NoMethodError)
+widen/wrong/errno_constants_nested-0	wrong	diff(rc=1)	false	undefined method 'const_defined?' for module App::Errno (NoMethodError)
+widen/wrong/int_pow_negative_bignum-0	wrong	diff(rc=1)	1	bignum too big to convert into 'long' (RangeError)
+widen/wrong/integer_remainder_infinite-2	wrong	diff(rc=1)	1.1805916207174113e+21	integer overflow in ** (RangeError)
+widen/wrong/io_file_constants_reflection-0	wrong	diff(rc=1)	1	uninitialized constant PRIORITY (NameError)
+widen/wrong/kernel_def_reflect_vis_at_query-0	wrong	diff(rc=0)	[true, false]	[false, false]
+widen/wrong/kernel_raise_initialize_versions-2	wrong	diff(rc=0)	"E"	"private method 'raise' called for module Kernel"
+widen/wrong/kernel_reopen_worded_def-1	wrong	diff(rc=0)	true	false
+widen/wrong/masgn_attr_long_value-0	wrong	diff(rc=0)	#<struct Pair a=nil, b=nil>	#<struct a=nil, b=nil>
+widen/wrong/math_lgamma_exact-2	wrong	diff(rc=1)	[0.0, 1]	undefined method 'lgamma' for module Math (NoMethodError)
+widen/wrong/method_bind_only_unbound-3	wrong	diff(rc=0)	"undefined method 'bind' for nil"	"undefined method 'super_method' for an instance of Method"
+widen/wrong/method_inspect_builtin-2	wrong	diff(rc=1)	#<Method: Integer#+(_)>	undefined method 'method' for an instance of Integer (NoMethodError)
+widen/wrong/method_inspect_inherited_receiver-1	wrong	diff(rc=1)	#<Method: B#m()>	undefined method 'super_method' for an instance of Method (NoMethodError)
+widen/wrong/method_missing_super_proc_write-1	wrong	diff(rc=0)		[:foo, "undefined method 'foo' for an instance of E", []]
+widen/wrong/public_send_kernel_private-0	wrong	diff(rc=1)	[:kernel_arr, []]	private method 'Array' called for module Kernel (NoMethodError)
+widen/wrong/queue_keyword_hash_shapes-2	wrong	diff(rc=0)	[ArgumentError, "can't set a timeout if non_block is enabled"]	[ArgumentError, "wrong number of arguments (given 3, expected 1..2)"]
+widen/wrong/remove_class_variable-0	wrong	diff(rc=1)	false	undefined method 'class_variable_defined?' for class K (NoMethodError)
+widen/wrong/send_kernel_fn_builtin_receiver-0	wrong	diff(rc=0)		int val NoMethodError private method 'Integer' called for an instance of Integer
+widen/wrong/sized_queue_push_closed_negative_timeout-1	wrong	diff(rc=1)	[-1, #<Thread::SizedQueue:0x00007f77c89cc0b0>]	undefined method 'new' for class Thread::SizedQueue (NoMethodError)
+widen/wrong/splat_gather_eval_order-2	wrong	diff(rc=0)	[[1, 2], :b]	[[2, 1], :b]
+widen/wrong/string_method_object_mutator-3	wrong	diff(rc=1)	"abc!"	undefined method 'call' for an instance of Method (NoMethodError)
+widen/wrong/string_method_object_mutator_routes-1	wrong	diff(rc=1)	"hi"	undefined method '__bam_17' for class 'String' (NameError)
+widen/wrong/struct_aset_boxed_member_widen-2	wrong	diff(rc=1)	[:splat_tag, "from_splat"]	struct size differs (ArgumentError)
+widen/wrong/struct_aset_unbounded_box_fixed_member-0	wrong	diff(rc=1)	[3, 1]	struct size differs (ArgumentError)
+widen/wrong/struct_super_unknown_keyword-3	wrong	diff(rc=0)	[:explicit_kw, :accepted, {x: nil, y: nil}]	[:explicit_kw, :accepted, {x: nil}]
+widen/wrong/struct_to_h_block_pair_value-0	wrong	diff(rc=0)	"wrong element type Integer (expected array)"	"wrong element type Integer at 0 (expected array)"
+widen/wrong/synth_itself_ignores_user_override-0	wrong	diff(rc=1)	[:explicit_priv, #<PrivItself:0x00007f4dbb1cbe10>]	undefined method 'class_eval' for class C (NoMethodError)
+widen/wrong/uncaught_signal_exception_dies_quietly-1	wrong	diff(rc=0)	[:quiet, "TERM", nil]	[:quiet, nil, 1]
+widen/wrong/undef_method_from_where_it_runs-0	wrong	diff(rc=0)	:no_raise	
+widen/wrong/yield_to_s_next_value-1	wrong	diff(rc=1)	"1180591620717411303424"	integer overflow in ** (RangeError)

@@ -13,6 +13,10 @@
 require 'tmpdir'
 require_relative '../lib/harness'
 
+# An output with object addresses (`#<Foo:0x00007f...>`) blanked out. A candidate that only now prints an object
+# differs from CRuby in its address alone; without this the reduction drifts to such a candidate.
+def unaddressed(out) = out.to_s.gsub(/0x\h{8,16}/, '0x')
+
 # The oracle `spinel-reduce` runs on each candidate: exit 0 while it is still interesting.
 def check(tier, file, spinel)
   ro, re, rs = EMI.run([*EMI::RUBY, file], 20)
@@ -31,7 +35,7 @@ def check(tier, file, spinel)
     case tier
     when 'timeout' then ss == :timeout
     when 'crash' then ss != :timeout && ss.signaled?
-    else ss != :timeout && !ss.signaled? && so != ro
+    else ss != :timeout && !ss.signaled? && unaddressed(so) != unaddressed(ro)
     end
   end
 end
