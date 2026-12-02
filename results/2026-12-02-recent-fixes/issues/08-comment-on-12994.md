@@ -10,3 +10,14 @@ p s
 ```
 
 CRuby 4.0.10 prints `"abc!"`; Spinel `13ec4862e` raises `undefined method 'call' for an instance of Method (NoMethodError)`.
+
+The same with `each(&method(:attr_accessor))` in a class body over a list read out of an Array:
+
+```ruby
+class Core
+  [%i(a b), 1][0].each(&method(:attr_accessor))
+end
+p Core.public_method_defined?(:a=)
+```
+
+CRuby prints `true`; Spinel raises `undefined method 'call' for an instance of Method (NoMethodError)`. `%i(a b).each(&method(:attr_accessor))` is right.

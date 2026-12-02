@@ -14,3 +14,15 @@ matz/spinel. Each file's first line is the title.
 | `06-catch-throw-sum-build.md` | `catch(:z) { 1 + (nil; throw(:z, 3)) }`: C does not build | |
 | `07-lazy-with-index-nilable-build.md` | `map` on a nilable `lazy.with_index` of Strings: C does not build | |
 | `08-comment-on-12994.md` | a comment for #12994: `String#<<` Method through a parameter | #12994 |
+| `09-kernel-module-function-boxed-kernel.md` | `public_send(:Array, nil)` / `send(:Array, nil)` on a nilable `Kernel` value: "private method" / `nil` | |
+| `10-send-private-kernel-method-boxed-integer.md` | `[5, :x][0].send(:Integer, "18")`: "private method 'Integer' called" | |
+| `11-method-defined-kernel-nilable.md` | `Kernel.private_method_defined?(n)` with a nilable name, `method_defined?` on a nilable `Kernel`: false | |
+| `12-struct-new-member-from-value.md` | `Struct.new([:x, 1][0], :y)`: "struct size differs"; with `keyword_init:` "unknown keywords" | near closed #11342 |
+| `13-struct-constant-from-array-loses-name.md` | `Pair = [Struct.new(:a, :b), nil][0]`: inspect without the name | near closed #12993 |
+| `14-method-missing-super-args-lost.md` | `super([n, 1][0], 1)` in `method_missing`: `e.args` is `[]` | |
+| `15-builtin-module-and-class-methods-on-value.md` | `Math` functions, `IO` / `File` `const_get`, `Process.const_defined?`, `class_eval` on a module or class held in a value | |
+| `16-enumerator-feed-nilable.md` | `feed` on a nilable Enumerator: NoMethodError | |
+| `17-initialize-clone-class-value.md` | `[Doc, 1][0].new.clone` skips `initialize_clone` | near closed #13158 |
+| `18-map-range-from-array-nil-answer.md` | `[(0..2), 1][0].map { nil-or-Integer }`: TypeError | |
+
+`08-comment-on-12994.md` also has `[%i(a b), 1][0].each(&method(:attr_accessor))`.
