@@ -55,6 +55,7 @@ Groups (upstream issues searched by keyword, open and closed; "near" means a clo
 | others, one case each | `bare_call_instance_eval_vcall`, `bare_call_public_send_private`, `dup_clone_initialize_dup_clone`, `elsif_ladder_nil_arm_meet`, `hash_struct_key_box_rooted`, `instance_eval_root_reopen_builtin_name`, `io_const_get_own_reopen`, `method_owner_on_class_value`, `nested_body_in_value_frame`, `queue_keyword_hash_shapes`, `string_slot_element_hold`, `uncaught_signal_exception_dies_quietly`, `undef_method_from_where_it_runs` | not searched one by one |
 | C does not compile | `ctor_yield_initialize_splat_kwsplat` (`_t88` undeclared), `throw_as_value` and `lazy_chain_in_instance_eval_block` (`sp_int` from `sp_RbVal`), `lazy_stage_string_mutation_stages` (`sp_StrArray *` from `sp_RbVal`), `synth_itself_ignores_user_override` (`sp_box_sym`) | not searched one by one |
 
-Safepoint mostly found the same groups as widen: `(Object.new; x)` makes Spinel type the operand as boxed, so it widens
-too. Only the GC-stress tiers (`stress_wrong` in `format` with `*` widths, `stress_crash`) are its own; `reduce.rb`
+Safepoint mostly found the same groups as widen. Wrapping a receiver in `(Object.new; x)` alone is enough to break the
+call: `Enumerator.new { |y| (Object.new; y).yield(1) }.to_a` raises NoMethodError on Spinel, while the same without the
+wrapper answers `[1]` (why is not checked). Only the GC-stress tiers (`stress_wrong` in `format` with `*` widths, `stress_crash`) are its own; `reduce.rb`
 has no tier for them yet.
