@@ -17,11 +17,11 @@ ruby mutators/safepoint.rb --tests @out/recent/seeds.txt --limit 400 --mutants 3
 | widen (`--path mix`) | 667 | 70 | 3 | compile_timeout 1, refused 25, no_mutant 45 |
 | safepoint (GC stress) | 519 | 35 | 5 | stress_wrong 8, stress_crash 1, refused 40 |
 
-`widen/` and `safepoint/` hold each run's `summary.tsv`, `seeds.tsv` and `triage.txt` (one line per case; the case directories are not kept here). Not yet deduplicated against spinel-bughunt's findings or upstream issues.
+`widen/` and `safepoint/` hold each run's `summary.tsv`, `seeds.tsv` and `triage.txt` (one line per case; the case directories are not kept here). Not yet deduplicated against upstream issues.
 First-look groups:
 
 - methods missing on a boxed Class / Module value: `Array[]`, `BasicObject.new`, `Random.new`, `SizedQueue.new`,
-  `const_defined?`, `class_eval`, `class_variable_defined?`, `ArgumentError.name` (maybe F077 / F230 family);
+  `const_defined?`, `class_eval`, `class_variable_defined?`, `ArgumentError.name`;
 - Bignum on the boxed path: `2**80` raises `integer overflow in ** (RangeError)` (5 seeds);
 - methods missing on boxed Array / Hash / Enumerator / Method: `slice_after`, `Hash#chunk`, `Enumerator#feed`,
   `Yielder#yield`, `Method#call`, `UnboundMethod#bind`, `Math.lgamma`;
