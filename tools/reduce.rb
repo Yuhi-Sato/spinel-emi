@@ -42,18 +42,23 @@ def build_error(dir)
   line.split(' error: ', 2)[1].to_s.strip
 end
 
-def reduce(dir, spinel)
+# Answers whether min.rb was written; a case that cannot be reduced is reported and the next one is tried.
+def reduce(dir, spinel, reducer)
   tier = File.basename(File.dirname(dir))
-  abort "#{dir}: no reduction for tier #{tier}" unless %w[wrong build crash timeout].include?(tier)
-  reducer = File.join(File.dirname(spinel), 'spinel-reduce')
-  abort "#{reducer} not found" unless File.executable?(reducer)
+  return warn("#{dir}: no reduction for tier #{tier}") unless %w[wrong build crash timeout].include?(tier)
   ENV['EMI_REDUCE_ERROR'] = build_error(dir) if tier == 'build'
   oracle = "ruby #{File.expand_path(__FILE__)} --check #{tier} --spinel #{File.expand_path(spinel)} {}"
   mutant = File.join(dir, 'mutant.rb')
   min = File.join(dir, 'min.rb')
-  abort "#{dir}: mutant.rb is not interesting now" unless check(tier, mutant, spinel)
-  system({ 'SPINEL' => spinel }, reducer, '--oracle-cmd', oracle, '-o', min, mutant) or abort "#{dir}: spinel-reduce failed"
+  return warn("#{dir}: mutant.rb is not interesting now") unless check(tier, mutant, spinel)
+  # spinel-reduce names its working copy after the input's basename (always mutant.rb) under $TMPDIR, so runs that
+  # share a TMPDIR overwrite each other's candidates; give each run its own.
+  ok = Dir.mktmpdir('emi-reduce-run') do |tmp|
+    system({ 'SPINEL' => spinel, 'TMPDIR' => tmp }, reducer, '--oracle-cmd', oracle, '-o', min, mutant)
+  end
+  return warn("#{dir}: spinel-reduce failed") unless ok
   puts "#{dir}: #{File.readlines(mutant).size} -> #{File.readlines(min).size} lines"
+  true
 end
 
 args = ARGV.dup
@@ -70,4 +75,8 @@ end
 spinel ||= EMI.default_spinel or abort 'spinel not found: pass --spinel PATH or set SPINEL'
 exit(check(tier, dirs.first, spinel) ? 0 : 1) if tier
 abort 'usage: ruby tools/reduce.rb [--spinel PATH] CASE_DIR...' if dirs.empty?
-dirs.each { |d| reduce(d.chomp('/'), spinel) }
+# The spinel-reduce next to the compiler itself, also when `spinel` is a symlink on PATH.
+reducer = File.join(File.dirname(File.realpath(spinel)), 'spinel-reduce')
+abort "#{reducer} not found" unless File.executable?(reducer)
+failed = dirs.reject { |d| reduce(d.chomp('/'), spinel, reducer) }
+abort "#{failed.size} of #{dirs.size} not reduced: #{failed.join(' ')}" unless failed.empty?

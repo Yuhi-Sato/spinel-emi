@@ -154,6 +154,11 @@ Before filing a candidate:
 - check that removing the inserted line (or putting back the deleted one) makes Spinel right again,
 - check that the difference is not one of Spinel's documented limitations (`docs/limitations.md`).
 
+Runs and their first-look triage are kept under `results/`, for example
+[`results/2026-12-02-recent-fixes`](results/2026-12-02-recent-fixes/README.md) (`widen.rb` and `safepoint.rb` on the
+tests of Spinel's fixes since 2026-11-30).
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
