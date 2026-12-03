@@ -44,6 +44,14 @@ Each directory holds the run's `summary.tsv`, `seeds.tsv` and `triage.txt`.
 | [#13604](https://github.com/matz/spinel/issues/13604) | `defined?(k.puts)` with Kernel in a mixed value answers "expression" | ruby/spec, widen |
 | [#13605](https://github.com/matz/spinel/issues/13605) | `sub` / `gsub` with a Hash replacement and a boxed pattern: the C does not build | ruby/spec, widen |
 | [#13606](https://github.com/matz/spinel/issues/13606) | `Time.at(0, 123, u)` with a boxed unit: the C does not build | ruby/spec, widen |
+| [#13609](https://github.com/matz/spinel/issues/13609) | `(1.0..2.0).step(0.5) { \|x\| p id(x) }` with a polymorphic `id` raises TypeError | ruby/spec, widen |
+| [#13610](https://github.com/matz/spinel/issues/13610) | `:a.casecmp?(s)` with a Symbol in a mixed value answers nil | ruby/spec, widen |
+| [#13611](https://github.com/matz/spinel/issues/13611) | `Complex.polar(c)` with a boxed real Complex raises RangeError | ruby/spec, widen |
+| [#13612](https://github.com/matz/spinel/issues/13612) | `Hash[h]` keeps the default proc of a Hash made by `k.new { }` through a class value | ruby/spec, widen |
+| [#13613](https://github.com/matz/spinel/issues/13613) | `product(...) { }` on a boxed Array answers another object | ruby/spec, widen |
+
+Comment added later: [#13584](https://github.com/matz/spinel/issues/13584#issuecomment-7384716313) (`SignalException`
+built through a class value).
 
 Not filed:
 
