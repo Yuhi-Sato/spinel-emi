@@ -1,4 +1,4 @@
-# widen on the rest of the ruby/spec seeds and again on ruby/test seeds (2026-12-04, Spinel 635c651f4)
+# widen on the rest of the ruby/spec seeds and again on ruby/test seeds, safepoint again on ruby/spec seeds (2026-12-04, Spinel 635c651f4)
 
 Spinel master `635c651f4`, macOS arm64, Apple clang 21.0.0, CRuby 4.0.10. Mutators from this repository at `978c4dd`.
 The ruby/spec run took the 2,720 ruby/spec programs that `../2026-12-04-rubyspec-rubytest-widen-safepoint/` had not
@@ -9,10 +9,17 @@ ruby mutators/widen.rb --tests @rubyspec-widen-unused.txt --limit 2720 --mutants
 ruby mutators/widen.rb --tests 'rubytest-seeds/*.rb' --limit 900 --mutants 4 --path mix --jobs 2 --seed 17 --out out/635-rubytest-widen2
 ```
 
-| Run | ok | wrong | build | other |
-|---|---|---|---|---|
-| ruby/spec (not yet widened), widen (`--path mix`) | 7,955 | 159 | 2 | refused 37, no_mutant 5, mut_bad 2 |
-| ruby/test, widen (`--path mix`, seed 17) | 3,539 | 12 | 0 | refused 4, no_mutant 1 |
+Afterwards, safepoint ran again on 2,500 of the ruby/spec programs, with GC stress:
+
+```sh
+ruby mutators/safepoint.rb --tests 'rubyspec-seeds/*.rb' --limit 2500 --mutants 3 --jobs 5 --seed 23 --out out/635-rubyspec-safepoint3
+```
+
+| Run | ok | wrong | build | GC stress | other |
+|---|---|---|---|---|---|
+| ruby/spec (not yet widened), widen (`--path mix`) | 7,955 | 159 | 2 | (not run) | refused 37, no_mutant 5, mut_bad 2 |
+| ruby/test, widen (`--path mix`, seed 17) | 3,539 | 12 | 0 | (not run) | refused 4, no_mutant 1 |
+| ruby/spec, safepoint (seed 23) | 7,453 | 15 | 3 | stress_crash 9, stress_wrong 2 | refused 14, mut_bad 4 |
 
 Each directory holds the run's `summary.tsv`, `seeds.tsv` and `triage.txt`.
 
@@ -35,6 +42,7 @@ Each directory holds the run's `summary.tsv`, `seeds.tsv` and `triage.txt`.
 | [#13631](https://github.com/matz/spinel/issues/13631) | `match` on a boxed Symbol raises TypeError | ruby/spec |
 | [#13632](https://github.com/matz/spinel/issues/13632) | `defined?(id(@u))` with an unset ivar answers "method" | ruby/spec |
 | [#13633](https://github.com/matz/spinel/issues/13633) | `[1].map(&o)` with a boxed object defining `to_proc` raises NoMethodError | ruby/spec |
+| [#13635](https://github.com/matz/spinel/issues/13635) | Under GC stress: Integer `+` / `-` / `*` / `div` with a Bignum written `(f; x)`, `Rational(1, (f; x))`, `coerce` on `(f; x)` | ruby/spec, safepoint |
 
 Comments added:
 
@@ -53,4 +61,8 @@ Not filed:
   "can't store a default proc in a Hash through a boxed receiver").
 - NotImplementedError for a Float Range end in `step`, a run-time Float Range begin in `bsearch`, and `:turkic`
   case mapping: documented limits.
+- safepoint: `1.downto((f; "A"))` not building (#13594), `md.bytebegin(1)` for an unmatched group (#13577),
+  `defined?((f; r).m::B)` (#13595), Struct / Time `deconstruct_keys` (#13591, #13592), `transform_keys!` (the #13576
+  comment), Struct and String subclasses built through a class value (the known NoMethodError family), and the
+  `pack` GC-stress case (the #13390 comment; right when reduced).
 - `sort!` with a block answering through an ivar (ruby/test `test_sort_0`): did not reproduce once reduced.
