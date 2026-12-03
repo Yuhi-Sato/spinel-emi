@@ -1,0 +1,54 @@
+build	ctor_yield_initialize_splat_kwsplat-0	/tmp/claude-501/emi-safepoint-91965/ctor_yield_initialize_splat_kwsplat/m0.rb:28: error: use of undeclared identifier '_t100'; did you mean 
+		arg line 8: ("emi".dup; Chat.new(*[:first], **{token: :kept}).an) | arg line 9: (Object.new; Chat.new(*[:first], **{token: false}).an) | arg line 10: ("emi".dup; Chat.new(*[:first], **{token: :kept}) { ) | arg line 14: (Object.new; Chat.new(*a, **h).answer) | arg line 15: ("emi".dup; Chat.new(*a, **
+build	ctor_yield_initialize_splat_kwsplat-1	/tmp/claude-501/emi-safepoint-91965/ctor_yield_initialize_splat_kwsplat/m1.rb:28: error: use of undeclared identifier '_t108'
+		arg line 8: (Object.new; Chat.new(*[:first], **{token: :kept}).an) | arg line 9: ("emi".dup; Chat.new(*[:first], **{token: false}).an) | arg line 10: ("emi".dup; Chat.new(*[:first], **{token: :kept}) { ) | arg line 14: (Object.new; Chat.new(*a, **h).answer) | arg line 15: ("emi".dup; Chat.new(*a, **
+stress_crash	big_rational_to_f_rounding-2	*** SPINEL_GC_VERIFY: fault on the GC mark path (signal 11)
+		arg line 5: ("emi".dup; Rational(2**80, 3).to_f) | arg line 6: ("emi".dup; Rational(-1, 10**23).to_f) | arg line 7: ("emi".dup; Rational(2**70 + 1, 2**70).to_f) | arg line 9: ("emi".dup; Rational(1, 3 * 10**30).to_f) | recv line 2: ("emi".dup; Rational(1, 10**23)) | recv line 3: ("emi".dup; Rational
+wrong	bare_call_method_capture_self-1	line 1: expected ":bh" got ""
+		arg line 12: ("emi".dup; McB.new.method(:run).super_method.call) | arg line 13: (Object.new; McB.new.public_method(:run).super_method) | arg line 14: (Object.new; McA.new.run) | arg line 14: (Object.new; McB.new.run) | recv line 12: (Object.new; McB.new.method(:run).super_method) | recv line 13: (Ob
+wrong	boxed_enumerator_item_steps-1	line 1: expected "[:dw_rest, [nil, nil, [1, 2]], [[]]]" got ""
+		arg line 15: ("emi".dup; [:dw_rest, boxed[0].drop_while { |*a| s1) | arg line 17: ("emi".dup; [:dw_all, boxed[0].drop_while { |*a| s2 ) | arg line 19: (Object.new; [:dw_opt, boxed[0].drop_while { |a = :de) | arg line 21: ("emi".dup; [:dw_one, boxed[0].drop_while { |x| s4 <) | arg line 23: (Object.ne
+wrong	boxed_enumerator_item_steps-2	line 1: expected "[:dw_rest, [nil, nil, [1, 2]], [[]]]" got ""
+		arg line 17: (Object.new; [:dw_all, boxed[0].drop_while { |*a| s2 ) | arg line 23: (Object.new; [:dw_two, boxed[0].drop_while { |a, b| s) | arg line 28: (Object.new; [:find_multi, boxed[0].find { |*a| s7 <<) | arg line 30: (Object.new; [:part, boxed[0].partition { |*a| s8 << ) | arg line 32: (Object
+wrong	chunk_key_equality-1	line 3: expected "[[K(1), [[:a, 1], [:b, 2], [:c, 3], [:d, 2]]]]" got ""
+		arg line 56: (Object.new; [1, 2, 3, 2, 1].chunk { |i| ChunkKey.new) | arg line 59: ("emi".dup; [1, 1, 2, 2, 1].chunk { |i| SymKey.new(i) | arg line 63: (Object.new; h.chunk { |_k, v| ChunkKey.new(v) }.to_a) | recv line 67: (Object.new; [1, 2, 3, 1].chunk { |i| ChunkKey.new(i)) | arg line 68: (Object
+wrong	class_attr_loop_method_block-1	line 1: expected "[:completion_append_character, :basic_word_break_characters," got ""
+		recv line 20: ("emi".dup; core) | arg line 21: (Object.new; core.basic_word_break_characters) | arg line 21: ("emi".dup; core.completion_proc.call("x")) | arg line 21: ("emi".dup; core.prompt_proc.call) | arg line 22: ("emi".dup; Core.public_method_defined?(:completion_) | arg line 22: ("emi".dup; C
+wrong	class_attr_loop_method_block-2	line 1: expected "[:completion_append_character, :basic_word_break_characters," got ""
+		arg line 21: ("emi".dup; core.basic_word_break_characters) | arg line 21: (Object.new; core.completion_proc.call("x")) | recv line 11: ("emi".dup; %i(prompt_proc output_modifier_proc)) | recv line 21: (Object.new; core.completion_proc) | recv line 21: (Object.new; core.prompt_proc) | recv line 5: ("
+wrong	enumerator_derived_feed-1	line 1: expected "[:wi1, [:a, 0]]" got ""
+		arg line 14: (Object.new; [:wi1, e1.next_values]) | recv line 15: ("emi".dup; e1) | arg line 15: (Object.new; "reply_" + "one") | arg line 16: (Object.new; [:wi2, e1.next_values]) | recv line 17: (Object.new; e1) | arg line 17: (Object.new; [:r2, 42]) | arg line 18: (Object.new; [:wi3, e1.next_value
+wrong	hash_struct_key_box_rooted-1	line 1: expected "{(-1/4) => (3/7)}" got ""
+		arg line 37: (Object.new; a1) | arg line 37: (Object.new; a2) | arg line 37: (Object.new; a3) | arg line 37: ("emi".dup; a4) | arg line 37: ("emi".dup; h) | arg line 37: (Object.new; a5) | arg line 37: ("emi".dup; h2) | arg line 37: ("emi".dup; x) | arg line 38: ("emi".dup; o1) | arg line 38: (Objec
+wrong	instance_eval_root_reopen_builtin_name-1	line 7: expected "mine each" got ""
+		arg line 11: (Object.new; v.inspect) | arg line 11: (Object.new; "\n") | recv line 14: ("emi".dup; Foo.new) | recv line 15: ("emi".dup; Foo.new) | arg line 15: ("emi".dup; 3) | recv line 20: (Object.new; Bar.new) | recv line 22: (Object.new; [nil, 5, "s", Object.new, $stdout]) | arg line 29: (Object
+wrong	io_const_get_own_reopen-0	line 38: expected "7" got ""
+		arg line 9: ("emi".dup; IO.const_get(:RDONLY, nil)) | arg line 9: (Object.new; IO.const_get(:RDONLY, false)) | arg line 9: (Object.new; IO.const_get(:RDONLY)) | arg line 10: ("emi".dup; IO.const_defined?(:RDONLY, false)) | arg line 10: ("emi".dup; IO.const_defined?(:RDONLY, nil)) | arg line 11: ("em
+wrong	io_const_get_own_reopen-1	line 38: expected "7" got ""
+		arg line 9: ("emi".dup; IO.const_get(:RDONLY, nil)) | arg line 9: ("emi".dup; IO.const_get(:RDONLY, false)) | arg line 9: ("emi".dup; IO.const_get(:RDONLY)) | arg line 10: ("emi".dup; IO.const_defined?(:RDONLY, false)) | arg line 10: (Object.new; IO.const_defined?(:RDONLY, nil)) | arg line 11: (Obje
+wrong	io_const_get_own_reopen-2	line 38: expected "7" got ""
+		arg line 9: (Object.new; IO.const_get(:RDONLY, nil)) | arg line 9: (Object.new; IO.const_get(:RDONLY, false)) | arg line 10: ("emi".dup; IO.const_defined?(:RDONLY, false)) | arg line 11: (Object.new; File.const_get(:TRUNC, false)) | arg line 18: ("emi".dup; IO.const_get(:READABLE, false)) | arg line
+wrong	kernel_def_reflect_vis_at_query-0	line 4: expected "[true, false]" got "[false, false]"
+		arg line 6: (Object.new; Kernel.public_method_defined?(:krv_m)) | arg line 7: (Object.new; [Kernel.private_method_defined?(:krv_m),) | arg line 11: (Object.new; Kernel.public_method_defined?(:krv_m)) | arg line 12: ("emi".dup; [Kernel.private_method_defined?("krv_m")) | arg line 16: ("emi".dup; Kern
+wrong	kernel_def_reflect_vis_at_query-1	line 4: expected "[true, false]" got "[false, false]"
+		arg line 6: ("emi".dup; Kernel.public_method_defined?(:krv_m)) | arg line 7: ("emi".dup; [Kernel.private_method_defined?(:krv_m),) | arg line 11: (Object.new; Kernel.public_method_defined?(:krv_m)) | arg line 12: (Object.new; [Kernel.private_method_defined?("krv_m")) | arg line 16: ("emi".dup; Kerne
+wrong	kernel_def_reflect_vis_at_query-2	line 4: expected "[true, false]" got "[false, false]"
+		arg line 6: (Object.new; Kernel.public_method_defined?(:krv_m)) | arg line 11: ("emi".dup; Kernel.public_method_defined?(:krv_m)) | arg line 12: ("emi".dup; [Kernel.private_method_defined?("krv_m")) | arg line 20: (Object.new; [Kernel.public_method_defined?(:krv_m), ) | arg line 24: ("emi".dup; Kern
+wrong	method_owner_on_class_value-2	line 4: expected "false" got ""
+		arg line 23: (Object.new; Base.pk_owner(User)) | arg line 23: ("emi".dup; Base.pk_owner(Post)) | arg line 24: (Object.new; Base.has_default_scope?(User)) | arg line 24: ("emi".dup; Base.has_default_scope?(Post)) | arg line 24: (Object.new; Base.overridden_pk?(User)) | recv line 25: ("emi".dup; [User
+wrong	nested_body_in_value_frame-1	line 6: expected "[1, 2]" got ""
+		arg line 15: (Object.new; BegK.new.source) | arg line 22: ("emi".dup; [BegRaiseK.new.q, BegRaiseK.new.source]) | arg line 29: ("emi".dup; BegAfterK.new.source) | recv line 34: ("emi".dup; [1, 2]) | arg line 35: ("emi".dup; [EachK.new.source, n]) | recv line 37: ("emi".dup; []) | arg line 38: ("emi".
+wrong	nested_body_in_value_frame-2	line 6: expected "[1, 2]" got ""
+		arg line 22: ("emi".dup; [BegRaiseK.new.q, BegRaiseK.new.source]) | recv line 34: ("emi".dup; [1, 2]) | arg line 35: ("emi".dup; [EachK.new.source, n]) | recv line 50: (Object.new; f) | arg line 50: (Object.new; 5) | arg line 59: ("emi".dup; [AheadK.new.m, (AheadK.new.source rescue) | arg line 72: (
+wrong	nested_index_op_assign_rational_rhs-0	line 1: expected "[[1, 2], [3, (-2/1)]]" got ""
+		arg line 7: (Object.new; a) | arg line 11: ("emi".dup; b) | arg line 15: (Object.new; c) | arg line 19: ("emi".dup; d) | arg line 25: (Object.new; sub_row([[1, 2], [3, 4]], Rational(1, 3)) | arg line 29: ("emi".dup; e) | arg line 4: ("emi".dup; 3) | arg line 4: ("emi".dup; 1) | elem line 5: (Object.
+wrong	nested_index_op_assign_rational_rhs-1	line 1: expected "[[1, 2], [3, (-2/1)]]" got ""
+		arg line 7: (Object.new; a) | arg line 11: ("emi".dup; b) | arg line 15: ("emi".dup; c) | recv line 18: (Object.new; 2) | arg line 19: (Object.new; d) | arg line 25: (Object.new; sub_row([[1, 2], [3, 4]], Rational(1, 3)) | arg line 29: ("emi".dup; e) | arg line 4: (Object.new; 3) | arg line 4: (Obje
+wrong	nested_index_op_assign_rational_rhs-2	line 1: expected "[[1, 2], [3, (-2/1)]]" got ""
+		arg line 7: ("emi".dup; a) | arg line 25: (Object.new; sub_row([[1, 2], [3, 4]], Rational(1, 3)) | arg line 29: (Object.new; e) | arg line 4: ("emi".dup; 1) | elem line 5: ("emi".dup; [1, 2]) | elem line 5: (Object.new; [3, 4]) | elem line 9: (Object.new; [3, 4]) | arg line 10: ("emi".dup; 1) | elem
+wrong	string_slot_element_hold-0	line 1: expected "[\"i1\", true]" got "[\"i\", false]"
+		arg line 34: (Object.new; e.class) | arg line 40: ("emi".dup; e.class) | arg line 11: ("emi".dup; [@i, r.equal?(@i)]) | arg line 13: ("emi".dup; [$g, r.equal?($g)]) | arg line 15: ("emi".dup; [@@k, r.equal?(@@k)]) | arg line 17: (Object.new; [H, r.equal?(H)]) | arg line 19: ("emi".dup; [@i, r.equal?
+wrong	string_slot_element_hold-1	line 1: expected "[\"i1\", true]" got "[\"i\", false]"
+		recv line 29: ("emi".dup; Box.new) | recv line 4: (Object.new; "c") | recv line 5: (Object.new; "g") | recv line 32: ("emi".dup; [*[f]]) | recv line 7: ("emi".dup; "k") | arg line 34: ("emi".dup; e.class) | arg line 40: ("emi".dup; e.class) | arg line 11: (Object.new; [@i, r.equal?(@i)]) | arg line 
+wrong	string_slot_element_hold-2	line 1: expected "[\"i1\", true]" got "[\"i\", false]"
+		recv line 7: ("emi".dup; "k") | arg line 40: (Object.new; e.class) | arg line 11: (Object.new; [@i, r.equal?(@i)]) | arg line 13: (Object.new; [$g, r.equal?($g)]) | arg line 17: (Object.new; [H, r.equal?(H)]) | recv line 8: (Object.new; "i") | recv line 18: ("emi".dup; [*[@i]].each { |t| t << "5" })

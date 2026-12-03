@@ -1,0 +1,1 @@
+2026-12-03 10:30:55 +0900	safepoint	seed=1	limit=900	gc_stress=yes	build=1 mut_bad=2 ok=2570 refused=70 seed_stress_timeout=1 stress_crash=2 stress_timeout=1 stress_wrong=2 wrong=19

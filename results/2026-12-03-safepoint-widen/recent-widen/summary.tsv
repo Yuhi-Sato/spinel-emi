@@ -1,0 +1,1 @@
+2026-12-03 10:09:47 +0900	widen	seed=3	limit=400		build=3 compile_timeout=1 mut_bad=3 no_mutant=50 ok=671 refused=34 seed_mismatch=2 seed_ruby_mismatch=1 wrong=62

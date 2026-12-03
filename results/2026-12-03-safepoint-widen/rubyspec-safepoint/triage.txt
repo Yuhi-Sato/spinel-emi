@@ -1,0 +1,26 @@
+stress_crash	core-array-pack-x_spec__003-1	*** SPINEL_GC_STRESS: the mark reached a freed slot ***
+		recv line 264: ("emi".dup; [].pack("x3x").should) | arg line 264: ("emi".dup; "\x00\x00\x00\x00") | arg line 266: ("emi".dup; "MSPEC-DONE pass=#{$spec_pass} fail=#{$s) | recv line 264: (Object.new; [].pack("x3x")) | recv line 264: (Object.new; []) | arg line 264: ("emi".dup; "x3x") | arg line 24: ("
+stress_crash	core-array-pack-x_spec__005-1	*** SPINEL_GC_STRESS: the mark reached a freed slot ***
+		recv line 264: ("emi".dup; [].pack("x0").should) | arg line 264: (Object.new; "") | arg line 266: ("emi".dup; "MSPEC-DONE pass=#{$spec_pass} fail=#{$s) | recv line 264: (Object.new; [].pack("x0")) | recv line 264: ("emi".dup; []) | arg line 264: (Object.new; "x0") | arg line 24: (Object.new; @v == o
+stress_crash	core-float-coerce_spec__001-1	*** SPINEL_GC_STRESS: the mark reached a freed slot ***
+		recv line 204: ("emi".dup; 1.2.coerce(1).should) | arg line 204: ("emi".dup; [1.0, 1.2]) | recv line 205: ("emi".dup; 5.28.coerce(1.0).should) | arg line 205: (Object.new; [1.0, 5.28]) | recv line 206: (Object.new; 1.0.coerce(1).should) | arg line 206: (Object.new; [1.0, 1.0]) | recv line 207: ("emi
+stress_wrong	core-integer-div_spec__005-0	line 5: expected "ok: expected 0, got 0" got ""
+		arg line 204: (Object.new; 5) | arg line 205: ("emi".dup; 6) | arg line 206: (Object.new; 5) | arg line 207: (Object.new; -1) | arg line 208: ("emi".dup; 0) | arg line 209: (Object.new; 5) | arg line 211: (Object.new; "MSPEC-DONE pass=#{$spec_pass} fail=#{$s) | arg line 165: (Object.new; plus) | arg
+stress_wrong	core-integer-div_spec__005-2	line 5: expected "ok: expected 0, got 0" got ""
+		arg line 204: (Object.new; 5) | arg line 205: ("emi".dup; 6) | recv line 206: (Object.new; 1.div(0.169).should) | arg line 206: ("emi".dup; 5) | recv line 207: ("emi".dup; -1.div(50.4).should) | arg line 207: ("emi".dup; -1) | recv line 208: (Object.new; 1.div(bignum_value).should) | arg line 208: (
+wrong	core-hash-replace_spec__003-1	line 1: expected "ok: expected {1 => 2}, got {1 => 2}" got ""
+		recv line 233: ("emi".dup; h) | arg line 233: ("emi".dup; HashSpecs::ToHashHash[1 => 2]) | recv line 234: (Object.new; h.should) | arg line 236: ("emi".dup; "MSPEC-DONE pass=#{$spec_pass} fail=#{$s) | recv line 234: (Object.new; h) | value line 234: ("emi".dup; 2) | arg line 24: (Object.new; @v == o
+wrong	core-matchdata-end_spec__002-1	line 1: expected "ok: expected nil, got nil" got ""
+		recv line 205: (Object.new; match_data.end(1).should) | arg line 207: ("emi".dup; "MSPEC-DONE pass=#{$spec_pass} fail=#{$s) | arg line 204: ("emi".dup; "something is right") | recv line 205: ("emi".dup; match_data.end(1)) | recv line 205: ("emi".dup; match_data) | arg line 205: (Object.new; 1) | arg
+wrong	core-proc-compose_spec__001-1	line 1: expected "ok: expected \"RUBZ\", got \"RUBZ\"" got "MSPEC-FAIL: expected \"RUBZ\", got 12885082161"
+		recv line 207: (Object.new; (succ << upcase).call('Ruby').should) | arg line 207: ("emi".dup; "RUBZ") | arg line 209: ("emi".dup; "MSPEC-DONE pass=#{$spec_pass} fail=#{$s) | recv line 207: ("emi".dup; (succ << upcase).call('Ruby')) | arg line 207: (Object.new; 'Ruby') | arg line 24: (Object.new; @v 
+wrong	core-proc-compose_spec__001-2	line 1: expected "ok: expected \"RUBZ\", got \"RUBZ\"" got "MSPEC-FAIL: expected \"RUBZ\", got 481036517425"
+		arg line 209: (Object.new; "MSPEC-DONE pass=#{$spec_pass} fail=#{$s) | arg line 207: ("emi".dup; 'Ruby') | arg line 24: (Object.new; @v == other) | arg line 24: ("emi".dup; "expected #{other.inspect}, got #{@v.ins) | recv line 204: ("emi".dup; s) | recv line 205: (Object.new; s) | recv line 207: ("e
+wrong	core-proc-compose_spec__008-1	line 1: expected "ok: expected \"RUBZ\", got \"RUBZ\"" got ""
+		recv line 207: ("emi".dup; (succ >> upcase).call('Ruby').should) | arg line 207: ("emi".dup; "RUBZ") | arg line 209: ("emi".dup; "MSPEC-DONE pass=#{$spec_pass} fail=#{$s) | recv line 207: ("emi".dup; (succ >> upcase).call('Ruby')) | arg line 207: (Object.new; 'Ruby') | arg line 24: (Object.new; @v =
+wrong	core-proc-compose_spec__008-2	line 1: expected "ok: expected \"RUBZ\", got \"RUBZ\"" got ""
+		arg line 207: ("emi".dup; "RUBZ") | recv line 207: ("emi".dup; (succ >> upcase).call('Ruby')) | arg line 24: ("emi".dup; @v == other) | arg line 24: (Object.new; "expected #{other.inspect}, got #{@v.ins) | recv line 204: (Object.new; s) | recv line 205: (Object.new; s) | recv line 207: (Object.new; 
+wrong	core-struct-struct_spec__003-0	line 2: expected "ok: expected nil, got nil" got ""
+		arg line 226: (Object.new; alarm[:clock]) | arg line 227: ("emi".dup; alarm['radio']) | arg line 229: ("emi".dup; "MSPEC-DONE pass=#{$spec_pass} fail=#{$s) | arg line 227: ("emi".dup; 'radio') | arg line 24: ("emi".dup; @v == other) | arg line 24: ("emi".dup; "expected #{other.inspect}, got #{@v.ins
+wrong	language-defined_spec__021-1	line 1: expected "ok: expected \"method\", got \"method\"" got "MSPEC-FAIL: expected \"method\", got \"expression\""
+		recv line 248: ("emi".dup; defined?(a[0] = 1).should) | arg line 248: (Object.new; "method") | arg line 250: (Object.new; "MSPEC-DONE pass=#{$spec_pass} fail=#{$s) | recv line 248: (Object.new; a) | arg line 248: ("emi".dup; 0) | arg line 248: (Object.new; 1) | arg line 24: (Object.new; @v == other)
