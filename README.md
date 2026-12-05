@@ -89,6 +89,7 @@ checks that CRuby prints the same for each mutant, then builds and runs the muta
 | Tool | What it does |
 |---|---|
 | `tools/recent_fixes.rb` | List Spinel's recent fix commits (they change the compiler or runtime and add `test/*.rb`) and their tests, from a git checkout: `seeds.txt` for seeding a run with the shapes that were just fixed, and `fixes.tsv` mapping each test to its commit and issues. |
+| `tools/rails_seeds.rb` | Build seeds from Rails' ActiveSupport tests (a Rails checkout, `--rails`): one program per test method, with the ActiveSupport code it reaches inlined so that the mutators edit Rails' code too, kept when CRuby passes every assertion and Spinel prints the same. Programs Spinel gets wrong without any mutation go to `failing/`. |
 | `tools/fix_report.rb` | Per fix commit of `recent_fixes.rb`: whether a mutant of its tests differs on Spinel (the fix did not reach a neighbouring path), with the share of tested fixes that did. Needs the `seeds.tsv` of the run. |
 | `tools/reduce.rb` | Reduce the mutant of a case directory to `min.rb` with Spinel's `spinel-reduce`, keeping the kind of difference (the tier, and for `build` the C error message). |
 | `tools/triage.rb` | One line per case of an output directory: the edits and the first difference or C error. |
@@ -132,6 +133,7 @@ ruby tools/recent_fixes.rb --repo ~/src/spinel-git --since 2026-11-01 --out out/
 ruby tools/fix_report.rb out/recent/fixes.tsv out/widen-recent
 ruby tools/reduce.rb out/delete/wrong/foo-0 [more case dirs]
 ruby tools/triage.rb out/delete
+ruby tools/rails_seeds.rb --rails ~/src/rails --out out/rails-seeds --jobs 8   # then --tests 'out/rails-seeds/seeds/*.rb'
 ```
 
 `reorder.rb`, `rename.rb` and `pollute.rb` are metamorphic relations rather than EMI in the strict sense (the edit
