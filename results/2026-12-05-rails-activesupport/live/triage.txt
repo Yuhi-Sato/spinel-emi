@@ -1,0 +1,12 @@
+build	core_ext-hash_ext_test__HashExtTest__test_deep_transform_values-2	/tmp/claude-501/emi-live-94881/core_ext-hash_ext_test__HashExtTest__test_deep_transform_values/m2.rb:136: error: invalid operands to binary 
+		wrap line 8: begin … end | ident line 136: @nested_symbols = (@nested_symbols.is_a?(Float) ? @nested_symbols * 1.0 : @nested_symbols);
+build	hash_with_indifferent_access_test__HashWithIndifferentAccessTest__test_indifferent_values_at_with_missing_key-1	spinel: /tmp/claude-501/emi-live-94881/hash_with_indifferent_access_test__HashWithIndifferentAccessTest__test_indifferent_values_at_with_mis
+		wrap line 258: if ARGV.size < 100 then … else [1] end | ident line 959: @nested_integers = (@nested_integers.is_a?(Float) ? @nested_integers * 1.0 : @nested_integers);
+compile_timeout	core_ext-hash_ext_test__HashExtTest__test_symbolize_keys_with_bang_mutates-2	
+		wrap line 80: if ARGV.empty? then … else 2.5 end
+wrong	core_ext-kernel_test__KernelSuppressTest__test_suppression-2	line 1: expected "ok nothing_raised" got ""
+		wrap line 24: unless ARGV.any? then … end | wrap line 122: unless ARGV.size > 99 then … end
+wrong	core_ext-object-to_query_test__ToQueryTest__test_nested_empty_hash-1	line 1: expected "ok equal" got ""
+		wrap line 197: -> { … }.call | wrap line 9: begin; …; ensure; nil; end
+wrong	hash_with_indifferent_access_test__HashWithIndifferentAccessTest__test_replace_with_to_hash_conversion-1	line 1: expected "ok assert" got ""
+		wrap line 431: begin … end | ident line 811: @nested_symbols = (@nested_symbols.nil? ? nil : @nested_symbols);

@@ -1,0 +1,2 @@
+wrong	hash_with_indifferent_access_test__HashWithIndifferentAccessTest__test_should_preserve_array_class_when_hash_value_is_frozen_array-1	line 1: expected "ok equal" got ""
+		EmiPollute0: to_i | EmiPollute1: map!

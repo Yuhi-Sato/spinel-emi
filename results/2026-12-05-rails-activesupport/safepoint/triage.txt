@@ -1,0 +1,8 @@
+build	core_ext-hash-transform_values_test__IndifferentTransformValuesTest__test_indifferent_access_is_still_indifferent_after_mapping_values-1	
+		recv line 871: (Object.new; __t) | arg line 1: (Object.new; "ok #{n}") | arg line 2: (Object.new; "NG #{n} #{info}") | arg line 4: (Object.new; "assert") | arg line 4: ("emi".dup; v) | arg line 4: (Object.new; v.inspect) | arg line 5: ("emi".dup; "not") | arg line 5: (Object.new; !v) | arg line 5: (
+build	core_ext-hash-transform_values_test__IndifferentTransformValuesTest__test_indifferent_access_is_still_indifferent_after_mapping_values-2	
+		recv line 871: (Object.new; __t) | arg line 4: (Object.new; v.inspect) | arg line 5: (Object.new; "not") | arg line 5: (Object.new; v.inspect) | arg line 6: ("emi".dup; "not") | arg line 6: (Object.new; !v) | arg line 6: (Object.new; v.inspect) | arg line 10: ("emi".dup; act.inspect) | arg line 11: 
+build	hash_with_indifferent_access_test__HashWithIndifferentAccessTest__test_indifferent_transform_values-1	
+		recv line 962: (Object.new; __t) | recv line 963: ("emi".dup; __t) | arg line 1: (Object.new; "ok #{n}") | arg line 2: ("emi".dup; "NG #{n} #{info}") | arg line 4: ("emi".dup; "assert") | arg line 4: (Object.new; v) | arg line 4: ("emi".dup; v.inspect) | arg line 5: ("emi".dup; "not") | arg line 5: 
+build	hash_with_indifferent_access_test__HashWithIndifferentAccessTest__test_indifferent_transform_values-2	
+		recv line 962: ("emi".dup; __t) | arg line 4: (Object.new; v) | arg line 5: ("emi".dup; v.inspect) | arg line 6: (Object.new; "not") | arg line 9: (Object.new; exp == act) | arg line 9: ("emi".dup; "#{exp.inspect} #{act.inspect}") | arg line 10: (Object.new; exp != act) | arg line 10: ("emi".dup; ac

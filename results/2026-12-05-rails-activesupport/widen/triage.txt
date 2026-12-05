@@ -1,0 +1,4 @@
+wrong	string_inquirer_test__StringInquirerTest__test_miss-2	line 1: expected "ok not" got ""
+		param recv line 135: .new "ActiveSupport::StringInquirer" | hash answer line 38: .abs "(exp - act).abs"
+wrong	string_inquirer_test__StringInquirerTest__test_respond_to_fallback_to_string_respond_to-0	line 1: expected "ok respond_to" got ""
+		hash answer line 146: .class_eval "String.class_eval do\n      def respond_t" | param recv line 16: .! "exp.equal?(act)"
