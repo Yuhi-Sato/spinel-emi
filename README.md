@@ -93,6 +93,8 @@ checks that CRuby prints the same for each mutant, then builds and runs the muta
 | `tools/fix_report.rb` | Per fix commit of `recent_fixes.rb`: whether a mutant of its tests differs on Spinel (the fix did not reach a neighbouring path), with the share of tested fixes that did. Needs the `seeds.tsv` of the run. |
 | `tools/reduce.rb` | Reduce the mutant of a case directory to `min.rb` with Spinel's `spinel-reduce`, keeping the kind of difference (the tier, and for `build` the C error message). |
 | `tools/triage.rb` | One line per case of an output directory: the edits and the first difference or C error. |
+| `tools/repr_split.rb` | Split the findings of a run of Spinel's own `tools/builtin_row_probe.rb` by the representation of the receiver and the arguments (all typed, a boxed argument, a boxed / nilable / RBS-typed receiver, a nil or wrong-class receiver), as rates per form and a status per op. |
+| `tools/repr_twin.rb` | For each finding of such a run with a boxed, nilable or RBS-typed receiver or a boxed argument, run it alone and run its typed twin (the same case with those values typed): a finding whose twin agrees with CRuby is caused by the representation. |
 
 Each mutant is kept only if CRuby's output is unchanged. A kept mutant whose Spinel build differs is sorted into a
 tier: `wrong` (output differs), `build` (the C does not compile), `crash`, `timeout` or `refused` (Spinel refuses the
