@@ -1,0 +1,220 @@
+op	status	all typed cases	all typed wrong	boxed arg cases	boxed arg wrong	value recv cases	value recv wrong	nil/other cases	nil/other wrong
+Array#each/0	none	4	0	0	0	12	0	16	0
+Array#reverse_each/0	form only	4	0	0	0	12	3	16	0
+Array#each_entry/0	typed too	4	2	0	0	12	5	16	0
+Array#each_with_index/0	typed too	4	2	0	0	12	5	16	2
+Array#each_index/0	none	4	0	0	0	12	0	16	2
+Array#each_slice/1	none	5	0	1	0	16	0	20	2
+Array#each_cons/1	none	5	0	1	0	16	0	20	2
+Array#cycle/1	form only	5	0	1	0	16	2	20	4
+Array#each_with_object/1	none	5	0	1	0	16	0	20	0
+Array#chunk/0	typed too	4	2	0	0	12	6	16	0
+Array#select/0	none	4	0	0	0	12	0	16	0
+Array#reject/0	none	4	0	0	0	12	0	16	0
+Array#filter/0	none	4	0	0	0	12	0	16	0
+Array#find_all/0	none	4	0	0	0	12	0	16	3
+Array#sort_by/0	none	4	0	0	0	12	0	16	0
+Array#sort_by!/0	form only	4	0	0	0	12	1	16	0
+Array#find/0	none	4	0	0	0	12	0	16	4
+Array#find/1	typed too	5	1	1	1	16	1	20	4
+Array#detect/0	none	4	0	0	0	12	0	16	16
+Array#detect/1	typed too	5	1	1	1	16	1	20	16
+Array#bsearch/0	form only	4	0	0	0	12	3	16	2
+Array#bsearch_index/0	typed too	4	2	0	0	12	6	16	0
+Array#at/1	none	5	0	1	0	16	0	20	0
+Array#length/0	none	4	0	0	0	12	0	16	0
+Array#size/0	none	4	0	0	0	12	0	16	0
+Array#count/0	none	4	0	0	0	12	0	16	0
+Array#count/1	form only	5	0	1	0	16	1	20	0
+Array#first/0	none	4	0	0	0	12	0	16	0
+Array#first/1	none	5	0	1	0	16	0	20	0
+Array#last/0	none	4	0	0	0	12	0	16	0
+Array#last/1	none	5	0	1	0	16	0	20	0
+Array#min/0	typed too	4	2	0	0	12	6	16	1
+Array#min/1	typed too	5	2	1	0	16	9	20	0
+Array#max/0	typed too	4	2	0	0	12	6	16	1
+Array#max/1	typed too	5	2	1	0	16	9	20	0
+Array#pop/0	form only	4	0	0	0	12	4	16	0
+Array#pop/1	form only	5	0	1	0	16	7	20	2
+Array#shift/0	form only	4	0	0	0	12	4	16	0
+Array#shift/1	form only	5	0	1	0	16	7	20	2
+Array#slice/1	none	5	0	1	0	16	0	20	0
+Array#slice/2	form only	2	0	4	0	16	2	21	0
+Array#slice!/1	form only	5	0	1	0	16	5	20	0
+Array#slice!/2	form only	2	0	4	0	16	4	21	0
+Array#minmax/0	form only	4	0	0	0	12	1	16	0
+Array#join/0	form only	4	0	0	0	12	2	16	2
+Array#join/1	none	5	0	1	0	16	0	20	0
+Array#pack/1	none	5	0	1	0	16	0	20	4
+Array#inspect/0	none	4	0	0	0	12	0	16	0
+Array#to_s/0	none	4	0	0	0	12	0	16	0
+Array#empty?/0	none	4	0	0	0	12	0	16	0
+Array#include?/1	none	5	0	1	0	16	0	20	0
+Array#frozen?/0	none	4	0	0	0	12	0	16	0
+Array#all?/0	none	4	0	0	0	12	0	16	0
+Array#all?/1	none	5	0	1	0	16	0	20	0
+Array#any?/0	none	4	0	0	0	12	0	16	0
+Array#any?/1	none	5	0	1	0	16	0	20	0
+Array#none?/0	none	4	0	0	0	12	0	16	0
+Array#none?/1	none	5	0	1	0	16	0	20	0
+Array#one?/0	none	4	0	0	0	12	0	16	0
+Array#one?/1	none	5	0	1	0	16	0	20	0
+Array#select!/0	form only	4	0	0	0	12	1	16	0
+Array#filter!/0	form only	4	0	0	0	12	1	16	0
+Array#reject!/0	form only	4	0	0	0	12	1	16	0
+Array#flatten!/0	form only	4	0	0	0	12	4	16	0
+Array#flatten!/1	typed too	5	2	1	0	16	8	20	0
+Array#uniq!/0	none	4	0	0	0	12	0	16	0
+Array#compact!/0	form only	4	0	0	0	12	1	16	0
+Array#keep_if/0	form only	4	0	0	0	12	1	16	0
+Array#delete_if/0	form only	4	0	0	0	12	1	16	0
+Array#reverse/0	none	4	0	0	0	12	0	16	0
+Array#sort/0	form only	4	0	0	0	12	1	16	0
+Array#uniq/0	none	4	0	0	0	12	0	16	0
+Array#to_a/0	none	4	0	0	0	12	0	16	1
+Array#itself/0	none	4	0	0	0	12	0	16	0
+Array#to_ary/0	form only	4	0	0	0	12	1	16	0
+Array#deconstruct/0	form only	4	0	0	0	12	1	16	0
+Array#entries/0	none	4	0	0	0	12	0	16	0
+Array#dup/0	none	4	0	0	0	12	0	16	0
+Array#clone/0	none	4	0	0	0	12	0	16	0
+Array#compact/0	none	4	0	0	0	12	0	16	0
+Array#flatten/0	none	4	0	0	0	12	0	16	0
+Array#flatten/1	typed too	5	1	1	0	16	0	20	1
+Array#clear/0	form only	4	0	0	0	12	1	16	0
+Array#transpose/0	none	4	0	0	0	12	0	16	0
+Array#shuffle/0	typed too	4	2	0	0	12	3	16	0
+Array#reverse!/0	form only	4	0	0	0	12	1	16	0
+Array#sort!/0	form only	4	0	0	0	12	1	16	0
+Array#shuffle!/0	typed too	4	2	0	0	12	5	16	0
+Array#rotate!/0	form only	4	0	0	0	12	4	16	0
+Array#rotate!/1	form only	5	0	1	0	16	7	20	0
+Array#rotate/0	none	4	0	0	0	12	0	16	0
+Array#rotate/1	none	5	0	1	0	16	0	20	0
+Array#insert/1	none	5	0	1	0	16	0	20	7
+Array#insert/2	none	2	0	4	0	16	0	21	8
+Array#insert/3	none	1	0	5	0	18	0	23	9
+Array#push/0	none	4	0	0	0	12	0	16	0
+Array#push/1	none	5	0	1	0	16	0	20	4
+Array#push/2	none	2	0	4	0	16	0	21	3
+Array#push/3	none	1	0	5	0	18	0	23	4
+Array#concat/0	none	4	0	0	0	12	0	16	0
+Array#concat/1	none	5	0	1	0	16	0	20	4
+Array#concat/2	none	2	0	4	0	16	0	21	3
+Array#concat/3	none	1	0	5	0	18	0	23	4
+Array#freeze/0	none	4	0	0	0	12	0	16	0
+Array#replace/1	typed too	5	1	1	0	16	2	20	0
+Array#values_at/0	none	4	0	0	0	12	0	16	0
+Array#values_at/1	none	5	0	1	0	16	0	20	0
+Array#values_at/2	none	2	0	4	0	16	0	21	0
+Array#values_at/3	none	1	0	5	0	18	0	23	0
+Array#union/0	form only	4	0	0	0	12	1	16	0
+Array#union/1	form only	5	0	1	0	16	2	20	0
+Array#union/2	none	2	0	4	0	16	0	21	0
+Array#union/3	none	1	0	5	0	18	0	23	0
+Array#fetch_values/0	form only	4	0	0	0	12	3	16	0
+Array#fetch_values/1	form only	5	0	1	0	16	5	20	0
+Array#fetch_values/2	form only	2	0	4	0	16	5	21	0
+Array#fetch_values/3	form only	1	0	5	0	18	6	23	0
+Array#zip/0	none	4	0	0	0	12	0	16	0
+Array#zip/1	none	5	0	1	0	16	0	20	0
+Array#zip/2	none	2	0	4	0	16	0	21	0
+Array#zip/3	none	1	0	5	0	18	0	23	0
+Array#product/0	form only	4	0	0	0	12	1	16	0
+Array#product/1	typed too	5	1	1	0	16	3	20	0
+Array#product/2	none	2	0	4	0	16	0	21	0
+Array#product/3	none	1	0	5	0	18	0	23	0
+Array#combination/1	none	5	0	1	0	16	0	20	0
+Array#permutation/0	none	4	0	0	0	12	0	16	0
+Array#permutation/1	typed too	5	1	1	0	16	2	20	0
+Array#repeated_combination/1	none	5	0	1	0	16	0	20	0
+Array#repeated_permutation/1	form only	5	0	1	0	16	2	20	0
+Array#delete/1	form only	5	0	1	0	16	2	20	0
+Array#delete_at/1	form only	5	0	1	0	16	5	20	1
+Array#sample/0	form only	4	0	0	0	12	6	16	0
+Array#sample/1	typed too	5	1	1	0	16	7	20	0
+Array#intersection/0	form only	4	0	0	0	12	1	16	0
+Array#intersection/1	form only	5	0	1	0	16	2	20	0
+Array#intersection/2	none	2	0	4	0	16	0	21	0
+Array#intersection/3	none	1	0	5	0	18	0	23	0
+Array#difference/0	form only	4	0	0	0	12	1	16	0
+Array#difference/1	form only	5	0	1	0	16	2	20	0
+Array#difference/2	none	2	0	4	0	16	0	21	0
+Array#difference/3	none	1	0	5	0	18	0	23	0
+Array#take/1	none	5	0	1	0	16	0	20	0
+Array#drop/1	none	5	0	1	0	16	0	20	0
+Array#[]/1	form only	5	0	1	0	16	5	20	4
+Array#[]/2	form only	2	0	4	0	16	1	21	5
+Array#dig/1	none	5	0	1	0	16	0	20	0
+Array#dig/2	none	2	0	4	0	16	0	21	0
+Array#dig/3	none	1	0	5	0	18	0	23	0
+Array#+/1	none	5	0	1	0	16	0	20	0
+Array#&/1	none	5	0	1	0	16	0	20	2
+Array#|/1	none	5	0	1	0	16	0	20	2
+Array#-/1	none	5	0	1	0	16	0	20	0
+Array#intersect?/1	typed too	5	1	1	0	16	3	20	0
+Array#sum/0	none	4	0	0	0	12	0	16	0
+Array#sum/1	none	5	0	1	0	16	0	20	0
+Array#<</1	none	5	0	1	0	16	0	20	4
+Array#append/0	none	4	0	0	0	12	0	16	0
+Array#append/1	none	5	0	1	0	16	0	20	4
+Array#append/2	none	2	0	4	0	16	0	21	3
+Array#append/3	none	1	0	5	0	18	0	23	4
+Array#assoc/1	form only	5	0	1	0	16	5	20	0
+Array#rassoc/1	form only	5	0	1	0	16	5	20	0
+Array#index/0	none	4	0	0	0	12	0	16	0
+Array#index/1	form only	5	0	1	0	16	1	20	0
+Array#find_index/0	none	4	0	0	0	12	0	16	0
+Array#find_index/1	none	5	0	1	0	16	0	20	0
+Array#rindex/0	typed too	4	2	0	0	12	5	16	2
+Array#rindex/1	typed too	5	1	1	0	16	4	20	1
+Array#[]=/2	none	2	0	4	0	16	0	21	5
+Array#[]=/3	none	1	0	5	0	18	0	23	3
+Array#fetch/1	none	5	0	1	0	16	0	20	0
+Array#fetch/2	none	2	0	4	0	16	0	21	0
+Array#==/1	none	5	0	1	0	16	0	20	0
+Array#!=/1	none	5	0	1	0	16	0	20	0
+Array#eql?/1	none	5	0	1	0	16	0	20	0
+Array#<=>/1	none	5	0	1	0	16	0	20	0
+Array#member?/1	none	5	0	1	0	16	0	20	2
+Array#unshift/0	none	4	0	0	0	12	0	16	0
+Array#unshift/1	none	5	0	1	0	16	0	20	4
+Array#unshift/2	none	2	0	4	0	16	0	21	3
+Array#unshift/3	none	1	0	5	0	18	0	23	4
+Array#prepend/0	none	4	0	0	0	12	0	16	0
+Array#prepend/1	none	5	0	1	0	16	0	20	4
+Array#prepend/2	none	2	0	4	0	16	0	21	3
+Array#prepend/3	none	1	0	5	0	18	0	23	4
+Array#fill/1	none	5	0	1	0	16	0	20	4
+Array#fill/2	none	2	0	4	0	16	0	21	3
+Array#fill/3	form only	1	0	5	0	18	2	23	1
+Array#map!/0	form only	4	0	0	0	12	1	16	3
+Array#collect!/0	form only	4	0	0	0	12	1	16	5
+Array#map/0	none	4	0	0	0	12	0	16	0
+Array#collect/0	none	4	0	0	0	12	0	16	0
+Array#rfind/0	form only	4	0	0	0	12	4	16	5
+Array#rfind/1	typed too	5	2	1	1	16	7	20	6
+Array#flat_map/0	none	4	0	0	0	12	0	16	2
+Array#collect_concat/0	none	4	0	0	0	12	0	16	8
+Array#filter_map/0	none	4	0	0	0	12	0	16	2
+Array#group_by/0	none	4	0	0	0	12	0	16	2
+Array#partition/0	form only	4	0	0	0	12	3	16	2
+Array#minmax_by/0	none	4	0	0	0	12	0	16	2
+Array#take_while/0	none	4	0	0	0	12	0	16	4
+Array#drop_while/0	none	4	0	0	0	12	0	16	4
+Array#min_by/0	none	4	0	0	0	12	0	16	10
+Array#min_by/1	none	5	0	1	0	16	0	20	8
+Array#max_by/0	none	4	0	0	0	12	0	16	10
+Array#max_by/1	none	5	0	1	0	16	0	20	8
+Array#grep/1	none	5	0	1	0	16	0	20	0
+Array#grep_v/1	none	5	0	1	0	16	0	20	0
+Array#tally/0	typed too	4	2	0	0	12	6	16	0
+Array#tally/1	typed too	5	1	1	0	16	4	20	0
+Array#to_h/0	typed too	4	2	0	0	12	3	16	5
+Array#lazy/0	typed too	4	2	0	0	12	6	16	0
+Array#chain/0	typed too	4	4	0	0	12	11	16	2
+Array#chain/1	typed too	5	4	1	1	16	12	20	0
+Array#chain/2	typed too	2	2	4	4	16	16	21	0
+Array#chain/3	typed too	1	1	5	5	18	18	23	0
+Array#to_set/0	typed too	4	2	0	0	12	6	16	7
+Array#*/1	none	5	0	1	0	16	0	20	0

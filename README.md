@@ -161,6 +161,8 @@ Before filing a candidate:
 Runs and their first-look triage are kept under `results/`, for example
 [`results/2026-12-02-recent-fixes`](results/2026-12-02-recent-fixes/README.md) (`widen.rb` and `safepoint.rb` on the
 tests of Spinel's fixes since 2026-11-30).
+[`results/2026-12-11-array-builtin-row-repr`](results/2026-12-11-array-builtin-row-repr/README.md) splits the Array
+findings of Spinel's own `builtin_row_probe` by representation, with `repr_split.rb` and `repr_twin.rb`.
 
 ## License
 

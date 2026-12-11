@@ -1,0 +1,481 @@
+op	case	tier	form	recv	args	label	kind	twin_label	twin_kind	verdict
+Array#reverse_each/0	37	wrong	value recv	boxed	typed,typed,typed	output-diff	raise-class(ArgumentError->NoMethodError)	ran		form
+Array#reverse_each/0	41	wrong	value recv	nilable	typed,typed,typed	output-diff	raise-class(ArgumentError->NoMethodError)	ran		form
+Array#reverse_each/0	54	wrong	value recv	boxed	typed,typed,typed	output-diff	raise-class(ArgumentError->NoMethodError)	ran		form
+Array#each_entry/0	69	wrong	value recv	boxed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#each_entry/0	73	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#each_entry/0	75	wrong	value recv	rbs	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#each_entry/0	78	wrong	all typed	typed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	-	-	typed
+Array#each_entry/0	86	wrong	value recv	boxed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#each_entry/0	87	wrong	value recv	rbs	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#each_entry/0	92	wrong	all typed	typed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	-	-	typed
+Array#each_with_index/0	101	wrong	value recv	boxed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#each_with_index/0	105	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#each_with_index/0	107	wrong	value recv	rbs	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#each_with_index/0	110	wrong	all typed	typed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	-	-	typed
+Array#each_with_index/0	118	wrong	value recv	boxed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#each_with_index/0	119	wrong	value recv	rbs	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#each_with_index/0	124	wrong	all typed	typed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	-	-	typed
+Array#each_slice/1	162	refused	value recv	nilable	wrong,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `each_slice` lowering	compile-error	a block splat parameter (*b) is not supported by the `each_slice` lowering	typed too
+Array#each_slice/1	163	refused	all typed	typed	typed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `each_slice` lowering	-	-	typed
+Array#each_slice/1	169	refused	value recv	rbs	nil,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `each_slice` lowering	compile-error	a block splat parameter (*b) is not supported by the `each_slice` lowering	typed too
+Array#each_slice/1	177	refused	value recv	rbs	typed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `each_slice` lowering	compile-error	a block splat parameter (*b) is not supported by the `each_slice` lowering	typed too
+Array#each_slice/1	197	refused	all typed	typed	typed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `each_slice` lowering	-	-	typed
+Array#each_cons/1	204	refused	value recv	nilable	wrong,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `each_cons` lowering	compile-error	a block splat parameter (*b) is not supported by the `each_cons` lowering	typed too
+Array#each_cons/1	205	refused	all typed	typed	typed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `each_cons` lowering	-	-	typed
+Array#each_cons/1	211	refused	value recv	rbs	nil,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `each_cons` lowering	compile-error	a block splat parameter (*b) is not supported by the `each_cons` lowering	typed too
+Array#each_cons/1	219	refused	value recv	rbs	typed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `each_cons` lowering	compile-error	a block splat parameter (*b) is not supported by the `each_cons` lowering	typed too
+Array#each_cons/1	239	refused	all typed	typed	typed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `each_cons` lowering	-	-	typed
+Array#cycle/1	246	refused	value recv	nilable	wrong,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `cycle` lowering	compile-error	a block splat parameter (*b) is not supported by the `cycle` lowering	typed too
+Array#cycle/1	253	refused	value recv	rbs	nil,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `cycle` lowering	compile-error	a block splat parameter (*b) is not supported by the `cycle` lowering	typed too
+Array#cycle/1	261	refused	value recv	rbs	typed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `cycle` lowering	compile-error	a block splat parameter (*b) is not supported by the `cycle` lowering	typed too
+Array#cycle/1	266	wrong	value recv	rbs	wrong,typed,typed	output-diff	spurious-raise(TypeError)	output-diff	spurious-raise(TypeError)	typed too
+Array#cycle/1	276	wrong	value recv	boxed	nil,typed,typed	output-diff	spurious-raise(TypeError)	output-diff	spurious-raise(TypeError)	typed too
+Array#cycle/1	281	refused	all typed	typed	typed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `cycle` lowering	-	-	typed
+Array#each_with_object/1	288	refused	value recv	nilable	wrong,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `each_with_object` lowering	compile-error	a block splat parameter (*b) is not supported by the `each_with_object` lowering	typed too
+Array#each_with_object/1	289	refused	all typed	typed	typed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `each_with_object` lowering	-	-	typed
+Array#each_with_object/1	295	refused	value recv	rbs	nil,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `each_with_object` lowering	compile-error	a block splat parameter (*b) is not supported by the `each_with_object` lowering	typed too
+Array#each_with_object/1	303	refused	value recv	rbs	typed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `each_with_object` lowering	compile-error	a block splat parameter (*b) is not supported by the `each_with_object` lowering	typed too
+Array#each_with_object/1	323	refused	all typed	typed	typed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `each_with_object` lowering	-	-	typed
+Array#chunk/0	331	wrong	value recv	rbs	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chunk/0	334	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chunk/0	335	wrong	all typed	typed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	-	-	typed
+Array#chunk/0	338	wrong	value recv	boxed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chunk/0	346	wrong	value recv	rbs	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chunk/0	349	wrong	all typed	typed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	-	-	typed
+Array#chunk/0	352	wrong	value recv	boxed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chunk/0	360	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#sort_by/0	517	refused	value recv	nilable	typed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `sort_by` lowering	compile-error	a block splat parameter (*b) is not supported by the `sort_by` lowering	typed too
+Array#sort_by!/0	549	refused	value recv	nilable	typed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `sort_by!` lowering	compile-error	a block splat parameter (*b) is not supported by the `sort_by!` lowering	typed too
+Array#sort_by!/0	552	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#find/1	595	wrong	boxed arg	typed	boxed,typed,typed	output-diff	raise-class(ArgumentError->NotImplementedError)	output-diff	raise-class(ArgumentError->NotImplementedError)	typed too
+Array#find/1	611	wrong	all typed	typed	wrong,typed,typed	output-diff	raise-class(ArgumentError->NotImplementedError)	-	-	typed
+Array#find/1	623	wrong	value recv	rbs	boxed,typed,typed	output-diff	raise-class(ArgumentError->NotImplementedError)	output-diff	raise-class(ArgumentError->NotImplementedError)	typed too
+Array#detect/1	669	wrong	boxed arg	typed	boxed,typed,typed	output-diff	raise-class(ArgumentError->NotImplementedError)	output-diff	raise-class(ArgumentError->NotImplementedError)	typed too
+Array#detect/1	685	wrong	all typed	typed	wrong,typed,typed	output-diff	raise-class(ArgumentError->NotImplementedError)	-	-	typed
+Array#detect/1	697	wrong	value recv	rbs	boxed,typed,typed	output-diff	raise-class(ArgumentError->NotImplementedError)	output-diff	raise-class(ArgumentError->NotImplementedError)	typed too
+Array#bsearch/0	703	refused	value recv	rbs	typed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `bsearch` lowering	compile-error	a block splat parameter (*b) is not supported by the `bsearch` lowering	typed too
+Array#bsearch/0	706	wrong	value recv	nilable	typed,typed,typed	link-error	error: assigning to 'sp_RbVal' from incompatible type 'sp_int' (aka 'long')	compile-error	a block splat parameter (*b) is not supported by the `bsearch` lowering	typed too
+Array#bsearch/0	707	refused	all typed	typed	typed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `bsearch` lowering	-	-	typed
+Array#bsearch/0	710	wrong	value recv	boxed	typed,typed,typed	link-error	error: assigning to 'sp_RbVal' from incompatible type 'sp_int' (aka 'long')	compile-error	a block splat parameter (*b) is not supported by the `bsearch` lowering	typed too
+Array#bsearch/0	718	refused	value recv	rbs	typed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `bsearch` lowering	compile-error	a block splat parameter (*b) is not supported by the `bsearch` lowering	typed too
+Array#bsearch/0	721	refused	all typed	typed	typed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `bsearch` lowering	-	-	typed
+Array#bsearch/0	724	wrong	value recv	boxed	typed,typed,typed	link-error	error: assigning to 'sp_RbVal' from incompatible type 'sp_int' (aka 'long')	compile-error	a block splat parameter (*b) is not supported by the `bsearch` lowering	typed too
+Array#bsearch/0	729	refused	value recv	nilable	typed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `bsearch` lowering	compile-error	a block splat parameter (*b) is not supported by the `bsearch` lowering	typed too
+Array#bsearch_index/0	735	wrong	value recv	rbs	typed,typed,typed	output-diff	no-raise(TypeError)	output-diff	no-raise(TypeError)	typed too
+Array#bsearch_index/0	738	wrong	value recv	nilable	typed,typed,typed	output-diff	log	output-diff	log	typed too
+Array#bsearch_index/0	739	wrong	all typed	typed	typed,typed,typed	output-diff	log	-	-	typed
+Array#bsearch_index/0	742	wrong	value recv	boxed	typed,typed,typed	output-diff	no-raise(TypeError)	output-diff	no-raise(TypeError)	typed too
+Array#bsearch_index/0	750	wrong	value recv	rbs	typed,typed,typed	output-diff	log	output-diff	log	typed too
+Array#bsearch_index/0	753	wrong	all typed	typed	typed,typed,typed	output-diff	log	-	-	typed
+Array#bsearch_index/0	756	wrong	value recv	boxed	typed,typed,typed	output-diff	log	output-diff	log	typed too
+Array#bsearch_index/0	764	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NotImplementedError)	typed too
+Array#count/1	913	refused	boxed arg	typed	boxed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `count` lowering	compile-error	a block splat parameter (*b) is not supported by the `count` lowering	typed too
+Array#count/1	917	wrong	value recv	boxed	boxed_wrong,typed,typed	output-diff	raise-class(ArgumentError->NoMethodError)	ran		form
+Array#count/1	929	refused	all typed	typed	wrong,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `count` lowering	-	-	typed
+Array#count/1	941	refused	value recv	rbs	boxed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `count` lowering	compile-error	a block splat parameter (*b) is not supported by the `count` lowering	typed too
+Array#min/0	1097	wrong	value recv	boxed	typed,typed,typed	output-diff	spurious-raise(ArgumentError)	output-diff	spurious-raise(ArgumentError)	typed too
+Array#min/0	1101	wrong	value recv	nilable	typed,typed,typed	output-diff	raise-message(ArgumentError)	output-diff	raise-message(ArgumentError)	typed too
+Array#min/0	1103	wrong	value recv	rbs	typed,typed,typed	output-diff	raise-class(NoMethodError->ArgumentError)	output-diff	raise-class(NoMethodError->ArgumentError)	typed too
+Array#min/0	1106	wrong	all typed	typed	typed,typed,typed	output-diff	raise-message(ArgumentError)	-	-	typed
+Array#min/0	1114	wrong	value recv	boxed	typed,typed,typed	output-diff	raise-message(ArgumentError)	output-diff	raise-message(ArgumentError)	typed too
+Array#min/0	1115	wrong	value recv	rbs	typed,typed,typed	output-diff	spurious-raise(ArgumentError)	output-diff	spurious-raise(ArgumentError)	typed too
+Array#min/0	1120	wrong	all typed	typed	typed,typed,typed	output-diff	raise-class(NoMethodError->ArgumentError)	-	-	typed
+Array#min/0	1124	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(ArgumentError)	output-diff	spurious-raise(ArgumentError)	typed too
+Array#min/1	1125	wrong	value recv	boxed	typed,typed,typed	output-diff	spurious-raise(ArgumentError)	output-diff	spurious-raise(ArgumentError)	typed too
+Array#min/1	1131	wrong	value recv	rbs	typed,typed,typed	output-diff	raise-class(NoMethodError->ArgumentError)	output-diff	raise-class(NoMethodError->ArgumentError)	typed too
+Array#min/1	1140	wrong	all typed	typed	nil,typed,typed	output-diff	spurious-raise(TypeError)	-	-	typed
+Array#min/1	1142	wrong	value recv	nilable	boxed,typed,typed	output-diff	spurious-raise(ArgumentError)	output-diff	spurious-raise(ArgumentError)	typed too
+Array#min/1	1144	wrong	value recv	nilable	typed,typed,typed	output-diff	raise-message(ArgumentError)	output-diff	raise-message(ArgumentError)	typed too
+Array#min/1	1146	wrong	value recv	rbs	wrong,typed,typed	output-diff	raise-class(TypeError->ArgumentError)	output-diff	raise-class(TypeError->ArgumentError)	typed too
+Array#min/1	1152	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(ArgumentError)	output-diff	spurious-raise(ArgumentError)	typed too
+Array#min/1	1156	wrong	value recv	boxed	nil,typed,typed	output-diff	spurious-raise(ArgumentError)	output-diff	spurious-raise(ArgumentError)	typed too
+Array#min/1	1158	wrong	all typed	typed	typed,typed,typed	output-diff	raise-class(NoMethodError->ArgumentError)	-	-	typed
+Array#min/1	1160	wrong	value recv	boxed	boxed,typed,typed	output-diff	spurious-raise(ArgumentError)	output-diff	spurious-raise(ArgumentError)	typed too
+Array#min/1	1164	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(ArgumentError)	output-diff	spurious-raise(ArgumentError)	typed too
+Array#max/0	1171	wrong	value recv	boxed	typed,typed,typed	output-diff	spurious-raise(ArgumentError)	output-diff	spurious-raise(ArgumentError)	typed too
+Array#max/0	1175	wrong	value recv	nilable	typed,typed,typed	output-diff	raise-message(ArgumentError)	output-diff	raise-message(ArgumentError)	typed too
+Array#max/0	1177	wrong	value recv	rbs	typed,typed,typed	output-diff	raise-class(NoMethodError->ArgumentError)	output-diff	raise-class(NoMethodError->ArgumentError)	typed too
+Array#max/0	1180	wrong	all typed	typed	typed,typed,typed	output-diff	raise-message(ArgumentError)	-	-	typed
+Array#max/0	1188	wrong	value recv	boxed	typed,typed,typed	output-diff	raise-message(ArgumentError)	output-diff	raise-message(ArgumentError)	typed too
+Array#max/0	1189	wrong	value recv	rbs	typed,typed,typed	output-diff	spurious-raise(ArgumentError)	output-diff	spurious-raise(ArgumentError)	typed too
+Array#max/0	1194	wrong	all typed	typed	typed,typed,typed	output-diff	raise-class(NoMethodError->ArgumentError)	-	-	typed
+Array#max/0	1198	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(ArgumentError)	output-diff	spurious-raise(ArgumentError)	typed too
+Array#max/1	1199	wrong	value recv	boxed	typed,typed,typed	output-diff	spurious-raise(ArgumentError)	output-diff	spurious-raise(ArgumentError)	typed too
+Array#max/1	1205	wrong	value recv	rbs	typed,typed,typed	output-diff	raise-class(NoMethodError->ArgumentError)	output-diff	raise-class(NoMethodError->ArgumentError)	typed too
+Array#max/1	1214	wrong	all typed	typed	nil,typed,typed	output-diff	spurious-raise(TypeError)	-	-	typed
+Array#max/1	1216	wrong	value recv	nilable	boxed,typed,typed	output-diff	spurious-raise(ArgumentError)	output-diff	spurious-raise(ArgumentError)	typed too
+Array#max/1	1218	wrong	value recv	nilable	typed,typed,typed	output-diff	raise-message(ArgumentError)	output-diff	raise-message(ArgumentError)	typed too
+Array#max/1	1220	wrong	value recv	rbs	wrong,typed,typed	output-diff	raise-class(TypeError->ArgumentError)	output-diff	raise-class(TypeError->ArgumentError)	typed too
+Array#max/1	1226	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(ArgumentError)	output-diff	spurious-raise(ArgumentError)	typed too
+Array#max/1	1230	wrong	value recv	boxed	nil,typed,typed	output-diff	spurious-raise(ArgumentError)	output-diff	spurious-raise(ArgumentError)	typed too
+Array#max/1	1232	wrong	all typed	typed	typed,typed,typed	output-diff	raise-class(NoMethodError->ArgumentError)	-	-	typed
+Array#max/1	1234	wrong	value recv	boxed	boxed,typed,typed	output-diff	spurious-raise(ArgumentError)	output-diff	spurious-raise(ArgumentError)	typed too
+Array#max/1	1238	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(ArgumentError)	output-diff	spurious-raise(ArgumentError)	typed too
+Array#pop/0	1245	wrong	value recv	boxed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#pop/0	1249	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#pop/0	1262	wrong	value recv	boxed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#pop/0	1272	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#pop/1	1273	wrong	value recv	boxed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#pop/1	1290	wrong	value recv	nilable	boxed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#pop/1	1292	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#pop/1	1300	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#pop/1	1304	wrong	value recv	boxed	nil,typed,typed	output-diff	raise-class(TypeError->NoMethodError)	ran		form
+Array#pop/1	1308	wrong	value recv	boxed	boxed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#pop/1	1312	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#shift/0	1319	wrong	value recv	boxed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#shift/0	1323	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#shift/0	1336	wrong	value recv	boxed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#shift/0	1346	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#shift/1	1347	wrong	value recv	boxed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#shift/1	1364	wrong	value recv	nilable	boxed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#shift/1	1366	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#shift/1	1374	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#shift/1	1378	wrong	value recv	boxed	nil,typed,typed	output-diff	raise-class(TypeError->NoMethodError)	ran		form
+Array#shift/1	1382	wrong	value recv	boxed	boxed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#shift/1	1386	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#slice/2	1435	wrong	value recv	boxed	typed,nil,typed	output-diff	raise-class(ArgumentError->NoMethodError)	ran		form
+Array#slice/2	1440	wrong	value recv	nilable	wrong,nil,typed	output-diff	raise-class(ArgumentError->NoMethodError)	ran		form
+Array#slice!/1	1474	wrong	value recv	boxed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#slice!/1	1491	wrong	value recv	nilable	boxed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#slice!/1	1505	wrong	value recv	boxed	nil,typed,typed	output-diff	raise-class(TypeError->NoMethodError)	ran		form
+Array#slice!/1	1509	wrong	value recv	boxed	boxed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#slice!/1	1513	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#slice!/2	1530	wrong	value recv	boxed	boxed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#slice!/2	1534	wrong	value recv	boxed	nil,typed,typed	output-diff	raise-class(TypeError->NoMethodError)	ran		form
+Array#slice!/2	1543	wrong	value recv	boxed	wrong,typed,typed	output-diff	raise-class(TypeError->NoMethodError)	ran		form
+Array#slice!/2	1555	wrong	value recv	nilable	wrong,boxed,typed	output-diff	raise-class(TypeError->NoMethodError)	ran		form
+Array#minmax/0	1590	wrong	value recv	nilable	typed,typed,typed	output-diff	value@0	output-diff	value@0	typed too
+Array#join/0	1599	wrong	value recv	nilable	typed,typed,typed	output-diff	no-raise(TypeError)	ran		form
+Array#join/0	1612	wrong	value recv	boxed	typed,typed,typed	output-diff	no-raise(TypeError)	ran		form
+Array#all?/1	1919	refused	boxed arg	typed	boxed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `all?` lowering	compile-error	a block splat parameter (*b) is not supported by the `all?` lowering	typed too
+Array#all?/1	1935	refused	all typed	typed	wrong,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `all?` lowering	-	-	typed
+Array#all?/1	1947	refused	value recv	rbs	boxed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `all?` lowering	compile-error	a block splat parameter (*b) is not supported by the `all?` lowering	typed too
+Array#any?/1	1993	refused	boxed arg	typed	boxed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `any?` lowering	compile-error	a block splat parameter (*b) is not supported by the `any?` lowering	typed too
+Array#any?/1	2009	refused	all typed	typed	wrong,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `any?` lowering	-	-	typed
+Array#any?/1	2021	refused	value recv	rbs	boxed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `any?` lowering	compile-error	a block splat parameter (*b) is not supported by the `any?` lowering	typed too
+Array#none?/1	2067	refused	boxed arg	typed	boxed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `none?` lowering	compile-error	a block splat parameter (*b) is not supported by the `none?` lowering	typed too
+Array#none?/1	2083	refused	all typed	typed	wrong,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `none?` lowering	-	-	typed
+Array#none?/1	2095	refused	value recv	rbs	boxed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `none?` lowering	compile-error	a block splat parameter (*b) is not supported by the `none?` lowering	typed too
+Array#one?/1	2141	refused	boxed arg	typed	boxed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `one?` lowering	compile-error	a block splat parameter (*b) is not supported by the `one?` lowering	typed too
+Array#one?/1	2157	refused	all typed	typed	wrong,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `one?` lowering	-	-	typed
+Array#one?/1	2169	refused	value recv	rbs	boxed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `one?` lowering	compile-error	a block splat parameter (*b) is not supported by the `one?` lowering	typed too
+Array#select!/0	2201	refused	value recv	nilable	typed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `select!` lowering	compile-error	a block splat parameter (*b) is not supported by the `select!` lowering	typed too
+Array#select!/0	2204	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#filter!/0	2236	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#reject!/0	2265	refused	value recv	nilable	typed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `reject!` lowering	compile-error	a block splat parameter (*b) is not supported by the `reject!` lowering	typed too
+Array#reject!/0	2268	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#flatten!/0	2273	wrong	value recv	boxed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#flatten!/0	2277	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#flatten!/0	2290	wrong	value recv	boxed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#flatten!/0	2300	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#flatten!/1	2301	wrong	value recv	boxed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#flatten!/1	2307	wrong	value recv	rbs	typed,typed,typed	output-diff	value	output-diff	value	typed too
+Array#flatten!/1	2316	wrong	all typed	typed	nil,typed,typed	output-diff	spurious-raise(TypeError)	-	-	typed
+Array#flatten!/1	2318	wrong	value recv	nilable	boxed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#flatten!/1	2320	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#flatten!/1	2328	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#flatten!/1	2332	wrong	value recv	boxed	nil,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(TypeError)	typed too
+Array#flatten!/1	2334	wrong	all typed	typed	typed,typed,typed	output-diff	value	-	-	typed
+Array#flatten!/1	2336	wrong	value recv	boxed	boxed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#flatten!/1	2340	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#compact!/0	2406	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#keep_if/0	2435	refused	value recv	nilable	typed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `keep_if` lowering	compile-error	a block splat parameter (*b) is not supported by the `keep_if` lowering	typed too
+Array#keep_if/0	2438	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#delete_if/0	2467	refused	value recv	nilable	typed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `delete_if` lowering	compile-error	a block splat parameter (*b) is not supported by the `delete_if` lowering	typed too
+Array#delete_if/0	2470	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#sort/0	2534	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(ArgumentError)	output-diff	spurious-raise(ArgumentError)	typed too
+Array#uniq/0	2545	refused	value recv	rbs	typed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `uniq` lowering	compile-error	a block splat parameter (*b) is not supported by the `uniq` lowering	typed too
+Array#uniq/0	2548	refused	all typed	typed	typed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `uniq` lowering	-	-	typed
+Array#uniq/0	2557	refused	value recv	rbs	typed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `uniq` lowering	compile-error	a block splat parameter (*b) is not supported by the `uniq` lowering	typed too
+Array#uniq/0	2562	refused	all typed	typed	typed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `uniq` lowering	-	-	typed
+Array#to_ary/0	2662	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#deconstruct/0	2694	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#flatten/1	2870	wrong	all typed	typed	nil,typed,typed	output-diff	spurious-raise(TypeError)	-	-	typed
+Array#clear/0	2928	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#shuffle/0	2963	wrong	value recv	rbs	typed,typed,typed	ran		-	-	not alone
+Array#shuffle/0	2967	wrong	all typed	typed	typed,typed,typed	ran		-	-	not alone
+Array#shuffle/0	2970	wrong	value recv	boxed	typed,typed,typed	ran		-	-	not alone
+Array#shuffle/0	2981	wrong	all typed	typed	typed,typed,typed	ran		-	-	not alone
+Array#shuffle/0	2992	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	value@0	typed too
+Array#reverse!/0	3024	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#sort!/0	3056	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(ArgumentError)	output-diff	spurious-raise(ArgumentError)	typed too
+Array#shuffle!/0	3062	wrong	value recv	nilable	typed,typed,typed	output-diff	value@0	output-diff	value@0	typed too
+Array#shuffle!/0	3063	wrong	all typed	typed	typed,typed,typed	ran		-	-	not alone
+Array#shuffle!/0	3066	wrong	value recv	boxed	typed,typed,typed	ran		-	-	not alone
+Array#shuffle!/0	3074	wrong	value recv	rbs	typed,typed,typed	ran		-	-	not alone
+Array#shuffle!/0	3077	wrong	all typed	typed	typed,typed,typed	output-diff	value@0	-	-	typed
+Array#shuffle!/0	3080	wrong	value recv	boxed	typed,typed,typed	ran		-	-	not alone
+Array#shuffle!/0	3088	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#rotate!/0	3093	wrong	value recv	boxed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#rotate!/0	3097	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#rotate!/0	3110	wrong	value recv	boxed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#rotate!/0	3120	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#rotate!/1	3121	wrong	value recv	boxed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#rotate!/1	3138	wrong	value recv	nilable	boxed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#rotate!/1	3140	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#rotate!/1	3148	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#rotate!/1	3152	wrong	value recv	boxed	nil,typed,typed	output-diff	raise-class(TypeError->NoMethodError)	ran		form
+Array#rotate!/1	3156	wrong	value recv	boxed	boxed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#rotate!/1	3160	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#replace/1	3729	wrong	value recv	boxed	typed,typed,typed	output-diff	value@0	output-diff	value@0	typed too
+Array#replace/1	3744	wrong	all typed	typed	nil,typed,typed	output-diff	no-raise(TypeError)	-	-	typed
+Array#replace/1	3746	wrong	value recv	nilable	boxed,typed,typed	output-diff	value@0	output-diff	value@0	typed too
+Array#union/0	3966	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#union/1	3986	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#union/1	3994	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#fetch_values/0	4103	wrong	value recv	boxed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#fetch_values/0	4107	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#fetch_values/0	4120	wrong	value recv	boxed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#fetch_values/1	4131	wrong	value recv	boxed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#fetch_values/1	4148	wrong	value recv	nilable	boxed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#fetch_values/1	4162	wrong	value recv	boxed	nil,typed,typed	output-diff	raise-class(TypeError->NoMethodError)	ran		form
+Array#fetch_values/1	4166	wrong	value recv	boxed	boxed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#fetch_values/1	4170	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#fetch_values/2	4182	wrong	value recv	nilable	wrong,nil,typed	output-diff	raise-class(TypeError->NoMethodError)	ran		form
+Array#fetch_values/2	4187	wrong	value recv	boxed	boxed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#fetch_values/2	4191	wrong	value recv	boxed	nil,typed,typed	output-diff	raise-class(TypeError->NoMethodError)	ran		form
+Array#fetch_values/2	4200	wrong	value recv	boxed	wrong,typed,typed	output-diff	raise-class(TypeError->NoMethodError)	ran		form
+Array#fetch_values/2	4212	wrong	value recv	nilable	wrong,boxed,typed	output-diff	raise-class(TypeError->NoMethodError)	ran		form
+Array#fetch_values/3	4218	wrong	value recv	nilable	nil,boxed,typed	output-diff	raise-class(TypeError->NoMethodError)	ran		form
+Array#fetch_values/3	4222	wrong	value recv	boxed	wrong,wrong,typed	output-diff	raise-class(TypeError->NoMethodError)	ran		form
+Array#fetch_values/3	4234	wrong	value recv	boxed	wrong,typed,boxed	output-diff	raise-class(RangeError->NoMethodError)	ran		form
+Array#fetch_values/3	4243	wrong	value recv	nilable	wrong,wrong,nil	output-diff	raise-class(TypeError->NoMethodError)	ran		form
+Array#fetch_values/3	4259	wrong	value recv	boxed	boxed,nil,nil	output-diff	raise-class(TypeError->NoMethodError)	ran		form
+Array#fetch_values/3	4260	wrong	value recv	boxed	nil,boxed_wrong,boxed_wrong	output-diff	raise-class(TypeError->NoMethodError)	ran		form
+Array#product/0	4458	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NotImplementedError)	output-diff	spurious-raise(NotImplementedError)	typed too
+Array#product/1	4465	wrong	value recv	rbs	typed,typed,typed	output-diff	spurious-raise(NotImplementedError)	output-diff	spurious-raise(NotImplementedError)	typed too
+Array#product/1	4478	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NotImplementedError)	output-diff	spurious-raise(NotImplementedError)	typed too
+Array#product/1	4486	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NotImplementedError)	output-diff	spurious-raise(NotImplementedError)	typed too
+Array#product/1	4492	wrong	all typed	typed	typed,typed,typed	output-diff	spurious-raise(NotImplementedError)	-	-	typed
+Array#permutation/1	4680	wrong	all typed	typed	nil,typed,typed	output-diff	spurious-raise(TypeError)	-	-	typed
+Array#permutation/1	4686	wrong	value recv	rbs	wrong,typed,typed	output-diff	spurious-raise(TypeError)	output-diff	spurious-raise(TypeError)	typed too
+Array#permutation/1	4696	wrong	value recv	boxed	nil,typed,typed	output-diff	spurious-raise(TypeError)	output-diff	spurious-raise(TypeError)	typed too
+Array#repeated_permutation/1	4770	wrong	value recv	rbs	wrong,typed,typed	output-diff	spurious-raise(TypeError)	output-diff	spurious-raise(TypeError)	typed too
+Array#repeated_permutation/1	4780	wrong	value recv	boxed	nil,typed,typed	output-diff	spurious-raise(TypeError)	output-diff	spurious-raise(TypeError)	typed too
+Array#delete/1	4805	wrong	value recv	boxed	boxed_wrong,typed,typed	output-diff	raise-class(ArgumentError->NoMethodError)	ran		form
+Array#delete/1	4812	wrong	value recv	rbs	wrong,typed,typed	output-diff	value	output-diff	value	typed too
+Array#delete_at/1	4833	wrong	value recv	boxed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#delete_at/1	4850	wrong	value recv	nilable	boxed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#delete_at/1	4864	wrong	value recv	boxed	nil,typed,typed	output-diff	raise-class(TypeError->NoMethodError)	ran		form
+Array#delete_at/1	4868	wrong	value recv	boxed	boxed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#delete_at/1	4872	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#sample/0	4879	wrong	value recv	boxed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#sample/0	4880	wrong	value recv	nilable	typed,typed,typed	output-diff	value	output-diff	value	typed too
+Array#sample/0	4883	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#sample/0	4885	wrong	value recv	rbs	typed,typed,typed	ran		-	-	not alone
+Array#sample/0	4896	wrong	value recv	boxed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#sample/0	4906	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#sample/1	4907	wrong	value recv	boxed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#sample/1	4909	wrong	all typed	typed	typed,typed,typed	output-diff	value	-	-	typed
+Array#sample/1	4924	wrong	value recv	nilable	boxed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#sample/1	4926	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	value	typed too
+Array#sample/1	4934	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	value	typed too
+Array#sample/1	4938	wrong	value recv	boxed	nil,typed,typed	output-diff	raise-class(TypeError->NoMethodError)	ran		form
+Array#sample/1	4942	wrong	value recv	boxed	boxed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	value@0	typed too
+Array#sample/1	4946	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	value@0	typed too
+Array#intersection/0	4980	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#intersection/1	5000	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#intersection/1	5008	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#difference/0	5144	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#difference/1	5164	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#difference/1	5172	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#[]/1	5361	wrong	value recv	boxed	typed,typed,typed	link-error	error: 'break' statement not in loop or switch statement	ran		form
+Array#[]/1	5378	wrong	value recv	nilable	boxed,typed,typed	link-error	error: 'break' statement not in loop or switch statement	ran		form
+Array#[]/1	5392	wrong	value recv	boxed	nil,typed,typed	link-error	error: 'break' statement not in loop or switch statement	ran		form
+Array#[]/1	5396	wrong	value recv	boxed	boxed,typed,typed	link-error	error: 'break' statement not in loop or switch statement	ran		form
+Array#[]/1	5400	wrong	value recv	nilable	typed,typed,typed	link-error	error: 'break' statement not in loop or switch statement	ran		form
+Array#[]/2	5417	wrong	value recv	boxed	boxed,typed,typed	link-error	error: 'break' statement not in loop or switch statement	ran		form
+Array#intersect?/1	5761	wrong	all typed	typed	nil,typed,typed	output-diff	no-raise(TypeError)	-	-	typed
+Array#intersect?/1	5767	wrong	value recv	rbs	wrong,typed,typed	output-diff	raise-class(TypeError->NoMethodError)	output-diff	raise-class(TypeError->NoMethodError)	typed too
+Array#intersect?/1	5775	wrong	value recv	rbs	wrong,typed,typed	output-diff	raise-class(TypeError->NoMethodError)	output-diff	raise-class(TypeError->NoMethodError)	typed too
+Array#intersect?/1	5777	wrong	value recv	boxed	nil,typed,typed	output-diff	no-raise(TypeError)	output-diff	no-raise(TypeError)	typed too
+Array#sum/1	5830	refused	boxed arg	typed	boxed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `sum` lowering	compile-error	a block splat parameter (*b) is not supported by the `sum` lowering	typed too
+Array#sum/1	5846	refused	all typed	typed	wrong,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `sum` lowering	-	-	typed
+Array#sum/1	5858	refused	value recv	rbs	boxed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `sum` lowering	compile-error	a block splat parameter (*b) is not supported by the `sum` lowering	typed too
+Array#assoc/1	6068	wrong	value recv	boxed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#assoc/1	6085	wrong	value recv	nilable	boxed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#assoc/1	6099	wrong	value recv	boxed	nil,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#assoc/1	6103	wrong	value recv	boxed	boxed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#assoc/1	6107	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#rassoc/1	6110	wrong	value recv	boxed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#rassoc/1	6127	wrong	value recv	nilable	boxed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#rassoc/1	6141	wrong	value recv	boxed	nil,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#rassoc/1	6145	wrong	value recv	boxed	boxed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#rassoc/1	6149	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#index/0	6180	refused	value recv	nilable	typed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `index` lowering	compile-error	a block splat parameter (*b) is not supported by the `index` lowering	typed too
+Array#index/1	6194	refused	boxed arg	typed	boxed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `index` lowering	compile-error	a block splat parameter (*b) is not supported by the `index` lowering	typed too
+Array#index/1	6198	wrong	value recv	boxed	boxed_wrong,typed,typed	output-diff	raise-class(ArgumentError->NoMethodError)	ran		form
+Array#index/1	6205	refused	value recv	rbs	wrong,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `index` lowering	compile-error	a block splat parameter (*b) is not supported by the `index` lowering	typed too
+Array#index/1	6210	refused	all typed	typed	wrong,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `index` lowering	-	-	typed
+Array#index/1	6222	refused	value recv	rbs	boxed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `index` lowering	compile-error	a block splat parameter (*b) is not supported by the `index` lowering	typed too
+Array#find_index/0	6254	refused	value recv	nilable	typed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `find_index` lowering	compile-error	a block splat parameter (*b) is not supported by the `find_index` lowering	typed too
+Array#find_index/1	6268	refused	boxed arg	typed	boxed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `find_index` lowering	compile-error	a block splat parameter (*b) is not supported by the `find_index` lowering	typed too
+Array#find_index/1	6279	refused	value recv	rbs	wrong,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `find_index` lowering	compile-error	a block splat parameter (*b) is not supported by the `find_index` lowering	typed too
+Array#find_index/1	6284	refused	all typed	typed	wrong,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `find_index` lowering	-	-	typed
+Array#find_index/1	6296	refused	value recv	rbs	boxed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `find_index` lowering	compile-error	a block splat parameter (*b) is not supported by the `find_index` lowering	typed too
+Array#rindex/0	6302	wrong	value recv	rbs	typed,typed,typed	output-diff	value	output-diff	value	typed too
+Array#rindex/0	6305	wrong	value recv	nilable	typed,typed,typed	output-diff	value	output-diff	value	typed too
+Array#rindex/0	6306	wrong	all typed	typed	typed,typed,typed	output-diff	value	-	-	typed
+Array#rindex/0	6309	wrong	value recv	boxed	typed,typed,typed	output-diff	value	output-diff	value	typed too
+Array#rindex/0	6317	wrong	value recv	rbs	typed,typed,typed	output-diff	value	output-diff	value	typed too
+Array#rindex/0	6320	wrong	all typed	typed	typed,typed,typed	output-diff	value	-	-	typed
+Array#rindex/0	6323	wrong	value recv	boxed	typed,typed,typed	output-diff	value	output-diff	value	typed too
+Array#rindex/1	6338	wrong	value recv	rbs	typed,typed,typed	output-diff	value	output-diff	value	typed too
+Array#rindex/1	6346	wrong	value recv	boxed	boxed_wrong,typed,typed	output-diff	raise-class(ArgumentError->NoMethodError)	ran		form
+Array#rindex/1	6351	wrong	value recv	nilable	typed,typed,typed	output-diff	value	output-diff	value	typed too
+Array#rindex/1	6359	wrong	value recv	nilable	typed,typed,typed	output-diff	value	output-diff	value	typed too
+Array#rindex/1	6365	wrong	all typed	typed	typed,typed,typed	output-diff	value	-	-	typed
+Array#fill/3	7207	wrong	value recv	rbs	boxed_wrong,typed,typed	output-diff	value@0	output-diff	value@0	typed too
+Array#fill/3	7212	wrong	value recv	rbs	boxed,nil,typed	output-diff	value@1	output-diff	value@1	typed too
+Array#map!/0	7247	refused	value recv	nilable	typed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `map!` lowering	compile-error	a block splat parameter (*b) is not supported by the `map!` lowering	typed too
+Array#map!/0	7250	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#collect!/0	7279	refused	value recv	nilable	typed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `collect!` lowering	compile-error	a block splat parameter (*b) is not supported by the `collect!` lowering	typed too
+Array#collect!/0	7282	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#rfind/0	7351	wrong	value recv	boxed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#rfind/0	7355	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#rfind/0	7368	wrong	value recv	boxed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#rfind/0	7375	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#rfind/1	7379	wrong	value recv	boxed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#rfind/1	7389	wrong	boxed arg	typed	boxed,typed,typed	output-diff	raise-class(ArgumentError->NotImplementedError)	output-diff	raise-class(ArgumentError->NotImplementedError)	typed too
+Array#rfind/1	7394	wrong	all typed	typed	nil,typed,typed	output-diff	spurious-raise(NoMethodError)	-	-	typed
+Array#rfind/1	7396	wrong	value recv	nilable	boxed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#rfind/1	7405	wrong	all typed	typed	wrong,typed,typed	output-diff	raise-class(ArgumentError->NotImplementedError)	-	-	typed
+Array#rfind/1	7408	wrong	value recv	rbs	wrong,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#rfind/1	7410	wrong	value recv	boxed	nil,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#rfind/1	7414	wrong	value recv	boxed	boxed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#rfind/1	7417	wrong	value recv	rbs	boxed,typed,typed	output-diff	raise-class(ArgumentError->NotImplementedError)	output-diff	raise-class(ArgumentError->NotImplementedError)	typed too
+Array#rfind/1	7418	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	ran		form
+Array#flat_map/0	7449	refused	value recv	nilable	typed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `flat_map` lowering	compile-error	a block splat parameter (*b) is not supported by the `flat_map` lowering	typed too
+Array#collect_concat/0	7481	refused	value recv	nilable	typed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `flat_map` lowering	compile-error	a block splat parameter (*b) is not supported by the `flat_map` lowering	typed too
+Array#filter_map/0	7513	refused	value recv	nilable	typed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `filter_map` lowering	compile-error	a block splat parameter (*b) is not supported by the `filter_map` lowering	typed too
+Array#group_by/0	7545	refused	value recv	nilable	typed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `group_by` lowering	compile-error	a block splat parameter (*b) is not supported by the `group_by` lowering	typed too
+Array#partition/0	7553	wrong	value recv	boxed	typed,typed,typed	output-diff	raise-class(ArgumentError->NoMethodError)	ran		form
+Array#partition/0	7557	wrong	value recv	nilable	typed,typed,typed	output-diff	raise-class(ArgumentError->NoMethodError)	ran		form
+Array#partition/0	7570	wrong	value recv	boxed	typed,typed,typed	output-diff	raise-class(ArgumentError->NoMethodError)	ran		form
+Array#partition/0	7577	refused	value recv	nilable	typed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `partition` lowering	compile-error	a block splat parameter (*b) is not supported by the `partition` lowering	typed too
+Array#take_while/0	7641	refused	value recv	nilable	typed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `take_while` lowering	compile-error	a block splat parameter (*b) is not supported by the `take_while` lowering	typed too
+Array#drop_while/0	7673	refused	value recv	nilable	typed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `drop_while` lowering	compile-error	a block splat parameter (*b) is not supported by the `drop_while` lowering	typed too
+Array#min_by/1	7710	refused	value recv	nilable	wrong,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `min_by` lowering	compile-error	a block splat parameter (*b) is not supported by the `min_by` lowering	typed too
+Array#min_by/1	7717	refused	value recv	rbs	nil,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `min_by` lowering	compile-error	a block splat parameter (*b) is not supported by the `min_by` lowering	typed too
+Array#min_by/1	7725	refused	value recv	rbs	typed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `min_by` lowering	compile-error	a block splat parameter (*b) is not supported by the `min_by` lowering	typed too
+Array#min_by/1	7745	refused	all typed	typed	typed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `min_by` lowering	-	-	typed
+Array#max_by/1	7784	refused	value recv	nilable	wrong,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `max_by` lowering	compile-error	a block splat parameter (*b) is not supported by the `max_by` lowering	typed too
+Array#max_by/1	7791	refused	value recv	rbs	nil,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `max_by` lowering	compile-error	a block splat parameter (*b) is not supported by the `max_by` lowering	typed too
+Array#max_by/1	7799	refused	value recv	rbs	typed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `max_by` lowering	compile-error	a block splat parameter (*b) is not supported by the `max_by` lowering	typed too
+Array#max_by/1	7819	refused	all typed	typed	typed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `max_by` lowering	-	-	typed
+Array#tally/0	7913	wrong	value recv	boxed	typed,typed,typed	output-diff	raise-class(TypeError->NoMethodError)	output-diff	raise-class(TypeError->NoMethodError)	typed too
+Array#tally/0	7917	wrong	value recv	nilable	typed,typed,typed	output-diff	raise-class(TypeError->NoMethodError)	output-diff	raise-class(TypeError->NoMethodError)	typed too
+Array#tally/0	7919	wrong	value recv	rbs	typed,typed,typed	output-diff	raise-class(TypeError->NoMethodError)	output-diff	raise-class(TypeError->NoMethodError)	typed too
+Array#tally/0	7922	wrong	all typed	typed	typed,typed,typed	output-diff	raise-class(TypeError->NoMethodError)	-	-	typed
+Array#tally/0	7930	wrong	value recv	boxed	typed,typed,typed	output-diff	raise-class(TypeError->NoMethodError)	output-diff	raise-class(TypeError->NoMethodError)	typed too
+Array#tally/0	7931	wrong	value recv	rbs	typed,typed,typed	output-diff	raise-class(TypeError->NoMethodError)	output-diff	raise-class(TypeError->NoMethodError)	typed too
+Array#tally/0	7936	wrong	all typed	typed	typed,typed,typed	output-diff	raise-class(TypeError->NoMethodError)	-	-	typed
+Array#tally/0	7937	wrong	value recv	nilable	typed,typed,typed	output-diff	raise-class(TypeError->NoMethodError)	output-diff	raise-class(TypeError->NoMethodError)	typed too
+Array#tally/1	7941	wrong	value recv	boxed	typed,typed,typed	output-diff	spurious-raise(TypeError)	ran		form
+Array#tally/1	7951	refused	boxed arg	typed	boxed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `tally` lowering	compile-error	a block splat parameter (*b) is not supported by the `tally` lowering	typed too
+Array#tally/1	7956	wrong	all typed	typed	nil,typed,typed	output-diff	no-raise(TypeError)	-	-	typed
+Array#tally/1	7962	wrong	value recv	rbs	wrong,typed,typed	output-diff	raise-class(TypeError->NoMethodError)	output-diff	raise-class(TypeError->NoMethodError)	typed too
+Array#tally/1	7967	refused	all typed	typed	wrong,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `tally` lowering	-	-	typed
+Array#tally/1	7970	wrong	value recv	rbs	wrong,typed,typed	output-diff	raise-class(TypeError->NoMethodError)	output-diff	raise-class(TypeError->NoMethodError)	typed too
+Array#tally/1	7972	wrong	value recv	boxed	nil,typed,typed	output-diff	no-raise(TypeError)	output-diff	no-raise(TypeError)	typed too
+Array#tally/1	7979	refused	value recv	rbs	boxed,typed,typed	compile-error	a block splat parameter (*b) is not supported by the `tally` lowering	compile-error	a block splat parameter (*b) is not supported by the `tally` lowering	typed too
+Array#to_h/0	7993	wrong	value recv	rbs	typed,typed,typed	output-diff	log	output-diff	log	typed too
+Array#to_h/0	7996	wrong	all typed	typed	typed,typed,typed	output-diff	log	-	-	typed
+Array#to_h/0	8005	wrong	value recv	rbs	typed,typed,typed	output-diff	log	output-diff	log	typed too
+Array#to_h/0	8010	wrong	all typed	typed	typed,typed,typed	output-diff	log	-	-	typed
+Array#to_h/0	8014	wrong	value recv	nilable	typed,typed,typed	output-diff	log	output-diff	log	typed too
+Array#lazy/0	8017	wrong	value recv	rbs	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#lazy/0	8020	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#lazy/0	8021	wrong	all typed	typed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	-	-	typed
+Array#lazy/0	8024	wrong	value recv	boxed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#lazy/0	8032	wrong	value recv	rbs	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#lazy/0	8035	wrong	all typed	typed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	-	-	typed
+Array#lazy/0	8038	wrong	value recv	boxed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#lazy/0	8046	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	compile-error	unsupported a lazy chain held in an instance, class or global variable or a constant (an Enumerator:	typed too
+Array#chain/0	8049	wrong	value recv	rbs	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/0	8051	wrong	value recv	boxed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/0	8052	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/0	8053	wrong	all typed	typed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	-	-	typed
+Array#chain/0	8055	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/0	8056	wrong	value recv	boxed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/0	8057	wrong	value recv	rbs	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/0	8060	wrong	all typed	typed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	-	-	typed
+Array#chain/0	8064	wrong	value recv	rbs	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/0	8067	wrong	all typed	typed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	-	-	typed
+Array#chain/0	8068	wrong	value recv	boxed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/0	8069	wrong	value recv	rbs	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/0	8070	wrong	value recv	boxed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/0	8074	wrong	all typed	typed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	-	-	typed
+Array#chain/0	8075	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/1	8079	wrong	value recv	boxed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/1	8080	wrong	value recv	nilable	wrong,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/1	8081	wrong	all typed	typed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	-	-	typed
+Array#chain/1	8087	wrong	value recv	rbs	nil,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/1	8089	wrong	boxed arg	typed	boxed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/1	8093	wrong	value recv	boxed	boxed_wrong,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/1	8094	wrong	all typed	typed	nil,typed,typed	output-diff	spurious-raise(NoMethodError)	-	-	typed
+Array#chain/1	8095	wrong	value recv	rbs	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/1	8096	wrong	value recv	nilable	boxed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/1	8097	wrong	value recv	boxed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/1	8105	wrong	all typed	typed	wrong,typed,typed	output-diff	spurious-raise(NoMethodError)	-	-	typed
+Array#chain/1	8108	wrong	value recv	rbs	wrong,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/1	8110	wrong	value recv	boxed	nil,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/1	8114	wrong	value recv	boxed	boxed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/1	8115	wrong	all typed	typed	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	-	-	typed
+Array#chain/1	8117	wrong	value recv	rbs	boxed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/1	8118	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/2	8121	wrong	value recv	nilable	boxed_wrong,wrong,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/2	8124	wrong	value recv	rbs	wrong,wrong,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/2	8125	wrong	value recv	boxed	typed,nil,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/2	8127	wrong	all typed	typed	wrong,typed,typed	output-diff	spurious-raise(NoMethodError)	-	-	typed
+Array#chain/2	8130	wrong	value recv	nilable	wrong,nil,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/2	8134	wrong	value recv	rbs	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/2	8135	wrong	value recv	boxed	boxed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/2	8136	wrong	boxed arg	typed	boxed_wrong,boxed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/2	8138	wrong	boxed arg	typed	nil,boxed_wrong,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/2	8139	wrong	value recv	boxed	nil,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/2	8142	wrong	value recv	rbs	boxed_wrong,nil,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/2	8147	wrong	value recv	nilable	typed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/2	8148	wrong	value recv	boxed	wrong,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/2	8149	wrong	value recv	nilable	boxed,boxed_wrong,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/2	8150	wrong	boxed arg	typed	boxed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/2	8152	wrong	all typed	typed	typed,wrong,typed	output-diff	spurious-raise(NoMethodError)	-	-	typed
+Array#chain/2	8154	wrong	value recv	nilable	nil,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/2	8155	wrong	value recv	rbs	nil,boxed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/2	8156	wrong	value recv	boxed	boxed_wrong,wrong,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/2	8160	wrong	value recv	nilable	wrong,boxed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/2	8161	wrong	value recv	rbs	boxed,boxed_wrong,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/2	8163	wrong	boxed arg	typed	boxed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/3	8165	wrong	value recv	rbs	wrong,wrong,boxed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/3	8166	wrong	value recv	nilable	nil,boxed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/3	8168	wrong	all typed	typed	typed,nil,typed	output-diff	spurious-raise(NoMethodError)	-	-	typed
+Array#chain/3	8170	wrong	value recv	boxed	wrong,wrong,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/3	8173	wrong	value recv	rbs	nil,boxed_wrong,nil	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/3	8174	wrong	value recv	boxed	boxed_wrong,boxed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/3	8175	wrong	boxed arg	typed	boxed,wrong,boxed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/3	8179	wrong	value recv	nilable	nil,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/3	8180	wrong	value recv	rbs	typed,boxed,nil	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/3	8181	wrong	boxed arg	typed	typed,boxed_wrong,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/3	8182	wrong	value recv	boxed	wrong,typed,boxed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/3	8183	wrong	value recv	nilable	boxed_wrong,nil,wrong	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/3	8189	wrong	value recv	nilable	boxed,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/3	8191	wrong	value recv	nilable	wrong,wrong,nil	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/3	8192	wrong	value recv	rbs	nil,nil,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/3	8193	wrong	value recv	boxed	typed,boxed_wrong,boxed_wrong	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/3	8195	wrong	boxed arg	typed	wrong,boxed_wrong,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/3	8197	wrong	boxed arg	typed	boxed_wrong,typed,nil	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/3	8199	wrong	value recv	rbs	boxed_wrong,typed,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/3	8201	wrong	boxed arg	typed	nil,boxed,wrong	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/3	8204	wrong	value recv	rbs	boxed,nil,typed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/3	8205	wrong	value recv	nilable	typed,boxed_wrong,boxed	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/3	8207	wrong	value recv	boxed	boxed,nil,nil	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#chain/3	8208	wrong	value recv	boxed	nil,boxed_wrong,boxed_wrong	output-diff	spurious-raise(NoMethodError)	output-diff	spurious-raise(NoMethodError)	typed too
+Array#to_set/0	8215	wrong	value recv	boxed	typed,typed,typed	output-diff	raise-message(NoMethodError)	output-diff	raise-message(NoMethodError)	typed too
+Array#to_set/0	8219	wrong	value recv	nilable	typed,typed,typed	output-diff	raise-message(NoMethodError)	output-diff	raise-message(NoMethodError)	typed too
+Array#to_set/0	8221	wrong	value recv	rbs	typed,typed,typed	output-diff	raise-message(NoMethodError)	output-diff	raise-message(NoMethodError)	typed too
+Array#to_set/0	8224	wrong	all typed	typed	typed,typed,typed	output-diff	raise-message(NoMethodError)	-	-	typed
+Array#to_set/0	8232	wrong	value recv	boxed	typed,typed,typed	output-diff	raise-message(NoMethodError)	output-diff	raise-message(NoMethodError)	typed too
+Array#to_set/0	8233	wrong	value recv	rbs	typed,typed,typed	output-diff	raise-message(NoMethodError)	output-diff	raise-message(NoMethodError)	typed too
+Array#to_set/0	8238	wrong	all typed	typed	typed,typed,typed	output-diff	raise-message(NoMethodError)	-	-	typed
+Array#to_set/0	8239	wrong	value recv	nilable	typed,typed,typed	output-diff	raise-message(NoMethodError)	output-diff	raise-message(NoMethodError)	typed too
