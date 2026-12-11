@@ -1,0 +1,586 @@
+op	count	block	category	typed	boxed
+Array#[]/1	exact	other	boxed only wrong	ok	link-error error: 'break' statement not in loop or switch statement
+Array#[]/2	missing	other	boxed only wrong	ok	link-error error: 'break' statement not in loop or switch statement
+Array#all?/1	extra	other	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `all?` lowering	ok
+Array#any?/1	extra	other	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `any?` lowering	ok
+Array#assoc/1	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#bsearch/0	exact	base	both wrong, differ	compile-error a block splat parameter (*b) is not supported by the `bsearch` lowering	link-error error: assigning to 'sp_RbVal' from incompatible type 'sp_int' (aka 'long')
+Array#bsearch/0	extra	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `bsearch` lowering	ok
+Array#bsearch_index/0	exact	other	both wrong, differ	output-diff spurious-raise(NotImplementedError)	output-diff spurious-raise(NoMethodError)
+Array#clear/0	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#collect!/0	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#collect!/0	extra	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `collect!` lowering	ok
+Array#collect_concat/0	extra	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `flat_map` lowering	ok
+Array#compact!/0	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#count/1	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Array#count/1	extra	other	both wrong, differ	compile-error a block splat parameter (*b) is not supported by the `count` lowering	output-diff raise-class(ArgumentError->NoMethodError)
+Array#cycle/1	extra	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `cycle` lowering	ok
+Array#deconstruct/0	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#delete/1	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Array#delete/1	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Array#delete_at/1	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#delete_if/0	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#delete_if/0	extra	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `delete_if` lowering	ok
+Array#detect/1	extra	other	both wrong, differ	output-diff raise-class(ArgumentError->NotImplementedError)	output-diff raise-class(ArgumentError->NoMethodError)
+Array#difference/0	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#difference/1	missing	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#drop_while/0	extra	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `drop_while` lowering	ok
+Array#each_cons/1	extra	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `each_cons` lowering	ok
+Array#each_cons/1	missing	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `each_cons` lowering	ok
+Array#each_slice/1	extra	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `each_slice` lowering	ok
+Array#each_slice/1	missing	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `each_slice` lowering	ok
+Array#each_with_object/1	extra	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `each_with_object` lowering	ok
+Array#each_with_object/1	missing	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `each_with_object` lowering	ok
+Array#fetch_values/0	extra	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#fetch_values/1	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#fetch_values/1	extra	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#fetch_values/2	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#fetch_values/2	extra	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#fetch_values/2	missing	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#fetch_values/3	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#fetch_values/3	extra	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#fetch_values/3	missing	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#filter!/0	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#filter_map/0	extra	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `filter_map` lowering	ok
+Array#find/1	extra	other	both wrong, differ	output-diff raise-class(ArgumentError->NotImplementedError)	output-diff raise-class(ArgumentError->NoMethodError)
+Array#find_index/0	extra	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `find_index` lowering	ok
+Array#find_index/1	exact	other	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `find_index` lowering	ok
+Array#find_index/1	extra	other	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `find_index` lowering	ok
+Array#flat_map/0	extra	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `flat_map` lowering	ok
+Array#flatten!/0	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#flatten!/0	extra	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#flatten!/1	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#flatten!/1	missing	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#group_by/0	extra	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `group_by` lowering	ok
+Array#index/0	extra	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `index` lowering	ok
+Array#index/1	exact	other	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `index` lowering	ok
+Array#index/1	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Array#index/1	extra	other	both wrong, differ	compile-error a block splat parameter (*b) is not supported by the `index` lowering	output-diff raise-class(ArgumentError->NoMethodError)
+Array#intersection/0	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#intersection/1	missing	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#keep_if/0	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#keep_if/0	extra	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `keep_if` lowering	ok
+Array#lazy/0	exact	other	both wrong, differ	compile-error unsupported a lazy chain held in an instance, class or global variable or a constant (an Enumerator:	output-diff spurious-raise(NoMethodError)
+Array#map!/0	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#map!/0	extra	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `map!` lowering	ok
+Array#max_by/1	extra	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `max_by` lowering	ok
+Array#min_by/1	extra	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `min_by` lowering	ok
+Array#none?/1	extra	other	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `none?` lowering	ok
+Array#one?/1	extra	other	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `one?` lowering	ok
+Array#partition/0	extra	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `partition` lowering	ok
+Array#partition/0	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Array#pop/0	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#pop/0	extra	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#pop/1	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#pop/1	missing	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#rassoc/1	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#reject!/0	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#reject!/0	extra	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `reject!` lowering	ok
+Array#reverse!/0	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#reverse_each/0	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Array#rfind/0	extra	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#rfind/1	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#rfind/1	extra	other	both wrong, differ	output-diff raise-class(ArgumentError->NotImplementedError)	output-diff raise-class(ArgumentError->NoMethodError)
+Array#rindex/1	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Array#rindex/1	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Array#rotate!/0	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#rotate!/0	extra	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#rotate!/1	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#rotate!/1	missing	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#sample/0	exact	base	typed only wrong	output-diff value	ok
+Array#sample/0	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#sample/0	extra	base	typed only wrong	output-diff value@0	ok
+Array#sample/0	extra	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#sample/1	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#sample/1	missing	base	boxed only wrong	ok	output-diff value
+Array#sample/1	missing	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#select!/0	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#select!/0	extra	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `select!` lowering	ok
+Array#shift/0	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#shift/0	extra	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#shift/1	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#shift/1	missing	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#shuffle!/0	exact	base	boxed only wrong	ok	output-diff value@0
+Array#shuffle!/0	exact	other	both wrong, differ	output-diff value@1	output-diff spurious-raise(NoMethodError)
+Array#shuffle/0	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#slice!/1	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#slice!/1	extra	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#slice!/2	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#slice!/2	missing	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#slice/2	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Array#slice/2	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Array#sort_by!/0	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#sort_by!/0	extra	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `sort_by!` lowering	ok
+Array#sort_by/0	extra	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `sort_by` lowering	ok
+Array#sum/1	extra	other	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `sum` lowering	ok
+Array#take_while/0	extra	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `take_while` lowering	ok
+Array#tally/1	extra	other	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `tally` lowering	ok
+Array#to_ary/0	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#to_h/0	extra	other	typed only wrong	output-diff log	ok
+Array#union/0	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#union/1	missing	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Array#uniq!/0	exact	other	typed only wrong	output-diff value	ok
+Array#uniq/0	extra	other	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `uniq` lowering	ok
+Hash#[]/1	exact	other	boxed only wrong	ok	link-error error: 'break' statement not in loop or switch statement
+Hash#[]/1	extra	base	boxed only wrong	ok	output-diff no-raise(ArgumentError)
+Hash#[]/1	extra	other	boxed only wrong	ok	output-diff no-raise(ArgumentError)
+Hash#[]=/2	extra	base	boxed only wrong	ok	output-diff no-raise(ArgumentError)
+Hash#[]=/2	extra	other	boxed only wrong	ok	output-diff no-raise(ArgumentError)
+Hash#all?/1	extra	other	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `all?` lowering	ok
+Hash#any?/1	extra	other	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `any?` lowering	ok
+Hash#clear/0	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Hash#collect_concat/0	extra	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `flat_map` lowering	ok
+Hash#compact!/0	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Hash#compare_by_identity/0	extra	base	boxed only wrong	ok	compile-error unsupported Hash#compare_by_identity (identity-keyed hashing): node N
+Hash#compare_by_identity/0	extra	other	boxed only wrong	ok	compile-error unsupported Hash#compare_by_identity (identity-keyed hashing): node N
+Hash#count/1	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Hash#count/1	extra	other	both wrong, differ	compile-error a block splat parameter (*b) is not supported by the `count` lowering	output-diff raise-class(ArgumentError->NoMethodError)
+Hash#cycle/1	extra	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `cycle` lowering	ok
+Hash#delete/1	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Hash#delete/1	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Hash#delete_if/0	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Hash#delete_if/0	extra	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `delete_if` lowering	ok
+Hash#detect/1	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Hash#drop_while/0	extra	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `drop_while` lowering	ok
+Hash#each_cons/1	exact	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `each_cons` lowering	ok
+Hash#each_cons/1	extra	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `each_cons` lowering	ok
+Hash#each_cons/1	missing	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `each_cons` lowering	ok
+Hash#each_slice/1	exact	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `each_slice` lowering	ok
+Hash#each_slice/1	extra	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `each_slice` lowering	ok
+Hash#each_slice/1	missing	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `each_slice` lowering	ok
+Hash#each_with_object/1	extra	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `each_with_object` lowering	ok
+Hash#each_with_object/1	missing	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `each_with_object` lowering	ok
+Hash#filter!/0	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Hash#filter_map/0	extra	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `filter_map` lowering	ok
+Hash#find/1	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Hash#find_index/0	extra	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `find_index` lowering	ok
+Hash#find_index/1	exact	other	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `find_index` lowering	ok
+Hash#find_index/1	extra	other	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `find_index` lowering	ok
+Hash#flat_map/0	extra	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `flat_map` lowering	ok
+Hash#group_by/0	extra	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `group_by` lowering	ok
+Hash#inject/1	extra	other	boxed only wrong	ok	output-diff raise-message(NoMethodError)
+Hash#keep_if/0	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Hash#keep_if/0	extra	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `keep_if` lowering	ok
+Hash#lazy/0	exact	other	both wrong, differ	compile-error unsupported a lazy chain held in an instance, class or global variable or a constant (an Enumerator:	output-diff spurious-raise(NoMethodError)
+Hash#max_by/1	extra	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `max_by` lowering	ok
+Hash#min_by/1	extra	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `min_by` lowering	ok
+Hash#none?/1	extra	other	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `none?` lowering	ok
+Hash#one?/1	extra	other	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `one?` lowering	ok
+Hash#partition/0	extra	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `partition` lowering	ok
+Hash#partition/0	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Hash#reduce/1	extra	other	boxed only wrong	ok	output-diff raise-message(NoMethodError)
+Hash#reject!/0	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Hash#reject!/0	extra	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `reject!` lowering	ok
+Hash#reverse_each/0	exact	base	typed only wrong	output-diff value	ok
+Hash#reverse_each/0	extra	other	both wrong, differ	output-diff spurious-raise(ArgumentError)	output-diff spurious-raise(NoMethodError)
+Hash#select!/0	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Hash#select!/0	extra	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `select!` lowering	ok
+Hash#shift/0	exact	other	both wrong, differ	output-diff spurious-raise(NotImplementedError)	output-diff spurious-raise(NoMethodError)
+Hash#shift/0	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Hash#sort_by/0	extra	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `sort_by` lowering	ok
+Hash#sum/1	exact	other	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `sum` lowering	ok
+Hash#sum/1	extra	other	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `sum` lowering	ok
+Hash#take_while/0	extra	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `take_while` lowering	ok
+Hash#tally/1	extra	other	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `tally` lowering	ok
+Hash#to_h/0	extra	other	typed only wrong	output-diff log	ok
+Hash#to_hash/0	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Hash#to_proc/0	exact	base	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Hash#to_proc/0	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Hash#transform_keys!/0	exact	base	both wrong, differ	output-diff value	output-diff spurious-raise(TypeError)
+Hash#transform_keys!/0	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Hash#transform_keys!/1	exact	other	both wrong, differ	output-diff value	output-diff spurious-raise(TypeError)
+Hash#transform_keys!/1	missing	base	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Hash#transform_keys!/1	missing	other	both wrong, differ	output-diff value	output-diff spurious-raise(TypeError)
+Hash#transform_values!/0	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Hash#uniq/0	exact	other	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `uniq` lowering	ok
+Hash#uniq/0	extra	other	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `uniq` lowering	ok
+Hash#zip/0	exact	other	both wrong, differ	output-diff log	output-diff spurious-raise(NoMethodError)
+Hash#zip/0	extra	other	boxed only wrong	ok	output-diff raise-class(TypeError->NoMethodError)
+Hash#zip/1	exact	other	both wrong, differ	output-diff log	output-diff spurious-raise(NoMethodError)
+Hash#zip/1	extra	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Hash#zip/1	missing	other	both wrong, differ	output-diff log	output-diff spurious-raise(NoMethodError)
+Hash#zip/2	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Hash#zip/2	extra	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Hash#zip/2	missing	other	both wrong, differ	output-diff log	output-diff spurious-raise(NoMethodError)
+Hash#zip/3	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Hash#zip/3	extra	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Hash#zip/3	missing	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Range(Float)#!=/1	exact	other	typed only wrong	output-diff spurious-raise(TypeError)	ok
+Range(Float)#!=/1	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#!=/1	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#!=/1	missing	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#!=/1	missing	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#==/1	exact	other	typed only wrong	output-diff spurious-raise(TypeError)	ok
+Range(Float)#==/1	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#==/1	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#==/1	missing	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#==/1	missing	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#===/1	exact	other	typed only wrong	output-diff spurious-raise(TypeError)	ok
+Range(Float)#===/1	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#===/1	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#===/1	missing	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#===/1	missing	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#begin/0	exact	other	typed only wrong	link-error error: passing 'double' to parameter of incompatible type 'sp_ofloat'	ok
+Range(Float)#begin/0	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#begin/0	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#chunk/0	exact	base	both wrong, differ	output-diff spurious-raise(TypeError)	output-diff spurious-raise(NoMethodError)
+Range(Float)#chunk/0	exact	other	both wrong, differ	output-diff spurious-raise(TypeError)	output-diff spurious-raise(NoMethodError)
+Range(Float)#chunk/0	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#chunk/0	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#class/0	exact	other	typed only wrong	output-diff spurious-raise(TypeError)	ok
+Range(Float)#class/0	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#class/0	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#clone/0	exact	other	typed only wrong	output-diff spurious-raise(TypeError)	ok
+Range(Float)#clone/0	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#clone/0	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#cover?/1	exact	other	typed only wrong	output-diff spurious-raise(TypeError)	ok
+Range(Float)#cover?/1	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#cover?/1	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#cover?/1	missing	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#cover?/1	missing	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#cycle/1	exact	other	both wrong, differ	output-diff spurious-raise(TypeError)	output-diff spurious-raise(NoMethodError)
+Range(Float)#cycle/1	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#cycle/1	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#cycle/1	missing	other	both wrong, differ	output-diff spurious-raise(TypeError)	output-diff spurious-raise(NoMethodError)
+Range(Float)#dup/0	exact	other	typed only wrong	output-diff spurious-raise(TypeError)	ok
+Range(Float)#dup/0	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#dup/0	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#eql?/1	exact	other	typed only wrong	output-diff spurious-raise(TypeError)	ok
+Range(Float)#eql?/1	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#eql?/1	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#eql?/1	missing	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#eql?/1	missing	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#equal?/1	exact	other	typed only wrong	output-diff spurious-raise(TypeError)	ok
+Range(Float)#equal?/1	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#equal?/1	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#equal?/1	missing	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#equal?/1	missing	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#exclude_end?/0	exact	other	typed only wrong	output-diff spurious-raise(TypeError)	ok
+Range(Float)#exclude_end?/0	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#exclude_end?/0	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#first/0	exact	other	typed only wrong	output-diff spurious-raise(TypeError)	ok
+Range(Float)#freeze/0	exact	other	typed only wrong	output-diff spurious-raise(TypeError)	ok
+Range(Float)#freeze/0	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#freeze/0	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#frozen?/0	exact	other	typed only wrong	output-diff spurious-raise(TypeError)	ok
+Range(Float)#frozen?/0	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#frozen?/0	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#include?/1	exact	other	typed only wrong	output-diff spurious-raise(TypeError)	ok
+Range(Float)#include?/1	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#include?/1	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#include?/1	missing	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#include?/1	missing	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#inspect/0	exact	other	typed only wrong	output-diff spurious-raise(TypeError)	ok
+Range(Float)#itself/0	exact	other	typed only wrong	output-diff spurious-raise(TypeError)	ok
+Range(Float)#itself/0	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#itself/0	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#last/0	exact	other	typed only wrong	output-diff spurious-raise(TypeError)	ok
+Range(Float)#lazy/0	exact	base	both wrong, differ	output-diff spurious-raise(TypeError)	output-diff spurious-raise(NoMethodError)
+Range(Float)#lazy/0	exact	other	both wrong, differ	output-diff spurious-raise(TypeError)	output-diff spurious-raise(NoMethodError)
+Range(Float)#lazy/0	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#lazy/0	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#max/0	exact	other	boxed only wrong	ok	output-diff raise-class(TypeError->NoMethodError)
+Range(Float)#max_by/1	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#max_by/1	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#member?/1	exact	other	typed only wrong	output-diff spurious-raise(TypeError)	ok
+Range(Float)#member?/1	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#member?/1	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#member?/1	missing	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#member?/1	missing	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#min/0	exact	other	boxed only wrong	ok	output-diff raise-class(TypeError->NoMethodError)
+Range(Float)#min_by/1	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#min_by/1	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#nil?/0	exact	other	typed only wrong	output-diff spurious-raise(TypeError)	ok
+Range(Float)#nil?/0	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#nil?/0	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#respond_to?/1	exact	other	typed only wrong	output-diff spurious-raise(TypeError)	ok
+Range(Float)#respond_to?/1	extra	other	typed only wrong	output-diff spurious-raise(TypeError)	ok
+Range(Float)#respond_to?/1	missing	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#respond_to?/1	missing	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#respond_to?/2	exact	other	typed only wrong	output-diff spurious-raise(TypeError)	ok
+Range(Float)#respond_to?/2	extra	base	boxed only wrong	ok	output-diff no-raise(ArgumentError)
+Range(Float)#respond_to?/2	extra	other	boxed only wrong	ok	output-diff no-raise(ArgumentError)
+Range(Float)#respond_to?/2	missing	other	typed only wrong	output-diff spurious-raise(TypeError)	ok
+Range(Float)#step/1	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#take/1	exact	other	typed only wrong	output-diff spurious-raise(TypeError)	ok
+Range(Float)#take/1	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#take/1	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#take/1	missing	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#take/1	missing	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(Float)#to_s/0	exact	other	typed only wrong	output-diff spurious-raise(TypeError)	ok
+Range(String)#!=/1	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#!=/1	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#!=/1	missing	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#!=/1	missing	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#%/1	extra	base	both wrong, differ	output-diff raise-message(ArgumentError)	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#%/1	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#%/1	missing	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#==/1	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#==/1	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#==/1	missing	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#==/1	missing	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#===/1	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#===/1	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#===/1	missing	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#===/1	missing	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#begin/0	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#begin/0	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#class/0	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#class/0	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#clone/0	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#clone/0	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#cover?/1	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#cover?/1	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#cover?/1	missing	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#cover?/1	missing	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#dup/0	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#dup/0	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#each/0	exact	base	typed only wrong	output-diff log	ok
+Range(String)#each/0	extra	base	boxed only wrong	ok	output-diff no-raise(ArgumentError)
+Range(String)#each/0	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#each_cons/1	extra	base	both wrong, differ	compile-error a block splat parameter (*b) is not supported by the `each_cons` lowering	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#each_cons/1	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#each_cons/1	missing	base	both wrong, differ	compile-error a block splat parameter (*b) is not supported by the `each_cons` lowering	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#each_cons/1	missing	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#each_entry/0	exact	base	typed only wrong	output-diff log	ok
+Range(String)#each_entry/0	extra	base	boxed only wrong	ok	output-diff no-raise(ArgumentError)
+Range(String)#each_slice/1	extra	base	both wrong, differ	compile-error a block splat parameter (*b) is not supported by the `each_slice` lowering	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#each_slice/1	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#each_slice/1	missing	base	both wrong, differ	compile-error a block splat parameter (*b) is not supported by the `each_slice` lowering	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#each_slice/1	missing	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#each_with_index/0	extra	base	boxed only wrong	ok	output-diff no-raise(ArgumentError)
+Range(String)#end/0	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#end/0	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#entries/0	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#entries/0	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#eql?/1	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#eql?/1	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#eql?/1	missing	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#eql?/1	missing	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#equal?/1	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#equal?/1	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#equal?/1	missing	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#equal?/1	missing	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#exclude_end?/0	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#exclude_end?/0	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#find_index/0	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Range(String)#find_index/0	extra	base	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `find_index` lowering	ok
+Range(String)#find_index/1	exact	other	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `find_index` lowering	ok
+Range(String)#find_index/1	extra	base	both wrong, differ	output-diff raise-message(ArgumentError)	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#find_index/1	extra	other	both wrong, differ	compile-error a block splat parameter (*b) is not supported by the `find_index` lowering	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#find_index/1	missing	base	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+Range(String)#first/1	extra	base	both wrong, differ	output-diff raise-message(ArgumentError)	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#first/1	extra	other	both wrong, differ	output-diff raise-message(ArgumentError)	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#freeze/0	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#freeze/0	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#frozen?/0	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#frozen?/0	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#include?/1	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#include?/1	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#include?/1	missing	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#include?/1	missing	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#itself/0	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#itself/0	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#last/1	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#last/1	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#max/1	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#max/1	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#member?/1	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#member?/1	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#member?/1	missing	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#member?/1	missing	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#min/1	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#min/1	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#nil?/0	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#nil?/0	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#overlap?/1	exact	other	typed only wrong	output-diff spurious-raise(NotImplementedError)	ok
+Range(String)#overlap?/1	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#overlap?/1	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#overlap?/1	missing	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#overlap?/1	missing	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#respond_to?/1	missing	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#respond_to?/1	missing	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#respond_to?/2	extra	base	boxed only wrong	ok	output-diff no-raise(ArgumentError)
+Range(String)#respond_to?/2	extra	other	boxed only wrong	ok	output-diff no-raise(ArgumentError)
+Range(String)#size/0	exact	other	boxed only wrong	ok	output-diff spurious-raise(TypeError)
+Range(String)#size/0	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#size/0	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#step/1	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#step/1	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#take/1	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#take/1	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#take/1	missing	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#take/1	missing	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#to_a/0	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+Range(String)#to_a/0	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+String#[]/1	exact	other	boxed only wrong	ok	link-error error: 'break' statement not in loop or switch statement
+String#[]/2	missing	other	boxed only wrong	ok	link-error error: 'break' statement not in loop or switch statement
+String#byteindex/1	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#byteindex/1	extra	other	boxed only wrong	ok	output-diff raise-class(TypeError->NoMethodError)
+String#byteindex/2	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#byteindex/2	missing	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#byterindex/1	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#byterindex/1	extra	other	boxed only wrong	ok	output-diff raise-class(TypeError->NoMethodError)
+String#byterindex/2	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#byterindex/2	missing	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#capitalize/0	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+String#capitalize/1	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#capitalize/1	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+String#capitalize/2	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#capitalize/2	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+String#capitalize/2	missing	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#chr/0	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+String#chr/0	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+String#clamp/2	missing	base	typed only wrong	output-diff raise-class(TypeError->NoMethodError)	ok
+String#clamp/2	missing	other	typed only wrong	output-diff raise-class(TypeError->NoMethodError)	ok
+String#clear/0	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#count/1	extra	other	both wrong, differ	compile-error a block splat parameter (*b) is not supported by the `count` lowering	output-diff spurious-raise(NoMethodError)
+String#count/1	missing	other	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `count` lowering	ok
+String#count/2	exact	other	both wrong, differ	compile-error a block splat parameter (*b) is not supported by the `count` lowering	output-diff spurious-raise(NoMethodError)
+String#count/2	extra	other	both wrong, differ	compile-error a block splat parameter (*b) is not supported by the `count` lowering	output-diff spurious-raise(NoMethodError)
+String#count/3	exact	other	both wrong, differ	compile-error a block splat parameter (*b) is not supported by the `count` lowering	output-diff spurious-raise(NoMethodError)
+String#count/3	extra	other	both wrong, differ	compile-error a block splat parameter (*b) is not supported by the `count` lowering	output-diff spurious-raise(NoMethodError)
+String#count/3	missing	other	both wrong, differ	compile-error a block splat parameter (*b) is not supported by the `count` lowering	output-diff spurious-raise(NoMethodError)
+String#crypt/1	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#dedup/0	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#delete/1	extra	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#delete/2	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#delete/2	extra	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#delete/3	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#delete/3	extra	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#delete/3	missing	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#downcase/0	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+String#downcase/1	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#downcase/1	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+String#downcase/2	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#downcase/2	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+String#downcase/2	missing	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#each_byte/0	exact	base	boxed only wrong	ok	output-diff log
+String#each_char/0	exact	base	boxed only wrong	ok	output-diff log
+String#each_grapheme_cluster/0	exact	base	boxed only wrong	ok	output-diff log
+String#each_line/0	exact	base	boxed only wrong	ok	output-diff log
+String#each_line/0	extra	base	boxed only wrong	ok	output-diff raise-class(TypeError->NoMethodError)
+String#each_line/1	missing	base	boxed only wrong	ok	output-diff log
+String#encode!/0	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#encode!/1	missing	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#gsub!/1	exact	base	boxed only wrong	ok	output-diff value
+String#gsub!/1	exact	other	boxed only wrong	ok	output-diff spurious-raise(NotImplementedError)
+String#gsub!/1	extra	base	boxed only wrong	ok	output-diff value
+String#gsub!/1	extra	other	boxed only wrong	ok	output-diff value
+String#gsub!/2	exact	base	boxed only wrong	ok	output-diff value
+String#gsub!/2	exact	other	boxed only wrong	ok	output-diff value
+String#gsub!/2	missing	base	boxed only wrong	ok	output-diff spurious-raise(NotImplementedError)
+String#gsub!/2	missing	other	boxed only wrong	ok	output-diff value
+String#gsub/1	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#gsub/1	extra	base	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#gsub/2	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#gsub/2	missing	base	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#hex/0	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#index/1	exact	other	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `index` lowering	ok
+String#index/1	extra	other	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `index` lowering	ok
+String#index/1	missing	other	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `index` lowering	ok
+String#index/2	exact	other	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `index` lowering	ok
+String#index/2	extra	other	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `index` lowering	ok
+String#index/2	missing	other	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `index` lowering	ok
+String#instance_variables/0	exact	other	both wrong, differ	output-diff spurious-raise(NotImplementedError)	output-diff spurious-raise(NoMethodError)
+String#intern/0	exact	other	boxed only wrong	ok	output-diff value
+String#lines/0	extra	base	boxed only wrong	ok	output-diff raise-class(TypeError->NoMethodError)
+String#lines/0	extra	other	boxed only wrong	ok	output-diff raise-class(TypeError->NoMethodError)
+String#lstrip/0	extra	base	boxed only wrong	ok	output-diff raise-class(TypeError->NoMethodError)
+String#lstrip/0	extra	other	boxed only wrong	ok	output-diff raise-class(TypeError->NoMethodError)
+String#lstrip/1	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#lstrip/1	extra	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#lstrip/2	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#lstrip/2	extra	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#lstrip/2	missing	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#lstrip/3	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#lstrip/3	extra	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#lstrip/3	missing	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#match/1	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#match/1	extra	base	typed only wrong	output-diff raise-class(TypeError->NoMethodError)	ok
+String#match/2	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#match/2	extra	base	both wrong, differ	output-diff raise-class(ArgumentError->NotImplementedError)	output-diff raise-class(ArgumentError->NoMethodError)
+String#match/2	extra	other	both wrong, differ	output-diff raise-class(ArgumentError->NotImplementedError)	output-diff raise-class(ArgumentError->NoMethodError)
+String#match/2	missing	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#match?/1	extra	base	typed only wrong	output-diff raise-class(TypeError->NoMethodError)	ok
+String#match?/1	extra	other	typed only wrong	output-diff raise-class(TypeError->NoMethodError)	ok
+String#match?/2	exact	other	typed only wrong	output-diff spurious-raise(NoMethodError)	ok
+String#oct/0	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#partition/1	exact	other	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `partition` lowering	ok
+String#partition/1	extra	other	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `partition` lowering	ok
+String#partition/1	missing	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+String#partition/1	missing	other	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `partition` lowering	ok
+String#reverse!/0	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#rindex/1	missing	other	boxed only wrong	ok	output-diff no-raise(ArgumentError)
+String#rstrip/0	extra	base	boxed only wrong	ok	output-diff raise-class(TypeError->NoMethodError)
+String#rstrip/0	extra	other	boxed only wrong	ok	output-diff raise-class(TypeError->NoMethodError)
+String#rstrip/1	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#rstrip/1	extra	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#rstrip/2	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#rstrip/2	extra	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#rstrip/2	missing	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#rstrip/3	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#rstrip/3	extra	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#rstrip/3	missing	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#scrub!/0	exact	other	boxed only wrong	ok	link-error error: redefinition of label '#'
+String#scrub!/0	extra	other	boxed only wrong	ok	link-error error: redefinition of label '#'
+String#scrub!/1	exact	other	boxed only wrong	ok	link-error error: redefinition of label '#'
+String#scrub!/1	extra	other	typed only wrong	compile-error String#scrub! with a block is not yet supported: the block would be ignored	ok
+String#scrub!/1	missing	other	boxed only wrong	ok	link-error error: redefinition of label '#'
+String#scrub/0	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->TypeError)
+String#scrub/1	exact	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->TypeError)
+String#setbyte/2	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#slice!/1	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#slice!/1	extra	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#slice!/2	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#slice!/2	missing	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#slice/2	extra	base	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+String#slice/2	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+String#split/0	exact	other	both wrong, differ	output-diff log	output-diff value
+String#split/1	exact	other	both wrong, differ	output-diff log	output-diff value
+String#split/1	missing	other	both wrong, differ	output-diff log	output-diff value
+String#split/2	exact	base	typed only wrong	output-diff spurious-raise(TypeError)	ok
+String#strip/0	extra	base	boxed only wrong	ok	output-diff raise-class(TypeError->NoMethodError)
+String#strip/0	extra	other	boxed only wrong	ok	output-diff raise-class(TypeError->NoMethodError)
+String#strip/1	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#strip/1	extra	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#strip/2	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#strip/2	extra	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#strip/2	missing	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#strip/3	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#strip/3	extra	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#strip/3	missing	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#sub!/2	exact	base	boxed only wrong	ok	output-diff value
+String#sub!/2	exact	other	boxed only wrong	ok	output-diff value
+String#sub!/2	missing	other	boxed only wrong	ok	output-diff value
+String#sub/2	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#sum/0	exact	other	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `sum` lowering	ok
+String#sum/0	extra	other	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `sum` lowering	ok
+String#sum/1	exact	other	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `sum` lowering	ok
+String#sum/1	extra	other	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `sum` lowering	ok
+String#sum/1	missing	other	typed only wrong	compile-error a block splat parameter (*b) is not supported by the `sum` lowering	ok
+String#swapcase/0	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+String#swapcase/1	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#swapcase/1	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+String#swapcase/2	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#swapcase/2	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+String#swapcase/2	missing	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#to_c/0	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#tr/2	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#tr_s/2	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#unicode_normalize!/0	exact	other	typed only wrong	link-error error: assigning to 'volatile sp_RbVal' from incompatible type 'sp_String *' (aka 'struct sp_String_	ok
+String#unicode_normalize!/0	extra	other	typed only wrong	link-error error: assigning to 'volatile sp_RbVal' from incompatible type 'sp_String *' (aka 'struct sp_String_	ok
+String#unicode_normalize/0	exact	other	typed only wrong	link-error error: assigning to 'volatile sp_RbVal' from incompatible type 'sp_String *' (aka 'struct sp_String_	ok
+String#unicode_normalize/0	extra	other	typed only wrong	link-error error: assigning to 'volatile sp_RbVal' from incompatible type 'sp_String *' (aka 'struct sp_String_	ok
+String#unicode_normalized?/0	exact	other	typed only wrong	link-error error: assigning to 'volatile sp_RbVal' from incompatible type 'sp_bool' (aka 'bool')	ok
+String#unicode_normalized?/0	extra	other	typed only wrong	link-error error: assigning to 'volatile sp_RbVal' from incompatible type 'sp_bool' (aka 'bool')	ok
+String#upcase/0	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+String#upcase/1	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#upcase/1	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+String#upcase/2	exact	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#upcase/2	extra	other	boxed only wrong	ok	output-diff raise-class(ArgumentError->NoMethodError)
+String#upcase/2	missing	other	boxed only wrong	ok	output-diff spurious-raise(NoMethodError)
+String#upto/1	extra	base	typed only wrong	output-diff spurious-raise(NoMethodError)	ok
+String#upto/1	extra	other	typed only wrong	output-diff value	ok
+String#upto/2	exact	base	typed only wrong	output-diff spurious-raise(NoMethodError)	ok
+String#upto/2	exact	other	typed only wrong	output-diff value	ok
