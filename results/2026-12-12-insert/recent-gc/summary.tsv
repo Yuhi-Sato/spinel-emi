@@ -1,0 +1,1 @@
+2026-12-12 05:26:31 +0000	insert	seed=2	limit=350	guard=mix payload=all gc_stress=yes	build=12 crash=2 mut_bad=5 ok=895 refused=64 seed_mismatch=4 seed_ruby_mismatch=9 seed_stress_crash=1 wrong=33

@@ -1,0 +1,350 @@
+test/const_get_class_name.rb	ok=1 refused=2
+test/array_index_range_variable.rb	ok=3
+test/while_mul_keeps_local_kind.rb	ok=3
+test/array_const_aset_reaches_no_user_aset.rb	ok=3
+test/enumerator_lazy_take_while.rb	ok=3
+test/parentheses_struct_nil_target.rb	ok=3
+test/method_inspect_builtin.rb	ok=3
+test/string_kwsplat_last_yieldblock.rb	ok=3
+test/hash_merge_yield_neighbors.rb	ok=3
+test/hash_tail_inline_result_slot.rb	ok=3
+test/numeric_step_zero.rb	ok=3
+test/compact_path_class_new_parent.rb	ok=3
+test/promote_range_each_endless_past_word.rb	seed_mismatch=1
+test/poly_recv_class_value_array_face_meet.rb	ok=3
+test/class_value_ordering.rb	ok=2 refused=1
+test/singleton_def_on_const_alias.rb	ok=3
+test/yield_next_value_raise_tail_recv.rb	ok=3
+test/interp_array_container.rb	ok=3
+test/proc_compose_parenthesized_operand.rb	ok=3
+test/sp_net_connect_timeout_threads.rb	seed_ruby_mismatch=1
+test/poly_untyped_dispatch_or_default.rb	ok=3
+test/poly_face_nilable_param.rb	ok=3
+test/thread_handle_scoped_and_inspect.rb	ok=3
+test/renarrow_param_elem_write_chain.rb	ok=3
+test/class_of_builtin_value_ancestry.rb	ok=2 refused=1
+test/ivar_recv_before_boxed_index_hash_block.rb	ok=2 refused=1
+test/ivar_write_frozen_subclass.rb	ok=3
+test/same_name_forwarder_union_receiver.rb	ok=3
+test/string_comparison_to_str.rb	ok=3
+test/int_send_class_argument.rb	ok=3
+test/io_popen_block.rb	ok=3
+test/float_from_int_local_clamp.rb	ok=3
+test/hash_new_double_splat_capacity.rb	ok=3
+test/range_each_index_no_method.rb	ok=3
+test/poly_opwrite_and_multiassign_index.rb	ok=3
+test/zip_block_short_operand_nil_threads.rb	ok=3
+test/struct_attr_accessor_dynamic_new.rb	ok=3
+test/enumerable_each_forwards_block_to_hash_iterator.rb	ok=3
+test/class_value_new_positional_ctor_param.rb	ok=3
+test/index_op_assign_parenthesized_receiver.rb	ok=3
+test/initialize_versions_by_value_entry.rb	ok=3
+test/complex_boxed_float_operand.rb	ok=3
+test/inherited_hook_by_qualified_name.rb	build=1 ok=2
+test/frozen_empty_hash_copy_store.rb	ok=3
+test/hash_conformance_batch7.rb	ok=3
+test/ivar_table_appended_row.rb	ok=3
+test/array_bsearch_without_block.rb	ok=1 wrong=2
+test/poly_array_flatten.rb	ok=3
+test/bool_logical_operators.rb	ok=3
+test/io_pipe_close_on_exec.rb	ok=3
+test/shared_string_into_typed_array.rb	ok=3
+test/str_unpack_gc_root.rb	ok=3
+test/string_global_cvar_shared.rb	ok=3
+test/kernel_array_coercion.rb	ok=3
+test/ffi_array_specs_decl.rb	seed_ruby_mismatch=1
+test/range_literal_ends_operand_order.rb	ok=3
+test/forward_super_initialize_io_wait_readable.rb	ok=2 wrong=1
+test/str_char_at_byte_indexed.rb	ok=2 refused=1
+test/poly_receiver_cmethod_splat_optional.rb	ok=3
+test/backtick_user_method.rb	mut_bad=1 ok=2
+test/rbs_seed_value_only_shorter_path.rb	ok=3
+test/range_negative_count_arg.rb	ok=3
+test/map_presized_result.rb	ok=3
+test/enum_with_index_source_root.rb	ok=3
+test/struct_bare_super_initialize.rb	ok=1 refused=2
+test/boxed_rational_abs2.rb	ok=3
+test/string_plain_mutator_result_toplevel_ivar.rb	ok=3
+test/respond_to_generated_tables.rb	ok=3
+test/class_value_new_default_reads_param.rb	ok=3
+test/loop_header_cache_return.rb	ok=2 refused=1
+test/rational_rationalize_eps_abs.rb	ok=3
+test/opassign_poly_slot_holds_class.rb	ok=2 refused=1
+test/case_when_class_scalar_predicate.rb	ok=3
+test/integer_pow_negative_unit_huge_exponent.rb	ok=3
+test/string_compare_fresh_receiver_allocating_operand.rb	ok=3
+test/raise_block_initialize.rb	build=1 ok=2
+test/poly_empty_p_user_length.rb	ok=2 refused=1
+test/mixin_feature_hook_no_super.rb	ok=1 refused=1 wrong=1
+test/attr_splat_const_names.rb	ok=3
+test/toplevel_proc_return_ensure.rb	ok=3
+test/body_def_struct_new_never_run.rb	ok=3
+test/getter_index_write_poly_receiver.rb	ok=3
+test/undef_method_raises.rb	ok=3
+test/thread_value_through_container.rb	ok=3
+test/proc_to_proc_self.rb	ok=3
+test/const_reopened_class_value.rb	ok=3
+test/sort_by_object_key.rb	ok=3
+test/block_param_from_every_block_call.rb	ok=3
+test/private_kwrest_raise_general_hash.rb	ok=3
+test/isa_fold_leading_statements.rb	ok=3
+test/poly_each_reopened_object.rb	ok=3
+test/super_object_arms_by_value.rb	ok=3
+test/name_error_scoped_new_message.rb	ok=3
+test/issue_2986.rb	ok=1 wrong=2
+test/format_strbuf_arg.rb	ok=3
+test/class_value_singleton_accessor.rb	ok=3
+test/poly_dispatch_splat_class_value.rb	ok=3
+test/struct_super_conversions_alias_fwd_block.rb	seed_ruby_mismatch=1
+test/hash_eq_boxed.rb	ok=3
+test/object_array_walk_ends_branch.rb	ok=3
+test/inline_rbs_top_level_def.rb	ok=2 refused=1
+test/const_hash_widened_by_store.rb	ok=3
+test/enum_reverse_each_chain.rb	ok=3
+test/class_reopen_under_condition.rb	ok=2 refused=1
+test/renarrow_site_floor_store_holds.rb	ok=3
+test/index_enum_sort_block.rb	ok=3
+test/mutex_synchronize_nested_ensure.rb	ok=3
+test/hash_pattern_empty_matches_empty_only.rb	ok=3
+test/io_readpartial_buffer_ivar_poly.rb	ok=3
+test/enum_stored_enumerator_reader.rb	ok=3
+test/defined_call_on_boxed_class_value.rb	ok=3
+test/poly_predicate_method_dispatch.rb	ok=3
+test/integer_sqrt_nonfinite.rb	ok=3
+test/class_inherited_hook_defined_later.rb	ok=3
+test/promote_float_divmod_bignum_quotient.rb	seed_mismatch=1
+test/exception_respond_to_gated_accessor_reopen.rb	ok=3
+test/fill_row_store_through_local.rb	ok=3
+test/prepend_after_self_call.rb	ok=3
+test/rational_coerce_user_object.rb	ok=3
+test/array_fresh_frozen_push.rb	ok=3
+test/dispatch_arm_fresh_defaults_rooted.rb	ok=3
+test/object_mixin_text_super.rb	ok=1 refused=1 wrong=1
+test/box_hash_transform_values_bang.rb	ok=3
+test/while_hoist_skips_block.rb	ok=3
+test/poly_slice_three_keys_compare.rb	ok=3
+test/sized_queue_max_writer_receiver_to_int.rb	ok=3
+test/promote_typed_sinks_more.rb	ok=3
+test/proc_parameters_block_through_block_param.rb	ok=3
+test/const_op_assign_kinds.rb	ok=3
+test/loop_stopiteration_result.rb	ok=2 wrong=1
+test/construct_at_call_unrelated_class_body_in_lambda.rb	ok=3
+test/const_set_receiver_scope.rb	ok=3
+test/struct_data_ivars.rb	ok=3
+test/string_charset_escape.rb	ok=3
+test/class_eval_block_def_under_condition.rb	ok=3
+test/string_append_as_bytes_lookup_splat.rb	ok=2 refused=1
+test/runtime_condition_def_lists_other_receivers.rb	ok=2 refused=1
+test/file_delete_no_args.rb	ok=3
+test/class_inherited_extend_struct.rb	ok=3
+test/case_when_poly_scrutinee_bound_to_local.rb	ok=2 wrong=1
+test/parentheses_lazy_size.rb	ok=3
+test/boxed_struct_kw_new.rb	ok=3
+test/undef_method_literal_in_class_body.rb	ok=3
+test/parentheses_hash_fallback.rb	ok=2 wrong=1
+test/issue_3191.rb	ok=3
+test/iter_elem_handed_to_appender.rb	ok=3
+test/symbol_aref_regexp_boxed.rb	ok=3
+test/alias_reopened_builtin_mixin_method.rb	ok=2 refused=1
+test/hash_shorthand.rb	ok=3
+test/enum_for_args_param_written_after_return.rb	ok=2 refused=1
+test/hash_enumerable_batch.rb	ok=3
+test/super_hidden_method_reopening.rb	ok=3
+test/time_maker_class_value_arity_error.rb	ok=3
+test/reflect_only_ivar_beside_computed_name.rb	ok=3
+test/range_last_endless.rb	ok=3
+test/cmethod_super_past_a_deep_chain.rb	ok=2 refused=1
+test/array_splat_push_literal_block.rb	ok=2 refused=1
+test/uniq_block_pair_splat.rb	ok=3
+test/string_rpartition_regex.rb	ok=3
+test/user_eq_dispatch_fills_default.rb	ok=3
+test/float_to_r.rb	ok=3
+test/exception_full_message_keywords_own_class.rb	ok=3
+test/bound_method_obj_recv.rb	ok=3
+test/poly_to_s_into_string_slot.rb	ok=3
+test/singleton_to_hash_merge.rb	ok=2 refused=1
+test/hash_eql_values.rb	ok=3
+test/minmax_deep_include_chain.rb	ok=3
+test/hash_one_class_value_unbox.rb	ok=2 refused=1
+test/proc_call_literal_safe_navigation.rb	ok=3
+test/ivar_set_literal_nil_and_poly.rb	ok=2 refused=1
+test/pack_nan_sign.rb	ok=3
+test/nested_array_pattern_deconstruct.rb	ok=3
+test/bare_readline_own_def.rb	ok=3
+test/issue_2866.rb	ok=2 refused=1
+test/ffi_int_arg_bigint.rb	seed_ruby_mismatch=1
+test/share_strings_hash_key.rb	ok=3
+test/instance_eval_ivar_table_write.rb	ok=2 refused=1
+test/string_range_overlap_bsearch.rb	ok=3
+test/forwarded_block_proc_form_given_or_not.rb	ok=3
+test/bigint_literal.rb	ok=3
+test/long_class_name_methods.rb	ok=2 refused=1
+test/sized_queue_boxed_max_writer_def.rb	ok=3
+test/issue_3327_strbuf_push_typed_array.rb	ok=2 refused=1
+test/class_value_unified.rb	ok=2 refused=1
+test/poly_dup_initialize_copy.rb	ok=3
+test/yield_through_uncalled_forwarder.rb	ok=2 refused=1
+test/compact_class_path_same_leaf.rb	ok=3
+test/super_in_class_new_forwards_block.rb	ok=2 refused=1
+test/boxed_struct_aref_other_classes.rb	ok=3
+test/p_as_expression.rb	ok=3
+test/reflect_ivar_nil_presence.rb	ok=3
+test/class_header_hook_module_method.rb	ok=3
+test/poly_bignum_bits_predicates.rb	ok=3
+test/visibility_word_respond_to_missing_object.rb	ok=1 refused=2
+test/zsuper_in_proc_captures_params.rb	ok=3
+test/gc_fresh_receiver_eq_exc_rooted.rb	ok=2 refused=1
+test/instance_exec_block_params_builtin_receiver.rb	ok=3
+test/thread_fiber_attr_accessor.rb	ok=3
+test/i919.rb	ok=2 refused=1
+test/yield_receiver_builtin_sample_n.rb	ok=3
+test/singleton_alias_and_civ.rb	ok=3
+test/ivar_write_frozen_exception_subclass.rb	ok=2 refused=1
+test/for_loop_target_kinds.rb	ok=3
+test/bare_call_main_singleton_other_self.rb	build=2 ok=1
+test/implicit_self_send.rb	ok=3
+test/poly_enum_to_a_builtin_arm.rb	ok=3
+test/class_value_try_reopen_and_own_cmethod.rb	ok=3
+test/array_sum_float_seed_complex.rb	ok=3
+test/proc_return_rescue_modifier_escape.rb	ok=3
+test/int_to_enum_times.rb	ok=3
+test/chunk_while_fewer_block_params.rb	ok=3
+test/method_list_before_later_def.rb	ok=1 refused=2
+test/class_side_allocate_receiving_class.rb	ok=3
+test/queue_boxed_close_user_class.rb	ok=3
+test/block_arg_eval_order.rb	ok=3
+test/instance_exec_stored_block_method_missing_forms.rb	ok=1 refused=2
+test/system_splat_kernel_receiver.rb	ok=3
+test/sclass_prepend_late_inherited.rb	ok=2 refused=1
+test/cvar_in_body_begin_rescue.rb	ok=3
+test/time_strftime_numeric_fields.rb	ok=3
+test/random_range_float_and_seed.rb	ok=3
+test/thread_preempt_after_io_wake.rb	ok=3
+test/poly_numeric_op_assign_div_mod.rb	ok=3
+test/cmethod_method_missing_super.rb	ok=3
+test/builtin_reopen_alias_yield.rb	ok=3
+test/poly_instance_exec_own_exception_self.rb	ok=2 wrong=1
+test/dynamic_new_block_beside_yielding_initialize.rb	crash=1 ok=2
+test/splat_heterogeneous_call.rb	ok=3
+test/attr_each_program_alias.rb	ok=2 refused=1
+test/include_after_call_in_method.rb	ok=3
+test/bare_print_unrelated_print_literal.rb	ok=3
+test/bigrational_to_i_out_of_range.rb	seed_ruby_mismatch=1
+test/boxed_file_printf.rb	ok=3
+test/poly_ivar_slice_bound.rb	ok=3
+test/user_bang_value_object.rb	ok=2 refused=1
+test/raise_alias_read_before_assigned.rb	ok=3
+test/kernel_hash_frozen_conformance.rb	ok=3
+test/thread_pipe_slurp_parks.rb	ok=3
+test/method_owner_typed_array_adapter.rb	ok=2 refused=1
+test/boxed_writer_dispatch_forwarding_setter.rb	ok=3
+test/hash_merge_unresolved_argument.rb	ok=3
+test/prepend_in_class_reopen.rb	ok=3
+test/bundle_int_array.rb	ok=3
+test/issue_2988.rb	ok=3
+test/hash_write_through_getter_alias.rb	ok=3
+test/issue_3116.rb	ok=3
+test/scan_subject_interp_to_s_in_block.rb	build=1 ok=2
+test/string_global_identity_after_mutations.rb	ok=3
+test/unpack_base64_each_byte.rb	ok=3
+test/tail_iter_call_receiver.rb	ok=3
+test/inline_forward_proc_value_under_block.rb	ok=3
+test/method_const_get_in_module_method.rb	ok=3
+test/cond_def_twin_string_subclass.rb	ok=3
+test/poly_string_method_vs_class_method.rb	ok=3
+test/class_new_block_raise_names_anonymous_class.rb	ok=1 refused=2
+test/zsuper_fills_parent_rest_block.rb	ok=3
+test/lgamma_infinity.rb	ok=3
+test/send_local_literal_names_case.rb	ok=2 refused=1
+test/issue_3117.rb	ok=3
+test/safe_nav_tap_then_nil.rb	ok=3
+test/struct_subclass.rb	ok=3
+test/string_new_splat.rb	ok=3
+test/string_succ_scan_slice_tilde_wave10.rb	ok=3
+test/parentheses_rescue_values.rb	ok=3
+test/array_predicate_no_block.rb	ok=3
+test/struct_block_nested_in_class.rb	ok=3
+test/string_to_s_store_shares.rb	ok=3
+test/value_type_frozen.rb	ok=3
+test/inherited_cmethod_self_class.rb	ok=3
+test/thread_report_flag_truthiness.rb	ok=2 refused=1
+test/str_bang_value_on_reader_call.rb	ok=3
+test/string_split_local_each_mutation.rb	ok=3
+test/prepend_reach_send.rb	ok=2 refused=1
+test/getter_pending_receiver_case.rb	ok=2 wrong=1
+test/enum_with_index_map.rb	build=1 ok=2
+test/inline_yield_rest_keyword_hash.rb	ok=2 refused=1
+test/predicate_class_arg.rb	ok=3
+test/block_raise_tail_nullable_number_slot.rb	ok=3
+test/respond_to_receiverless_class_side_override_runtime_name.rb	ok=3
+test/warn_uplevel_zero.rb	ok=3
+test/poly_recv_fetch_hash_arms.rb	ok=3
+test/range_respond_to_empty.rb	ok=3
+test/at_receiver_without_at.rb	ok=3
+test/float_rational_math_family.rb	ok=3
+test/poly_instance_of_enumerator.rb	ok=3
+test/kwsplat_yield_empty_positional.rb	ok=3
+test/comparable_own_method_self_class.rb	ok=3
+test/define_method_unbound_method.rb	ok=2 refused=1
+test/self_new_with_args.rb	ok=3
+test/block_param_call_without_block.rb	ok=3
+test/format_string_width_chars.rb	ok=3
+test/spawn_missing_program_names_it.rb	ok=3
+test/class_ivar_instance_eval_instance.rb	ok=3
+test/issue_2974.rb	ok=3
+test/block_param_forwarded_yield_union.rb	ok=3
+test/opassign_poly_slot_class_facts.rb	ok=3
+test/bound_method_rest_args.rb	ok=3
+test/delete_forwarded_block_boxed.rb	ok=3
+test/const_class_of_method_result_reopen.rb	ok=3
+test/rational_string_overflow.rb	seed_ruby_mismatch=1
+test/module_accessor_nil_check.rb	ok=3
+test/basicobject_new_object_methods.rb	ok=3
+test/const_path_value_parent_nested.rb	ok=2 refused=1
+test/process_daemon.rb	ok=3
+test/defined_guard_rooted_object.rb	ok=3
+test/singleton_class_block.rb	ok=2 refused=1
+test/const_path_value_mixin_order.rb	ok=2 refused=1
+test/const_path_parent_or_write.rb	ok=2 refused=1
+test/class_new_class_eval_text.rb	ok=2 refused=1
+test/poly_recv_class_value_array_join.rb	ok=2 refused=1
+test/poly_dispatch_attr_reader.rb	ok=3
+test/splat_param_with_block.rb	ok=3
+test/promote_rational_step_rewrite_elsewhere.rb	ok=3
+test/builtin_method_object_keywords.rb	ok=3
+test/bound_operator_method_arg_count.rb	ok=3
+test/untyped_conditional_tail_return.rb	ok=3
+test/poly_size_sizeless_builtin.rb	ok=3
+test/range_step_endless.rb	ok=3
+test/yield_method_only_in_subclass.rb	ok=1 refused=2
+test/string_append_as_bytes_encoding.rb	ok=3
+test/range_cover_range_boxed.rb	ok=3
+test/root_constant_shadowed_by_module.rb	ok=2 refused=1
+test/alias_singleton_over_inherited_reader.rb	ok=2 refused=1
+test/bundle_integer.rb	ok=3
+test/send_subclass_attr_reader.rb	ok=3
+test/promote_shl_pow_bigint.rb	seed_mismatch=1
+test/hash_merge_cross_layout.rb	ok=3
+test/issue_3038.rb	ok=3
+test/poly_array_slice_bang_open_range.rb	ok=3
+test/chunk_family_enumerator_value.rb	ok=3
+test/regexp_group_name_validation.rb	ok=3
+test/builtin_prepended_forward_hash_kwsplat.rb	build=1 ok=2
+test/send_runtime_name_ivar_reflection_pieces.rb	ok=3
+test/root_scoped_constant_in_method.rb	ok=3
+test/poly_blockless_each.rb	ok=3
+test/poly_length_string_tag.rb	ok=3
+test/boxed_splat_regex_string.rb	ok=3
+test/splat_forward_reader_receiver.rb	ok=3
+test/singleton_method_object.rb	ok=1 refused=2
+test/hash_store_through_call_answer.rb	ok=3
+test/typed_when_class_alias.rb	ok=3
+test/instance_exec_nil_value.rb	ok=2 refused=1
+test/nested_enumerator_inspect.rb	ok=3
+test/iter_splat_args_return.rb	ok=3
+test/refused_call_many_arguments.rb	ok=3
+test/issue_2973.rb	ok=1 refused=2
+test/type_clone_bool_arg_is_a_float.rb	ok=3
+test/enumerable_extrema_leading_nil.rb	ok=3
+test/alias_version_on_builtin_value.rb	ok=3
+test/bundle_class_07.rb	ok=3

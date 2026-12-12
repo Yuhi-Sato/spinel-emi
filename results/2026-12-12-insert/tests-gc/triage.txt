@@ -1,0 +1,40 @@
+build	bare_call_main_singleton_other_self-0	/tmp/emi-insert-7369/bare_call_main_singleton_other_self/m0.rb:12: error: returning 'sp_PolyArray *' from a function with incompatible resul
+		case ARGV.size when 99 then include Enumerable end; | case ARGV.size when 99 then zz(nil) end;
+build	bare_call_main_singleton_other_self-2	/tmp/emi-insert-7369/bare_call_main_singleton_other_self/m2.rb:12: error: returning 'sp_PolyArray *' from a function with incompatible resul
+		ARGV.each { zz([[1]]) }; | unless ARGV.size < 100 then zz() { |q| q } end;
+build	builtin_prepended_forward_hash_kwsplat-2	/tmp/emi-insert-7369/builtin_prepended_forward_hash_kwsplat/m2.rb:11: error: use of undeclared identifier 'gv___spinel_ver_9'
+		while ARGV.size > 99 do include Comparable; break end; | (attr_accessor :name) if ARGV.size > 99;
+build	enum_with_index_map-1	/tmp/emi-insert-7369/enum_with_index_map/m1.rb:5: error: incompatible integer to pointer conversion assigning to 'sp_PolyArray *' from 'sp_i
+		(i << [[1]]) if ARGV.size > 99;
+build	inherited_hook_by_qualified_name-1	spinel: /tmp/emi-insert-7369/inherited_hook_by_qualified_name/m1.rb:41: warning: Module#prepend is not supported (raises NotImplementedError
+		ARGV.size > 99 && (prepend Kernel); | ARGV.size > 99 && (sub << StandardError.new("e"));
+build	raise_block_initialize-0	/tmp/emi-insert-7369/raise_block_initialize/m0.rb:41: error: use of undeclared identifier 'gv___spinel_ver_12'
+		if false then @tag = nil end; | (attr_accessor :value) if ARGV.size > 99;
+build	scan_subject_interp_to_s_in_block-0	/tmp/emi-insert-7369/scan_subject_interp_to_s_in_block/m0.rb:4: error: use of undeclared identifier 'gv___spinel_ver_4'
+		ARGV.size > 99 && (attr_accessor :size);
+crash	dynamic_new_block_beside_yielding_initialize-1	
+		case ARGV.size when 99 then kinds = Wrapped.new([1, 2].each) end; | ARGV.size > 99 && (break 1..3);
+wrong	array_bsearch_without_block-0	line 6: expected "3" got "[0, 1, 3, 4]"
+		unless ARGV.size < 100 then break method(:puts) end;
+wrong	array_bsearch_without_block-2	line 6: expected "3" got "[0, 1, 3, 4]"
+		case ARGV.size when 99 then break -0.0 end; | ARGV.each { return [] };
+wrong	case_when_poly_scrutinee_bound_to_local-2	line 3: expected "range" got ""
+		ARGV.each { def label(a0) = [nil] }; | begin; rescue StandardError; r = ->(v) { v }; end;
+wrong	forward_super_initialize_io_wait_readable-0	line 1: expected "\"alice\"" got ""
+		unless ARGV.size < 100 then include Attributes end;
+wrong	getter_pending_receiver_case-0	line 1: expected "array" got ""
+		unless ARGV.size < 100 then fill() end; | if false then @data = Ring.new() end;
+wrong	issue_2986-0	line 6: expected "File::Stat" got ""
+		if false then f = (1..) end;
+wrong	issue_2986-2	line 6: expected "File::Stat" got ""
+		(f = 1.0 / 0) if ARGV.size > 99; | if ARGV.size > 99 then l = [[1]] end;
+wrong	loop_stopiteration_result-0	line 2: expected "1..3" got "nil"
+		while ARGV.size > 99 do raise "x"; break end;
+wrong	mixin_feature_hook_no_super-1	line 11: expected "prepend LA" got "\"loud a\""
+		ARGV.size > 99 && (base = nil); | begin; rescue StandardError; prepend Comparable; end;
+wrong	object_mixin_text_super-1	line 27: expected "\"boom\"" got "\"M:#<RuntimeError:0x00007f07544206b0>\""
+		if false then e = Integer end;
+wrong	parentheses_hash_fallback-0	line 3: expected "{k: 2}" got ""
+		if false then h = 1.0 / 0 end; | begin; rescue StandardError; h = Comparable; end;
+wrong	poly_instance_exec_own_exception_self-0	line 1: expected "[1, Object]" got "[1, Svc]"
+		if ARGV.size > 99 then fwd([1, 2], {}) { |q| q } end;
