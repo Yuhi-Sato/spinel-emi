@@ -117,7 +117,7 @@ family builds only bound Methods:
 
 | Op | Cases | Note |
 |---|---|---|
-| Symbol and String upcase, downcase, capitalize, swapcase | 72 | group C: options with a block |
+| Symbol and String upcase, downcase, capitalize, swapcase | 72 | group C: options with a block; fixed by matz/spinel#14940 (open) |
 | Proc#=== | 16 | |
 | File#sysseek, File#chmod | 10 | |
 | Enumerator#to_a, #entries | 6 | |
@@ -125,3 +125,15 @@ family builds only bound Methods:
 | Exception#result, #receiver, #key | 4 | the guard leaves exceptions to the dispatch |
 | String#match | 2 | |
 | String#partition, Range(String)#last, Hash#to_h, Array#to_h | 4 | Range#last: see above |
+
+Group C is not the count guard. The four rows for a boxed receiver's case mappings with options refused a block
+(`BF_NONE` in `src/builtin_ops.c`), so the call went to the dispatch, which raised NoMethodError. The rows without
+options already accept one. [matz/spinel#14940](https://github.com/matz/spinel/pull/14940) makes the four rows
+`BF_ANY`. The probe ran every String and Symbol op (9,614 cases) on master 485d5505b, with and without the
+change:
+
+- 88 cases are fixed: all 72 of group C, plus 16 where CRuby answers and Spinel raised NoMethodError.
+- No case is new or changed.
+
+The 20 case-mapping findings left were there before the change: `upcase!` and the others on a nil receiver, where
+Spinel raises ArgumentError and CRuby raises NoMethodError.
