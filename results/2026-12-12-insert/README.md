@@ -23,7 +23,7 @@ listed 1744 seeds; the run shuffled and took 350. Both runs pass `--gc-stress ye
 `summary.tsv`, `seeds.tsv` and `triage.txt`. `mins/` holds the programs `tools/reduce.rb` wrote for the
 cases that were reduced. Case directories are not kept here.
 
-## Filed
+## Filed, then withdrawal requested
 
 | Seed | Issue |
 |---|---|
@@ -32,6 +32,11 @@ cases that were reduced. Case directories are not kept here.
 
 Both: CRuby matches the seed, Spinel differs only with the inserted line, and the difference is not a row of
 `docs/limitations.md`. No open or closed issue states the same failure.
+
+These two were filed by `cursor[bot]`. The owner will refile them under his own account, so they were to be
+closed as not planned with no comment (`gh issue close --reason "not planned"`). That call returned 403
+`Resource not accessible by integration`: the bot is not a collaborator on matz/spinel, so it can open an issue
+on the public repo and cannot close one. Both issues are still open. No comment was posted.
 
 ## Confirmed, not filed (cap of 2)
 
