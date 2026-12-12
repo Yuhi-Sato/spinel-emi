@@ -104,6 +104,15 @@ fixed before the PRs went out:
   Integer, and the C did not compile. Two corpus tests and `boxed-arms-check` failed. The fix leaves the new
   classes out of that answer. The probe gives the same results after the fix as before it.
 
+After the PRs went out, CodeRabbit's review of PR 2 found a fifth. The probe could not see it, because its Method
+family builds only bound Methods:
+
+- **An UnboundMethod shares Method's runtime id.** The Method test matched it too, so on a boxed UnboundMethod
+  `receiver(1)`, `unbind(1)`, `curry(1, 2, 3)` and `to_proc(1)` raised ArgumentError where CRuby raises
+  NoMethodError: UnboundMethod has none of those methods. The fix (9fa9b3e73 on PR 2, merged into PR 3) leaves an
+  unbound one out of the Method test. The arity table has no UnboundMethod rows, so its calls go to the dispatch
+  as before.
+
 ## What is left (remaining.tsv, 119)
 
 | Op | Cases | Note |
