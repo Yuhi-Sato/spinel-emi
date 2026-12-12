@@ -1,0 +1,120 @@
+family	case	op
+Array	case_7990	Array#to_h/0 recv=rbs_nil sample=s1 count=extra block=other wrap=log mode=promote
+Enumerator	case_768	Enumerator#to_a/0 sample=s1 count=extra block=other mode=promote
+Enumerator	case_772	Enumerator#to_a/0 recv=boxed count=extra mode=promote
+Enumerator	case_773	Enumerator#to_a/0 recv=nilable count=extra block=other wrap=log mode=promote
+Enumerator	case_780	Enumerator#entries/0 sample=s1 count=extra block=other mode=promote
+Enumerator	case_784	Enumerator#entries/0 recv=boxed count=extra mode=promote
+Enumerator	case_785	Enumerator#entries/0 recv=nilable count=extra block=other wrap=log mode=promote
+Exception	case_14	Exception#key/0 recv=nilable count=extra block=other mode=promote
+Exception	case_169	Exception#result/0 recv=boxed sample=s3 count=extra wrap=log mode=promote
+Exception	case_175	Exception#result/0 sample=s3 count=extra block=other mode=promote
+Exception	case_38	Exception#receiver/0 recv=nilable count=extra block=other mode=promote
+File	case_1163	File#sysseek/1 recv=boxed count=missing wrap=log
+File	case_1177	File#sysseek/1 recv=boxed count=missing block=other wrap=log mode=promote
+File	case_1184	File#sysseek/1 recv=boxed count=missing
+File	case_1206	File#sysseek/2 recv=boxed a0=boxed_wrong a1=wrong wval=complex count=extra wrap=log
+File	case_1209	File#sysseek/2 recv=boxed a0=wrong a1=boxed_wrong wval=hash count=extra mode=promote
+File	case_1218	File#sysseek/2 recv=boxed count=extra block=other wrap=log mode=promote
+File	case_1246	File#chmod/1 recv=boxed a0=wrong wval=sym count=extra
+File	case_1264	File#chmod/1 recv=boxed count=missing wrap=log
+File	case_1278	File#chmod/1 recv=boxed count=missing block=other wrap=log mode=promote
+File	case_1285	File#chmod/1 recv=boxed count=missing
+Hash	case_5269	Hash#to_h/0 recv=rbs_nil sample=s1 count=extra block=other wrap=log mode=promote
+Proc	case_104	Proc#===/3 recv=nilable sample=s1 a0=boxed_wrong a1=boxed count=extra block=other wrap=log mode=promote
+Proc	case_110	Proc#===/3 recv=boxed sample=s1 a0=wrong a1=boxed_wrong a2=boxed_wrong wval=sym count=extra block=other
+Proc	case_112	Proc#===/3 recv=nilable sample=s1 a1=boxed_wrong wval=complex count=missing mode=promote
+Proc	case_120	Proc#===/3 recv=boxed sample=s1 a1=boxed a2=nil count=extra wrap=log
+Proc	case_14	Proc#===/0 recv=nilable sample=s1
+Proc	case_17	Proc#===/0 recv=boxed sample=s1 block=other wrap=log
+Proc	case_27	Proc#===/1 recv=boxed sample=s1 count=missing block=other wrap=log mode=promote
+Proc	case_45	Proc#===/1 recv=nilable sample=s1 a0=boxed count=extra block=other
+Proc	case_50	Proc#===/1 recv=nilable sample=s1 a0=boxed_wrong wval=complex count=extra mode=promote
+Proc	case_55	Proc#===/1 recv=boxed sample=s1 count=missing block=other
+Proc	case_60	Proc#===/2 recv=boxed sample=s1 a0=boxed_wrong a1=boxed_wrong block=other wrap=log mode=promote
+Proc	case_68	Proc#===/2 recv=nilable sample=s1 a0=wrong a1=nil wval=sym count=extra block=other wrap=log mode=promote
+Proc	case_76	Proc#===/2 recv=boxed sample=s1 a0=wrong a1=boxed wval=rational count=extra
+Proc	case_81	Proc#===/2 recv=boxed sample=s1 a1=nil mode=promote
+Proc	case_85	Proc#===/2 recv=nilable sample=s1 a0=nil count=extra block=other wrap=log mode=promote
+Proc	case_99	Proc#===/3 recv=boxed sample=s1 a0=boxed_wrong a2=boxed wval=complex count=extra wrap=log
+RangeString	case_305	Range(String)#last/1 recv=nilable count=extra block=other wrap=log mode=promote
+String	case_119	String#downcase/1 recv=boxed sample=s1 a0=wrong wval=sym block=other wrap=log mode=promote
+String	case_175	String#downcase/2 recv=boxed a0=boxed_wrong a1=boxed_wrong wval=float block=other wrap=log
+String	case_18	String#upcase/1 recv=boxed sample=s1 a0=wrong wval=sym block=other wrap=log mode=promote
+String	case_194	String#downcase/2 recv=boxed count=extra block=other wrap=log mode=promote
+String	case_195	String#downcase/2 recv=boxed sample=s1 a0=nil a1=boxed count=extra block=other mode=promote
+String	case_220	String#capitalize/1 recv=boxed sample=s1 a0=wrong wval=sym block=other wrap=log mode=promote
+String	case_2218	String#bytesplice/3 sample=s1 a0=nil a1=nil count=extra
+String	case_2220	String#bytesplice/3 recv=boxed a0=boxed a1=boxed a2=nil count=extra block=other
+String	case_2221	String#bytesplice/3 recv=rbs sample=s1 a1=boxed_wrong a2=boxed wval=array count=extra wrap=log
+String	case_2233	String#bytesplice/3 recv=boxed sample=s1 a0=boxed_wrong a1=boxed_wrong a2=boxed_wrong count=extra block=other mode=promote
+String	case_2235	String#bytesplice/3 recv=nilable a1=nil a2=nil count=extra wrap=log mode=promote
+String	case_276	String#capitalize/2 recv=boxed a0=boxed_wrong a1=boxed_wrong wval=float block=other wrap=log
+String	case_295	String#capitalize/2 recv=boxed count=extra block=other wrap=log mode=promote
+String	case_296	String#capitalize/2 recv=boxed sample=s1 a0=nil a1=boxed count=extra block=other mode=promote
+String	case_321	String#swapcase/1 recv=boxed sample=s1 a0=wrong wval=sym block=other wrap=log mode=promote
+String	case_3238	String#partition/1 recv=boxed count=missing
+String	case_377	String#swapcase/2 recv=boxed a0=boxed_wrong a1=boxed_wrong wval=float block=other wrap=log
+String	case_396	String#swapcase/2 recv=boxed count=extra block=other wrap=log mode=promote
+String	case_397	String#swapcase/2 recv=boxed sample=s1 a0=nil a1=boxed count=extra block=other mode=promote
+String	case_74	String#upcase/2 recv=boxed a0=boxed_wrong a1=boxed_wrong wval=float block=other wrap=log
+String	case_7530	String#match/2 recv=boxed sample=s1 a0=boxed a1=nil count=extra wrap=log
+String	case_7542	String#match/2 recv=boxed count=extra block=other wrap=log mode=promote
+String	case_93	String#upcase/2 recv=boxed count=extra block=other wrap=log mode=promote
+String	case_94	String#upcase/2 recv=boxed sample=s1 a0=nil a1=boxed count=extra block=other mode=promote
+Symbol	case_119	Symbol#downcase/1 recv=boxed sample=s1 a0=wrong wval=sym block=other wrap=log mode=promote
+Symbol	case_128	Symbol#downcase/1 recv=nilable sample=s1 a0=boxed_wrong wval=sym block=other mode=promote
+Symbol	case_135	Symbol#downcase/1 recv=rbs a0=wrong wval=array block=other wrap=log
+Symbol	case_138	Symbol#downcase/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+Symbol	case_154	Symbol#downcase/1 recv=rbs a0=nil block=other
+Symbol	case_155	Symbol#downcase/1 recv=nilable count=extra block=other wrap=log mode=promote
+Symbol	case_159	Symbol#downcase/2 recv=nilable sample=s1 a0=boxed a1=boxed_wrong wval=sym count=extra block=other
+Symbol	case_167	Symbol#downcase/2 recv=rbs a0=boxed_wrong a1=wrong wval=int block=other
+Symbol	case_174	Symbol#downcase/2 recv=rbs sample=s1 a0=wrong a1=nil count=extra block=other wrap=log
+Symbol	case_175	Symbol#downcase/2 recv=boxed a0=boxed_wrong a1=boxed_wrong wval=float block=other wrap=log
+Symbol	case_179	Symbol#downcase/2 recv=nilable sample=s1 a0=boxed_wrong count=missing block=other wrap=log mode=promote
+Symbol	case_18	Symbol#upcase/1 recv=boxed sample=s1 a0=wrong wval=sym block=other wrap=log mode=promote
+Symbol	case_191	Symbol#downcase/2 recv=rbs sample=s1 a0=wrong wval=rational count=missing block=other mode=promote
+Symbol	case_194	Symbol#downcase/2 recv=boxed count=extra block=other wrap=log mode=promote
+Symbol	case_195	Symbol#downcase/2 recv=boxed sample=s1 a0=nil a1=boxed count=extra block=other mode=promote
+Symbol	case_220	Symbol#capitalize/1 recv=boxed sample=s1 a0=wrong wval=sym block=other wrap=log mode=promote
+Symbol	case_229	Symbol#capitalize/1 recv=nilable sample=s1 a0=boxed_wrong wval=sym block=other mode=promote
+Symbol	case_236	Symbol#capitalize/1 recv=rbs a0=wrong wval=array block=other wrap=log
+Symbol	case_239	Symbol#capitalize/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+Symbol	case_255	Symbol#capitalize/1 recv=rbs a0=nil block=other
+Symbol	case_256	Symbol#capitalize/1 recv=nilable count=extra block=other wrap=log mode=promote
+Symbol	case_260	Symbol#capitalize/2 recv=nilable sample=s1 a0=boxed a1=boxed_wrong wval=sym count=extra block=other
+Symbol	case_268	Symbol#capitalize/2 recv=rbs a0=boxed_wrong a1=wrong wval=int block=other
+Symbol	case_27	Symbol#upcase/1 recv=nilable sample=s1 a0=boxed_wrong wval=sym block=other mode=promote
+Symbol	case_275	Symbol#capitalize/2 recv=rbs sample=s1 a0=wrong a1=nil count=extra block=other wrap=log
+Symbol	case_276	Symbol#capitalize/2 recv=boxed a0=boxed_wrong a1=boxed_wrong wval=float block=other wrap=log
+Symbol	case_280	Symbol#capitalize/2 recv=nilable sample=s1 a0=boxed_wrong count=missing block=other wrap=log mode=promote
+Symbol	case_292	Symbol#capitalize/2 recv=rbs sample=s1 a0=wrong wval=rational count=missing block=other mode=promote
+Symbol	case_295	Symbol#capitalize/2 recv=boxed count=extra block=other wrap=log mode=promote
+Symbol	case_296	Symbol#capitalize/2 recv=boxed sample=s1 a0=nil a1=boxed count=extra block=other mode=promote
+Symbol	case_321	Symbol#swapcase/1 recv=boxed sample=s1 a0=wrong wval=sym block=other wrap=log mode=promote
+Symbol	case_330	Symbol#swapcase/1 recv=nilable sample=s1 a0=boxed_wrong wval=sym block=other mode=promote
+Symbol	case_337	Symbol#swapcase/1 recv=rbs a0=wrong wval=array block=other wrap=log
+Symbol	case_34	Symbol#upcase/1 recv=rbs a0=wrong wval=array block=other wrap=log
+Symbol	case_340	Symbol#swapcase/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+Symbol	case_356	Symbol#swapcase/1 recv=rbs a0=nil block=other
+Symbol	case_357	Symbol#swapcase/1 recv=nilable count=extra block=other wrap=log mode=promote
+Symbol	case_361	Symbol#swapcase/2 recv=nilable sample=s1 a0=boxed a1=boxed_wrong wval=sym count=extra block=other
+Symbol	case_369	Symbol#swapcase/2 recv=rbs a0=boxed_wrong a1=wrong wval=int block=other
+Symbol	case_37	Symbol#upcase/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+Symbol	case_376	Symbol#swapcase/2 recv=rbs sample=s1 a0=wrong a1=nil count=extra block=other wrap=log
+Symbol	case_377	Symbol#swapcase/2 recv=boxed a0=boxed_wrong a1=boxed_wrong wval=float block=other wrap=log
+Symbol	case_381	Symbol#swapcase/2 recv=nilable sample=s1 a0=boxed_wrong count=missing block=other wrap=log mode=promote
+Symbol	case_393	Symbol#swapcase/2 recv=rbs sample=s1 a0=wrong wval=rational count=missing block=other mode=promote
+Symbol	case_396	Symbol#swapcase/2 recv=boxed count=extra block=other wrap=log mode=promote
+Symbol	case_397	Symbol#swapcase/2 recv=boxed sample=s1 a0=nil a1=boxed count=extra block=other mode=promote
+Symbol	case_53	Symbol#upcase/1 recv=rbs a0=nil block=other
+Symbol	case_54	Symbol#upcase/1 recv=nilable count=extra block=other wrap=log mode=promote
+Symbol	case_58	Symbol#upcase/2 recv=nilable sample=s1 a0=boxed a1=boxed_wrong wval=sym count=extra block=other
+Symbol	case_66	Symbol#upcase/2 recv=rbs a0=boxed_wrong a1=wrong wval=int block=other
+Symbol	case_73	Symbol#upcase/2 recv=rbs sample=s1 a0=wrong a1=nil count=extra block=other wrap=log
+Symbol	case_74	Symbol#upcase/2 recv=boxed a0=boxed_wrong a1=boxed_wrong wval=float block=other wrap=log
+Symbol	case_78	Symbol#upcase/2 recv=nilable sample=s1 a0=boxed_wrong count=missing block=other wrap=log mode=promote
+Symbol	case_90	Symbol#upcase/2 recv=rbs sample=s1 a0=wrong wval=rational count=missing block=other mode=promote
+Symbol	case_93	Symbol#upcase/2 recv=boxed count=extra block=other wrap=log mode=promote
+Symbol	case_94	Symbol#upcase/2 recv=boxed sample=s1 a0=nil a1=boxed count=extra block=other mode=promote

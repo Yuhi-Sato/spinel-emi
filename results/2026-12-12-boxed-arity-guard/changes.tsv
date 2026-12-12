@@ -1,0 +1,1334 @@
+stage	family	case	kind_before	kind_after	op
+pr1	Array	case_1435	raise-class(ArgumentError->NoMethodError)	-	Array#slice/2 recv=boxed a1=nil count=extra wrap=log
+pr1	Array	case_1440	raise-class(ArgumentError->NoMethodError)	-	Array#slice/2 recv=nilable sample=s3 a0=wrong a1=nil wval=hash count=extra block=other mode=promote
+pr1	Array	case_37	raise-class(ArgumentError->NoMethodError)	-	Array#reverse_each/0 recv=boxed sample=s3 count=extra block=other
+pr1	Array	case_41	raise-class(ArgumentError->NoMethodError)	-	Array#reverse_each/0 recv=nilable sample=s2 count=extra block=other mode=promote
+pr1	Array	case_4805	raise-class(ArgumentError->NoMethodError)	-	Array#delete/1 recv=boxed sample=s1 a0=boxed_wrong wval=int count=extra
+pr1	Array	case_54	raise-class(ArgumentError->NoMethodError)	-	Array#reverse_each/0 recv=boxed sample=s2 count=extra block=other mode=promote
+pr1	Array	case_6198	raise-class(ArgumentError->NoMethodError)	-	Array#index/1 recv=boxed sample=s1 a0=boxed_wrong wval=int count=extra
+pr1	Array	case_6346	raise-class(ArgumentError->NoMethodError)	-	Array#rindex/1 recv=boxed sample=s1 a0=boxed_wrong wval=int count=extra
+pr1	Array	case_7553	raise-class(ArgumentError->NoMethodError)	-	Array#partition/0 recv=boxed sample=s3 count=extra block=other
+pr1	Array	case_7557	raise-class(ArgumentError->NoMethodError)	-	Array#partition/0 recv=nilable sample=s2 count=extra block=other mode=promote
+pr1	Array	case_7570	raise-class(ArgumentError->NoMethodError)	-	Array#partition/0 recv=boxed sample=s2 count=extra block=other mode=promote
+pr1	Array	case_917	raise-class(ArgumentError->NoMethodError)	-	Array#count/1 recv=boxed sample=s1 a0=boxed_wrong wval=int count=extra
+pr1	Hash	case_1627	raise-class(ArgumentError->NoMethodError)	-	Hash#delete/1 recv=nilable sample=s1 a0=wrong wval=rational count=extra
+pr1	Hash	case_1634	raise-class(ArgumentError->NoMethodError)	-	Hash#delete/1 recv=rbs sample=s3 a0=nil count=extra
+pr1	Hash	case_1640	raise-class(ArgumentError->NoMethodError)	-	Hash#delete/1 recv=boxed sample=s1 a0=boxed_wrong wval=int count=extra
+pr1	Hash	case_1642	raise-class(ArgumentError->NoMethodError)	-	Hash#delete/1 recv=rbs count=extra wrap=log
+pr1	Hash	case_1664	raise-class(ArgumentError->NoMethodError)	-	Hash#delete/1 recv=rbs a0=boxed count=extra block=other mode=promote
+pr1	Hash	case_172	raise-class(ArgumentError->NoMethodError)	-	Hash#count/1 recv=nilable sample=s1 a0=wrong wval=rational count=extra
+pr1	Hash	case_179	raise-class(ArgumentError->NoMethodError)	-	Hash#count/1 recv=rbs sample=s3 a0=nil count=extra
+pr1	Hash	case_185	raise-class(ArgumentError->NoMethodError)	-	Hash#count/1 recv=boxed sample=s1 a0=boxed_wrong wval=int count=extra
+pr1	Hash	case_187	raise-class(ArgumentError->NoMethodError)	-	Hash#count/1 recv=rbs count=extra wrap=log
+pr1	Hash	case_209	raise-class(ArgumentError->NoMethodError)	-	Hash#count/1 recv=rbs a0=boxed count=extra block=other mode=promote
+pr1	Hash	case_2629	raise-class(ArgumentError->NoMethodError)	-	Hash#find/1 recv=rbs a0=boxed count=extra block=other mode=promote
+pr1	Hash	case_2703	raise-class(ArgumentError->NoMethodError)	-	Hash#detect/1 recv=rbs a0=boxed count=extra block=other mode=promote
+pr1	Hash	case_3019	raise-class(ArgumentError->NoMethodError)	-	Hash#partition/0 recv=boxed sample=s3 count=extra block=other
+pr1	Hash	case_3023	raise-class(ArgumentError->NoMethodError)	-	Hash#partition/0 recv=nilable sample=s2 count=extra block=other mode=promote
+pr1	Hash	case_3025	raise-class(ArgumentError->NoMethodError)	-	Hash#partition/0 recv=rbs sample=s1 count=extra block=other mode=promote
+pr1	Hash	case_3036	raise-class(ArgumentError->NoMethodError)	-	Hash#partition/0 recv=boxed sample=s2 count=extra block=other mode=promote
+pr1	Hash	case_3037	raise-class(ArgumentError->NoMethodError)	-	Hash#partition/0 recv=rbs count=extra block=other wrap=log
+pr1	Hash	case_4531	raise-class(ArgumentError->TypeError)	-	Hash#[]=/2 recv=boxed a1=nil count=extra wrap=log
+pr1	Hash	case_4536	raise-class(ArgumentError->TypeError)	-	Hash#[]=/2 recv=nilable sample=s3 a0=wrong a1=nil wval=hash count=extra block=other mode=promote
+pr1	Hash	case_4548	raise-class(ArgumentError->TypeError)	-	Hash#[]=/2 recv=rbs sample=s1 a0=boxed_wrong a1=nil wval=sym count=extra block=other wrap=log
+pr1	Hash	case_542	no-raise(ArgumentError)	-	Hash#[]/1 recv=nilable sample=s1 a0=wrong wval=rational count=extra
+pr1	Hash	case_549	raise-class(ArgumentError->TypeError)	-	Hash#[]/1 recv=rbs sample=s3 a0=nil count=extra
+pr1	Hash	case_555	no-raise(ArgumentError)	-	Hash#[]/1 recv=boxed sample=s1 a0=boxed_wrong wval=int count=extra
+pr1	Hash	case_557	no-raise(ArgumentError)	-	Hash#[]/1 recv=rbs count=extra wrap=log
+pr1	Hash	case_579	no-raise(ArgumentError)	-	Hash#[]/1 recv=rbs a0=boxed count=extra block=other mode=promote
+pr1	Integer	case_2095	raise-class(ArgumentError->NoMethodError)	-	Integer#chr/0 recv=boxed_wrong sample=s1 count=extra wrap=log
+pr1	MatchData	case_425	raise-class(ArgumentError->NoMethodError)	-	MatchData#[]/2 recv=nilable sample=s1 a0=wrong a1=nil wval=sym count=extra block=other wrap=log mode=promote
+pr1	MatchData	case_427	no-raise(TypeError)	-	MatchData#[]/2 recv=boxed a0=nil count=missing mode=promote
+pr1	MatchData	case_428	raise-class(NoMethodError->TypeError)	-	MatchData#[]/2 recv=boxed_nil a0=wrong wval=array block=other mode=promote
+pr1	MatchData	case_432	raise-class(NoMethodError->TypeError)	-	MatchData#[]/2 recv=nilable_nil sample=s1 a0=nil a1=wrong block=other mode=promote
+pr1	String	case_1345	raise-class(ArgumentError->NoMethodError)	-	String#chr/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr1	String	case_2066	raise-class(ArgumentError->NoMethodError)	-	String#slice/2 recv=boxed sample=s1 a0=boxed a1=nil count=extra wrap=log
+pr1	String	case_2078	raise-class(ArgumentError->NoMethodError)	-	String#slice/2 recv=boxed count=extra block=other wrap=log mode=promote
+pr1	String	case_2079	raise-class(ArgumentError->NoMethodError)	-	String#slice/2 recv=boxed sample=s1 a0=nil a1=boxed count=extra block=other mode=promote
+pr1	String	case_5237	raise-class(ArgumentError->TypeError)	-	String#insert/2 recv=boxed sample=s1 a0=nil a1=boxed count=extra block=other mode=promote
+pr1	Symbol	case_908	raise-class(ArgumentError->NoMethodError)	-	Symbol#slice/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr1	Symbol	case_909	raise-class(ArgumentError->NoMethodError)	-	Symbol#slice/1 recv=boxed count=missing
+pr1	Symbol	case_918	raise-class(ArgumentError->NoMethodError)	-	Symbol#slice/1 recv=nilable count=missing block=other
+pr1	Symbol	case_935	raise-class(ArgumentError->NoMethodError)	-	Symbol#slice/2 recv=nilable sample=s1 a0=boxed a1=boxed_wrong wval=sym count=extra block=other
+pr1	Symbol	case_950	raise-class(ArgumentError->NoMethodError)	-	Symbol#slice/2 recv=rbs sample=s1 a0=wrong a1=nil count=extra block=other wrap=log
+pr1	Symbol	case_958	raise-class(ArgumentError->NoMethodError)	-	Symbol#slice/2 recv=boxed sample=s1 a0=boxed a1=nil count=extra wrap=log
+pr1	Symbol	case_970	raise-class(ArgumentError->NoMethodError)	-	Symbol#slice/2 recv=boxed count=extra block=other wrap=log mode=promote
+pr1	Symbol	case_971	raise-class(ArgumentError->NoMethodError)	-	Symbol#slice/2 recv=boxed sample=s1 a0=nil a1=boxed count=extra block=other mode=promote
+pr1	Symbol	case_976	raise-class(ArgumentError->NoMethodError)	-	Symbol#slice/2 recv=rbs sample=s1 a0=nil a1=boxed_wrong wval=hash count=extra
+pr2	Complex	case_1003	raise-class(ArgumentError->NoMethodError)	-	Complex#!=/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Complex	case_101	raise-class(ArgumentError->NoMethodError)	-	Complex#magnitude/0 recv=rbs count=extra
+pr2	Complex	case_105	raise-class(ArgumentError->NoMethodError)	-	Complex#magnitude/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Complex	case_108	raise-class(ArgumentError->NoMethodError)	-	Complex#magnitude/0 recv=nilable count=extra mode=promote
+pr2	Complex	case_117	raise-class(ArgumentError->NoMethodError)	-	Complex#abs2/0 recv=rbs count=extra
+pr2	Complex	case_12	raise-class(ArgumentError->NoMethodError)	-	Complex#real/0 recv=nilable count=extra mode=promote
+pr2	Complex	case_121	raise-class(ArgumentError->NoMethodError)	-	Complex#abs2/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Complex	case_124	raise-class(ArgumentError->NoMethodError)	-	Complex#abs2/0 recv=nilable count=extra mode=promote
+pr2	Complex	case_133	raise-class(ArgumentError->NoMethodError)	-	Complex#arg/0 recv=rbs count=extra
+pr2	Complex	case_137	raise-class(ArgumentError->NoMethodError)	-	Complex#arg/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Complex	case_140	raise-class(ArgumentError->NoMethodError)	-	Complex#arg/0 recv=nilable count=extra mode=promote
+pr2	Complex	case_149	raise-class(ArgumentError->NoMethodError)	-	Complex#angle/0 recv=rbs count=extra
+pr2	Complex	case_153	raise-class(ArgumentError->NoMethodError)	-	Complex#angle/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Complex	case_156	raise-class(ArgumentError->NoMethodError)	-	Complex#angle/0 recv=nilable count=extra mode=promote
+pr2	Complex	case_165	raise-class(ArgumentError->NoMethodError)	-	Complex#phase/0 recv=rbs count=extra
+pr2	Complex	case_169	raise-class(ArgumentError->NoMethodError)	-	Complex#phase/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Complex	case_172	raise-class(ArgumentError->NoMethodError)	-	Complex#phase/0 recv=nilable count=extra mode=promote
+pr2	Complex	case_181	raise-class(ArgumentError->NoMethodError)	-	Complex#polar/0 recv=rbs count=extra
+pr2	Complex	case_185	raise-class(ArgumentError->NoMethodError)	-	Complex#polar/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Complex	case_188	raise-class(ArgumentError->NoMethodError)	-	Complex#polar/0 recv=nilable count=extra mode=promote
+pr2	Complex	case_197	raise-class(ArgumentError->NoMethodError)	-	Complex#rectangular/0 recv=rbs count=extra
+pr2	Complex	case_201	raise-class(ArgumentError->NoMethodError)	-	Complex#rectangular/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Complex	case_204	raise-class(ArgumentError->NoMethodError)	-	Complex#rectangular/0 recv=nilable count=extra mode=promote
+pr2	Complex	case_21	raise-class(ArgumentError->NoMethodError)	-	Complex#imaginary/0 recv=rbs count=extra
+pr2	Complex	case_213	raise-class(ArgumentError->NoMethodError)	-	Complex#rect/0 recv=rbs count=extra
+pr2	Complex	case_217	raise-class(ArgumentError->NoMethodError)	-	Complex#rect/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Complex	case_220	raise-class(ArgumentError->NoMethodError)	-	Complex#rect/0 recv=nilable count=extra mode=promote
+pr2	Complex	case_229	raise-class(ArgumentError->NoMethodError)	-	Complex#-@/0 recv=rbs count=extra
+pr2	Complex	case_233	raise-class(ArgumentError->NoMethodError)	-	Complex#-@/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Complex	case_236	raise-class(ArgumentError->NoMethodError)	-	Complex#-@/0 recv=nilable count=extra mode=promote
+pr2	Complex	case_245	raise-class(ArgumentError->NoMethodError)	-	Complex#+@/0 recv=rbs count=extra
+pr2	Complex	case_249	raise-class(ArgumentError->NoMethodError)	-	Complex#+@/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Complex	case_25	raise-class(ArgumentError->NoMethodError)	-	Complex#imaginary/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Complex	case_252	raise-class(ArgumentError->NoMethodError)	-	Complex#+@/0 recv=nilable count=extra mode=promote
+pr2	Complex	case_261	raise-class(ArgumentError->NoMethodError)	-	Complex#to_c/0 recv=rbs count=extra
+pr2	Complex	case_265	raise-class(ArgumentError->NoMethodError)	-	Complex#to_c/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Complex	case_268	raise-class(ArgumentError->NoMethodError)	-	Complex#to_c/0 recv=nilable count=extra mode=promote
+pr2	Complex	case_28	raise-class(ArgumentError->NoMethodError)	-	Complex#imaginary/0 recv=nilable count=extra mode=promote
+pr2	Complex	case_305	raise-class(ArgumentError->NoMethodError)	-	Complex#//1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Complex	case_319	raise-class(ArgumentError->NoMethodError)	-	Complex#//1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Complex	case_320	raise-class(ArgumentError->NoMethodError)	-	Complex#//1 recv=boxed count=missing
+pr2	Complex	case_325	raise-class(ArgumentError->NoMethodError)	-	Complex#//1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Complex	case_326	raise-class(ArgumentError->NoMethodError)	-	Complex#//1 recv=boxed a0=boxed count=extra
+pr2	Complex	case_329	raise-class(ArgumentError->NoMethodError)	-	Complex#//1 recv=nilable count=missing block=other
+pr2	Complex	case_336	raise-class(ArgumentError->NoMethodError)	-	Complex#//1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Complex	case_342	raise-class(ArgumentError->NoMethodError)	-	Complex#//1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Complex	case_346	raise-class(ArgumentError->NoMethodError)	-	Complex#+/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Complex	case_360	raise-class(ArgumentError->NoMethodError)	-	Complex#+/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Complex	case_361	raise-class(ArgumentError->NoMethodError)	-	Complex#+/1 recv=boxed count=missing
+pr2	Complex	case_366	raise-class(ArgumentError->NoMethodError)	-	Complex#+/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Complex	case_367	raise-class(ArgumentError->NoMethodError)	-	Complex#+/1 recv=boxed a0=boxed count=extra
+pr2	Complex	case_37	raise-class(ArgumentError->NoMethodError)	-	Complex#imag/0 recv=rbs count=extra
+pr2	Complex	case_370	raise-class(ArgumentError->NoMethodError)	-	Complex#+/1 recv=nilable count=missing block=other
+pr2	Complex	case_377	raise-class(ArgumentError->NoMethodError)	-	Complex#+/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Complex	case_383	raise-class(ArgumentError->NoMethodError)	-	Complex#+/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Complex	case_387	raise-class(ArgumentError->NoMethodError)	-	Complex#-/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Complex	case_401	raise-class(ArgumentError->NoMethodError)	-	Complex#-/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Complex	case_402	raise-class(ArgumentError->NoMethodError)	-	Complex#-/1 recv=boxed count=missing
+pr2	Complex	case_407	raise-class(ArgumentError->NoMethodError)	-	Complex#-/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Complex	case_408	raise-class(ArgumentError->NoMethodError)	-	Complex#-/1 recv=boxed a0=boxed count=extra
+pr2	Complex	case_41	raise-class(ArgumentError->NoMethodError)	-	Complex#imag/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Complex	case_411	raise-class(ArgumentError->NoMethodError)	-	Complex#-/1 recv=nilable count=missing block=other
+pr2	Complex	case_418	raise-class(ArgumentError->NoMethodError)	-	Complex#-/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Complex	case_424	raise-class(ArgumentError->NoMethodError)	-	Complex#-/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Complex	case_428	raise-class(ArgumentError->NoMethodError)	-	Complex#*/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Complex	case_44	raise-class(ArgumentError->NoMethodError)	-	Complex#imag/0 recv=nilable count=extra mode=promote
+pr2	Complex	case_442	raise-class(ArgumentError->NoMethodError)	-	Complex#*/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Complex	case_443	raise-class(ArgumentError->NoMethodError)	-	Complex#*/1 recv=boxed count=missing
+pr2	Complex	case_448	raise-class(ArgumentError->NoMethodError)	-	Complex#*/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Complex	case_449	raise-class(ArgumentError->NoMethodError)	-	Complex#*/1 recv=boxed a0=boxed count=extra
+pr2	Complex	case_452	raise-class(ArgumentError->NoMethodError)	-	Complex#*/1 recv=nilable count=missing block=other
+pr2	Complex	case_459	raise-class(ArgumentError->NoMethodError)	-	Complex#*/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Complex	case_465	raise-class(ArgumentError->NoMethodError)	-	Complex#*/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Complex	case_469	raise-class(ArgumentError->NoMethodError)	-	Complex#quo/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Complex	case_483	raise-class(ArgumentError->NoMethodError)	-	Complex#quo/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Complex	case_484	raise-class(ArgumentError->NoMethodError)	-	Complex#quo/1 recv=boxed count=missing
+pr2	Complex	case_489	raise-class(ArgumentError->NoMethodError)	-	Complex#quo/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Complex	case_490	raise-class(ArgumentError->NoMethodError)	-	Complex#quo/1 recv=boxed a0=boxed count=extra
+pr2	Complex	case_493	raise-class(ArgumentError->NoMethodError)	-	Complex#quo/1 recv=nilable count=missing block=other
+pr2	Complex	case_5	raise-class(ArgumentError->NoMethodError)	-	Complex#real/0 recv=rbs count=extra
+pr2	Complex	case_500	raise-class(ArgumentError->NoMethodError)	-	Complex#quo/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Complex	case_506	raise-class(ArgumentError->NoMethodError)	-	Complex#quo/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Complex	case_510	raise-class(ArgumentError->NoMethodError)	-	Complex#**/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Complex	case_524	raise-class(ArgumentError->NoMethodError)	-	Complex#**/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Complex	case_525	raise-class(ArgumentError->NoMethodError)	-	Complex#**/1 recv=boxed count=missing
+pr2	Complex	case_53	raise-class(ArgumentError->NoMethodError)	-	Complex#conjugate/0 recv=rbs count=extra
+pr2	Complex	case_530	raise-class(ArgumentError->NoMethodError)	-	Complex#**/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Complex	case_531	raise-class(ArgumentError->NoMethodError)	-	Complex#**/1 recv=boxed a0=boxed count=extra
+pr2	Complex	case_534	raise-class(ArgumentError->NoMethodError)	-	Complex#**/1 recv=nilable count=missing block=other
+pr2	Complex	case_541	raise-class(ArgumentError->NoMethodError)	-	Complex#**/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Complex	case_547	raise-class(ArgumentError->NoMethodError)	-	Complex#**/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Complex	case_551	raise-class(ArgumentError->NoMethodError)	-	Complex#<=>/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Complex	case_565	raise-class(ArgumentError->NoMethodError)	-	Complex#<=>/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Complex	case_566	raise-class(ArgumentError->NoMethodError)	-	Complex#<=>/1 recv=boxed count=missing
+pr2	Complex	case_57	raise-class(ArgumentError->NoMethodError)	-	Complex#conjugate/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Complex	case_571	raise-class(ArgumentError->NoMethodError)	-	Complex#<=>/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Complex	case_572	raise-class(ArgumentError->NoMethodError)	-	Complex#<=>/1 recv=boxed a0=boxed count=extra
+pr2	Complex	case_575	raise-class(ArgumentError->NoMethodError)	-	Complex#<=>/1 recv=nilable count=missing block=other
+pr2	Complex	case_582	raise-class(ArgumentError->NoMethodError)	-	Complex#<=>/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Complex	case_588	raise-class(ArgumentError->NoMethodError)	-	Complex#<=>/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Complex	case_596	raise-class(ArgumentError->NoMethodError)	-	Complex#zero?/0 recv=rbs count=extra
+pr2	Complex	case_60	raise-class(ArgumentError->NoMethodError)	-	Complex#conjugate/0 recv=nilable count=extra mode=promote
+pr2	Complex	case_600	raise-class(ArgumentError->NoMethodError)	-	Complex#zero?/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Complex	case_603	raise-class(ArgumentError->NoMethodError)	-	Complex#zero?/0 recv=nilable count=extra mode=promote
+pr2	Complex	case_612	raise-class(ArgumentError->NoMethodError)	-	Complex#nonzero?/0 recv=rbs count=extra
+pr2	Complex	case_616	raise-class(ArgumentError->NoMethodError)	-	Complex#nonzero?/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Complex	case_619	raise-class(ArgumentError->NoMethodError)	-	Complex#nonzero?/0 recv=nilable count=extra mode=promote
+pr2	Complex	case_628	raise-class(ArgumentError->NoMethodError)	-	Complex#real?/0 recv=rbs count=extra
+pr2	Complex	case_632	raise-class(ArgumentError->NoMethodError)	-	Complex#real?/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Complex	case_635	raise-class(ArgumentError->NoMethodError)	-	Complex#real?/0 recv=nilable count=extra mode=promote
+pr2	Complex	case_644	raise-class(ArgumentError->NoMethodError)	-	Complex#integer?/0 recv=rbs count=extra
+pr2	Complex	case_648	raise-class(ArgumentError->NoMethodError)	-	Complex#integer?/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Complex	case_651	raise-class(ArgumentError->NoMethodError)	-	Complex#integer?/0 recv=nilable count=extra mode=promote
+pr2	Complex	case_660	raise-class(ArgumentError->NoMethodError)	-	Complex#finite?/0 recv=rbs count=extra
+pr2	Complex	case_664	raise-class(ArgumentError->NoMethodError)	-	Complex#finite?/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Complex	case_667	raise-class(ArgumentError->NoMethodError)	-	Complex#finite?/0 recv=nilable count=extra mode=promote
+pr2	Complex	case_676	raise-class(ArgumentError->NoMethodError)	-	Complex#infinite?/0 recv=rbs count=extra
+pr2	Complex	case_680	raise-class(ArgumentError->NoMethodError)	-	Complex#infinite?/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Complex	case_683	raise-class(ArgumentError->NoMethodError)	-	Complex#infinite?/0 recv=nilable count=extra mode=promote
+pr2	Complex	case_688	raise-class(ArgumentError->NoMethodError)	-	Complex#eql?/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Complex	case_69	raise-class(ArgumentError->NoMethodError)	-	Complex#conj/0 recv=rbs count=extra
+pr2	Complex	case_702	raise-class(ArgumentError->NoMethodError)	-	Complex#eql?/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Complex	case_703	raise-class(ArgumentError->NoMethodError)	-	Complex#eql?/1 recv=boxed count=missing
+pr2	Complex	case_708	raise-class(ArgumentError->NoMethodError)	-	Complex#eql?/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Complex	case_709	raise-class(ArgumentError->NoMethodError)	-	Complex#eql?/1 recv=boxed a0=boxed count=extra
+pr2	Complex	case_712	raise-class(ArgumentError->NoMethodError)	-	Complex#eql?/1 recv=nilable count=missing block=other
+pr2	Complex	case_719	raise-class(ArgumentError->NoMethodError)	-	Complex#eql?/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Complex	case_725	raise-class(ArgumentError->NoMethodError)	-	Complex#eql?/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Complex	case_729	raise-class(ArgumentError->NoMethodError)	-	Complex#equal?/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Complex	case_73	raise-class(ArgumentError->NoMethodError)	-	Complex#conj/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Complex	case_743	raise-class(ArgumentError->NoMethodError)	-	Complex#equal?/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Complex	case_744	raise-class(ArgumentError->NoMethodError)	-	Complex#equal?/1 recv=boxed count=missing
+pr2	Complex	case_749	raise-class(ArgumentError->NoMethodError)	-	Complex#equal?/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Complex	case_750	raise-class(ArgumentError->NoMethodError)	-	Complex#equal?/1 recv=boxed a0=boxed count=extra
+pr2	Complex	case_753	raise-class(ArgumentError->NoMethodError)	-	Complex#equal?/1 recv=nilable count=missing block=other
+pr2	Complex	case_76	raise-class(ArgumentError->NoMethodError)	-	Complex#conj/0 recv=nilable count=extra mode=promote
+pr2	Complex	case_760	raise-class(ArgumentError->NoMethodError)	-	Complex#equal?/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Complex	case_766	raise-class(ArgumentError->NoMethodError)	-	Complex#equal?/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Complex	case_774	raise-class(ArgumentError->NoMethodError)	-	Complex#numerator/0 recv=rbs count=extra
+pr2	Complex	case_778	raise-class(ArgumentError->NoMethodError)	-	Complex#numerator/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Complex	case_781	raise-class(ArgumentError->NoMethodError)	-	Complex#numerator/0 recv=nilable count=extra mode=promote
+pr2	Complex	case_790	raise-class(ArgumentError->NoMethodError)	-	Complex#denominator/0 recv=rbs count=extra
+pr2	Complex	case_794	raise-class(ArgumentError->NoMethodError)	-	Complex#denominator/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Complex	case_797	raise-class(ArgumentError->NoMethodError)	-	Complex#denominator/0 recv=nilable count=extra mode=promote
+pr2	Complex	case_802	raise-class(ArgumentError->NoMethodError)	-	Complex#fdiv/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Complex	case_816	raise-class(ArgumentError->NoMethodError)	-	Complex#fdiv/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Complex	case_817	raise-class(ArgumentError->NoMethodError)	-	Complex#fdiv/1 recv=boxed count=missing
+pr2	Complex	case_822	raise-class(ArgumentError->NoMethodError)	-	Complex#fdiv/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Complex	case_823	raise-class(ArgumentError->NoMethodError)	-	Complex#fdiv/1 recv=boxed a0=boxed count=extra
+pr2	Complex	case_826	raise-class(ArgumentError->NoMethodError)	-	Complex#fdiv/1 recv=nilable count=missing block=other
+pr2	Complex	case_833	raise-class(ArgumentError->NoMethodError)	-	Complex#fdiv/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Complex	case_839	raise-class(ArgumentError->NoMethodError)	-	Complex#fdiv/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Complex	case_843	raise-class(ArgumentError->NoMethodError)	-	Complex#coerce/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Complex	case_85	raise-class(ArgumentError->NoMethodError)	-	Complex#abs/0 recv=rbs count=extra
+pr2	Complex	case_857	raise-class(ArgumentError->NoMethodError)	-	Complex#coerce/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Complex	case_858	raise-class(ArgumentError->NoMethodError)	-	Complex#coerce/1 recv=boxed count=missing
+pr2	Complex	case_863	raise-class(ArgumentError->NoMethodError)	-	Complex#coerce/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Complex	case_864	raise-class(ArgumentError->NoMethodError)	-	Complex#coerce/1 recv=boxed a0=boxed count=extra
+pr2	Complex	case_867	raise-class(ArgumentError->NoMethodError)	-	Complex#coerce/1 recv=nilable count=missing block=other
+pr2	Complex	case_874	raise-class(ArgumentError->NoMethodError)	-	Complex#coerce/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Complex	case_880	raise-class(ArgumentError->NoMethodError)	-	Complex#coerce/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Complex	case_884	raise-class(ArgumentError->NoMethodError)	-	Complex#==/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Complex	case_89	raise-class(ArgumentError->NoMethodError)	-	Complex#abs/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Complex	case_898	raise-class(ArgumentError->NoMethodError)	-	Complex#==/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Complex	case_899	raise-class(ArgumentError->NoMethodError)	-	Complex#==/1 recv=boxed count=missing
+pr2	Complex	case_9	raise-class(ArgumentError->NoMethodError)	-	Complex#real/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Complex	case_904	raise-class(ArgumentError->NoMethodError)	-	Complex#==/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Complex	case_905	raise-class(ArgumentError->NoMethodError)	-	Complex#==/1 recv=boxed a0=boxed count=extra
+pr2	Complex	case_908	raise-class(ArgumentError->NoMethodError)	-	Complex#==/1 recv=nilable count=missing block=other
+pr2	Complex	case_915	raise-class(ArgumentError->NoMethodError)	-	Complex#==/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Complex	case_92	raise-class(ArgumentError->NoMethodError)	-	Complex#abs/0 recv=nilable count=extra mode=promote
+pr2	Complex	case_921	raise-class(ArgumentError->NoMethodError)	-	Complex#==/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Complex	case_925	raise-class(ArgumentError->NoMethodError)	-	Complex#===/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Complex	case_939	raise-class(ArgumentError->NoMethodError)	-	Complex#===/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Complex	case_940	raise-class(ArgumentError->NoMethodError)	-	Complex#===/1 recv=boxed count=missing
+pr2	Complex	case_945	raise-class(ArgumentError->NoMethodError)	-	Complex#===/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Complex	case_946	raise-class(ArgumentError->NoMethodError)	-	Complex#===/1 recv=boxed a0=boxed count=extra
+pr2	Complex	case_949	raise-class(ArgumentError->NoMethodError)	-	Complex#===/1 recv=nilable count=missing block=other
+pr2	Complex	case_956	raise-class(ArgumentError->NoMethodError)	-	Complex#===/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Complex	case_962	raise-class(ArgumentError->NoMethodError)	-	Complex#===/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Complex	case_966	raise-class(ArgumentError->NoMethodError)	-	Complex#!=/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Complex	case_980	raise-class(ArgumentError->NoMethodError)	-	Complex#!=/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Complex	case_981	raise-class(ArgumentError->NoMethodError)	-	Complex#!=/1 recv=boxed count=missing
+pr2	Complex	case_986	raise-class(ArgumentError->NoMethodError)	-	Complex#!=/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Complex	case_987	raise-class(ArgumentError->NoMethodError)	-	Complex#!=/1 recv=boxed a0=boxed count=extra
+pr2	Complex	case_990	raise-class(ArgumentError->NoMethodError)	-	Complex#!=/1 recv=nilable count=missing block=other
+pr2	Complex	case_997	raise-class(ArgumentError->NoMethodError)	-	Complex#!=/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Enumerator	case_103	raise-class(ArgumentError->NoMethodError)	-	Enumerator#detect/1 recv=nilable sample=s1 a0=boxed count=extra block=other
+pr2	Enumerator	case_108	raise-class(ArgumentError->NoMethodError)	-	Enumerator#detect/1 recv=nilable sample=s1 a0=boxed_wrong wval=complex count=extra mode=promote
+pr2	Enumerator	case_110	raise-class(ArgumentError->NoMethodError)	-	Enumerator#detect/1 recv=nilable a0=nil count=extra block=other
+pr2	Enumerator	case_124	raise-class(ArgumentError->NoMethodError)	-	Enumerator#take_while/0 recv=boxed count=extra mode=promote
+pr2	Enumerator	case_125	raise-class(ArgumentError->NoMethodError)	-	Enumerator#take_while/0 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Enumerator	case_131	raise-class(ArgumentError->NoMethodError)	-	Enumerator#include?/1 recv=boxed sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Enumerator	case_141	raise-class(ArgumentError->NoMethodError)	-	Enumerator#include?/1 recv=boxed a0=boxed_wrong wval=int count=extra block=other mode=promote
+pr2	Enumerator	case_147	raise-class(ArgumentError->NoMethodError)	-	Enumerator#include?/1 recv=nilable count=missing mode=promote
+pr2	Enumerator	case_149	raise-class(ArgumentError->NoMethodError)	-	Enumerator#include?/1 recv=nilable sample=s1 a0=boxed count=extra block=other
+pr2	Enumerator	case_154	raise-class(ArgumentError->NoMethodError)	-	Enumerator#include?/1 recv=nilable sample=s1 a0=boxed_wrong wval=complex count=extra mode=promote
+pr2	Enumerator	case_156	raise-class(ArgumentError->NoMethodError)	-	Enumerator#include?/1 recv=nilable a0=nil count=extra block=other
+pr2	Enumerator	case_159	raise-class(ArgumentError->NoMethodError)	-	Enumerator#include?/1 recv=boxed sample=s1 count=missing block=other
+pr2	Enumerator	case_165	raise-class(ArgumentError->NoMethodError)	-	Enumerator#member?/1 recv=boxed sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Enumerator	case_175	raise-class(ArgumentError->NoMethodError)	-	Enumerator#member?/1 recv=boxed a0=boxed_wrong wval=int count=extra block=other mode=promote
+pr2	Enumerator	case_181	raise-class(ArgumentError->NoMethodError)	-	Enumerator#member?/1 recv=nilable count=missing mode=promote
+pr2	Enumerator	case_183	raise-class(ArgumentError->NoMethodError)	-	Enumerator#member?/1 recv=nilable sample=s1 a0=boxed count=extra block=other
+pr2	Enumerator	case_188	raise-class(ArgumentError->NoMethodError)	-	Enumerator#member?/1 recv=nilable sample=s1 a0=boxed_wrong wval=complex count=extra mode=promote
+pr2	Enumerator	case_190	raise-class(ArgumentError->NoMethodError)	-	Enumerator#member?/1 recv=nilable a0=nil count=extra block=other
+pr2	Enumerator	case_193	raise-class(ArgumentError->NoMethodError)	-	Enumerator#member?/1 recv=boxed sample=s1 count=missing block=other
+pr2	Enumerator	case_20	raise-class(ArgumentError->NoMethodError)	-	Enumerator#peek/0 recv=boxed count=extra mode=promote
+pr2	Enumerator	case_21	raise-class(ArgumentError->NoMethodError)	-	Enumerator#peek/0 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Enumerator	case_221	raise-class(ArgumentError->NoMethodError)	-	Enumerator#find_index/1 recv=boxed a0=boxed_wrong wval=int count=extra block=other mode=promote
+pr2	Enumerator	case_229	raise-class(ArgumentError->NoMethodError)	-	Enumerator#find_index/1 recv=nilable sample=s1 a0=boxed count=extra block=other
+pr2	Enumerator	case_234	raise-class(ArgumentError->NoMethodError)	-	Enumerator#find_index/1 recv=nilable sample=s1 a0=boxed_wrong wval=complex count=extra mode=promote
+pr2	Enumerator	case_236	raise-class(ArgumentError->NoMethodError)	-	Enumerator#find_index/1 recv=nilable a0=nil count=extra block=other
+pr2	Enumerator	case_250	raise-class(ArgumentError->NoMethodError)	-	Enumerator#next_values/0 recv=boxed count=extra mode=promote
+pr2	Enumerator	case_251	raise-class(ArgumentError->NoMethodError)	-	Enumerator#next_values/0 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Enumerator	case_262	raise-class(ArgumentError->NoMethodError)	-	Enumerator#peek_values/0 recv=boxed count=extra mode=promote
+pr2	Enumerator	case_263	raise-class(ArgumentError->NoMethodError)	-	Enumerator#peek_values/0 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Enumerator	case_286	raise-class(ArgumentError->NoMethodError)	-	Enumerator#frozen?/0 recv=boxed count=extra mode=promote
+pr2	Enumerator	case_287	raise-class(ArgumentError->NoMethodError)	-	Enumerator#frozen?/0 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Enumerator	case_293	raise-class(ArgumentError->NoMethodError)	-	Enumerator#equal?/1 recv=boxed sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Enumerator	case_303	raise-class(ArgumentError->NoMethodError)	-	Enumerator#equal?/1 recv=boxed a0=boxed_wrong wval=int count=extra block=other mode=promote
+pr2	Enumerator	case_309	raise-class(ArgumentError->NoMethodError)	-	Enumerator#equal?/1 recv=nilable count=missing mode=promote
+pr2	Enumerator	case_311	raise-class(ArgumentError->NoMethodError)	-	Enumerator#equal?/1 recv=nilable sample=s1 a0=boxed count=extra block=other
+pr2	Enumerator	case_316	raise-class(ArgumentError->NoMethodError)	-	Enumerator#equal?/1 recv=nilable sample=s1 a0=boxed_wrong wval=complex count=extra mode=promote
+pr2	Enumerator	case_318	raise-class(ArgumentError->NoMethodError)	-	Enumerator#equal?/1 recv=nilable a0=nil count=extra block=other
+pr2	Enumerator	case_321	raise-class(ArgumentError->NoMethodError)	-	Enumerator#equal?/1 recv=boxed sample=s1 count=missing block=other
+pr2	Enumerator	case_327	raise-class(ArgumentError->NoMethodError)	-	Enumerator#eql?/1 recv=boxed sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Enumerator	case_337	raise-class(ArgumentError->NoMethodError)	-	Enumerator#eql?/1 recv=boxed a0=boxed_wrong wval=int count=extra block=other mode=promote
+pr2	Enumerator	case_343	raise-class(ArgumentError->NoMethodError)	-	Enumerator#eql?/1 recv=nilable count=missing mode=promote
+pr2	Enumerator	case_345	raise-class(ArgumentError->NoMethodError)	-	Enumerator#eql?/1 recv=nilable sample=s1 a0=boxed count=extra block=other
+pr2	Enumerator	case_350	raise-class(ArgumentError->NoMethodError)	-	Enumerator#eql?/1 recv=nilable sample=s1 a0=boxed_wrong wval=complex count=extra mode=promote
+pr2	Enumerator	case_352	raise-class(ArgumentError->NoMethodError)	-	Enumerator#eql?/1 recv=nilable a0=nil count=extra block=other
+pr2	Enumerator	case_355	raise-class(ArgumentError->NoMethodError)	-	Enumerator#eql?/1 recv=boxed sample=s1 count=missing block=other
+pr2	Enumerator	case_361	raise-class(ArgumentError->NoMethodError)	-	Enumerator#==/1 recv=boxed sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Enumerator	case_371	raise-class(ArgumentError->NoMethodError)	-	Enumerator#==/1 recv=boxed a0=boxed_wrong wval=int count=extra block=other mode=promote
+pr2	Enumerator	case_377	raise-class(ArgumentError->NoMethodError)	-	Enumerator#==/1 recv=nilable count=missing mode=promote
+pr2	Enumerator	case_379	raise-class(ArgumentError->NoMethodError)	-	Enumerator#==/1 recv=nilable sample=s1 a0=boxed count=extra block=other
+pr2	Enumerator	case_384	raise-class(ArgumentError->NoMethodError)	-	Enumerator#==/1 recv=nilable sample=s1 a0=boxed_wrong wval=complex count=extra mode=promote
+pr2	Enumerator	case_386	raise-class(ArgumentError->NoMethodError)	-	Enumerator#==/1 recv=nilable a0=nil count=extra block=other
+pr2	Enumerator	case_389	raise-class(ArgumentError->NoMethodError)	-	Enumerator#==/1 recv=boxed sample=s1 count=missing block=other
+pr2	Enumerator	case_400	raise-class(ArgumentError->NoMethodError)	-	Enumerator#freeze/0 recv=boxed count=extra mode=promote
+pr2	Enumerator	case_401	raise-class(ArgumentError->NoMethodError)	-	Enumerator#freeze/0 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Enumerator	case_412	raise-class(ArgumentError->NoMethodError)	-	Enumerator#itself/0 recv=boxed count=extra mode=promote
+pr2	Enumerator	case_413	raise-class(ArgumentError->NoMethodError)	-	Enumerator#itself/0 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Enumerator	case_419	raise-class(ArgumentError->NoMethodError)	-	Enumerator#feed/1 recv=boxed sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Enumerator	case_429	raise-class(ArgumentError->NoMethodError)	-	Enumerator#feed/1 recv=boxed a0=boxed_wrong wval=int count=extra block=other mode=promote
+pr2	Enumerator	case_435	raise-class(ArgumentError->NoMethodError)	-	Enumerator#feed/1 recv=nilable count=missing mode=promote
+pr2	Enumerator	case_437	raise-class(ArgumentError->NoMethodError)	-	Enumerator#feed/1 recv=nilable sample=s1 a0=boxed count=extra block=other
+pr2	Enumerator	case_442	raise-class(ArgumentError->NoMethodError)	-	Enumerator#feed/1 recv=nilable sample=s1 a0=boxed_wrong wval=complex count=extra mode=promote
+pr2	Enumerator	case_444	raise-class(ArgumentError->NoMethodError)	-	Enumerator#feed/1 recv=nilable a0=nil count=extra block=other
+pr2	Enumerator	case_447	raise-class(ArgumentError->NoMethodError)	-	Enumerator#feed/1 recv=boxed sample=s1 count=missing block=other
+pr2	Enumerator	case_475	raise-class(ArgumentError->NoMethodError)	-	Enumerator#with_index/1 recv=boxed a0=boxed_wrong wval=int count=extra block=other mode=promote
+pr2	Enumerator	case_483	raise-class(ArgumentError->NoMethodError)	-	Enumerator#with_index/1 recv=nilable sample=s1 a0=boxed count=extra block=other
+pr2	Enumerator	case_488	raise-class(ArgumentError->NoMethodError)	-	Enumerator#with_index/1 recv=nilable sample=s1 a0=boxed_wrong wval=complex count=extra mode=promote
+pr2	Enumerator	case_49	raise-class(ArgumentError->NoMethodError)	-	Enumerator#find/1 recv=boxed a0=boxed_wrong wval=int count=extra block=other mode=promote
+pr2	Enumerator	case_490	raise-class(ArgumentError->NoMethodError)	-	Enumerator#with_index/1 recv=nilable a0=nil count=extra block=other
+pr2	Enumerator	case_516	no-raise(ArgumentError)	-	Enumerator#each_with_index/0 recv=boxed count=extra mode=promote
+pr2	Enumerator	case_517	raise-class(ArgumentError->NoMethodError)	-	Enumerator#each_with_index/0 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Enumerator	case_528	raise-class(ArgumentError->NoMethodError)	-	Enumerator#size/0 recv=boxed count=extra mode=promote
+pr2	Enumerator	case_529	raise-class(ArgumentError->NoMethodError)	-	Enumerator#size/0 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Enumerator	case_535	raise-class(ArgumentError->NoMethodError)	-	Enumerator#take/1 recv=boxed sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Enumerator	case_545	raise-class(ArgumentError->NoMethodError)	-	Enumerator#take/1 recv=boxed a0=boxed_wrong wval=int count=extra block=other mode=promote
+pr2	Enumerator	case_551	raise-class(ArgumentError->NoMethodError)	-	Enumerator#take/1 recv=nilable count=missing mode=promote
+pr2	Enumerator	case_553	raise-class(ArgumentError->NoMethodError)	-	Enumerator#take/1 recv=nilable sample=s1 a0=boxed count=extra block=other
+pr2	Enumerator	case_558	raise-class(ArgumentError->NoMethodError)	-	Enumerator#take/1 recv=nilable sample=s1 a0=boxed_wrong wval=complex count=extra mode=promote
+pr2	Enumerator	case_560	raise-class(ArgumentError->NoMethodError)	-	Enumerator#take/1 recv=nilable a0=nil count=extra block=other
+pr2	Enumerator	case_563	raise-class(ArgumentError->NoMethodError)	-	Enumerator#take/1 recv=boxed sample=s1 count=missing block=other
+pr2	Enumerator	case_57	raise-class(ArgumentError->NoMethodError)	-	Enumerator#find/1 recv=nilable sample=s1 a0=boxed count=extra block=other
+pr2	Enumerator	case_591	raise-class(ArgumentError->NoMethodError)	-	Enumerator#first/1 recv=boxed a0=boxed_wrong wval=int count=extra block=other mode=promote
+pr2	Enumerator	case_599	raise-class(ArgumentError->NoMethodError)	-	Enumerator#first/1 recv=nilable sample=s1 a0=boxed count=extra block=other
+pr2	Enumerator	case_604	raise-class(ArgumentError->NoMethodError)	-	Enumerator#first/1 recv=nilable sample=s1 a0=boxed_wrong wval=complex count=extra mode=promote
+pr2	Enumerator	case_606	raise-class(ArgumentError->NoMethodError)	-	Enumerator#first/1 recv=nilable a0=nil count=extra block=other
+pr2	Enumerator	case_615	raise-class(ArgumentError->NoMethodError)	-	Enumerator#drop/1 recv=boxed sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Enumerator	case_62	raise-class(ArgumentError->NoMethodError)	-	Enumerator#find/1 recv=nilable sample=s1 a0=boxed_wrong wval=complex count=extra mode=promote
+pr2	Enumerator	case_625	raise-class(ArgumentError->NoMethodError)	-	Enumerator#drop/1 recv=boxed a0=boxed_wrong wval=int count=extra block=other mode=promote
+pr2	Enumerator	case_631	raise-class(ArgumentError->NoMethodError)	-	Enumerator#drop/1 recv=nilable count=missing mode=promote
+pr2	Enumerator	case_633	raise-class(ArgumentError->NoMethodError)	-	Enumerator#drop/1 recv=nilable sample=s1 a0=boxed count=extra block=other
+pr2	Enumerator	case_638	raise-class(ArgumentError->NoMethodError)	-	Enumerator#drop/1 recv=nilable sample=s1 a0=boxed_wrong wval=complex count=extra mode=promote
+pr2	Enumerator	case_64	raise-class(ArgumentError->NoMethodError)	-	Enumerator#find/1 recv=nilable a0=nil count=extra block=other
+pr2	Enumerator	case_640	raise-class(ArgumentError->NoMethodError)	-	Enumerator#drop/1 recv=nilable a0=nil count=extra block=other
+pr2	Enumerator	case_643	raise-class(ArgumentError->NoMethodError)	-	Enumerator#drop/1 recv=boxed sample=s1 count=missing block=other
+pr2	Enumerator	case_654	raise-class(ArgumentError->NoMethodError)	-	Enumerator#reject/0 recv=boxed count=extra mode=promote
+pr2	Enumerator	case_655	raise-class(ArgumentError->NoMethodError)	-	Enumerator#reject/0 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Enumerator	case_666	raise-class(ArgumentError->NoMethodError)	-	Enumerator#select/0 recv=boxed count=extra mode=promote
+pr2	Enumerator	case_667	raise-class(ArgumentError->NoMethodError)	-	Enumerator#select/0 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Enumerator	case_678	raise-class(ArgumentError->NoMethodError)	-	Enumerator#filter/0 recv=boxed count=extra mode=promote
+pr2	Enumerator	case_679	raise-class(ArgumentError->NoMethodError)	-	Enumerator#filter/0 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Enumerator	case_690	no-raise(ArgumentError)	-	Enumerator#map/0 recv=boxed count=extra mode=promote
+pr2	Enumerator	case_691	raise-class(ArgumentError->NoMethodError)	-	Enumerator#map/0 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Enumerator	case_702	no-raise(ArgumentError)	-	Enumerator#collect/0 recv=boxed count=extra mode=promote
+pr2	Enumerator	case_703	raise-class(ArgumentError->NoMethodError)	-	Enumerator#collect/0 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Enumerator	case_715	raise-class(ArgumentError->NoMethodError)	-	Enumerator#sort_by/0 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Enumerator	case_743	raise-class(ArgumentError->NoMethodError)	-	Enumerator#sum/1 recv=boxed a0=boxed_wrong wval=int count=extra block=other mode=promote
+pr2	Enumerator	case_751	raise-class(ArgumentError->NoMethodError)	-	Enumerator#sum/1 recv=nilable sample=s1 a0=boxed count=extra block=other
+pr2	Enumerator	case_756	raise-class(ArgumentError->NoMethodError)	-	Enumerator#sum/1 recv=nilable sample=s1 a0=boxed_wrong wval=complex count=extra mode=promote
+pr2	Enumerator	case_758	raise-class(ArgumentError->NoMethodError)	-	Enumerator#sum/1 recv=nilable a0=nil count=extra block=other
+pr2	Enumerator	case_796	raise-class(ArgumentError->NoMethodError)	-	Enumerator#dup/0 recv=boxed count=extra mode=promote
+pr2	Enumerator	case_797	raise-class(ArgumentError->NoMethodError)	-	Enumerator#dup/0 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Enumerator	case_8	raise-class(ArgumentError->NoMethodError)	-	Enumerator#next/0 recv=boxed count=extra mode=promote
+pr2	Enumerator	case_808	raise-class(ArgumentError->NoMethodError)	-	Enumerator#clone/0 recv=boxed count=extra mode=promote
+pr2	Enumerator	case_809	raise-class(ArgumentError->NoMethodError)	-	Enumerator#clone/0 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Enumerator	case_9	raise-class(ArgumentError->NoMethodError)	-	Enumerator#next/0 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Enumerator	case_95	raise-class(ArgumentError->NoMethodError)	-	Enumerator#detect/1 recv=boxed a0=boxed_wrong wval=int count=extra block=other mode=promote
+pr2	MatchData	case_104	raise-class(ArgumentError->NoMethodError)	-	MatchData#size/0 recv=boxed count=extra mode=promote
+pr2	MatchData	case_105	raise-class(ArgumentError->NoMethodError)	-	MatchData#size/0 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	MatchData	case_116	raise-class(ArgumentError->NoMethodError)	-	MatchData#captures/0 recv=boxed count=extra mode=promote
+pr2	MatchData	case_117	raise-class(ArgumentError->NoMethodError)	-	MatchData#captures/0 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	MatchData	case_128	raise-class(ArgumentError->NoMethodError)	-	MatchData#to_a/0 recv=boxed count=extra mode=promote
+pr2	MatchData	case_129	raise-class(ArgumentError->NoMethodError)	-	MatchData#to_a/0 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	MatchData	case_140	raise-class(ArgumentError->NoMethodError)	-	MatchData#deconstruct/0 recv=boxed count=extra mode=promote
+pr2	MatchData	case_141	raise-class(ArgumentError->NoMethodError)	-	MatchData#deconstruct/0 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	MatchData	case_273	raise-class(ArgumentError->NoMethodError)	-	MatchData#named_captures/0 recv=boxed count=extra mode=promote
+pr2	MatchData	case_274	raise-class(ArgumentError->NoMethodError)	-	MatchData#named_captures/0 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	MatchData	case_285	raise-class(ArgumentError->NoMethodError)	-	MatchData#nil?/0 recv=boxed count=extra mode=promote
+pr2	MatchData	case_286	raise-class(ArgumentError->NoMethodError)	-	MatchData#nil?/0 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	MatchData	case_297	raise-class(ArgumentError->NoMethodError)	-	MatchData#frozen?/0 recv=boxed count=extra mode=promote
+pr2	MatchData	case_298	raise-class(ArgumentError->NoMethodError)	-	MatchData#frozen?/0 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	MatchData	case_309	raise-class(ArgumentError->NoMethodError)	-	MatchData#freeze/0 recv=boxed count=extra mode=promote
+pr2	MatchData	case_310	raise-class(ArgumentError->NoMethodError)	-	MatchData#freeze/0 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	MatchData	case_316	raise-class(ArgumentError->NoMethodError)	-	MatchData#==/1 recv=boxed sample=s1 count=missing block=other wrap=log mode=promote
+pr2	MatchData	case_32	raise-class(ArgumentError->NoMethodError)	-	MatchData#pre_match/0 recv=boxed count=extra mode=promote
+pr2	MatchData	case_326	raise-class(ArgumentError->NoMethodError)	-	MatchData#==/1 recv=boxed a0=boxed_wrong wval=int count=extra block=other mode=promote
+pr2	MatchData	case_33	raise-class(ArgumentError->NoMethodError)	-	MatchData#pre_match/0 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	MatchData	case_332	raise-class(ArgumentError->NoMethodError)	-	MatchData#==/1 recv=nilable count=missing mode=promote
+pr2	MatchData	case_334	raise-class(ArgumentError->NoMethodError)	-	MatchData#==/1 recv=nilable sample=s1 a0=boxed count=extra block=other
+pr2	MatchData	case_339	raise-class(ArgumentError->NoMethodError)	-	MatchData#==/1 recv=nilable sample=s1 a0=boxed_wrong wval=complex count=extra mode=promote
+pr2	MatchData	case_341	raise-class(ArgumentError->NoMethodError)	-	MatchData#==/1 recv=nilable a0=nil count=extra block=other
+pr2	MatchData	case_344	raise-class(ArgumentError->NoMethodError)	-	MatchData#==/1 recv=boxed sample=s1 count=missing block=other
+pr2	MatchData	case_350	raise-class(ArgumentError->NoMethodError)	-	MatchData#eql?/1 recv=boxed sample=s1 count=missing block=other wrap=log mode=promote
+pr2	MatchData	case_360	raise-class(ArgumentError->NoMethodError)	-	MatchData#eql?/1 recv=boxed a0=boxed_wrong wval=int count=extra block=other mode=promote
+pr2	MatchData	case_366	raise-class(ArgumentError->NoMethodError)	-	MatchData#eql?/1 recv=nilable count=missing mode=promote
+pr2	MatchData	case_373	raise-class(ArgumentError->NoMethodError)	-	MatchData#eql?/1 recv=nilable sample=s1 a0=boxed_wrong wval=complex count=extra mode=promote
+pr2	MatchData	case_384	raise-class(ArgumentError->NoMethodError)	-	MatchData#[]/1 recv=boxed sample=s1 count=missing block=other wrap=log mode=promote
+pr2	MatchData	case_400	raise-class(ArgumentError->NoMethodError)	-	MatchData#[]/1 recv=nilable count=missing mode=promote
+pr2	MatchData	case_44	raise-class(ArgumentError->NoMethodError)	-	MatchData#post_match/0 recv=boxed count=extra mode=promote
+pr2	MatchData	case_45	raise-class(ArgumentError->NoMethodError)	-	MatchData#post_match/0 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	MatchData	case_488	raise-class(ArgumentError->NoMethodError)	-	MatchData#match_length/1 recv=boxed sample=s1 count=missing block=other wrap=log mode=promote
+pr2	MatchData	case_498	raise-class(ArgumentError->NoMethodError)	-	MatchData#match_length/1 recv=boxed a0=boxed_wrong wval=int count=extra block=other mode=promote
+pr2	MatchData	case_504	raise-class(ArgumentError->NoMethodError)	-	MatchData#match_length/1 recv=nilable count=missing mode=promote
+pr2	MatchData	case_511	raise-class(ArgumentError->NoMethodError)	-	MatchData#match_length/1 recv=nilable sample=s1 a0=boxed_wrong wval=complex count=extra mode=promote
+pr2	MatchData	case_522	raise-class(ArgumentError->NoMethodError)	-	MatchData#deconstruct_keys/1 recv=boxed sample=s1 count=missing block=other wrap=log mode=promote
+pr2	MatchData	case_532	raise-class(ArgumentError->NoMethodError)	-	MatchData#deconstruct_keys/1 recv=boxed a0=boxed_wrong wval=int count=extra block=other mode=promote
+pr2	MatchData	case_538	raise-class(ArgumentError->NoMethodError)	-	MatchData#deconstruct_keys/1 recv=nilable count=missing mode=promote
+pr2	MatchData	case_545	raise-class(ArgumentError->NoMethodError)	-	MatchData#deconstruct_keys/1 recv=nilable sample=s1 a0=boxed_wrong wval=complex count=extra mode=promote
+pr2	MatchData	case_556	no-raise(ArgumentError)	-	MatchData#begin/1 recv=boxed sample=s1 count=missing block=other wrap=log mode=promote
+pr2	MatchData	case_56	raise-class(ArgumentError->NoMethodError)	-	MatchData#string/0 recv=boxed count=extra mode=promote
+pr2	MatchData	case_566	raise-class(ArgumentError->NoMethodError)	-	MatchData#begin/1 recv=boxed a0=boxed_wrong wval=int count=extra block=other mode=promote
+pr2	MatchData	case_57	raise-class(ArgumentError->NoMethodError)	-	MatchData#string/0 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	MatchData	case_572	no-raise(ArgumentError)	-	MatchData#begin/1 recv=nilable count=missing mode=promote
+pr2	MatchData	case_579	raise-class(ArgumentError->NoMethodError)	-	MatchData#begin/1 recv=nilable sample=s1 a0=boxed_wrong wval=complex count=extra mode=promote
+pr2	MatchData	case_590	no-raise(ArgumentError)	-	MatchData#end/1 recv=boxed sample=s1 count=missing block=other wrap=log mode=promote
+pr2	MatchData	case_600	raise-class(ArgumentError->NoMethodError)	-	MatchData#end/1 recv=boxed a0=boxed_wrong wval=int count=extra block=other mode=promote
+pr2	MatchData	case_606	no-raise(ArgumentError)	-	MatchData#end/1 recv=nilable count=missing mode=promote
+pr2	MatchData	case_613	raise-class(ArgumentError->NoMethodError)	-	MatchData#end/1 recv=nilable sample=s1 a0=boxed_wrong wval=complex count=extra mode=promote
+pr2	MatchData	case_624	raise-class(ArgumentError->NoMethodError)	-	MatchData#offset/1 recv=boxed sample=s1 count=missing block=other wrap=log mode=promote
+pr2	MatchData	case_634	raise-class(ArgumentError->NoMethodError)	-	MatchData#offset/1 recv=boxed a0=boxed_wrong wval=int count=extra block=other mode=promote
+pr2	MatchData	case_640	raise-class(ArgumentError->NoMethodError)	-	MatchData#offset/1 recv=nilable count=missing mode=promote
+pr2	MatchData	case_647	raise-class(ArgumentError->NoMethodError)	-	MatchData#offset/1 recv=nilable sample=s1 a0=boxed_wrong wval=complex count=extra mode=promote
+pr2	MatchData	case_658	raise-class(ArgumentError->NoMethodError)	-	MatchData#bytebegin/1 recv=boxed sample=s1 count=missing block=other wrap=log mode=promote
+pr2	MatchData	case_668	raise-class(ArgumentError->NoMethodError)	-	MatchData#bytebegin/1 recv=boxed a0=boxed_wrong wval=int count=extra block=other mode=promote
+pr2	MatchData	case_674	raise-class(ArgumentError->NoMethodError)	-	MatchData#bytebegin/1 recv=nilable count=missing mode=promote
+pr2	MatchData	case_68	raise-class(ArgumentError->NoMethodError)	-	MatchData#names/0 recv=boxed count=extra mode=promote
+pr2	MatchData	case_681	raise-class(ArgumentError->NoMethodError)	-	MatchData#bytebegin/1 recv=nilable sample=s1 a0=boxed_wrong wval=complex count=extra mode=promote
+pr2	MatchData	case_69	raise-class(ArgumentError->NoMethodError)	-	MatchData#names/0 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	MatchData	case_692	raise-class(ArgumentError->NoMethodError)	-	MatchData#byteend/1 recv=boxed sample=s1 count=missing block=other wrap=log mode=promote
+pr2	MatchData	case_702	raise-class(ArgumentError->NoMethodError)	-	MatchData#byteend/1 recv=boxed a0=boxed_wrong wval=int count=extra block=other mode=promote
+pr2	MatchData	case_708	raise-class(ArgumentError->NoMethodError)	-	MatchData#byteend/1 recv=nilable count=missing mode=promote
+pr2	MatchData	case_715	raise-class(ArgumentError->NoMethodError)	-	MatchData#byteend/1 recv=nilable sample=s1 a0=boxed_wrong wval=complex count=extra mode=promote
+pr2	MatchData	case_726	raise-class(ArgumentError->NoMethodError)	-	MatchData#byteoffset/1 recv=boxed sample=s1 count=missing block=other wrap=log mode=promote
+pr2	MatchData	case_736	raise-class(ArgumentError->NoMethodError)	-	MatchData#byteoffset/1 recv=boxed a0=boxed_wrong wval=int count=extra block=other mode=promote
+pr2	MatchData	case_742	raise-class(ArgumentError->NoMethodError)	-	MatchData#byteoffset/1 recv=nilable count=missing mode=promote
+pr2	MatchData	case_749	raise-class(ArgumentError->NoMethodError)	-	MatchData#byteoffset/1 recv=nilable sample=s1 a0=boxed_wrong wval=complex count=extra mode=promote
+pr2	MatchData	case_80	raise-class(ArgumentError->NoMethodError)	-	MatchData#regexp/0 recv=boxed count=extra mode=promote
+pr2	MatchData	case_81	raise-class(ArgumentError->NoMethodError)	-	MatchData#regexp/0 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	MatchData	case_92	raise-class(ArgumentError->NoMethodError)	-	MatchData#length/0 recv=boxed count=extra mode=promote
+pr2	MatchData	case_93	raise-class(ArgumentError->NoMethodError)	-	MatchData#length/0 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Method	case_11	raise-class(ArgumentError->NoMethodError)	-	Method#to_proc/0 recv=nilable count=extra block=other
+pr2	Method	case_124	raise-class(ArgumentError->NoMethodError)	-	Method#box/0 recv=boxed count=extra block=other mode=promote
+pr2	Method	case_131	raise-class(ArgumentError->NoMethodError)	-	Method#box/0 recv=nilable count=extra block=other
+pr2	Method	case_136	raise-class(ArgumentError->NoMethodError)	-	Method#owner/0 recv=boxed count=extra block=other mode=promote
+pr2	Method	case_143	raise-class(ArgumentError->NoMethodError)	-	Method#owner/0 recv=nilable count=extra block=other
+pr2	Method	case_148	raise-class(ArgumentError->NoMethodError)	-	Method#receiver/0 recv=boxed count=extra block=other mode=promote
+pr2	Method	case_155	raise-class(ArgumentError->NoMethodError)	-	Method#receiver/0 recv=nilable count=extra block=other
+pr2	Method	case_16	raise-class(ArgumentError->NoMethodError)	-	Method#original_name/0 recv=boxed count=extra block=other mode=promote
+pr2	Method	case_160	raise-class(ArgumentError->NoMethodError)	-	Method#arity/0 recv=boxed count=extra block=other mode=promote
+pr2	Method	case_167	raise-class(ArgumentError->NoMethodError)	-	Method#arity/0 recv=nilable count=extra block=other
+pr2	Method	case_169	raise-class(ArgumentError->NoMethodError)	-	Method#==/1 recv=boxed a0=boxed_wrong wval=sym count=extra
+pr2	Method	case_177	raise-class(ArgumentError->NoMethodError)	-	Method#==/1 recv=nilable count=extra block=other wrap=log
+pr2	Method	case_181	raise-class(ArgumentError->NoMethodError)	-	Method#==/1 recv=nilable count=missing mode=promote
+pr2	Method	case_186	raise-class(ArgumentError->NoMethodError)	-	Method#==/1 recv=boxed count=missing wrap=log
+pr2	Method	case_194	raise-class(ArgumentError->NoMethodError)	-	Method#==/1 recv=boxed count=missing block=other wrap=log mode=promote
+pr2	Method	case_198	raise-class(ArgumentError->NoMethodError)	-	Method#==/1 recv=boxed count=missing block=other wrap=log
+pr2	Method	case_199	raise-class(ArgumentError->NoMethodError)	-	Method#==/1 recv=nilable count=missing block=other mode=promote
+pr2	Method	case_200	raise-class(ArgumentError->NoMethodError)	-	Method#==/1 recv=nilable count=missing wrap=log mode=promote
+pr2	Method	case_202	raise-class(ArgumentError->NoMethodError)	-	Method#==/1 recv=nilable count=missing block=other wrap=log
+pr2	Method	case_203	raise-class(ArgumentError->NoMethodError)	-	Method#eql?/1 recv=boxed a0=boxed_wrong wval=sym count=extra
+pr2	Method	case_211	raise-class(ArgumentError->NoMethodError)	-	Method#eql?/1 recv=nilable count=extra block=other wrap=log
+pr2	Method	case_215	raise-class(ArgumentError->NoMethodError)	-	Method#eql?/1 recv=nilable count=missing mode=promote
+pr2	Method	case_220	raise-class(ArgumentError->NoMethodError)	-	Method#eql?/1 recv=boxed count=missing wrap=log
+pr2	Method	case_228	raise-class(ArgumentError->NoMethodError)	-	Method#eql?/1 recv=boxed count=missing block=other wrap=log mode=promote
+pr2	Method	case_23	raise-class(ArgumentError->NoMethodError)	-	Method#original_name/0 recv=nilable count=extra block=other
+pr2	Method	case_232	raise-class(ArgumentError->NoMethodError)	-	Method#eql?/1 recv=boxed count=missing block=other wrap=log
+pr2	Method	case_233	raise-class(ArgumentError->NoMethodError)	-	Method#eql?/1 recv=nilable count=missing block=other mode=promote
+pr2	Method	case_234	raise-class(ArgumentError->NoMethodError)	-	Method#eql?/1 recv=nilable count=missing wrap=log mode=promote
+pr2	Method	case_236	raise-class(ArgumentError->NoMethodError)	-	Method#eql?/1 recv=nilable count=missing block=other wrap=log
+pr2	Method	case_237	raise-class(ArgumentError->NoMethodError)	-	Method#equal?/1 recv=boxed a0=boxed_wrong wval=sym count=extra
+pr2	Method	case_245	raise-class(ArgumentError->NoMethodError)	-	Method#equal?/1 recv=nilable count=extra block=other wrap=log
+pr2	Method	case_249	raise-class(ArgumentError->NoMethodError)	-	Method#equal?/1 recv=nilable count=missing mode=promote
+pr2	Method	case_254	raise-class(ArgumentError->NoMethodError)	-	Method#equal?/1 recv=boxed count=missing wrap=log
+pr2	Method	case_262	raise-class(ArgumentError->NoMethodError)	-	Method#equal?/1 recv=boxed count=missing block=other wrap=log mode=promote
+pr2	Method	case_266	raise-class(ArgumentError->NoMethodError)	-	Method#equal?/1 recv=boxed count=missing block=other wrap=log
+pr2	Method	case_267	raise-class(ArgumentError->NoMethodError)	-	Method#equal?/1 recv=nilable count=missing block=other mode=promote
+pr2	Method	case_268	raise-class(ArgumentError->NoMethodError)	-	Method#equal?/1 recv=nilable count=missing wrap=log mode=promote
+pr2	Method	case_270	raise-class(ArgumentError->NoMethodError)	-	Method#equal?/1 recv=nilable count=missing block=other wrap=log
+pr2	Method	case_28	raise-class(ArgumentError->NoMethodError)	-	Method#name/0 recv=boxed count=extra block=other mode=promote
+pr2	Method	case_35	raise-class(ArgumentError->NoMethodError)	-	Method#name/0 recv=nilable count=extra block=other
+pr2	Method	case_4	raise-class(ArgumentError->NoMethodError)	-	Method#to_proc/0 recv=boxed count=extra block=other mode=promote
+pr2	Method	case_40	raise-class(ArgumentError->NoMethodError)	-	Method#parameters/0 recv=boxed count=extra block=other mode=promote
+pr2	Method	case_47	raise-class(ArgumentError->NoMethodError)	-	Method#parameters/0 recv=nilable count=extra block=other
+pr2	Method	case_52	raise-class(ArgumentError->NoMethodError)	-	Method#dup/0 recv=boxed count=extra block=other mode=promote
+pr2	Method	case_59	raise-class(ArgumentError->NoMethodError)	-	Method#dup/0 recv=nilable count=extra block=other
+pr2	Method	case_64	raise-class(ArgumentError->NoMethodError)	-	Method#clone/0 recv=boxed count=extra block=other mode=promote
+pr2	Method	case_71	raise-class(ArgumentError->NoMethodError)	-	Method#clone/0 recv=nilable count=extra block=other
+pr2	Method	case_76	raise-class(ArgumentError->NoMethodError)	-	Method#unbind/0 recv=boxed count=extra block=other mode=promote
+pr2	Method	case_83	raise-class(ArgumentError->NoMethodError)	-	Method#unbind/0 recv=nilable count=extra block=other
+pr2	Method	case_88	raise-class(ArgumentError->NoMethodError)	-	Method#super_method/0 recv=boxed count=extra block=other mode=promote
+pr2	Method	case_95	raise-class(ArgumentError->NoMethodError)	-	Method#super_method/0 recv=nilable count=extra block=other
+pr2	Mutex	case_11	raise-class(ArgumentError->NoMethodError)	-	Mutex#class/0 recv=nilable count=extra block=other
+pr2	Mutex	case_16	raise-class(ArgumentError->NoMethodError)	-	Mutex#frozen?/0 recv=boxed count=extra block=other mode=promote
+pr2	Mutex	case_23	raise-class(ArgumentError->NoMethodError)	-	Mutex#frozen?/0 recv=nilable count=extra block=other
+pr2	Mutex	case_28	raise-class(ArgumentError->NoMethodError)	-	Mutex#nil?/0 recv=boxed count=extra block=other mode=promote
+pr2	Mutex	case_35	raise-class(ArgumentError->NoMethodError)	-	Mutex#nil?/0 recv=nilable count=extra block=other
+pr2	Mutex	case_4	raise-class(ArgumentError->NoMethodError)	-	Mutex#class/0 recv=boxed count=extra block=other mode=promote
+pr2	Mutex	case_40	raise-class(ArgumentError->NoMethodError)	-	Mutex#itself/0 recv=boxed count=extra block=other mode=promote
+pr2	Mutex	case_47	raise-class(ArgumentError->NoMethodError)	-	Mutex#itself/0 recv=nilable count=extra block=other
+pr2	Mutex	case_52	raise-class(ArgumentError->NoMethodError)	-	Mutex#lock/0 recv=boxed count=extra block=other mode=promote
+pr2	Mutex	case_59	raise-class(ArgumentError->NoMethodError)	-	Mutex#lock/0 recv=nilable count=extra block=other
+pr2	Mutex	case_64	raise-class(ArgumentError->NoMethodError)	-	Mutex#try_lock/0 recv=boxed count=extra block=other mode=promote
+pr2	Mutex	case_71	raise-class(ArgumentError->NoMethodError)	-	Mutex#try_lock/0 recv=nilable count=extra block=other
+pr2	Mutex	case_76	raise-class(ArgumentError->NoMethodError)	-	Mutex#locked?/0 recv=boxed count=extra block=other mode=promote
+pr2	Mutex	case_83	raise-class(ArgumentError->NoMethodError)	-	Mutex#locked?/0 recv=nilable count=extra block=other
+pr2	Mutex	case_88	raise-class(ArgumentError->NoMethodError)	-	Mutex#owned?/0 recv=boxed count=extra block=other mode=promote
+pr2	Mutex	case_95	raise-class(ArgumentError->NoMethodError)	-	Mutex#owned?/0 recv=nilable count=extra block=other
+pr2	Proc	case_141	raise-class(ArgumentError->NoMethodError)	-	Proc#parameters/0 recv=boxed count=extra mode=promote
+pr2	Proc	case_142	raise-class(ArgumentError->NoMethodError)	-	Proc#parameters/0 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Proc	case_153	raise-class(ArgumentError->NoMethodError)	-	Proc#arity/0 recv=boxed count=extra mode=promote
+pr2	Proc	case_154	raise-class(ArgumentError->NoMethodError)	-	Proc#arity/0 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Proc	case_165	raise-class(ArgumentError->NoMethodError)	-	Proc#lambda?/0 recv=boxed count=extra mode=promote
+pr2	Proc	case_166	raise-class(ArgumentError->NoMethodError)	-	Proc#lambda?/0 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Proc	case_177	raise-class(ArgumentError->NoMethodError)	-	Proc#frozen?/0 recv=boxed count=extra mode=promote
+pr2	Proc	case_178	raise-class(ArgumentError->NoMethodError)	-	Proc#frozen?/0 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Proc	case_213	raise-class(ArgumentError->NoMethodError)	-	Proc#freeze/0 recv=boxed count=extra mode=promote
+pr2	Proc	case_214	raise-class(ArgumentError->NoMethodError)	-	Proc#freeze/0 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Proc	case_225	raise-class(ArgumentError->NoMethodError)	-	Proc#dup/0 recv=boxed count=extra mode=promote
+pr2	Proc	case_226	raise-class(ArgumentError->NoMethodError)	-	Proc#dup/0 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Proc	case_237	raise-class(ArgumentError->NoMethodError)	-	Proc#clone/0 recv=boxed count=extra mode=promote
+pr2	Proc	case_238	raise-class(ArgumentError->NoMethodError)	-	Proc#clone/0 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Proc	case_249	raise-class(ArgumentError->NoMethodError)	-	Proc#itself/0 recv=boxed count=extra mode=promote
+pr2	Proc	case_250	raise-class(ArgumentError->NoMethodError)	-	Proc#itself/0 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Proc	case_256	raise-class(ArgumentError->NoMethodError)	-	Proc#equal?/1 recv=boxed sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Proc	case_266	raise-class(ArgumentError->NoMethodError)	-	Proc#equal?/1 recv=boxed a0=boxed_wrong wval=int count=extra block=other mode=promote
+pr2	Proc	case_272	raise-class(ArgumentError->NoMethodError)	-	Proc#equal?/1 recv=nilable count=missing mode=promote
+pr2	Proc	case_274	raise-class(ArgumentError->NoMethodError)	-	Proc#equal?/1 recv=nilable sample=s1 a0=boxed count=extra block=other
+pr2	Proc	case_279	raise-class(ArgumentError->NoMethodError)	-	Proc#equal?/1 recv=nilable sample=s1 a0=boxed_wrong wval=complex count=extra mode=promote
+pr2	Proc	case_281	raise-class(ArgumentError->NoMethodError)	-	Proc#equal?/1 recv=nilable a0=nil count=extra block=other
+pr2	Proc	case_284	raise-class(ArgumentError->NoMethodError)	-	Proc#equal?/1 recv=boxed sample=s1 count=missing block=other
+pr2	Proc	case_290	raise-class(ArgumentError->NoMethodError)	-	Proc#eql?/1 recv=boxed sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Proc	case_300	raise-class(ArgumentError->NoMethodError)	-	Proc#eql?/1 recv=boxed a0=boxed_wrong wval=int count=extra block=other mode=promote
+pr2	Proc	case_306	raise-class(ArgumentError->NoMethodError)	-	Proc#eql?/1 recv=nilable count=missing mode=promote
+pr2	Proc	case_308	raise-class(ArgumentError->NoMethodError)	-	Proc#eql?/1 recv=nilable sample=s1 a0=boxed count=extra block=other
+pr2	Proc	case_313	raise-class(ArgumentError->NoMethodError)	-	Proc#eql?/1 recv=nilable sample=s1 a0=boxed_wrong wval=complex count=extra mode=promote
+pr2	Proc	case_315	raise-class(ArgumentError->NoMethodError)	-	Proc#eql?/1 recv=nilable a0=nil count=extra block=other
+pr2	Proc	case_318	raise-class(ArgumentError->NoMethodError)	-	Proc#eql?/1 recv=boxed sample=s1 count=missing block=other
+pr2	Proc	case_324	raise-class(ArgumentError->NoMethodError)	-	Proc#==/1 recv=boxed sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Proc	case_334	raise-class(ArgumentError->NoMethodError)	-	Proc#==/1 recv=boxed a0=boxed_wrong wval=int count=extra block=other mode=promote
+pr2	Proc	case_340	raise-class(ArgumentError->NoMethodError)	-	Proc#==/1 recv=nilable count=missing mode=promote
+pr2	Proc	case_342	raise-class(ArgumentError->NoMethodError)	-	Proc#==/1 recv=nilable sample=s1 a0=boxed count=extra block=other
+pr2	Proc	case_347	raise-class(ArgumentError->NoMethodError)	-	Proc#==/1 recv=nilable sample=s1 a0=boxed_wrong wval=complex count=extra mode=promote
+pr2	Proc	case_349	raise-class(ArgumentError->NoMethodError)	-	Proc#==/1 recv=nilable a0=nil count=extra block=other
+pr2	Proc	case_352	raise-class(ArgumentError->NoMethodError)	-	Proc#==/1 recv=boxed sample=s1 count=missing block=other
+pr2	Proc	case_8	raise-class(ArgumentError->NoMethodError)	-	Proc#to_proc/0 recv=boxed count=extra mode=promote
+pr2	Proc	case_9	raise-class(ArgumentError->NoMethodError)	-	Proc#to_proc/0 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Queue	case_107	raise-class(ArgumentError->NoMethodError)	-	Queue#shift/1 recv=boxed a0=boxed_wrong wval=sym count=extra
+pr2	Queue	case_11	raise-class(ArgumentError->NoMethodError)	-	Queue#class/0 recv=nilable count=extra block=other
+pr2	Queue	case_115	raise-class(ArgumentError->NoMethodError)	-	Queue#shift/1 recv=nilable count=extra block=other wrap=log
+pr2	Queue	case_153	raise-class(ArgumentError->NoMethodError)	-	Queue#deq/1 recv=boxed a0=boxed_wrong wval=sym count=extra
+pr2	Queue	case_16	raise-class(ArgumentError->NoMethodError)	-	Queue#frozen?/0 recv=boxed count=extra block=other mode=promote
+pr2	Queue	case_161	raise-class(ArgumentError->NoMethodError)	-	Queue#deq/1 recv=nilable count=extra block=other wrap=log
+pr2	Queue	case_221	no-raise(ArgumentError)	-	Queue#<</1 recv=boxed a0=boxed_wrong wval=sym count=extra
+pr2	Queue	case_229	no-raise(ArgumentError)	log	Queue#<</1 recv=nilable count=extra block=other wrap=log
+pr2	Queue	case_23	raise-class(ArgumentError->NoMethodError)	-	Queue#frozen?/0 recv=nilable count=extra block=other
+pr2	Queue	case_233	raise-class(ArgumentError->NoMethodError)	-	Queue#<</1 recv=nilable count=missing mode=promote
+pr2	Queue	case_238	raise-class(ArgumentError->NoMethodError)	-	Queue#<</1 recv=boxed count=missing wrap=log
+pr2	Queue	case_246	raise-class(ArgumentError->NoMethodError)	-	Queue#<</1 recv=boxed count=missing block=other wrap=log mode=promote
+pr2	Queue	case_250	raise-class(ArgumentError->NoMethodError)	-	Queue#<</1 recv=boxed count=missing block=other wrap=log
+pr2	Queue	case_251	raise-class(ArgumentError->NoMethodError)	-	Queue#<</1 recv=nilable count=missing block=other mode=promote
+pr2	Queue	case_252	raise-class(ArgumentError->NoMethodError)	-	Queue#<</1 recv=nilable count=missing wrap=log mode=promote
+pr2	Queue	case_254	raise-class(ArgumentError->NoMethodError)	-	Queue#<</1 recv=nilable count=missing block=other wrap=log
+pr2	Queue	case_263	raise-class(ArgumentError->NoMethodError)	-	Queue#enq/1 recv=nilable count=extra block=other wrap=log
+pr2	Queue	case_267	raise-class(ArgumentError->NoMethodError)	-	Queue#enq/1 recv=nilable count=missing mode=promote
+pr2	Queue	case_272	raise-class(ArgumentError->NoMethodError)	-	Queue#enq/1 recv=boxed count=missing wrap=log
+pr2	Queue	case_28	raise-class(ArgumentError->NoMethodError)	-	Queue#nil?/0 recv=boxed count=extra block=other mode=promote
+pr2	Queue	case_280	raise-class(ArgumentError->NoMethodError)	-	Queue#enq/1 recv=boxed count=missing block=other wrap=log mode=promote
+pr2	Queue	case_284	raise-class(ArgumentError->NoMethodError)	-	Queue#enq/1 recv=boxed count=missing block=other wrap=log
+pr2	Queue	case_285	raise-class(ArgumentError->NoMethodError)	-	Queue#enq/1 recv=nilable count=missing block=other mode=promote
+pr2	Queue	case_286	raise-class(ArgumentError->NoMethodError)	-	Queue#enq/1 recv=nilable count=missing wrap=log mode=promote
+pr2	Queue	case_288	raise-class(ArgumentError->NoMethodError)	-	Queue#enq/1 recv=nilable count=missing block=other wrap=log
+pr2	Queue	case_304	raise-class(ArgumentError->NoMethodError)	-	Queue#clear/0 recv=boxed count=extra block=other mode=promote
+pr2	Queue	case_311	raise-class(ArgumentError->NoMethodError)	-	Queue#clear/0 recv=nilable count=extra block=other
+pr2	Queue	case_316	raise-class(ArgumentError->NoMethodError)	-	Queue#size/0 recv=boxed count=extra block=other mode=promote
+pr2	Queue	case_323	raise-class(ArgumentError->NoMethodError)	-	Queue#size/0 recv=nilable count=extra block=other
+pr2	Queue	case_328	raise-class(ArgumentError->NoMethodError)	-	Queue#length/0 recv=boxed count=extra block=other mode=promote
+pr2	Queue	case_335	raise-class(ArgumentError->NoMethodError)	-	Queue#length/0 recv=nilable count=extra block=other
+pr2	Queue	case_340	raise-class(ArgumentError->NoMethodError)	-	Queue#num_waiting/0 recv=boxed count=extra block=other mode=promote
+pr2	Queue	case_347	raise-class(ArgumentError->NoMethodError)	-	Queue#num_waiting/0 recv=nilable count=extra block=other
+pr2	Queue	case_35	raise-class(ArgumentError->NoMethodError)	-	Queue#nil?/0 recv=nilable count=extra block=other
+pr2	Queue	case_352	raise-class(ArgumentError->NoMethodError)	-	Queue#empty?/0 recv=boxed count=extra block=other mode=promote
+pr2	Queue	case_359	raise-class(ArgumentError->NoMethodError)	-	Queue#empty?/0 recv=nilable count=extra block=other
+pr2	Queue	case_4	raise-class(ArgumentError->NoMethodError)	-	Queue#class/0 recv=boxed count=extra block=other mode=promote
+pr2	Queue	case_40	raise-class(ArgumentError->NoMethodError)	-	Queue#itself/0 recv=boxed count=extra block=other mode=promote
+pr2	Queue	case_47	raise-class(ArgumentError->NoMethodError)	-	Queue#itself/0 recv=nilable count=extra block=other
+pr2	Queue	case_61	raise-class(ArgumentError->NoMethodError)	-	Queue#pop/1 recv=boxed a0=boxed_wrong wval=sym count=extra
+pr2	Queue	case_69	raise-class(ArgumentError->NoMethodError)	-	Queue#pop/1 recv=nilable count=extra block=other wrap=log
+pr2	RangeFloat	case_159	raise-class(ArgumentError->NoMethodError)	-	Range(Float)#include?/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	RangeFloat	case_200	raise-class(ArgumentError->NoMethodError)	-	Range(Float)#member?/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	RangeFloat	case_241	raise-class(ArgumentError->NoMethodError)	-	Range(Float)#===/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	RangeFloat	case_253	raise-class(ArgumentError->NoMethodError)	-	Range(Float)#exclude_end?/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	RangeFloat	case_256	raise-class(ArgumentError->NoMethodError)	-	Range(Float)#exclude_end?/0 recv=nilable count=extra mode=promote
+pr2	RangeFloat	case_298	raise-class(ArgumentError->NoMethodError)	-	Range(Float)#==/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	RangeFloat	case_443	raise-class(ArgumentError->NoMethodError)	-	Range(Float)#class/0 recv=nilable count=extra mode=promote
+pr2	RangeFloat	case_456	raise-class(ArgumentError->NoMethodError)	-	Range(Float)#frozen?/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	RangeFloat	case_459	raise-class(ArgumentError->NoMethodError)	-	Range(Float)#frozen?/0 recv=nilable count=extra mode=promote
+pr2	RangeFloat	case_472	raise-class(ArgumentError->NoMethodError)	-	Range(Float)#freeze/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	RangeFloat	case_475	raise-class(ArgumentError->NoMethodError)	-	Range(Float)#freeze/0 recv=nilable count=extra mode=promote
+pr2	RangeFloat	case_488	raise-class(ArgumentError->NoMethodError)	-	Range(Float)#itself/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	RangeFloat	case_491	raise-class(ArgumentError->NoMethodError)	-	Range(Float)#itself/0 recv=nilable count=extra mode=promote
+pr2	RangeFloat	case_504	raise-class(ArgumentError->NoMethodError)	-	Range(Float)#dup/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	RangeFloat	case_507	raise-class(ArgumentError->NoMethodError)	-	Range(Float)#dup/0 recv=nilable count=extra mode=promote
+pr2	RangeFloat	case_520	raise-class(ArgumentError->NoMethodError)	-	Range(Float)#clone/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	RangeFloat	case_523	raise-class(ArgumentError->NoMethodError)	-	Range(Float)#clone/0 recv=nilable count=extra mode=promote
+pr2	RangeFloat	case_536	raise-class(ArgumentError->NoMethodError)	-	Range(Float)#nil?/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	RangeFloat	case_539	raise-class(ArgumentError->NoMethodError)	-	Range(Float)#nil?/0 recv=nilable count=extra mode=promote
+pr2	RangeFloat	case_597	raise-class(ArgumentError->NoMethodError)	-	Range(Float)#!=/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	RangeFloat	case_638	raise-class(ArgumentError->NoMethodError)	-	Range(Float)#equal?/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	RangeFloat	case_718	no-raise(ArgumentError)	-	Range(Float)#respond_to?/2 recv=boxed count=extra block=other wrap=log mode=promote
+pr2	RangeFloat	case_719	raise-class(ArgumentError->TypeError)	-	Range(Float)#respond_to?/2 recv=boxed sample=s1 a0=nil a1=boxed count=extra block=other mode=promote
+pr2	RangeString	case_248	raise-class(ArgumentError->NoMethodError)	-	Range(String)#first/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	RangeString	case_317	raise-class(ArgumentError->NoMethodError)	-	Range(String)#exclude_end?/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	RangeString	case_320	raise-class(ArgumentError->NoMethodError)	-	Range(String)#exclude_end?/0 recv=nilable count=extra mode=promote
+pr2	RangeString	case_362	raise-class(ArgumentError->NoMethodError)	-	Range(String)#overlap?/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	RangeString	case_374	raise-class(ArgumentError->NoMethodError)	-	Range(String)#class/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	RangeString	case_377	raise-class(ArgumentError->NoMethodError)	-	Range(String)#class/0 recv=nilable count=extra mode=promote
+pr2	RangeString	case_390	raise-class(ArgumentError->NoMethodError)	-	Range(String)#frozen?/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	RangeString	case_393	raise-class(ArgumentError->NoMethodError)	-	Range(String)#frozen?/0 recv=nilable count=extra mode=promote
+pr2	RangeString	case_406	raise-class(ArgumentError->NoMethodError)	-	Range(String)#freeze/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	RangeString	case_409	raise-class(ArgumentError->NoMethodError)	-	Range(String)#freeze/0 recv=nilable count=extra mode=promote
+pr2	RangeString	case_422	raise-class(ArgumentError->NoMethodError)	-	Range(String)#itself/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	RangeString	case_425	raise-class(ArgumentError->NoMethodError)	-	Range(String)#itself/0 recv=nilable count=extra mode=promote
+pr2	RangeString	case_438	raise-class(ArgumentError->NoMethodError)	-	Range(String)#dup/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	RangeString	case_441	raise-class(ArgumentError->NoMethodError)	-	Range(String)#dup/0 recv=nilable count=extra mode=promote
+pr2	RangeString	case_454	raise-class(ArgumentError->NoMethodError)	-	Range(String)#clone/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	RangeString	case_457	raise-class(ArgumentError->NoMethodError)	-	Range(String)#clone/0 recv=nilable count=extra mode=promote
+pr2	RangeString	case_499	raise-class(ArgumentError->NoMethodError)	-	Range(String)#take/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	RangeString	case_540	raise-class(ArgumentError->NoMethodError)	-	Range(String)#cover?/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	RangeString	case_581	raise-class(ArgumentError->NoMethodError)	-	Range(String)#include?/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	RangeString	case_622	raise-class(ArgumentError->NoMethodError)	-	Range(String)#member?/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	RangeString	case_663	raise-class(ArgumentError->NoMethodError)	-	Range(String)#===/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	RangeString	case_704	raise-class(ArgumentError->NoMethodError)	-	Range(String)#==/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	RangeString	case_745	raise-class(ArgumentError->NoMethodError)	-	Range(String)#!=/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	RangeString	case_786	raise-class(ArgumentError->NoMethodError)	-	Range(String)#eql?/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	RangeString	case_798	raise-class(ArgumentError->NoMethodError)	-	Range(String)#nil?/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	RangeString	case_801	raise-class(ArgumentError->NoMethodError)	-	Range(String)#nil?/0 recv=nilable count=extra mode=promote
+pr2	RangeString	case_843	raise-class(ArgumentError->NoMethodError)	-	Range(String)#equal?/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Rational	case_1001	raise-class(ArgumentError->NoMethodError)	-	Rational#**/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Rational	case_1002	raise-class(ArgumentError->NoMethodError)	-	Rational#**/1 recv=boxed count=missing
+pr2	Rational	case_1007	raise-class(ArgumentError->NoMethodError)	-	Rational#**/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Rational	case_1008	raise-class(ArgumentError->NoMethodError)	-	Rational#**/1 recv=boxed a0=boxed count=extra
+pr2	Rational	case_1011	raise-class(ArgumentError->NoMethodError)	-	Rational#**/1 recv=nilable count=missing block=other
+pr2	Rational	case_1018	raise-class(ArgumentError->NoMethodError)	-	Rational#**/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Rational	case_1024	raise-class(ArgumentError->NoMethodError)	-	Rational#**/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Rational	case_1032	raise-class(ArgumentError->NoMethodError)	-	Rational#-@/0 recv=rbs count=extra
+pr2	Rational	case_1036	raise-class(ArgumentError->NoMethodError)	-	Rational#-@/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Rational	case_1039	raise-class(ArgumentError->NoMethodError)	-	Rational#-@/0 recv=nilable count=extra mode=promote
+pr2	Rational	case_1048	raise-class(ArgumentError->NoMethodError)	-	Rational#+@/0 recv=rbs count=extra
+pr2	Rational	case_1052	raise-class(ArgumentError->NoMethodError)	-	Rational#+@/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Rational	case_1055	raise-class(ArgumentError->NoMethodError)	-	Rational#+@/0 recv=nilable count=extra mode=promote
+pr2	Rational	case_1064	raise-class(ArgumentError->NoMethodError)	-	Rational#abs/0 recv=rbs count=extra
+pr2	Rational	case_1068	raise-class(ArgumentError->NoMethodError)	-	Rational#abs/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Rational	case_1071	raise-class(ArgumentError->NoMethodError)	-	Rational#abs/0 recv=nilable count=extra mode=promote
+pr2	Rational	case_1076	raise-class(ArgumentError->NoMethodError)	-	Rational#+/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Rational	case_1090	raise-class(ArgumentError->NoMethodError)	-	Rational#+/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Rational	case_1091	raise-class(ArgumentError->NoMethodError)	-	Rational#+/1 recv=boxed count=missing
+pr2	Rational	case_1096	raise-class(ArgumentError->NoMethodError)	-	Rational#+/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Rational	case_1097	raise-class(ArgumentError->NoMethodError)	-	Rational#+/1 recv=boxed a0=boxed count=extra
+pr2	Rational	case_1100	raise-class(ArgumentError->NoMethodError)	-	Rational#+/1 recv=nilable count=missing block=other
+pr2	Rational	case_1107	raise-class(ArgumentError->NoMethodError)	-	Rational#+/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Rational	case_1113	raise-class(ArgumentError->NoMethodError)	-	Rational#+/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Rational	case_1117	raise-class(ArgumentError->NoMethodError)	-	Rational#-/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Rational	case_113	raise-class(ArgumentError->NoMethodError)	-	Rational#rationalize/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Rational	case_1131	raise-class(ArgumentError->NoMethodError)	-	Rational#-/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Rational	case_1132	raise-class(ArgumentError->NoMethodError)	-	Rational#-/1 recv=boxed count=missing
+pr2	Rational	case_1137	raise-class(ArgumentError->NoMethodError)	-	Rational#-/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Rational	case_1138	raise-class(ArgumentError->NoMethodError)	-	Rational#-/1 recv=boxed a0=boxed count=extra
+pr2	Rational	case_1141	raise-class(ArgumentError->NoMethodError)	-	Rational#-/1 recv=nilable count=missing block=other
+pr2	Rational	case_1148	raise-class(ArgumentError->NoMethodError)	-	Rational#-/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Rational	case_1154	raise-class(ArgumentError->NoMethodError)	-	Rational#-/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Rational	case_1158	raise-class(ArgumentError->NoMethodError)	-	Rational#*/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Rational	case_1172	raise-class(ArgumentError->NoMethodError)	-	Rational#*/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Rational	case_1173	raise-class(ArgumentError->NoMethodError)	-	Rational#*/1 recv=boxed count=missing
+pr2	Rational	case_1178	raise-class(ArgumentError->NoMethodError)	-	Rational#*/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Rational	case_1179	raise-class(ArgumentError->NoMethodError)	-	Rational#*/1 recv=boxed a0=boxed count=extra
+pr2	Rational	case_1182	raise-class(ArgumentError->NoMethodError)	-	Rational#*/1 recv=nilable count=missing block=other
+pr2	Rational	case_1189	raise-class(ArgumentError->NoMethodError)	-	Rational#*/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Rational	case_1195	raise-class(ArgumentError->NoMethodError)	-	Rational#*/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Rational	case_1199	raise-class(ArgumentError->NoMethodError)	-	Rational#//1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Rational	case_12	raise-class(ArgumentError->NoMethodError)	-	Rational#numerator/0 recv=nilable count=extra mode=promote
+pr2	Rational	case_1213	raise-class(ArgumentError->NoMethodError)	-	Rational#//1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Rational	case_1214	raise-class(ArgumentError->NoMethodError)	-	Rational#//1 recv=boxed count=missing
+pr2	Rational	case_1219	raise-class(ArgumentError->NoMethodError)	-	Rational#//1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Rational	case_1220	raise-class(ArgumentError->NoMethodError)	-	Rational#//1 recv=boxed a0=boxed count=extra
+pr2	Rational	case_1223	raise-class(ArgumentError->NoMethodError)	-	Rational#//1 recv=nilable count=missing block=other
+pr2	Rational	case_1230	raise-class(ArgumentError->NoMethodError)	-	Rational#//1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Rational	case_1236	raise-class(ArgumentError->NoMethodError)	-	Rational#//1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Rational	case_1240	raise-class(ArgumentError->NoMethodError)	-	Rational#quo/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Rational	case_1254	raise-class(ArgumentError->NoMethodError)	-	Rational#quo/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Rational	case_1255	raise-class(ArgumentError->NoMethodError)	-	Rational#quo/1 recv=boxed count=missing
+pr2	Rational	case_1260	raise-class(ArgumentError->NoMethodError)	-	Rational#quo/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Rational	case_1261	raise-class(ArgumentError->NoMethodError)	-	Rational#quo/1 recv=boxed a0=boxed count=extra
+pr2	Rational	case_1264	raise-class(ArgumentError->NoMethodError)	-	Rational#quo/1 recv=nilable count=missing block=other
+pr2	Rational	case_1271	raise-class(ArgumentError->NoMethodError)	-	Rational#quo/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Rational	case_1277	raise-class(ArgumentError->NoMethodError)	-	Rational#quo/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Rational	case_1281	raise-class(ArgumentError->NoMethodError)	-	Rational#fdiv/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Rational	case_1295	raise-class(ArgumentError->NoMethodError)	-	Rational#fdiv/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Rational	case_1296	raise-class(ArgumentError->NoMethodError)	-	Rational#fdiv/1 recv=boxed count=missing
+pr2	Rational	case_1301	raise-class(ArgumentError->NoMethodError)	-	Rational#fdiv/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Rational	case_1302	raise-class(ArgumentError->NoMethodError)	-	Rational#fdiv/1 recv=boxed a0=boxed count=extra
+pr2	Rational	case_1305	raise-class(ArgumentError->NoMethodError)	-	Rational#fdiv/1 recv=nilable count=missing block=other
+pr2	Rational	case_1312	raise-class(ArgumentError->NoMethodError)	-	Rational#fdiv/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Rational	case_1318	raise-class(ArgumentError->NoMethodError)	-	Rational#fdiv/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Rational	case_1322	raise-class(ArgumentError->NoMethodError)	-	Rational#div/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Rational	case_133	raise-class(ArgumentError->NoMethodError)	-	Rational#rationalize/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Rational	case_1336	raise-class(ArgumentError->NoMethodError)	-	Rational#div/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Rational	case_1337	raise-class(ArgumentError->NoMethodError)	-	Rational#div/1 recv=boxed count=missing
+pr2	Rational	case_134	raise-class(ArgumentError->NoMethodError)	-	Rational#rationalize/1 recv=boxed a0=boxed count=extra
+pr2	Rational	case_1342	raise-class(ArgumentError->NoMethodError)	-	Rational#div/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Rational	case_1343	raise-class(ArgumentError->NoMethodError)	-	Rational#div/1 recv=boxed a0=boxed count=extra
+pr2	Rational	case_1346	raise-class(ArgumentError->NoMethodError)	-	Rational#div/1 recv=nilable count=missing block=other
+pr2	Rational	case_1353	raise-class(ArgumentError->NoMethodError)	-	Rational#div/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Rational	case_1359	raise-class(ArgumentError->NoMethodError)	-	Rational#div/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Rational	case_1363	raise-class(ArgumentError->NoMethodError)	-	Rational#</1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Rational	case_1377	raise-class(ArgumentError->NoMethodError)	-	Rational#</1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Rational	case_1378	raise-class(ArgumentError->NoMethodError)	-	Rational#</1 recv=boxed count=missing
+pr2	Rational	case_1383	raise-class(ArgumentError->NoMethodError)	-	Rational#</1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Rational	case_1384	raise-class(ArgumentError->NoMethodError)	-	Rational#</1 recv=boxed a0=boxed count=extra
+pr2	Rational	case_1387	raise-class(ArgumentError->NoMethodError)	-	Rational#</1 recv=nilable count=missing block=other
+pr2	Rational	case_1394	raise-class(ArgumentError->NoMethodError)	-	Rational#</1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Rational	case_1400	raise-class(ArgumentError->NoMethodError)	-	Rational#</1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Rational	case_1404	raise-class(ArgumentError->NoMethodError)	-	Rational#>/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Rational	case_1418	raise-class(ArgumentError->NoMethodError)	-	Rational#>/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Rational	case_1419	raise-class(ArgumentError->NoMethodError)	-	Rational#>/1 recv=boxed count=missing
+pr2	Rational	case_1424	raise-class(ArgumentError->NoMethodError)	-	Rational#>/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Rational	case_1425	raise-class(ArgumentError->NoMethodError)	-	Rational#>/1 recv=boxed a0=boxed count=extra
+pr2	Rational	case_1428	raise-class(ArgumentError->NoMethodError)	-	Rational#>/1 recv=nilable count=missing block=other
+pr2	Rational	case_1435	raise-class(ArgumentError->NoMethodError)	-	Rational#>/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Rational	case_144	raise-class(ArgumentError->NoMethodError)	-	Rational#rationalize/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Rational	case_1441	raise-class(ArgumentError->NoMethodError)	-	Rational#>/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Rational	case_1445	raise-class(ArgumentError->NoMethodError)	-	Rational#<=/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Rational	case_1459	raise-class(ArgumentError->NoMethodError)	-	Rational#<=/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Rational	case_1460	raise-class(ArgumentError->NoMethodError)	-	Rational#<=/1 recv=boxed count=missing
+pr2	Rational	case_1465	raise-class(ArgumentError->NoMethodError)	-	Rational#<=/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Rational	case_1466	raise-class(ArgumentError->NoMethodError)	-	Rational#<=/1 recv=boxed a0=boxed count=extra
+pr2	Rational	case_1469	raise-class(ArgumentError->NoMethodError)	-	Rational#<=/1 recv=nilable count=missing block=other
+pr2	Rational	case_1476	raise-class(ArgumentError->NoMethodError)	-	Rational#<=/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Rational	case_1482	raise-class(ArgumentError->NoMethodError)	-	Rational#<=/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Rational	case_1486	raise-class(ArgumentError->NoMethodError)	-	Rational#>=/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Rational	case_150	raise-class(ArgumentError->NoMethodError)	-	Rational#rationalize/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Rational	case_1500	raise-class(ArgumentError->NoMethodError)	-	Rational#>=/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Rational	case_1501	raise-class(ArgumentError->NoMethodError)	-	Rational#>=/1 recv=boxed count=missing
+pr2	Rational	case_1506	raise-class(ArgumentError->NoMethodError)	-	Rational#>=/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Rational	case_1507	raise-class(ArgumentError->NoMethodError)	-	Rational#>=/1 recv=boxed a0=boxed count=extra
+pr2	Rational	case_1510	raise-class(ArgumentError->NoMethodError)	-	Rational#>=/1 recv=nilable count=missing block=other
+pr2	Rational	case_1517	raise-class(ArgumentError->NoMethodError)	-	Rational#>=/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Rational	case_1523	raise-class(ArgumentError->NoMethodError)	-	Rational#>=/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Rational	case_1527	raise-class(ArgumentError->NoMethodError)	-	Rational#<=>/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Rational	case_1541	raise-class(ArgumentError->NoMethodError)	-	Rational#<=>/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Rational	case_1542	raise-class(ArgumentError->NoMethodError)	-	Rational#<=>/1 recv=boxed count=missing
+pr2	Rational	case_1547	raise-class(ArgumentError->NoMethodError)	-	Rational#<=>/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Rational	case_1548	raise-class(ArgumentError->NoMethodError)	-	Rational#<=>/1 recv=boxed a0=boxed count=extra
+pr2	Rational	case_1551	raise-class(ArgumentError->NoMethodError)	-	Rational#<=>/1 recv=nilable count=missing block=other
+pr2	Rational	case_1558	raise-class(ArgumentError->NoMethodError)	-	Rational#<=>/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Rational	case_1564	raise-class(ArgumentError->NoMethodError)	-	Rational#<=>/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Rational	case_1568	raise-class(ArgumentError->NoMethodError)	-	Rational#==/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Rational	case_1582	raise-class(ArgumentError->NoMethodError)	-	Rational#==/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Rational	case_1583	raise-class(ArgumentError->NoMethodError)	-	Rational#==/1 recv=boxed count=missing
+pr2	Rational	case_1588	raise-class(ArgumentError->NoMethodError)	-	Rational#==/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Rational	case_1589	raise-class(ArgumentError->NoMethodError)	-	Rational#==/1 recv=boxed a0=boxed count=extra
+pr2	Rational	case_1592	raise-class(ArgumentError->NoMethodError)	-	Rational#==/1 recv=nilable count=missing block=other
+pr2	Rational	case_1599	raise-class(ArgumentError->NoMethodError)	-	Rational#==/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Rational	case_1605	raise-class(ArgumentError->NoMethodError)	-	Rational#==/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Rational	case_1609	raise-class(ArgumentError->NoMethodError)	-	Rational#===/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Rational	case_1623	raise-class(ArgumentError->NoMethodError)	-	Rational#===/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Rational	case_1624	raise-class(ArgumentError->NoMethodError)	-	Rational#===/1 recv=boxed count=missing
+pr2	Rational	case_1629	raise-class(ArgumentError->NoMethodError)	-	Rational#===/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Rational	case_1630	raise-class(ArgumentError->NoMethodError)	-	Rational#===/1 recv=boxed a0=boxed count=extra
+pr2	Rational	case_1633	raise-class(ArgumentError->NoMethodError)	-	Rational#===/1 recv=nilable count=missing block=other
+pr2	Rational	case_1640	raise-class(ArgumentError->NoMethodError)	-	Rational#===/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Rational	case_1646	raise-class(ArgumentError->NoMethodError)	-	Rational#===/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Rational	case_1650	raise-class(ArgumentError->NoMethodError)	-	Rational#!=/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Rational	case_1664	raise-class(ArgumentError->NoMethodError)	-	Rational#!=/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Rational	case_1665	raise-class(ArgumentError->NoMethodError)	-	Rational#!=/1 recv=boxed count=missing
+pr2	Rational	case_1670	raise-class(ArgumentError->NoMethodError)	-	Rational#!=/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Rational	case_1671	raise-class(ArgumentError->NoMethodError)	-	Rational#!=/1 recv=boxed a0=boxed count=extra
+pr2	Rational	case_1674	raise-class(ArgumentError->NoMethodError)	-	Rational#!=/1 recv=nilable count=missing block=other
+pr2	Rational	case_1681	raise-class(ArgumentError->NoMethodError)	-	Rational#!=/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Rational	case_1687	raise-class(ArgumentError->NoMethodError)	-	Rational#!=/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Rational	case_1691	raise-class(ArgumentError->NoMethodError)	-	Rational#between?/2 recv=nilable sample=s1 a0=boxed a1=boxed_wrong wval=sym count=extra block=other
+pr2	Rational	case_1693	raise-class(ArgumentError->NoMethodError)	-	Rational#between?/2 recv=boxed sample=s1 a0=wrong wval=float count=missing mode=promote
+pr2	Rational	case_1705	raise-class(ArgumentError->NoMethodError)	-	Rational#between?/2 recv=rbs sample=s1 a0=boxed count=missing wrap=log mode=promote
+pr2	Rational	case_1706	raise-class(ArgumentError->NoMethodError)	-	Rational#between?/2 recv=rbs sample=s1 a0=wrong a1=nil count=extra block=other wrap=log
+pr2	Rational	case_1711	raise-class(ArgumentError->NoMethodError)	-	Rational#between?/2 recv=nilable sample=s1 a0=boxed_wrong count=missing block=other wrap=log mode=promote
+pr2	Rational	case_1714	raise-class(ArgumentError->NoMethodError)	-	Rational#between?/2 recv=boxed sample=s1 a0=boxed a1=nil count=extra wrap=log
+pr2	Rational	case_1718	raise-class(ArgumentError->NoMethodError)	-	Rational#between?/2 recv=rbs count=missing wrap=log
+pr2	Rational	case_1723	raise-class(ArgumentError->NoMethodError)	-	Rational#between?/2 recv=rbs sample=s1 a0=wrong wval=rational count=missing block=other mode=promote
+pr2	Rational	case_1726	raise-class(ArgumentError->NoMethodError)	-	Rational#between?/2 recv=boxed count=extra block=other wrap=log mode=promote
+pr2	Rational	case_1727	raise-class(ArgumentError->NoMethodError)	-	Rational#between?/2 recv=boxed sample=s1 a0=nil a1=boxed count=extra block=other mode=promote
+pr2	Rational	case_1732	raise-class(ArgumentError->NoMethodError)	-	Rational#between?/2 recv=rbs sample=s1 a0=nil a1=boxed_wrong wval=hash count=extra
+pr2	Rational	case_1734	raise-class(ArgumentError->NoMethodError)	-	Rational#between?/2 recv=nilable count=missing block=other
+pr2	Rational	case_174	raise-class(ArgumentError->NoMethodError)	-	Rational#to_int/0 recv=rbs count=extra
+pr2	Rational	case_1749	raise-class(ArgumentError->NoMethodError)	-	Rational#clamp/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Rational	case_1750	raise-class(ArgumentError->NoMethodError)	-	Rational#clamp/1 recv=boxed count=missing
+pr2	Rational	case_1759	raise-class(ArgumentError->NoMethodError)	-	Rational#clamp/1 recv=nilable count=missing block=other
+pr2	Rational	case_1776	raise-class(ArgumentError->NoMethodError)	-	Rational#clamp/2 recv=nilable sample=s1 a0=boxed a1=boxed_wrong wval=sym count=extra block=other
+pr2	Rational	case_178	raise-class(ArgumentError->NoMethodError)	-	Rational#to_int/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Rational	case_1791	raise-class(ArgumentError->NoMethodError)	-	Rational#clamp/2 recv=rbs sample=s1 a0=wrong a1=nil count=extra block=other wrap=log
+pr2	Rational	case_1799	raise-class(ArgumentError->NoMethodError)	-	Rational#clamp/2 recv=boxed sample=s1 a0=boxed a1=nil count=extra wrap=log
+pr2	Rational	case_181	raise-class(ArgumentError->NoMethodError)	-	Rational#to_int/0 recv=nilable count=extra mode=promote
+pr2	Rational	case_1811	raise-class(ArgumentError->NoMethodError)	-	Rational#clamp/2 recv=boxed count=extra block=other wrap=log mode=promote
+pr2	Rational	case_1812	raise-class(ArgumentError->NoMethodError)	-	Rational#clamp/2 recv=boxed sample=s1 a0=nil a1=boxed count=extra block=other mode=promote
+pr2	Rational	case_1817	raise-class(ArgumentError->NoMethodError)	-	Rational#clamp/2 recv=rbs sample=s1 a0=nil a1=boxed_wrong wval=hash count=extra
+pr2	Rational	case_1820	raise-class(ArgumentError->NoMethodError)	-	Rational#eql?/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Rational	case_1834	raise-class(ArgumentError->NoMethodError)	-	Rational#eql?/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Rational	case_1835	raise-class(ArgumentError->NoMethodError)	-	Rational#eql?/1 recv=boxed count=missing
+pr2	Rational	case_1840	raise-class(ArgumentError->NoMethodError)	-	Rational#eql?/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Rational	case_1841	raise-class(ArgumentError->NoMethodError)	-	Rational#eql?/1 recv=boxed a0=boxed count=extra
+pr2	Rational	case_1844	raise-class(ArgumentError->NoMethodError)	-	Rational#eql?/1 recv=nilable count=missing block=other
+pr2	Rational	case_1851	raise-class(ArgumentError->NoMethodError)	-	Rational#eql?/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Rational	case_1857	raise-class(ArgumentError->NoMethodError)	-	Rational#eql?/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Rational	case_1861	raise-class(ArgumentError->NoMethodError)	-	Rational#equal?/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Rational	case_1875	raise-class(ArgumentError->NoMethodError)	-	Rational#equal?/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Rational	case_1876	raise-class(ArgumentError->NoMethodError)	-	Rational#equal?/1 recv=boxed count=missing
+pr2	Rational	case_1881	raise-class(ArgumentError->NoMethodError)	-	Rational#equal?/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Rational	case_1882	raise-class(ArgumentError->NoMethodError)	-	Rational#equal?/1 recv=boxed a0=boxed count=extra
+pr2	Rational	case_1885	raise-class(ArgumentError->NoMethodError)	-	Rational#equal?/1 recv=nilable count=missing block=other
+pr2	Rational	case_1892	raise-class(ArgumentError->NoMethodError)	-	Rational#equal?/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Rational	case_1898	raise-class(ArgumentError->NoMethodError)	-	Rational#equal?/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Rational	case_202	raise-class(ArgumentError->NoMethodError)	-	Rational#truncate/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Rational	case_21	raise-class(ArgumentError->NoMethodError)	-	Rational#denominator/0 recv=rbs count=extra
+pr2	Rational	case_222	raise-class(ArgumentError->NoMethodError)	-	Rational#truncate/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Rational	case_223	raise-class(ArgumentError->NoMethodError)	-	Rational#truncate/1 recv=boxed a0=boxed count=extra
+pr2	Rational	case_233	raise-class(ArgumentError->NoMethodError)	-	Rational#truncate/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Rational	case_239	raise-class(ArgumentError->NoMethodError)	-	Rational#truncate/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Rational	case_25	raise-class(ArgumentError->NoMethodError)	-	Rational#denominator/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Rational	case_259	raise-class(ArgumentError->NoMethodError)	-	Rational#round/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Rational	case_279	raise-class(ArgumentError->NoMethodError)	-	Rational#round/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Rational	case_28	raise-class(ArgumentError->NoMethodError)	-	Rational#denominator/0 recv=nilable count=extra mode=promote
+pr2	Rational	case_280	raise-class(ArgumentError->NoMethodError)	-	Rational#round/1 recv=boxed a0=boxed count=extra
+pr2	Rational	case_290	raise-class(ArgumentError->NoMethodError)	-	Rational#round/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Rational	case_296	raise-class(ArgumentError->NoMethodError)	-	Rational#round/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Rational	case_316	raise-class(ArgumentError->NoMethodError)	-	Rational#floor/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Rational	case_336	raise-class(ArgumentError->NoMethodError)	-	Rational#floor/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Rational	case_337	raise-class(ArgumentError->NoMethodError)	-	Rational#floor/1 recv=boxed a0=boxed count=extra
+pr2	Rational	case_347	raise-class(ArgumentError->NoMethodError)	-	Rational#floor/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Rational	case_353	raise-class(ArgumentError->NoMethodError)	-	Rational#floor/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Rational	case_373	raise-class(ArgumentError->NoMethodError)	-	Rational#ceil/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Rational	case_393	raise-class(ArgumentError->NoMethodError)	-	Rational#ceil/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Rational	case_394	raise-class(ArgumentError->NoMethodError)	-	Rational#ceil/1 recv=boxed a0=boxed count=extra
+pr2	Rational	case_404	raise-class(ArgumentError->NoMethodError)	-	Rational#ceil/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Rational	case_410	raise-class(ArgumentError->NoMethodError)	-	Rational#ceil/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Rational	case_418	raise-class(ArgumentError->NoMethodError)	-	Rational#zero?/0 recv=rbs count=extra
+pr2	Rational	case_422	raise-class(ArgumentError->NoMethodError)	-	Rational#zero?/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Rational	case_425	raise-class(ArgumentError->NoMethodError)	-	Rational#zero?/0 recv=nilable count=extra mode=promote
+pr2	Rational	case_434	raise-class(ArgumentError->NoMethodError)	-	Rational#positive?/0 recv=rbs count=extra
+pr2	Rational	case_438	raise-class(ArgumentError->NoMethodError)	-	Rational#positive?/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Rational	case_441	raise-class(ArgumentError->NoMethodError)	-	Rational#positive?/0 recv=nilable count=extra mode=promote
+pr2	Rational	case_450	raise-class(ArgumentError->NoMethodError)	-	Rational#negative?/0 recv=rbs count=extra
+pr2	Rational	case_454	raise-class(ArgumentError->NoMethodError)	-	Rational#negative?/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Rational	case_457	raise-class(ArgumentError->NoMethodError)	-	Rational#negative?/0 recv=nilable count=extra mode=promote
+pr2	Rational	case_466	raise-class(ArgumentError->NoMethodError)	-	Rational#finite?/0 recv=rbs count=extra
+pr2	Rational	case_470	raise-class(ArgumentError->NoMethodError)	-	Rational#finite?/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Rational	case_473	raise-class(ArgumentError->NoMethodError)	-	Rational#finite?/0 recv=nilable count=extra mode=promote
+pr2	Rational	case_482	raise-class(ArgumentError->NoMethodError)	-	Rational#real?/0 recv=rbs count=extra
+pr2	Rational	case_486	raise-class(ArgumentError->NoMethodError)	-	Rational#real?/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Rational	case_489	raise-class(ArgumentError->NoMethodError)	-	Rational#real?/0 recv=nilable count=extra mode=promote
+pr2	Rational	case_498	raise-class(ArgumentError->NoMethodError)	-	Rational#integer?/0 recv=rbs count=extra
+pr2	Rational	case_5	raise-class(ArgumentError->NoMethodError)	-	Rational#numerator/0 recv=rbs count=extra
+pr2	Rational	case_502	raise-class(ArgumentError->NoMethodError)	-	Rational#integer?/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Rational	case_505	raise-class(ArgumentError->NoMethodError)	-	Rational#integer?/0 recv=nilable count=extra mode=promote
+pr2	Rational	case_514	raise-class(ArgumentError->NoMethodError)	-	Rational#infinite?/0 recv=rbs count=extra
+pr2	Rational	case_518	raise-class(ArgumentError->NoMethodError)	-	Rational#infinite?/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Rational	case_521	raise-class(ArgumentError->NoMethodError)	-	Rational#infinite?/0 recv=nilable count=extra mode=promote
+pr2	Rational	case_530	raise-class(ArgumentError->NoMethodError)	-	Rational#nonzero?/0 recv=rbs count=extra
+pr2	Rational	case_534	raise-class(ArgumentError->NoMethodError)	-	Rational#nonzero?/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Rational	case_537	raise-class(ArgumentError->NoMethodError)	-	Rational#nonzero?/0 recv=nilable count=extra mode=promote
+pr2	Rational	case_546	raise-class(ArgumentError->NoMethodError)	-	Rational#real/0 recv=rbs count=extra
+pr2	Rational	case_550	raise-class(ArgumentError->NoMethodError)	-	Rational#real/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Rational	case_553	raise-class(ArgumentError->NoMethodError)	-	Rational#real/0 recv=nilable count=extra mode=promote
+pr2	Rational	case_562	raise-class(ArgumentError->NoMethodError)	-	Rational#conjugate/0 recv=rbs count=extra
+pr2	Rational	case_566	raise-class(ArgumentError->NoMethodError)	-	Rational#conjugate/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Rational	case_569	raise-class(ArgumentError->NoMethodError)	-	Rational#conjugate/0 recv=nilable count=extra mode=promote
+pr2	Rational	case_578	raise-class(ArgumentError->NoMethodError)	-	Rational#conj/0 recv=rbs count=extra
+pr2	Rational	case_582	raise-class(ArgumentError->NoMethodError)	-	Rational#conj/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Rational	case_585	raise-class(ArgumentError->NoMethodError)	-	Rational#conj/0 recv=nilable count=extra mode=promote
+pr2	Rational	case_594	raise-class(ArgumentError->NoMethodError)	-	Rational#imaginary/0 recv=rbs count=extra
+pr2	Rational	case_598	raise-class(ArgumentError->NoMethodError)	-	Rational#imaginary/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Rational	case_601	raise-class(ArgumentError->NoMethodError)	-	Rational#imaginary/0 recv=nilable count=extra mode=promote
+pr2	Rational	case_610	raise-class(ArgumentError->NoMethodError)	-	Rational#imag/0 recv=rbs count=extra
+pr2	Rational	case_614	raise-class(ArgumentError->NoMethodError)	-	Rational#imag/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Rational	case_617	raise-class(ArgumentError->NoMethodError)	-	Rational#imag/0 recv=nilable count=extra mode=promote
+pr2	Rational	case_626	raise-class(ArgumentError->NoMethodError)	-	Rational#arg/0 recv=rbs count=extra
+pr2	Rational	case_630	raise-class(ArgumentError->NoMethodError)	-	Rational#arg/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Rational	case_633	raise-class(ArgumentError->NoMethodError)	-	Rational#arg/0 recv=nilable count=extra mode=promote
+pr2	Rational	case_642	raise-class(ArgumentError->NoMethodError)	-	Rational#angle/0 recv=rbs count=extra
+pr2	Rational	case_646	raise-class(ArgumentError->NoMethodError)	-	Rational#angle/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Rational	case_649	raise-class(ArgumentError->NoMethodError)	-	Rational#angle/0 recv=nilable count=extra mode=promote
+pr2	Rational	case_658	raise-class(ArgumentError->NoMethodError)	-	Rational#phase/0 recv=rbs count=extra
+pr2	Rational	case_662	raise-class(ArgumentError->NoMethodError)	-	Rational#phase/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Rational	case_665	raise-class(ArgumentError->NoMethodError)	-	Rational#phase/0 recv=nilable count=extra mode=promote
+pr2	Rational	case_674	raise-class(ArgumentError->NoMethodError)	-	Rational#abs2/0 recv=rbs count=extra
+pr2	Rational	case_678	raise-class(ArgumentError->NoMethodError)	-	Rational#abs2/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Rational	case_681	raise-class(ArgumentError->NoMethodError)	-	Rational#abs2/0 recv=nilable count=extra mode=promote
+pr2	Rational	case_69	raise-class(ArgumentError->NoMethodError)	-	Rational#to_f/0 recv=rbs count=extra
+pr2	Rational	case_690	raise-class(ArgumentError->NoMethodError)	-	Rational#magnitude/0 recv=rbs count=extra
+pr2	Rational	case_694	raise-class(ArgumentError->NoMethodError)	-	Rational#magnitude/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Rational	case_697	raise-class(ArgumentError->NoMethodError)	-	Rational#magnitude/0 recv=nilable count=extra mode=promote
+pr2	Rational	case_706	raise-class(ArgumentError->NoMethodError)	-	Rational#to_c/0 recv=rbs count=extra
+pr2	Rational	case_710	raise-class(ArgumentError->NoMethodError)	-	Rational#to_c/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Rational	case_713	raise-class(ArgumentError->NoMethodError)	-	Rational#to_c/0 recv=nilable count=extra mode=promote
+pr2	Rational	case_722	raise-class(ArgumentError->NoMethodError)	-	Rational#i/0 recv=rbs count=extra
+pr2	Rational	case_726	raise-class(ArgumentError->NoMethodError)	-	Rational#i/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Rational	case_729	raise-class(ArgumentError->NoMethodError)	-	Rational#i/0 recv=nilable count=extra mode=promote
+pr2	Rational	case_73	raise-class(ArgumentError->NoMethodError)	-	Rational#to_f/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Rational	case_738	raise-class(ArgumentError->NoMethodError)	-	Rational#rectangular/0 recv=rbs count=extra
+pr2	Rational	case_742	raise-class(ArgumentError->NoMethodError)	-	Rational#rectangular/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Rational	case_745	raise-class(ArgumentError->NoMethodError)	-	Rational#rectangular/0 recv=nilable count=extra mode=promote
+pr2	Rational	case_754	raise-class(ArgumentError->NoMethodError)	-	Rational#rect/0 recv=rbs count=extra
+pr2	Rational	case_758	raise-class(ArgumentError->NoMethodError)	-	Rational#rect/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Rational	case_76	raise-class(ArgumentError->NoMethodError)	-	Rational#to_f/0 recv=nilable count=extra mode=promote
+pr2	Rational	case_761	raise-class(ArgumentError->NoMethodError)	-	Rational#rect/0 recv=nilable count=extra mode=promote
+pr2	Rational	case_770	raise-class(ArgumentError->NoMethodError)	-	Rational#polar/0 recv=rbs count=extra
+pr2	Rational	case_774	raise-class(ArgumentError->NoMethodError)	-	Rational#polar/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Rational	case_777	raise-class(ArgumentError->NoMethodError)	-	Rational#polar/0 recv=nilable count=extra mode=promote
+pr2	Rational	case_782	raise-class(ArgumentError->NoMethodError)	-	Rational#coerce/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Rational	case_796	raise-class(ArgumentError->NoMethodError)	-	Rational#coerce/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Rational	case_797	raise-class(ArgumentError->NoMethodError)	-	Rational#coerce/1 recv=boxed count=missing
+pr2	Rational	case_802	raise-class(ArgumentError->NoMethodError)	-	Rational#coerce/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Rational	case_803	raise-class(ArgumentError->NoMethodError)	-	Rational#coerce/1 recv=boxed a0=boxed count=extra
+pr2	Rational	case_806	raise-class(ArgumentError->NoMethodError)	-	Rational#coerce/1 recv=nilable count=missing block=other
+pr2	Rational	case_813	raise-class(ArgumentError->NoMethodError)	-	Rational#coerce/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Rational	case_819	raise-class(ArgumentError->NoMethodError)	-	Rational#coerce/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Rational	case_823	raise-class(ArgumentError->NoMethodError)	-	Rational#%/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Rational	case_837	raise-class(ArgumentError->NoMethodError)	-	Rational#%/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Rational	case_838	raise-class(ArgumentError->NoMethodError)	-	Rational#%/1 recv=boxed count=missing
+pr2	Rational	case_843	raise-class(ArgumentError->NoMethodError)	-	Rational#%/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Rational	case_844	raise-class(ArgumentError->NoMethodError)	-	Rational#%/1 recv=boxed a0=boxed count=extra
+pr2	Rational	case_847	raise-class(ArgumentError->NoMethodError)	-	Rational#%/1 recv=nilable count=missing block=other
+pr2	Rational	case_85	raise-class(ArgumentError->NoMethodError)	-	Rational#to_r/0 recv=rbs count=extra
+pr2	Rational	case_854	raise-class(ArgumentError->NoMethodError)	-	Rational#%/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Rational	case_860	raise-class(ArgumentError->NoMethodError)	-	Rational#%/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Rational	case_863	raise-class(ArgumentError->NoMethodError)	-	Rational#%/1 sample=s1 a0=boxed count=extra block=other mode=promote
+pr2	Rational	case_864	raise-class(ArgumentError->NoMethodError)	-	Rational#modulo/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Rational	case_878	raise-class(ArgumentError->NoMethodError)	-	Rational#modulo/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Rational	case_879	raise-class(ArgumentError->NoMethodError)	-	Rational#modulo/1 recv=boxed count=missing
+pr2	Rational	case_884	raise-class(ArgumentError->NoMethodError)	-	Rational#modulo/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Rational	case_885	raise-class(ArgumentError->NoMethodError)	-	Rational#modulo/1 recv=boxed a0=boxed count=extra
+pr2	Rational	case_888	raise-class(ArgumentError->NoMethodError)	-	Rational#modulo/1 recv=nilable count=missing block=other
+pr2	Rational	case_89	raise-class(ArgumentError->NoMethodError)	-	Rational#to_r/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Rational	case_895	raise-class(ArgumentError->NoMethodError)	-	Rational#modulo/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Rational	case_9	raise-class(ArgumentError->NoMethodError)	-	Rational#numerator/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Rational	case_901	raise-class(ArgumentError->NoMethodError)	-	Rational#modulo/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Rational	case_905	raise-class(ArgumentError->NoMethodError)	-	Rational#remainder/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Rational	case_919	raise-class(ArgumentError->NoMethodError)	-	Rational#remainder/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Rational	case_92	raise-class(ArgumentError->NoMethodError)	-	Rational#to_r/0 recv=nilable count=extra mode=promote
+pr2	Rational	case_920	raise-class(ArgumentError->NoMethodError)	-	Rational#remainder/1 recv=boxed count=missing
+pr2	Rational	case_925	raise-class(ArgumentError->NoMethodError)	-	Rational#remainder/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Rational	case_926	raise-class(ArgumentError->NoMethodError)	-	Rational#remainder/1 recv=boxed a0=boxed count=extra
+pr2	Rational	case_929	raise-class(ArgumentError->NoMethodError)	-	Rational#remainder/1 recv=nilable count=missing block=other
+pr2	Rational	case_936	raise-class(ArgumentError->NoMethodError)	-	Rational#remainder/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Rational	case_942	raise-class(ArgumentError->NoMethodError)	-	Rational#remainder/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Rational	case_946	raise-class(ArgumentError->NoMethodError)	-	Rational#divmod/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Rational	case_960	raise-class(ArgumentError->NoMethodError)	-	Rational#divmod/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Rational	case_961	raise-class(ArgumentError->NoMethodError)	-	Rational#divmod/1 recv=boxed count=missing
+pr2	Rational	case_966	raise-class(ArgumentError->NoMethodError)	-	Rational#divmod/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Rational	case_967	raise-class(ArgumentError->NoMethodError)	-	Rational#divmod/1 recv=boxed a0=boxed count=extra
+pr2	Rational	case_970	raise-class(ArgumentError->NoMethodError)	-	Rational#divmod/1 recv=nilable count=missing block=other
+pr2	Rational	case_977	raise-class(ArgumentError->NoMethodError)	-	Rational#divmod/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Rational	case_983	raise-class(ArgumentError->NoMethodError)	-	Rational#divmod/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Rational	case_987	raise-class(ArgumentError->NoMethodError)	-	Rational#**/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Regexp	case_100	raise-class(ArgumentError->NoMethodError)	-	Regexp#===/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Regexp	case_101	raise-class(ArgumentError->NoMethodError)	-	Regexp#===/1 recv=boxed count=missing
+pr2	Regexp	case_106	raise-class(ArgumentError->NoMethodError)	-	Regexp#===/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Regexp	case_107	raise-class(ArgumentError->NoMethodError)	-	Regexp#===/1 recv=boxed a0=boxed count=extra
+pr2	Regexp	case_110	raise-class(ArgumentError->NoMethodError)	-	Regexp#===/1 recv=nilable count=missing block=other
+pr2	Regexp	case_117	raise-class(ArgumentError->NoMethodError)	-	Regexp#===/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Regexp	case_123	raise-class(ArgumentError->NoMethodError)	-	Regexp#===/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Regexp	case_141	raise-class(ArgumentError->NoMethodError)	-	Regexp#match/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Regexp	case_142	raise-class(ArgumentError->NoMethodError)	-	Regexp#match/1 recv=boxed count=missing
+pr2	Regexp	case_15	raise-class(ArgumentError->NoMethodError)	-	Regexp#match?/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Regexp	case_151	raise-class(ArgumentError->NoMethodError)	-	Regexp#match/1 recv=nilable count=missing block=other
+pr2	Regexp	case_16	raise-class(ArgumentError->NoMethodError)	-	Regexp#match?/1 recv=boxed count=missing
+pr2	Regexp	case_168	raise-class(ArgumentError->NoMethodError)	-	Regexp#match/2 recv=nilable sample=s1 a0=boxed a1=boxed_wrong wval=sym count=extra block=other
+pr2	Regexp	case_183	raise-class(ArgumentError->NoMethodError)	-	Regexp#match/2 recv=rbs sample=s1 a0=wrong a1=nil count=extra block=other wrap=log
+pr2	Regexp	case_191	raise-class(ArgumentError->NoMethodError)	-	Regexp#match/2 recv=boxed sample=s1 a0=boxed a1=nil count=extra wrap=log
+pr2	Regexp	case_203	raise-class(ArgumentError->NoMethodError)	-	Regexp#match/2 recv=boxed count=extra block=other wrap=log mode=promote
+pr2	Regexp	case_204	raise-class(ArgumentError->NoMethodError)	-	Regexp#match/2 recv=boxed sample=s1 a0=nil a1=boxed count=extra block=other mode=promote
+pr2	Regexp	case_209	raise-class(ArgumentError->NoMethodError)	-	Regexp#match/2 recv=rbs sample=s1 a0=nil a1=boxed_wrong wval=hash count=extra
+pr2	Regexp	case_212	raise-class(ArgumentError->NoMethodError)	-	Regexp#=~/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Regexp	case_226	raise-class(ArgumentError->NoMethodError)	-	Regexp#=~/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Regexp	case_227	raise-class(ArgumentError->NoMethodError)	-	Regexp#=~/1 recv=boxed count=missing
+pr2	Regexp	case_232	raise-class(ArgumentError->NoMethodError)	-	Regexp#=~/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Regexp	case_233	raise-class(ArgumentError->NoMethodError)	-	Regexp#=~/1 recv=boxed a0=boxed count=extra
+pr2	Regexp	case_236	raise-class(ArgumentError->NoMethodError)	-	Regexp#=~/1 recv=nilable count=missing block=other
+pr2	Regexp	case_243	raise-class(ArgumentError->NoMethodError)	-	Regexp#=~/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Regexp	case_249	raise-class(ArgumentError->NoMethodError)	-	Regexp#=~/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Regexp	case_25	raise-class(ArgumentError->NoMethodError)	-	Regexp#match?/1 recv=nilable count=missing block=other
+pr2	Regexp	case_257	raise-class(ArgumentError->NoMethodError)	-	Regexp#~/0 recv=rbs count=extra
+pr2	Regexp	case_261	raise-class(ArgumentError->NoMethodError)	-	Regexp#~/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Regexp	case_264	raise-class(ArgumentError->NoMethodError)	-	Regexp#~/0 recv=nilable count=extra mode=promote
+pr2	Regexp	case_273	raise-class(ArgumentError->NoMethodError)	-	Regexp#source/0 recv=rbs count=extra
+pr2	Regexp	case_277	raise-class(ArgumentError->NoMethodError)	-	Regexp#source/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Regexp	case_280	raise-class(ArgumentError->NoMethodError)	-	Regexp#source/0 recv=nilable count=extra mode=promote
+pr2	Regexp	case_321	raise-class(ArgumentError->NoMethodError)	-	Regexp#names/0 recv=rbs count=extra
+pr2	Regexp	case_325	raise-class(ArgumentError->NoMethodError)	-	Regexp#names/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Regexp	case_328	raise-class(ArgumentError->NoMethodError)	-	Regexp#names/0 recv=nilable count=extra mode=promote
+pr2	Regexp	case_337	raise-class(ArgumentError->NoMethodError)	-	Regexp#named_captures/0 recv=rbs count=extra
+pr2	Regexp	case_341	raise-class(ArgumentError->NoMethodError)	-	Regexp#named_captures/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Regexp	case_344	raise-class(ArgumentError->NoMethodError)	-	Regexp#named_captures/0 recv=nilable count=extra mode=promote
+pr2	Regexp	case_353	raise-class(ArgumentError->NoMethodError)	-	Regexp#freeze/0 recv=rbs count=extra
+pr2	Regexp	case_357	raise-class(ArgumentError->NoMethodError)	-	Regexp#freeze/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Regexp	case_360	raise-class(ArgumentError->NoMethodError)	-	Regexp#freeze/0 recv=nilable count=extra mode=promote
+pr2	Regexp	case_369	raise-class(ArgumentError->NoMethodError)	-	Regexp#dup/0 recv=rbs count=extra
+pr2	Regexp	case_373	raise-class(ArgumentError->NoMethodError)	-	Regexp#dup/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Regexp	case_376	raise-class(ArgumentError->NoMethodError)	-	Regexp#dup/0 recv=nilable count=extra mode=promote
+pr2	Regexp	case_385	raise-class(ArgumentError->NoMethodError)	-	Regexp#clone/0 recv=rbs count=extra
+pr2	Regexp	case_389	raise-class(ArgumentError->NoMethodError)	-	Regexp#clone/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Regexp	case_392	raise-class(ArgumentError->NoMethodError)	-	Regexp#clone/0 recv=nilable count=extra mode=promote
+pr2	Regexp	case_401	raise-class(ArgumentError->NoMethodError)	-	Regexp#itself/0 recv=rbs count=extra
+pr2	Regexp	case_405	raise-class(ArgumentError->NoMethodError)	-	Regexp#itself/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Regexp	case_408	raise-class(ArgumentError->NoMethodError)	-	Regexp#itself/0 recv=nilable count=extra mode=promote
+pr2	Regexp	case_417	raise-class(ArgumentError->NoMethodError)	-	Regexp#frozen?/0 recv=rbs count=extra
+pr2	Regexp	case_42	raise-class(ArgumentError->NoMethodError)	-	Regexp#match?/2 recv=nilable sample=s1 a0=boxed a1=boxed_wrong wval=sym count=extra block=other
+pr2	Regexp	case_421	raise-class(ArgumentError->NoMethodError)	-	Regexp#frozen?/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Regexp	case_424	raise-class(ArgumentError->NoMethodError)	-	Regexp#frozen?/0 recv=nilable count=extra mode=promote
+pr2	Regexp	case_433	raise-class(ArgumentError->NoMethodError)	-	Regexp#fixed_encoding?/0 recv=rbs count=extra
+pr2	Regexp	case_437	raise-class(ArgumentError->NoMethodError)	-	Regexp#fixed_encoding?/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Regexp	case_440	raise-class(ArgumentError->NoMethodError)	-	Regexp#fixed_encoding?/0 recv=nilable count=extra mode=promote
+pr2	Regexp	case_449	raise-class(ArgumentError->NoMethodError)	-	Regexp#casefold?/0 recv=rbs count=extra
+pr2	Regexp	case_453	raise-class(ArgumentError->NoMethodError)	-	Regexp#casefold?/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Regexp	case_456	raise-class(ArgumentError->NoMethodError)	-	Regexp#casefold?/0 recv=nilable count=extra mode=promote
+pr2	Regexp	case_461	raise-class(ArgumentError->NoMethodError)	-	Regexp#==/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Regexp	case_475	raise-class(ArgumentError->NoMethodError)	-	Regexp#==/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Regexp	case_476	raise-class(ArgumentError->NoMethodError)	-	Regexp#==/1 recv=boxed count=missing
+pr2	Regexp	case_481	raise-class(ArgumentError->NoMethodError)	-	Regexp#==/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Regexp	case_482	raise-class(ArgumentError->NoMethodError)	-	Regexp#==/1 recv=boxed a0=boxed count=extra
+pr2	Regexp	case_485	raise-class(ArgumentError->NoMethodError)	-	Regexp#==/1 recv=nilable count=missing block=other
+pr2	Regexp	case_492	raise-class(ArgumentError->NoMethodError)	-	Regexp#==/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Regexp	case_498	raise-class(ArgumentError->NoMethodError)	-	Regexp#==/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Regexp	case_502	raise-class(ArgumentError->NoMethodError)	-	Regexp#!=/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Regexp	case_516	raise-class(ArgumentError->NoMethodError)	-	Regexp#!=/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Regexp	case_517	raise-class(ArgumentError->NoMethodError)	-	Regexp#!=/1 recv=boxed count=missing
+pr2	Regexp	case_522	raise-class(ArgumentError->NoMethodError)	-	Regexp#!=/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Regexp	case_523	raise-class(ArgumentError->NoMethodError)	-	Regexp#!=/1 recv=boxed a0=boxed count=extra
+pr2	Regexp	case_526	raise-class(ArgumentError->NoMethodError)	-	Regexp#!=/1 recv=nilable count=missing block=other
+pr2	Regexp	case_533	raise-class(ArgumentError->NoMethodError)	-	Regexp#!=/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Regexp	case_539	raise-class(ArgumentError->NoMethodError)	-	Regexp#!=/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Regexp	case_543	raise-class(ArgumentError->NoMethodError)	-	Regexp#equal?/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Regexp	case_557	raise-class(ArgumentError->NoMethodError)	-	Regexp#equal?/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Regexp	case_558	raise-class(ArgumentError->NoMethodError)	-	Regexp#equal?/1 recv=boxed count=missing
+pr2	Regexp	case_563	raise-class(ArgumentError->NoMethodError)	-	Regexp#equal?/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Regexp	case_564	raise-class(ArgumentError->NoMethodError)	-	Regexp#equal?/1 recv=boxed a0=boxed count=extra
+pr2	Regexp	case_567	raise-class(ArgumentError->NoMethodError)	-	Regexp#equal?/1 recv=nilable count=missing block=other
+pr2	Regexp	case_57	raise-class(ArgumentError->NoMethodError)	-	Regexp#match?/2 recv=rbs sample=s1 a0=wrong a1=nil count=extra block=other wrap=log
+pr2	Regexp	case_574	raise-class(ArgumentError->NoMethodError)	-	Regexp#equal?/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Regexp	case_580	raise-class(ArgumentError->NoMethodError)	-	Regexp#equal?/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Regexp	case_584	raise-class(ArgumentError->NoMethodError)	-	Regexp#eql?/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Regexp	case_598	raise-class(ArgumentError->NoMethodError)	-	Regexp#eql?/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Regexp	case_599	raise-class(ArgumentError->NoMethodError)	-	Regexp#eql?/1 recv=boxed count=missing
+pr2	Regexp	case_604	raise-class(ArgumentError->NoMethodError)	-	Regexp#eql?/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Regexp	case_605	raise-class(ArgumentError->NoMethodError)	-	Regexp#eql?/1 recv=boxed a0=boxed count=extra
+pr2	Regexp	case_608	raise-class(ArgumentError->NoMethodError)	-	Regexp#eql?/1 recv=nilable count=missing block=other
+pr2	Regexp	case_615	raise-class(ArgumentError->NoMethodError)	-	Regexp#eql?/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Regexp	case_621	raise-class(ArgumentError->NoMethodError)	-	Regexp#eql?/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Regexp	case_629	raise-class(ArgumentError->NoMethodError)	-	Regexp#encoding/0 recv=rbs count=extra
+pr2	Regexp	case_633	raise-class(ArgumentError->NoMethodError)	-	Regexp#encoding/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Regexp	case_636	raise-class(ArgumentError->NoMethodError)	-	Regexp#encoding/0 recv=nilable count=extra mode=promote
+pr2	Regexp	case_645	raise-class(ArgumentError->NoMethodError)	-	Regexp#options/0 recv=rbs count=extra
+pr2	Regexp	case_649	raise-class(ArgumentError->NoMethodError)	-	Regexp#options/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Regexp	case_65	raise-class(ArgumentError->NoMethodError)	-	Regexp#match?/2 recv=boxed sample=s1 a0=boxed a1=nil count=extra wrap=log
+pr2	Regexp	case_652	raise-class(ArgumentError->NoMethodError)	-	Regexp#options/0 recv=nilable count=extra mode=promote
+pr2	Regexp	case_661	raise-class(ArgumentError->NoMethodError)	-	Regexp#timeout/0 recv=rbs count=extra
+pr2	Regexp	case_665	raise-class(ArgumentError->NoMethodError)	-	Regexp#timeout/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Regexp	case_668	raise-class(ArgumentError->NoMethodError)	-	Regexp#timeout/0 recv=nilable count=extra mode=promote
+pr2	Regexp	case_77	raise-class(ArgumentError->NoMethodError)	-	Regexp#match?/2 recv=boxed count=extra block=other wrap=log mode=promote
+pr2	Regexp	case_78	raise-class(ArgumentError->NoMethodError)	-	Regexp#match?/2 recv=boxed sample=s1 a0=nil a1=boxed count=extra block=other mode=promote
+pr2	Regexp	case_83	raise-class(ArgumentError->NoMethodError)	-	Regexp#match?/2 recv=rbs sample=s1 a0=nil a1=boxed_wrong wval=hash count=extra
+pr2	Regexp	case_86	raise-class(ArgumentError->NoMethodError)	-	Regexp#===/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Time	case_1006	raise-class(ArgumentError->NoMethodError)	-	Time#ceil/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Time	case_1007	raise-class(ArgumentError->NoMethodError)	-	Time#ceil/1 recv=boxed a0=boxed count=extra
+pr2	Time	case_101	raise-class(ArgumentError->NoMethodError)	-	Time#min/0 recv=rbs count=extra
+pr2	Time	case_1017	raise-class(ArgumentError->NoMethodError)	-	Time#ceil/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Time	case_1023	raise-class(ArgumentError->NoMethodError)	-	Time#ceil/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Time	case_1043	raise-class(ArgumentError->NoMethodError)	-	Time#round/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Time	case_105	raise-class(ArgumentError->NoMethodError)	-	Time#min/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Time	case_1063	raise-class(ArgumentError->NoMethodError)	-	Time#round/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Time	case_1064	raise-class(ArgumentError->NoMethodError)	-	Time#round/1 recv=boxed a0=boxed count=extra
+pr2	Time	case_1074	raise-class(ArgumentError->NoMethodError)	-	Time#round/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Time	case_108	raise-class(ArgumentError->NoMethodError)	-	Time#min/0 recv=nilable count=extra mode=promote
+pr2	Time	case_1080	raise-class(ArgumentError->NoMethodError)	-	Time#round/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Time	case_1100	raise-class(ArgumentError->NoMethodError)	-	Time#xmlschema/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Time	case_1120	raise-class(ArgumentError->NoMethodError)	-	Time#xmlschema/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Time	case_1121	raise-class(ArgumentError->NoMethodError)	-	Time#xmlschema/1 recv=boxed a0=boxed count=extra
+pr2	Time	case_1131	raise-class(ArgumentError->NoMethodError)	-	Time#xmlschema/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Time	case_1137	raise-class(ArgumentError->NoMethodError)	-	Time#xmlschema/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Time	case_1141	raise-class(ArgumentError->NoMethodError)	-	Time#deconstruct_keys/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Time	case_1155	raise-class(ArgumentError->NoMethodError)	-	Time#deconstruct_keys/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Time	case_1156	raise-class(ArgumentError->NoMethodError)	-	Time#deconstruct_keys/1 recv=boxed count=missing
+pr2	Time	case_1161	raise-class(ArgumentError->NoMethodError)	-	Time#deconstruct_keys/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Time	case_1162	raise-class(ArgumentError->NoMethodError)	-	Time#deconstruct_keys/1 recv=boxed a0=boxed count=extra
+pr2	Time	case_1165	raise-class(ArgumentError->NoMethodError)	-	Time#deconstruct_keys/1 recv=nilable count=missing block=other
+pr2	Time	case_117	raise-class(ArgumentError->NoMethodError)	-	Time#sec/0 recv=rbs count=extra
+pr2	Time	case_1172	raise-class(ArgumentError->NoMethodError)	-	Time#deconstruct_keys/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Time	case_1178	raise-class(ArgumentError->NoMethodError)	-	Time#deconstruct_keys/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Time	case_1182	raise-class(ArgumentError->NoMethodError)	-	Time#strftime/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Time	case_1196	raise-class(ArgumentError->NoMethodError)	-	Time#strftime/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Time	case_1197	raise-class(ArgumentError->NoMethodError)	-	Time#strftime/1 recv=boxed count=missing
+pr2	Time	case_12	raise-class(ArgumentError->NoMethodError)	-	Time#year/0 recv=nilable count=extra mode=promote
+pr2	Time	case_1202	raise-class(ArgumentError->NoMethodError)	-	Time#strftime/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Time	case_1203	raise-class(ArgumentError->NoMethodError)	-	Time#strftime/1 recv=boxed a0=boxed count=extra
+pr2	Time	case_1206	raise-class(ArgumentError->NoMethodError)	-	Time#strftime/1 recv=nilable count=missing block=other
+pr2	Time	case_121	raise-class(ArgumentError->NoMethodError)	-	Time#sec/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Time	case_1213	raise-class(ArgumentError->NoMethodError)	-	Time#strftime/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Time	case_1219	raise-class(ArgumentError->NoMethodError)	-	Time#strftime/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Time	case_1227	raise-class(ArgumentError->NoMethodError)	-	Time#to_f/0 recv=rbs count=extra
+pr2	Time	case_1231	raise-class(ArgumentError->NoMethodError)	-	Time#to_f/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Time	case_1234	raise-class(ArgumentError->NoMethodError)	-	Time#to_f/0 recv=nilable count=extra mode=promote
+pr2	Time	case_124	raise-class(ArgumentError->NoMethodError)	-	Time#sec/0 recv=nilable count=extra mode=promote
+pr2	Time	case_1243	raise-class(ArgumentError->NoMethodError)	-	Time#subsec/0 recv=rbs count=extra
+pr2	Time	case_1247	raise-class(ArgumentError->NoMethodError)	-	Time#subsec/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Time	case_1250	raise-class(ArgumentError->NoMethodError)	-	Time#subsec/0 recv=nilable count=extra mode=promote
+pr2	Time	case_1255	raise-class(ArgumentError->NoMethodError)	-	Time#==/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Time	case_1269	raise-class(ArgumentError->NoMethodError)	-	Time#==/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Time	case_1270	raise-class(ArgumentError->NoMethodError)	-	Time#==/1 recv=boxed count=missing
+pr2	Time	case_1275	raise-class(ArgumentError->NoMethodError)	-	Time#==/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Time	case_1276	raise-class(ArgumentError->NoMethodError)	-	Time#==/1 recv=boxed a0=boxed count=extra
+pr2	Time	case_1279	raise-class(ArgumentError->NoMethodError)	-	Time#==/1 recv=nilable count=missing block=other
+pr2	Time	case_1286	raise-class(ArgumentError->NoMethodError)	-	Time#==/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Time	case_1292	raise-class(ArgumentError->NoMethodError)	-	Time#==/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Time	case_1296	raise-class(ArgumentError->NoMethodError)	-	Time#!=/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Time	case_1310	raise-class(ArgumentError->NoMethodError)	-	Time#!=/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Time	case_1311	raise-class(ArgumentError->NoMethodError)	-	Time#!=/1 recv=boxed count=missing
+pr2	Time	case_1316	raise-class(ArgumentError->NoMethodError)	-	Time#!=/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Time	case_1317	raise-class(ArgumentError->NoMethodError)	-	Time#!=/1 recv=boxed a0=boxed count=extra
+pr2	Time	case_1320	raise-class(ArgumentError->NoMethodError)	-	Time#!=/1 recv=nilable count=missing block=other
+pr2	Time	case_1327	raise-class(ArgumentError->NoMethodError)	-	Time#!=/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Time	case_133	raise-class(ArgumentError->NoMethodError)	-	Time#wday/0 recv=rbs count=extra
+pr2	Time	case_1333	raise-class(ArgumentError->NoMethodError)	-	Time#!=/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Time	case_137	raise-class(ArgumentError->NoMethodError)	-	Time#wday/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Time	case_140	raise-class(ArgumentError->NoMethodError)	-	Time#wday/0 recv=nilable count=extra mode=promote
+pr2	Time	case_149	raise-class(ArgumentError->NoMethodError)	-	Time#yday/0 recv=rbs count=extra
+pr2	Time	case_153	raise-class(ArgumentError->NoMethodError)	-	Time#yday/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Time	case_156	raise-class(ArgumentError->NoMethodError)	-	Time#yday/0 recv=nilable count=extra mode=promote
+pr2	Time	case_181	raise-class(ArgumentError->NoMethodError)	-	Time#tv_sec/0 recv=rbs count=extra
+pr2	Time	case_185	raise-class(ArgumentError->NoMethodError)	-	Time#tv_sec/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Time	case_188	raise-class(ArgumentError->NoMethodError)	-	Time#tv_sec/0 recv=nilable count=extra mode=promote
+pr2	Time	case_197	raise-class(ArgumentError->NoMethodError)	-	Time#tv_usec/0 recv=rbs count=extra
+pr2	Time	case_201	raise-class(ArgumentError->NoMethodError)	-	Time#tv_usec/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Time	case_204	raise-class(ArgumentError->NoMethodError)	-	Time#tv_usec/0 recv=nilable count=extra mode=promote
+pr2	Time	case_21	raise-class(ArgumentError->NoMethodError)	-	Time#mon/0 recv=rbs count=extra
+pr2	Time	case_213	raise-class(ArgumentError->NoMethodError)	-	Time#usec/0 recv=rbs count=extra
+pr2	Time	case_217	raise-class(ArgumentError->NoMethodError)	-	Time#usec/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Time	case_220	raise-class(ArgumentError->NoMethodError)	-	Time#usec/0 recv=nilable count=extra mode=promote
+pr2	Time	case_229	raise-class(ArgumentError->NoMethodError)	-	Time#tv_nsec/0 recv=rbs count=extra
+pr2	Time	case_233	raise-class(ArgumentError->NoMethodError)	-	Time#tv_nsec/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Time	case_236	raise-class(ArgumentError->NoMethodError)	-	Time#tv_nsec/0 recv=nilable count=extra mode=promote
+pr2	Time	case_245	raise-class(ArgumentError->NoMethodError)	-	Time#nsec/0 recv=rbs count=extra
+pr2	Time	case_249	raise-class(ArgumentError->NoMethodError)	-	Time#nsec/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Time	case_25	raise-class(ArgumentError->NoMethodError)	-	Time#mon/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Time	case_252	raise-class(ArgumentError->NoMethodError)	-	Time#nsec/0 recv=nilable count=extra mode=promote
+pr2	Time	case_261	raise-class(ArgumentError->NoMethodError)	-	Time#utc?/0 recv=rbs count=extra
+pr2	Time	case_265	raise-class(ArgumentError->NoMethodError)	-	Time#utc?/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Time	case_268	raise-class(ArgumentError->NoMethodError)	-	Time#utc?/0 recv=nilable count=extra mode=promote
+pr2	Time	case_277	raise-class(ArgumentError->NoMethodError)	-	Time#gmt?/0 recv=rbs count=extra
+pr2	Time	case_28	raise-class(ArgumentError->NoMethodError)	-	Time#mon/0 recv=nilable count=extra mode=promote
+pr2	Time	case_281	raise-class(ArgumentError->NoMethodError)	-	Time#gmt?/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Time	case_284	raise-class(ArgumentError->NoMethodError)	-	Time#gmt?/0 recv=nilable count=extra mode=promote
+pr2	Time	case_293	raise-class(ArgumentError->NoMethodError)	-	Time#dst?/0 recv=rbs count=extra
+pr2	Time	case_297	raise-class(ArgumentError->NoMethodError)	-	Time#dst?/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Time	case_300	raise-class(ArgumentError->NoMethodError)	-	Time#dst?/0 recv=nilable count=extra mode=promote
+pr2	Time	case_309	raise-class(ArgumentError->NoMethodError)	-	Time#isdst/0 recv=rbs count=extra
+pr2	Time	case_313	raise-class(ArgumentError->NoMethodError)	-	Time#isdst/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Time	case_316	raise-class(ArgumentError->NoMethodError)	-	Time#isdst/0 recv=nilable count=extra mode=promote
+pr2	Time	case_325	raise-class(ArgumentError->NoMethodError)	-	Time#utc_offset/0 recv=rbs count=extra
+pr2	Time	case_329	raise-class(ArgumentError->NoMethodError)	-	Time#utc_offset/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Time	case_332	raise-class(ArgumentError->NoMethodError)	-	Time#utc_offset/0 recv=nilable count=extra mode=promote
+pr2	Time	case_341	raise-class(ArgumentError->NoMethodError)	-	Time#gmt_offset/0 recv=rbs count=extra
+pr2	Time	case_345	raise-class(ArgumentError->NoMethodError)	-	Time#gmt_offset/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Time	case_348	raise-class(ArgumentError->NoMethodError)	-	Time#gmt_offset/0 recv=nilable count=extra mode=promote
+pr2	Time	case_357	raise-class(ArgumentError->NoMethodError)	-	Time#gmtoff/0 recv=rbs count=extra
+pr2	Time	case_361	raise-class(ArgumentError->NoMethodError)	-	Time#gmtoff/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Time	case_364	raise-class(ArgumentError->NoMethodError)	-	Time#gmtoff/0 recv=nilable count=extra mode=promote
+pr2	Time	case_37	raise-class(ArgumentError->NoMethodError)	-	Time#month/0 recv=rbs count=extra
+pr2	Time	case_405	raise-class(ArgumentError->NoMethodError)	-	Time#zone/0 recv=rbs count=extra
+pr2	Time	case_409	raise-class(ArgumentError->NoMethodError)	-	Time#zone/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Time	case_41	raise-class(ArgumentError->NoMethodError)	-	Time#month/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Time	case_412	raise-class(ArgumentError->NoMethodError)	-	Time#zone/0 recv=nilable count=extra mode=promote
+pr2	Time	case_421	raise-class(ArgumentError->NoMethodError)	-	Time#class/0 recv=rbs count=extra
+pr2	Time	case_425	raise-class(ArgumentError->NoMethodError)	-	Time#class/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Time	case_428	raise-class(ArgumentError->NoMethodError)	-	Time#class/0 recv=nilable count=extra mode=promote
+pr2	Time	case_437	raise-class(ArgumentError->NoMethodError)	-	Time#getgm/0 recv=rbs count=extra
+pr2	Time	case_44	raise-class(ArgumentError->NoMethodError)	-	Time#month/0 recv=nilable count=extra mode=promote
+pr2	Time	case_441	raise-class(ArgumentError->NoMethodError)	-	Time#getgm/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Time	case_444	raise-class(ArgumentError->NoMethodError)	-	Time#getgm/0 recv=nilable count=extra mode=promote
+pr2	Time	case_453	raise-class(ArgumentError->NoMethodError)	-	Time#sunday?/0 recv=rbs count=extra
+pr2	Time	case_457	raise-class(ArgumentError->NoMethodError)	-	Time#sunday?/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Time	case_460	raise-class(ArgumentError->NoMethodError)	-	Time#sunday?/0 recv=nilable count=extra mode=promote
+pr2	Time	case_469	raise-class(ArgumentError->NoMethodError)	-	Time#monday?/0 recv=rbs count=extra
+pr2	Time	case_473	raise-class(ArgumentError->NoMethodError)	-	Time#monday?/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Time	case_476	raise-class(ArgumentError->NoMethodError)	-	Time#monday?/0 recv=nilable count=extra mode=promote
+pr2	Time	case_485	raise-class(ArgumentError->NoMethodError)	-	Time#tuesday?/0 recv=rbs count=extra
+pr2	Time	case_489	raise-class(ArgumentError->NoMethodError)	-	Time#tuesday?/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Time	case_492	raise-class(ArgumentError->NoMethodError)	-	Time#tuesday?/0 recv=nilable count=extra mode=promote
+pr2	Time	case_5	raise-class(ArgumentError->NoMethodError)	-	Time#year/0 recv=rbs count=extra
+pr2	Time	case_501	raise-class(ArgumentError->NoMethodError)	-	Time#wednesday?/0 recv=rbs count=extra
+pr2	Time	case_505	raise-class(ArgumentError->NoMethodError)	-	Time#wednesday?/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Time	case_508	raise-class(ArgumentError->NoMethodError)	-	Time#wednesday?/0 recv=nilable count=extra mode=promote
+pr2	Time	case_517	raise-class(ArgumentError->NoMethodError)	-	Time#thursday?/0 recv=rbs count=extra
+pr2	Time	case_521	raise-class(ArgumentError->NoMethodError)	-	Time#thursday?/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Time	case_524	raise-class(ArgumentError->NoMethodError)	-	Time#thursday?/0 recv=nilable count=extra mode=promote
+pr2	Time	case_53	raise-class(ArgumentError->NoMethodError)	-	Time#day/0 recv=rbs count=extra
+pr2	Time	case_533	raise-class(ArgumentError->NoMethodError)	-	Time#friday?/0 recv=rbs count=extra
+pr2	Time	case_537	raise-class(ArgumentError->NoMethodError)	-	Time#friday?/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Time	case_540	raise-class(ArgumentError->NoMethodError)	-	Time#friday?/0 recv=nilable count=extra mode=promote
+pr2	Time	case_549	raise-class(ArgumentError->NoMethodError)	-	Time#saturday?/0 recv=rbs count=extra
+pr2	Time	case_553	raise-class(ArgumentError->NoMethodError)	-	Time#saturday?/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Time	case_556	raise-class(ArgumentError->NoMethodError)	-	Time#saturday?/0 recv=nilable count=extra mode=promote
+pr2	Time	case_565	raise-class(ArgumentError->NoMethodError)	-	Time#asctime/0 recv=rbs count=extra
+pr2	Time	case_569	raise-class(ArgumentError->NoMethodError)	-	Time#asctime/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Time	case_57	raise-class(ArgumentError->NoMethodError)	-	Time#day/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Time	case_572	raise-class(ArgumentError->NoMethodError)	-	Time#asctime/0 recv=nilable count=extra mode=promote
+pr2	Time	case_581	raise-class(ArgumentError->NoMethodError)	-	Time#ctime/0 recv=rbs count=extra
+pr2	Time	case_585	raise-class(ArgumentError->NoMethodError)	-	Time#ctime/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Time	case_588	raise-class(ArgumentError->NoMethodError)	-	Time#ctime/0 recv=nilable count=extra mode=promote
+pr2	Time	case_597	raise-class(ArgumentError->NoMethodError)	-	Time#utc/0 recv=rbs count=extra
+pr2	Time	case_60	raise-class(ArgumentError->NoMethodError)	-	Time#day/0 recv=nilable count=extra mode=promote
+pr2	Time	case_601	raise-class(ArgumentError->NoMethodError)	-	Time#utc/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Time	case_604	raise-class(ArgumentError->NoMethodError)	-	Time#utc/0 recv=nilable count=extra mode=promote
+pr2	Time	case_613	raise-class(ArgumentError->NoMethodError)	-	Time#gmtime/0 recv=rbs count=extra
+pr2	Time	case_617	raise-class(ArgumentError->NoMethodError)	-	Time#gmtime/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Time	case_620	raise-class(ArgumentError->NoMethodError)	-	Time#gmtime/0 recv=nilable count=extra mode=promote
+pr2	Time	case_629	raise-class(ArgumentError->NoMethodError)	-	Time#getutc/0 recv=rbs count=extra
+pr2	Time	case_633	raise-class(ArgumentError->NoMethodError)	-	Time#getutc/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Time	case_636	raise-class(ArgumentError->NoMethodError)	-	Time#getutc/0 recv=nilable count=extra mode=promote
+pr2	Time	case_657	raise-class(ArgumentError->NoMethodError)	-	Time#localtime/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Time	case_677	raise-class(ArgumentError->NoMethodError)	-	Time#localtime/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Time	case_678	raise-class(ArgumentError->NoMethodError)	-	Time#localtime/1 recv=boxed a0=boxed count=extra
+pr2	Time	case_688	raise-class(ArgumentError->NoMethodError)	-	Time#localtime/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Time	case_69	raise-class(ArgumentError->NoMethodError)	-	Time#mday/0 recv=rbs count=extra
+pr2	Time	case_694	raise-class(ArgumentError->NoMethodError)	-	Time#localtime/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Time	case_714	raise-class(ArgumentError->NoMethodError)	-	Time#getlocal/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Time	case_73	raise-class(ArgumentError->NoMethodError)	-	Time#mday/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Time	case_734	raise-class(ArgumentError->NoMethodError)	-	Time#getlocal/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Time	case_735	raise-class(ArgumentError->NoMethodError)	-	Time#getlocal/1 recv=boxed a0=boxed count=extra
+pr2	Time	case_745	raise-class(ArgumentError->NoMethodError)	-	Time#getlocal/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Time	case_751	raise-class(ArgumentError->NoMethodError)	-	Time#getlocal/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Time	case_755	raise-class(ArgumentError->NoMethodError)	-	Time#+/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Time	case_76	raise-class(ArgumentError->NoMethodError)	-	Time#mday/0 recv=nilable count=extra mode=promote
+pr2	Time	case_769	raise-class(ArgumentError->NoMethodError)	-	Time#+/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Time	case_770	raise-class(ArgumentError->NoMethodError)	-	Time#+/1 recv=boxed count=missing
+pr2	Time	case_775	raise-class(ArgumentError->NoMethodError)	-	Time#+/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Time	case_776	raise-class(ArgumentError->NoMethodError)	-	Time#+/1 recv=boxed a0=boxed count=extra
+pr2	Time	case_779	raise-class(ArgumentError->NoMethodError)	-	Time#+/1 recv=nilable count=missing block=other
+pr2	Time	case_786	raise-class(ArgumentError->NoMethodError)	-	Time#+/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Time	case_792	raise-class(ArgumentError->NoMethodError)	-	Time#+/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Time	case_796	raise-class(ArgumentError->NoMethodError)	-	Time#-/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Time	case_810	raise-class(ArgumentError->NoMethodError)	-	Time#-/1 recv=rbs sample=s1 count=missing block=other wrap=log mode=promote
+pr2	Time	case_811	raise-class(ArgumentError->NoMethodError)	-	Time#-/1 recv=boxed count=missing
+pr2	Time	case_816	raise-class(ArgumentError->NoMethodError)	-	Time#-/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Time	case_817	raise-class(ArgumentError->NoMethodError)	-	Time#-/1 recv=boxed a0=boxed count=extra
+pr2	Time	case_820	raise-class(ArgumentError->NoMethodError)	-	Time#-/1 recv=nilable count=missing block=other
+pr2	Time	case_827	raise-class(ArgumentError->NoMethodError)	-	Time#-/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Time	case_833	raise-class(ArgumentError->NoMethodError)	-	Time#-/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Time	case_837	raise-class(ArgumentError->NoMethodError)	-	Time#clamp/2 recv=nilable sample=s1 a0=boxed a1=boxed_wrong wval=sym count=extra block=other
+pr2	Time	case_85	raise-class(ArgumentError->NoMethodError)	-	Time#hour/0 recv=rbs count=extra
+pr2	Time	case_852	raise-class(ArgumentError->NoMethodError)	-	Time#clamp/2 recv=rbs sample=s1 a0=wrong a1=nil count=extra block=other wrap=log
+pr2	Time	case_860	raise-class(ArgumentError->NoMethodError)	-	Time#clamp/2 recv=boxed sample=s1 a0=boxed a1=nil count=extra wrap=log
+pr2	Time	case_872	raise-class(ArgumentError->NoMethodError)	-	Time#clamp/2 recv=boxed count=extra block=other wrap=log mode=promote
+pr2	Time	case_873	raise-class(ArgumentError->NoMethodError)	-	Time#clamp/2 recv=boxed sample=s1 a0=nil a1=boxed count=extra block=other mode=promote
+pr2	Time	case_878	raise-class(ArgumentError->NoMethodError)	-	Time#clamp/2 recv=rbs sample=s1 a0=nil a1=boxed_wrong wval=hash count=extra
+pr2	Time	case_885	raise-class(ArgumentError->NoMethodError)	-	Time#to_a/0 recv=rbs count=extra
+pr2	Time	case_889	raise-class(ArgumentError->NoMethodError)	-	Time#to_a/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Time	case_89	raise-class(ArgumentError->NoMethodError)	-	Time#hour/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Time	case_892	raise-class(ArgumentError->NoMethodError)	-	Time#to_a/0 recv=nilable count=extra mode=promote
+pr2	Time	case_9	raise-class(ArgumentError->NoMethodError)	-	Time#year/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Time	case_901	raise-class(ArgumentError->NoMethodError)	-	Time#to_r/0 recv=rbs count=extra
+pr2	Time	case_905	raise-class(ArgumentError->NoMethodError)	-	Time#to_r/0 recv=boxed sample=s1 count=extra wrap=log mode=promote
+pr2	Time	case_908	raise-class(ArgumentError->NoMethodError)	-	Time#to_r/0 recv=nilable count=extra mode=promote
+pr2	Time	case_92	raise-class(ArgumentError->NoMethodError)	-	Time#hour/0 recv=nilable count=extra mode=promote
+pr2	Time	case_929	raise-class(ArgumentError->NoMethodError)	-	Time#floor/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr2	Time	case_949	raise-class(ArgumentError->NoMethodError)	-	Time#floor/1 recv=nilable a0=wrong wval=int count=extra block=other wrap=log
+pr2	Time	case_950	raise-class(ArgumentError->NoMethodError)	-	Time#floor/1 recv=boxed a0=boxed count=extra
+pr2	Time	case_960	raise-class(ArgumentError->NoMethodError)	-	Time#floor/1 recv=boxed sample=s1 a0=nil count=extra wrap=log
+pr2	Time	case_966	raise-class(ArgumentError->NoMethodError)	-	Time#floor/1 recv=nilable count=extra block=other wrap=log mode=promote
+pr2	Time	case_986	raise-class(ArgumentError->NoMethodError)	-	Time#ceil/1 recv=rbs a0=boxed_wrong wval=float count=extra
+pr3	File	case_1056	raise-class(ArgumentError->NoMethodError)	-	File#truncate/1 recv=boxed a0=wrong wval=sym count=extra
+pr3	File	case_1133	raise-class(ArgumentError->NoMethodError)	-	File#getbyte/0 recv=boxed count=extra block=other wrap=log mode=promote
+pr3	File	case_1234	raise-class(ArgumentError->NoMethodError)	-	File#size/0 recv=boxed count=extra block=other wrap=log mode=promote
+pr3	File	case_1291	raise-class(ArgumentError->NoMethodError)	-	File#readbyte/0 recv=boxed count=extra block=other wrap=log mode=promote
+pr3	File	case_1347	raise-class(ArgumentError->NoMethodError)	-	File#flock/1 recv=boxed a0=wrong wval=sym count=extra
+pr3	File	case_1365	raise-class(ArgumentError->NoMethodError)	-	File#flock/1 recv=boxed count=missing wrap=log
+pr3	File	case_1379	raise-class(ArgumentError->NoMethodError)	-	File#flock/1 recv=boxed count=missing block=other wrap=log mode=promote
+pr3	File	case_1386	raise-class(ArgumentError->NoMethodError)	-	File#flock/1 recv=boxed count=missing
+pr3	File	case_1688	raise-class(ArgumentError->NoMethodError)	-	File#binmode/0 recv=boxed count=extra block=other wrap=log mode=promote
+pr3	File	case_1718	raise-class(ArgumentError->NoMethodError)	-	File#set_encoding/1 recv=boxed count=missing wrap=log
+pr3	File	case_1732	raise-class(ArgumentError->NoMethodError)	-	File#set_encoding/1 recv=boxed count=missing block=other wrap=log mode=promote
+pr3	File	case_1739	raise-class(ArgumentError->NoMethodError)	-	File#set_encoding/1 recv=boxed count=missing
+pr3	File	case_1761	raise-class(ArgumentError->NoMethodError)	-	File#set_encoding/2 recv=boxed a0=boxed_wrong a1=wrong wval=complex count=extra wrap=log
+pr3	File	case_1764	raise-class(ArgumentError->NoMethodError)	-	File#set_encoding/2 recv=boxed a0=wrong a1=boxed_wrong wval=hash count=extra mode=promote
+pr3	File	case_1773	raise-class(ArgumentError->NoMethodError)	-	File#set_encoding/2 recv=boxed count=extra block=other wrap=log mode=promote
+pr3	File	case_1789	raise-class(ArgumentError->NoMethodError)	-	File#autoclose?/0 recv=boxed count=extra block=other wrap=log mode=promote
+pr3	File	case_1801	raise-class(ArgumentError->NoMethodError)	-	File#==/1 recv=boxed a0=wrong wval=sym count=extra
+pr3	File	case_1819	raise-class(ArgumentError->NoMethodError)	-	File#==/1 recv=boxed count=missing wrap=log
+pr3	File	case_1833	raise-class(ArgumentError->NoMethodError)	-	File#==/1 recv=boxed count=missing block=other wrap=log mode=promote
+pr3	File	case_1840	raise-class(ArgumentError->NoMethodError)	-	File#==/1 recv=boxed count=missing
+pr3	File	case_1842	raise-class(ArgumentError->NoMethodError)	-	File#equal?/1 recv=boxed a0=wrong wval=sym count=extra
+pr3	File	case_1860	raise-class(ArgumentError->NoMethodError)	-	File#equal?/1 recv=boxed count=missing wrap=log
+pr3	File	case_1874	raise-class(ArgumentError->NoMethodError)	-	File#equal?/1 recv=boxed count=missing block=other wrap=log mode=promote
+pr3	File	case_1881	raise-class(ArgumentError->NoMethodError)	-	File#equal?/1 recv=boxed count=missing
+pr3	File	case_1883	raise-class(ArgumentError->NoMethodError)	-	File#eql?/1 recv=boxed a0=wrong wval=sym count=extra
+pr3	File	case_1901	raise-class(ArgumentError->NoMethodError)	-	File#eql?/1 recv=boxed count=missing wrap=log
+pr3	File	case_1915	raise-class(ArgumentError->NoMethodError)	-	File#eql?/1 recv=boxed count=missing block=other wrap=log mode=promote
+pr3	File	case_1922	raise-class(ArgumentError->NoMethodError)	-	File#eql?/1 recv=boxed count=missing
+pr3	File	case_1928	raise-class(ArgumentError->NoMethodError)	-	File#binmode?/0 recv=boxed count=extra block=other wrap=log mode=promote
+pr3	File	case_1944	raise-class(ArgumentError->NoMethodError)	-	File#close_on_exec?/0 recv=boxed count=extra block=other wrap=log mode=promote
+pr3	File	case_1976	raise-class(ArgumentError->NoMethodError)	-	File#nil?/0 recv=boxed count=extra block=other wrap=log mode=promote
+pr3	File	case_1992	raise-class(ArgumentError->NoMethodError)	-	File#to_io/0 recv=boxed count=extra block=other wrap=log mode=promote
+pr3	File	case_20	raise-class(ArgumentError->NoMethodError)	-	File#respond_to?/1 recv=boxed count=missing wrap=log
+pr3	File	case_2008	raise-class(ArgumentError->NoMethodError)	-	File#external_encoding/0 recv=boxed count=extra block=other wrap=log mode=promote
+pr3	File	case_2020	raise-class(ArgumentError->NoMethodError)	-	File#<</1 recv=boxed a0=wrong wval=sym count=extra
+pr3	File	case_2038	raise-class(ArgumentError->NoMethodError)	-	File#<</1 recv=boxed count=missing wrap=log
+pr3	File	case_2052	raise-class(ArgumentError->NoMethodError)	-	File#<</1 recv=boxed count=missing block=other wrap=log mode=promote
+pr3	File	case_2059	raise-class(ArgumentError->NoMethodError)	-	File#<</1 recv=boxed count=missing
+pr3	File	case_2061	raise-class(ArgumentError->NoMethodError)	-	File#ungetbyte/1 recv=boxed a0=wrong wval=sym count=extra
+pr3	File	case_2079	raise-class(ArgumentError->NoMethodError)	-	File#ungetbyte/1 recv=boxed count=missing wrap=log
+pr3	File	case_2093	raise-class(ArgumentError->NoMethodError)	-	File#ungetbyte/1 recv=boxed count=missing block=other wrap=log mode=promote
+pr3	File	case_2100	raise-class(ArgumentError->NoMethodError)	-	File#ungetbyte/1 recv=boxed count=missing
+pr3	File	case_2120	raise-class(ArgumentError->NoMethodError)	-	File#advise/1 recv=boxed count=missing wrap=log
+pr3	File	case_2134	raise-class(ArgumentError->NoMethodError)	-	File#advise/1 recv=boxed count=missing block=other wrap=log mode=promote
+pr3	File	case_2141	raise-class(ArgumentError->NoMethodError)	-	File#advise/1 recv=boxed count=missing
+pr3	File	case_2200	raise-class(ArgumentError->NoMethodError)	-	File#advise/3 recv=boxed a0=boxed a1=boxed_wrong a2=wrong wval=int count=extra
+pr3	File	case_2407	raise-class(ArgumentError->NoMethodError)	-	File#ungetc/1 recv=boxed a0=wrong wval=sym count=extra
+pr3	File	case_2425	raise-class(ArgumentError->NoMethodError)	-	File#ungetc/1 recv=boxed count=missing wrap=log
+pr3	File	case_2439	raise-class(ArgumentError->NoMethodError)	-	File#ungetc/1 recv=boxed count=missing block=other wrap=log mode=promote
+pr3	File	case_2446	raise-class(ArgumentError->NoMethodError)	-	File#ungetc/1 recv=boxed count=missing
+pr3	File	case_2500	raise-class(ArgumentError->NoMethodError)	-	File#eof/0 recv=boxed count=extra block=other wrap=log mode=promote
+pr3	File	case_34	raise-class(ArgumentError->NoMethodError)	-	File#respond_to?/1 recv=boxed count=missing block=other wrap=log mode=promote
+pr3	File	case_381	raise-class(ArgumentError->NoMethodError)	-	File#getc/0 recv=boxed count=extra block=other wrap=log mode=promote
+pr3	File	case_397	raise-class(ArgumentError->NoMethodError)	-	File#readchar/0 recv=boxed count=extra block=other wrap=log mode=promote
+pr3	File	case_41	raise-class(ArgumentError->NoMethodError)	-	File#respond_to?/1 recv=boxed count=missing
+pr3	File	case_63	raise-class(ArgumentError->TypeError)	-	File#respond_to?/2 recv=boxed a0=boxed_wrong a1=wrong wval=complex count=extra wrap=log
+pr3	File	case_66	raise-class(ArgumentError->TypeError)	-	File#respond_to?/2 recv=boxed a0=wrong a1=boxed_wrong wval=hash count=extra mode=promote
+pr3	File	case_75	no-raise(ArgumentError)	-	File#respond_to?/2 recv=boxed count=extra block=other wrap=log mode=promote
+pr3	File	case_877	no-raise(ArgumentError)	-	File#seek/1 recv=boxed count=missing wrap=log
+pr3	File	case_891	no-raise(ArgumentError)	-	File#seek/1 recv=boxed count=missing block=other wrap=log mode=promote
+pr3	File	case_898	no-raise(ArgumentError)	-	File#seek/1 recv=boxed count=missing
+pr3	File	case_91	raise-class(ArgumentError->NoMethodError)	-	File#timeout/0 recv=boxed count=extra block=other wrap=log mode=promote
+pr3	File	case_920	raise-class(ArgumentError->RangeError)	-	File#seek/2 recv=boxed a0=boxed_wrong a1=wrong wval=complex count=extra wrap=log
+pr3	File	case_923	raise-class(ArgumentError->TypeError)	-	File#seek/2 recv=boxed a0=wrong a1=boxed_wrong wval=hash count=extra mode=promote
+pr3	File	case_932	no-raise(ArgumentError)	-	File#seek/2 recv=boxed count=extra block=other wrap=log mode=promote
+pr3	File	case_964	raise-class(ArgumentError->NoMethodError)	-	File#lineno/0 recv=boxed count=extra block=other wrap=log mode=promote
