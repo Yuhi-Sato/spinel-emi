@@ -138,8 +138,7 @@ change:
 The 20 case-mapping findings left were there before the change: `upcase!` and the others on a nil receiver, where
 Spinel raises ArgumentError and CRuby raises NoMethodError.
 
-[matz/spinel#15012](https://github.com/matz/spinel/pull/15012) fixes them. It is a draft until upstream's gate
-has run here. The call is emitted behind `sp_case_opts_check` (`emit_case_opts_guard` in `src/codegen_call.c`),
+[matz/spinel#15012](https://github.com/matz/spinel/pull/15012) fixes them. The call is emitted behind `sp_case_opts_check` (`emit_case_opts_guard` in `src/codegen_call.c`),
 which raised for a bad option whatever the receiver was. Where Spinel holds the receiver in a temp (one read out
 of an Array, or a computed one with a block), the receiver's nil check comes after that check. The check now
 returns on a nil receiver, after the arguments have run, and the call raises NoMethodError. The forms without `!`
@@ -148,3 +147,8 @@ The probe ran every String and Symbol op (9,614 cases) on master f6560557f, with
 
 - 20 cases are fixed, the same 20 by id.
 - No case is new or changed.
+
+Upstream's gate ran here on the PR's branch (`make -k -j8 gate`, 2 h 15 min): 15,225 corpus tests pass, none
+fail. `signal-default-test` failed, as it always does on this Mac (no `timeout` command). `diff-test`'s
+`--timeout 1` case failed once, then passed three times out of three when run alone. Merged with master
+07b5a2e7c3, the new test and the 899 corpus tests that use a case mapping pass. The PR left draft on 2026-12-13.
