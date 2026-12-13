@@ -117,7 +117,7 @@ family builds only bound Methods:
 
 | Op | Cases | Note |
 |---|---|---|
-| Symbol and String upcase, downcase, capitalize, swapcase | 72 | group C: options with a block; fixed by matz/spinel#14940 (open) |
+| Symbol and String upcase, downcase, capitalize, swapcase | 72 | group C: options with a block; fixed by matz/spinel#14940 (merged 2026-12-12) |
 | Proc#=== | 16 | |
 | File#sysseek, File#chmod | 10 | |
 | Enumerator#to_a, #entries | 6 | |
