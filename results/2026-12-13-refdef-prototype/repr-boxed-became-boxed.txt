@@ -1,0 +1,203 @@
+  packages/logger/test/logger_close_io.rb: local StringIO#each_line s: ptr ty=string handle may_nil -> boxed ty=poly
+  packages/logger/test/logger_close_io.rb: param StringIO#each_line chomp: scalar ty=bool cell=heap -> boxed ty=poly cell=heap
+  packages/logger/test/logger_close_io.rb: param StringIO#each_line sep: ptr ty=string handle may_nil cell=heap -> boxed ty=poly cell=heap
+  packages/logger/test/logger_reopen.rb: local StringIO#each_line s: ptr ty=string handle may_nil -> boxed ty=poly
+  packages/logger/test/logger_reopen.rb: param StringIO#each_line chomp: scalar ty=bool cell=heap -> boxed ty=poly cell=heap
+  packages/logger/test/logger_reopen.rb: param StringIO#each_line sep: ptr ty=string handle may_nil cell=heap -> boxed ty=poly cell=heap
+  packages/logger/test/logger_reopen_rotated.rb: local StringIO#each_line s: ptr ty=string handle may_nil -> boxed ty=poly
+  packages/logger/test/logger_reopen_rotated.rb: param StringIO#each_line chomp: scalar ty=bool cell=heap -> boxed ty=poly cell=heap
+  packages/logger/test/logger_reopen_rotated.rb: param StringIO#each_line sep: ptr ty=string handle may_nil cell=heap -> boxed ty=poly cell=heap
+  packages/openssl/test/openssl_asn1_encode_each.rb: param Instance#update string: ptr ty=string handle -> boxed ty=poly
+  packages/openssl/test/openssl_digest_api.rb: param Instance#update string: ptr ty=string handle -> boxed ty=poly
+  packages/openssl/test/openssl_digest_file.rb: param Instance#update string: ptr ty=string handle -> boxed ty=poly
+  packages/openssl/test/send_computed_name_beside_module_functions.rb: param Instance#update string: ptr ty=string handle -> boxed ty=poly
+  packages/set/test/set_value_semantics.rb: param Set#superset? other: ptr ty=obj:Set -> boxed ty=poly
+  packages/set/test/set_value_semantics.rb: param __enum_all?__1 __self: ptr ty=obj:Set -> boxed ty=poly
+  packages/singleton/test/singleton_instance.rb: param Settings#[] key: scalar ty=symbol -> boxed ty=poly
+  packages/stringio/test/stringio_corners.rb: local StringIO#each_line s: ptr ty=string handle may_nil -> boxed ty=poly
+  packages/stringio/test/stringio_corners.rb: param StringIO#each_line chomp: scalar ty=bool cell=heap -> boxed ty=poly cell=heap
+  packages/stringio/test/stringio_corners.rb: param StringIO#each_line sep: ptr ty=string handle may_nil cell=heap -> boxed ty=poly cell=heap
+  packages/stringio/test/stringio_each.rb: local StringIO#each_line s: ptr ty=string handle may_nil -> boxed ty=poly
+  packages/stringio/test/stringio_each.rb: param StringIO#each_line chomp: scalar ty=bool cell=heap -> boxed ty=poly cell=heap
+  packages/stringio/test/stringio_each.rb: param StringIO#each_line sep: ptr ty=string handle may_nil cell=heap -> boxed ty=poly cell=heap
+  packages/stringio/test/stringio_inspect_default.rb: local StringIO#each_line s: ptr ty=string handle may_nil -> boxed ty=poly
+  packages/stringio/test/stringio_inspect_default.rb: param StringIO#each_line chomp: scalar ty=bool cell=heap -> boxed ty=poly cell=heap
+  packages/stringio/test/stringio_inspect_default.rb: param StringIO#each_line sep: ptr ty=string handle may_nil cell=heap -> boxed ty=poly cell=heap
+  packages/stringio/test/stringio_new_mode_flags.rb: local StringIO#each_line s: ptr ty=string handle may_nil -> boxed ty=poly
+  packages/stringio/test/stringio_new_mode_flags.rb: param StringIO#each_line chomp: scalar ty=bool cell=heap -> boxed ty=poly cell=heap
+  packages/stringio/test/stringio_new_mode_flags.rb: param StringIO#each_line sep: ptr ty=string handle may_nil cell=heap -> boxed ty=poly cell=heap
+  packages/stringio/test/stringio_reopen.rb: local StringIO#each_line s: ptr ty=string handle may_nil -> boxed ty=poly
+  packages/stringio/test/stringio_reopen.rb: param StringIO#each_line chomp: scalar ty=bool cell=heap -> boxed ty=poly cell=heap
+  packages/stringio/test/stringio_reopen.rb: param StringIO#each_line sep: ptr ty=string handle may_nil cell=heap -> boxed ty=poly cell=heap
+  packages/stringio/test/stringio_subclass_forms.rb: local StringIO#each_line s: ptr ty=string handle may_nil -> boxed ty=poly
+  packages/stringio/test/stringio_subclass_forms.rb: param StringIO#each_line chomp: scalar ty=bool cell=heap -> boxed ty=poly cell=heap
+  packages/stringio/test/stringio_subclass_forms.rb: param StringIO#each_line sep: ptr ty=string handle may_nil cell=heap -> boxed ty=poly cell=heap
+  packages/stringio/test/stringio_subclass_super_splat.rb: param Lined#gets sep: ptr ty=string handle -> boxed ty=poly
+  packages/tmpdir/test/tmpdir_env_order.rb: local StringIO#each_line s: ptr ty=string handle may_nil -> boxed ty=poly
+  packages/tmpdir/test/tmpdir_env_order.rb: param StringIO#each_line chomp: scalar ty=bool cell=heap -> boxed ty=poly cell=heap
+  packages/tmpdir/test/tmpdir_env_order.rb: param StringIO#each_line sep: ptr ty=string handle may_nil cell=heap -> boxed ty=poly cell=heap
+  packages/tmpdir/test/tmpdir_expand_usable.rb: local StringIO#each_line s: ptr ty=string handle may_nil -> boxed ty=poly
+  packages/tmpdir/test/tmpdir_expand_usable.rb: param StringIO#each_line chomp: scalar ty=bool cell=heap -> boxed ty=poly cell=heap
+  packages/tmpdir/test/tmpdir_expand_usable.rb: param StringIO#each_line sep: ptr ty=string handle may_nil cell=heap -> boxed ty=poly cell=heap
+  packages/zlib/test/zlib_gzip_io.rb: local StringIO#each_line s: ptr ty=string handle may_nil -> boxed ty=poly
+  packages/zlib/test/zlib_gzip_io.rb: param GzipReader#gets chomp: scalar ty=bool -> boxed ty=poly
+  packages/zlib/test/zlib_gzip_io.rb: param GzipReader#gets sep: ptr ty=string handle may_nil -> boxed ty=poly
+  packages/zlib/test/zlib_gzip_io.rb: param StringIO#each_line chomp: scalar ty=bool cell=heap -> boxed ty=poly cell=heap
+  packages/zlib/test/zlib_gzip_io.rb: param StringIO#each_line sep: ptr ty=string handle may_nil cell=heap -> boxed ty=poly cell=heap
+  test/array_splice_poly_source.rb: local as_value src: ptr ty=poly_array -> boxed ty=poly
+  test/array_splice_poly_source.rb: local at_end src: ptr ty=poly_array -> boxed ty=poly
+  test/array_splice_poly_source.rb: local by_range src: ptr ty=poly_array -> boxed ty=poly
+  test/array_splice_poly_source.rb: local empty_source src: ptr ty=poly_array -> boxed ty=poly
+  test/array_splice_poly_source.rb: local endless src: ptr ty=poly_array -> boxed ty=poly
+  test/array_splice_poly_source.rb: local endless_f src: ptr ty=poly_array -> boxed ty=poly
+  test/array_splice_poly_source.rb: local grow src: ptr ty=poly_array -> boxed ty=poly
+  test/array_splice_poly_source.rb: local range_s src: ptr ty=poly_array -> boxed ty=poly
+  test/array_splice_poly_source.rb: local shrink src: ptr ty=poly_array -> boxed ty=poly
+  test/bigint_stringio_iobuf_edges.rb: local StringIO#each_line s: ptr ty=string handle may_nil -> boxed ty=poly
+  test/bigint_stringio_iobuf_edges.rb: param StringIO#each_line chomp: scalar ty=bool cell=heap -> boxed ty=poly cell=heap
+  test/bigint_stringio_iobuf_edges.rb: param StringIO#each_line sep: ptr ty=string handle may_nil cell=heap -> boxed ty=poly cell=heap
+  test/binop_recv_root.rb: param Big#== o: ptr ty=obj:Big may_nil -> boxed ty=poly
+  test/binop_recv_root.rb: param Pt#== o: ptr ty=obj:Pt may_nil -> boxed ty=poly
+  test/binop_recv_root.rb: param Val#== o: scalar ty=int -> boxed ty=poly
+  test/block_call_arity.rb: local StringIO#each_line s: ptr ty=string handle may_nil -> boxed ty=poly
+  test/block_call_arity.rb: param StringIO#each_line chomp: scalar ty=bool cell=heap -> boxed ty=poly cell=heap
+  test/block_call_arity.rb: param StringIO#each_line sep: ptr ty=string handle may_nil cell=heap -> boxed ty=poly cell=heap
+  test/boxed_endless_range_step.rb: ret t: ptr ty=poly_array may_nil -> boxed ty=poly
+  test/boxed_enum_random_argf_to_s.rb: local StringIO#each_line s: ptr ty=string handle may_nil -> boxed ty=poly
+  test/boxed_enum_random_argf_to_s.rb: param StringIO#each_line chomp: scalar ty=bool cell=heap -> boxed ty=poly cell=heap
+  test/boxed_enum_random_argf_to_s.rb: param StringIO#each_line sep: ptr ty=string handle may_nil cell=heap -> boxed ty=poly cell=heap
+  test/boxed_range_first_n_edges.rb: ret t: ptr ty=poly_array may_nil -> boxed ty=poly
+  test/boxed_receiver_nil_argument_converted_after.rb: ret first_ran: ptr ty=poly_array -> boxed ty=poly
+  test/boxed_receiver_nil_argument_converted_after.rb: ret first_read: ptr ty=poly_array -> boxed ty=poly
+  test/builtins_count.rb: local __enum_count__14 x: scalar ty=int -> boxed ty=poly
+  test/builtins_count.rb: local __enum_count__14 x: scalar ty=int -> boxed ty=poly
+  test/builtins_count.rb: local __enum_count__3 x: scalar ty=int -> boxed ty=poly
+  test/builtins_count.rb: local __enum_count__3 x: scalar ty=int -> boxed ty=poly
+  test/builtins_count.rb: local __enum_count__6 x: scalar ty=int -> boxed ty=poly
+  test/builtins_count.rb: local __enum_count__6 x: scalar ty=int -> boxed ty=poly
+  test/call_plan_cutover_targets.rb: local StringIO#each_line s: ptr ty=string handle may_nil -> boxed ty=poly
+  test/call_plan_cutover_targets.rb: param StringIO#each_line chomp: scalar ty=bool cell=heap -> boxed ty=poly cell=heap
+  test/call_plan_cutover_targets.rb: param StringIO#each_line sep: ptr ty=string handle may_nil cell=heap -> boxed ty=poly cell=heap
+  test/call_plan_native_block_value.rb: local StringIO#each_line s: ptr ty=string handle may_nil -> boxed ty=poly
+  test/call_plan_native_block_value.rb: param StringIO#each_line chomp: scalar ty=bool cell=heap -> boxed ty=poly cell=heap
+  test/call_plan_native_block_value.rb: param StringIO#each_line sep: ptr ty=string handle may_nil cell=heap -> boxed ty=poly cell=heap
+  test/class_value_builtin_identity.rb: local StringIO#each_line s: ptr ty=string handle may_nil -> boxed ty=poly
+  test/class_value_builtin_identity.rb: param StringIO#each_line chomp: scalar ty=bool cell=heap -> boxed ty=poly cell=heap
+  test/class_value_builtin_identity.rb: param StringIO#each_line sep: ptr ty=string handle may_nil cell=heap -> boxed ty=poly cell=heap
+  test/class_value_new_from_builtin.rb: local __enum_max_by__0 best_key: ptr ty=string handle may_nil -> boxed ty=poly
+  test/class_value_new_from_builtin.rb: local __enum_max_by__0 key: ptr ty=string handle -> boxed ty=poly
+  test/complex_eql_part_kind.rb: ivar D @z: struct ty=complex -> boxed ty=poly
+  test/data_after_end.rb: local StringIO#each_line s: ptr ty=string handle may_nil -> boxed ty=poly
+  test/data_after_end.rb: param StringIO#each_line chomp: scalar ty=bool cell=heap -> boxed ty=poly cell=heap
+  test/data_after_end.rb: param StringIO#each_line sep: ptr ty=string handle may_nil cell=heap -> boxed ty=poly cell=heap
+  test/delegate_struct_to_ary_or_wrap.rb: ivar StructAnon_5 @foo: scalar ty=int -> boxed ty=poly
+  test/delegate_struct_to_ary_or_wrap.rb: local StructAnon_5#__enum_to_a __enum_e: scalar ty=int -> boxed ty=poly
+  test/enum_hop_no_collection.rb: local t r: ptr ty=poly_array -> boxed ty=poly
+  test/enumerable_super_from_own_method.rb: ret Joiner#each: ptr ty=int_array -> boxed ty=poly
+  test/implicit_conversion_args.rb: local StringIO#each_line s: ptr ty=string handle may_nil -> boxed ty=poly
+  test/implicit_conversion_args.rb: param StringIO#each_line chomp: scalar ty=bool cell=heap -> boxed ty=poly cell=heap
+  test/implicit_conversion_args.rb: param StringIO#each_line sep: ptr ty=string handle may_nil cell=heap -> boxed ty=poly cell=heap
+  test/implicit_conversion_protocol.rb: local StringIO#each_line s: ptr ty=string handle may_nil -> boxed ty=poly
+  test/implicit_conversion_protocol.rb: param StringIO#each_line chomp: scalar ty=bool cell=heap -> boxed ty=poly cell=heap
+  test/implicit_conversion_protocol.rb: param StringIO#each_line sep: ptr ty=string handle may_nil cell=heap -> boxed ty=poly cell=heap
+  test/instance_eval_block_param_builtin_self.rb: ret Array#firsts: ptr ty=poly_array -> boxed ty=poly
+  test/instance_eval_block_param_builtin_self.rb: ret Array#tw: ptr ty=poly_array -> boxed ty=poly
+  test/int_nil_boxing_min_max_block.rb: local <main> b: scalar ty=int -> boxed ty=poly
+  test/int_nil_boxing_min_max_block.rb: local <main> b: scalar ty=int -> boxed ty=poly
+  test/io_class_method_chain.rb: local StringIO#each_line s: ptr ty=string handle may_nil -> boxed ty=poly
+  test/io_class_method_chain.rb: param StringIO#each_line chomp: scalar ty=bool cell=heap -> boxed ty=poly cell=heap
+  test/io_class_method_chain.rb: param StringIO#each_line sep: ptr ty=string handle may_nil cell=heap -> boxed ty=poly cell=heap
+  test/io_copy_stream_directory.rb: local StringIO#each_line s: ptr ty=string handle may_nil -> boxed ty=poly
+  test/io_copy_stream_directory.rb: param StringIO#each_line chomp: scalar ty=bool cell=heap -> boxed ty=poly cell=heap
+  test/io_copy_stream_directory.rb: param StringIO#each_line sep: ptr ty=string handle may_nil cell=heap -> boxed ty=poly cell=heap
+  test/io_reader_forwards.rb: param show x: ptr ty=string handle may_nil -> boxed ty=poly
+  test/io_reader_forwards.rb: ret show: ptr ty=string handle -> boxed ty=poly
+  test/io_reopen_to_io.rb: local StringIO#each_line s: ptr ty=string handle may_nil -> boxed ty=poly
+  test/io_reopen_to_io.rb: param StringIO#each_line chomp: scalar ty=bool cell=heap -> boxed ty=poly cell=heap
+  test/io_reopen_to_io.rb: param StringIO#each_line sep: ptr ty=string handle may_nil cell=heap -> boxed ty=poly cell=heap
+  test/issue_3152.rb: local StringIO#each_line s: ptr ty=string handle may_nil -> boxed ty=poly
+  test/issue_3152.rb: param StringIO#each_line chomp: scalar ty=bool cell=heap -> boxed ty=poly cell=heap
+  test/issue_3152.rb: param StringIO#each_line sep: ptr ty=string handle may_nil cell=heap -> boxed ty=poly cell=heap
+  test/issue_3153.rb: local StringIO#each_line s: ptr ty=string handle may_nil -> boxed ty=poly
+  test/issue_3153.rb: param StringIO#each_line chomp: scalar ty=bool cell=heap -> boxed ty=poly cell=heap
+  test/issue_3153.rb: param StringIO#each_line sep: ptr ty=string handle may_nil cell=heap -> boxed ty=poly cell=heap
+  test/iter_cmp_index_nil_elem.rb: local ints_of x: opt ty=int may_nil -> boxed ty=poly
+  test/iter_cmp_index_nil_elem.rb: local ints_of x: opt ty=int may_nil -> boxed ty=poly
+  test/iter_cmp_index_nil_elem.rb: local ints_of x: opt ty=int may_nil -> boxed ty=poly
+  test/iter_cmp_index_nil_elem.rb: local ints_of y: opt ty=int may_nil -> boxed ty=poly
+  test/iter_cmp_index_nil_elem.rb: local ints_of y: opt ty=int may_nil -> boxed ty=poly
+  test/iter_cmp_index_nil_elem.rb: local ints_of y: opt ty=int may_nil -> boxed ty=poly
+  test/method_obj_range_receiver.rb: ret __bam_108: ptr ty=poly_array -> boxed ty=poly
+  test/method_obj_range_receiver.rb: ret __bam_25: ptr ty=poly_array -> boxed ty=poly
+  test/method_string_dispatch_results.rb: local StringIO#each_line s: ptr ty=string handle may_nil -> boxed ty=poly
+  test/method_string_dispatch_results.rb: param StringIO#each_line chomp: scalar ty=bool cell=heap -> boxed ty=poly cell=heap
+  test/method_string_dispatch_results.rb: param StringIO#each_line sep: ptr ty=string handle may_nil cell=heap -> boxed ty=poly cell=heap
+  test/module_list_helper_names.rb: ret M#each: none ty=unknown -> boxed ty=poly
+  test/module_list_helper_names.rb: ret N#each(include): none ty=unknown -> boxed ty=poly
+  test/nested_empty_rows_push_evidence.rb: local bfs w: scalar ty=int -> boxed ty=poly
+  test/nested_empty_rows_push_evidence.rb: ret Graph#add_edge: ptr ty=int_array -> boxed ty=poly
+  test/net_io_readpartial_opt_edge.rb: local StringIO#each_line s: ptr ty=string handle may_nil -> boxed ty=poly
+  test/net_io_readpartial_opt_edge.rb: param StringIO#each_line chomp: scalar ty=bool cell=heap -> boxed ty=poly cell=heap
+  test/net_io_readpartial_opt_edge.rb: param StringIO#each_line sep: ptr ty=string handle may_nil cell=heap -> boxed ty=poly cell=heap
+  test/nonblock_io_no_args_on_mixed_value.rb: ret __bam_p9method_of_5a0p48gg51: ptr ty=string handle may_nil -> boxed ty=poly
+  test/nonblock_io_no_args_on_mixed_value.rb: ret __bam_p9method_of_5a0p48gg54: scalar ty=bool -> boxed ty=poly
+  test/nonblock_io_no_args_on_mixed_value.rb: ret __bam_p9method_of_5a0p48gg56: scalar ty=bool -> boxed ty=poly
+  test/nonblock_io_no_args_on_mixed_value.rb: ret __bam_p9method_of_5a0p48gg58: scalar ty=int -> boxed ty=poly
+  test/nonblock_io_no_args_on_mixed_value.rb: ret __bam_p9method_of_5a0p48gg61: scalar ty=int -> boxed ty=poly
+  test/nonblock_io_no_args_on_mixed_value.rb: ret __bam_p9method_of_5a0p48gg64: scalar ty=int -> boxed ty=poly
+  test/nonblock_io_no_args_on_mixed_value.rb: ret __bam_p9method_of_5a0p48gg67: scalar ty=int -> boxed ty=poly
+  test/nonblock_io_no_args_on_mixed_value.rb: ret __bam_p9method_of_5a0p48gg69: scalar ty=bool -> boxed ty=poly
+  test/nonblock_io_no_args_on_mixed_value.rb: ret __bam_p9method_of_5a0p48gg73: scalar ty=bool -> boxed ty=poly
+  test/object_space_weak_map.rb: param WeakMap#[] key: ptr ty=obj:Key -> boxed ty=poly
+  test/p_value_yield_sites_boxed.rb: ret mx1: ptr ty=poly_array -> boxed ty=poly
+  test/poly_dispatch_array_iter_block_beside_class.rb: ret fs: ptr ty=poly_array -> boxed ty=poly
+  test/poly_dispatch_user_return_widens.rb: ret p_join: ptr ty=string handle -> boxed ty=poly
+  test/poly_join_value_type_receiver.rb: ret show: ptr ty=string handle -> boxed ty=poly
+  test/poly_receiver_array_only_methods.rb: ret first_n: ptr ty=poly_array -> boxed ty=poly
+  test/poly_receiver_range_reads_and_insert_values.rb: ret mn: ptr ty=poly_array -> boxed ty=poly
+  test/poly_receiver_range_reads_and_insert_values.rb: ret mx: ptr ty=poly_array -> boxed ty=poly
+  test/poly_recv_default_value_type.rb: param R#join sep: ptr ty=obj:R -> boxed ty=poly
+  test/poly_recv_default_value_type.rb: ret show: ptr ty=string handle -> boxed ty=poly
+  test/poly_recv_default_value_type.rb: ret show_part: ptr ty=string handle -> boxed ty=poly
+  test/poly_send_builtin_owner.rb: local StringIO#each_line s: ptr ty=string handle may_nil -> boxed ty=poly
+  test/poly_send_builtin_owner.rb: param StringIO#each_line chomp: scalar ty=bool cell=heap -> boxed ty=poly cell=heap
+  test/poly_send_builtin_owner.rb: param StringIO#each_line sep: ptr ty=string handle may_nil cell=heap -> boxed ty=poly cell=heap
+  test/poly_string_methods.rb: ret Util.wrap: ptr ty=string handle -> boxed ty=poly
+  test/puts_enumerator_prints_default_to_s.rb: local StringIO#each_line s: ptr ty=string handle may_nil -> boxed ty=poly
+  test/puts_enumerator_prints_default_to_s.rb: param StringIO#each_line chomp: scalar ty=bool cell=heap -> boxed ty=poly cell=heap
+  test/puts_enumerator_prints_default_to_s.rb: param StringIO#each_line sep: ptr ty=string handle may_nil cell=heap -> boxed ty=poly cell=heap
+  test/send_method_list_name_class_method.rb: local __enum_rfind__send i: opt ty=int may_nil -> boxed ty=poly
+  test/send_method_list_name_class_method.rb: ret __enum_tally__send: ptr ty=poly_poly_hash -> boxed ty=poly
+  test/set_operations.rb: param Set#superset? other: ptr ty=obj:Set -> boxed ty=poly
+  test/set_operations.rb: param __enum_all?__1 __self: ptr ty=obj:Set -> boxed ty=poly
+  test/sort_block_cmp_answer_float.rb: local <main> y: ptr ty=string handle -> boxed ty=poly
+  test/sort_block_cmp_answer_float.rb: local <main> y: ptr ty=string handle -> boxed ty=poly
+  test/sort_proc_forward.rb: local <main> y: scalar ty=int -> boxed ty=poly
+  test/sort_proc_forward.rb: local <main> y: scalar ty=int -> boxed ty=poly
+  test/sort_proc_forward.rb: local <main> y: scalar ty=int -> boxed ty=poly
+  test/sort_proc_forward.rb: local <main> y: scalar ty=int -> boxed ty=poly
+  test/sort_proc_forward.rb: local fwd __fwd_p3fwd_7a0ps5o91r0prdh3e171c16_1: scalar ty=int -> boxed ty=poly
+  test/sort_proc_forward.rb: local fwd __fwd_p3fwd_7a0ps5o92r0prdhc6feecf6_1: scalar ty=int -> boxed ty=poly
+  test/string_container_builders_handle.rb: local StringIO#each_line s: ptr ty=string handle may_nil -> boxed ty=poly
+  test/string_container_builders_handle.rb: param StringIO#each_line chomp: scalar ty=bool cell=heap -> boxed ty=poly cell=heap
+  test/string_container_builders_handle.rb: param StringIO#each_line sep: ptr ty=string handle may_nil cell=heap -> boxed ty=poly cell=heap
+  test/string_handle_nil_ivar_reads.rb: ret Ferry#chars: ptr ty=str_array -> boxed ty=poly
+  test/stringio_line_readers_args.rb: param StringIO#each_line chomp: scalar ty=bool cell=heap -> boxed ty=poly cell=heap
+  test/stringio_readbyte_readchar_putc.rb: local StringIO#each_line s: ptr ty=string handle may_nil -> boxed ty=poly
+  test/stringio_readbyte_readchar_putc.rb: param StringIO#each_line chomp: scalar ty=bool cell=heap -> boxed ty=poly cell=heap
+  test/stringio_readbyte_readchar_putc.rb: param StringIO#each_line sep: ptr ty=string handle may_nil cell=heap -> boxed ty=poly cell=heap
+  test/stringio_required_boxed_string_iterators.rb: local StringIO#each_line s: ptr ty=string handle may_nil -> boxed ty=poly
+  test/stringio_required_boxed_string_iterators.rb: param StringIO#each_line chomp: scalar ty=bool cell=heap -> boxed ty=poly cell=heap
+  test/stringio_required_boxed_string_iterators.rb: param StringIO#each_line sep: ptr ty=string handle may_nil cell=heap -> boxed ty=poly cell=heap
+  test/stringio_subclass_attr_enum_name.rb: local StringIO#each_line s: ptr ty=string handle may_nil -> boxed ty=poly
+  test/stringio_subclass_attr_enum_name.rb: param StringIO#each_line chomp: scalar ty=bool cell=heap -> boxed ty=poly cell=heap
+  test/stringio_subclass_attr_enum_name.rb: param StringIO#each_line sep: ptr ty=string handle may_nil cell=heap -> boxed ty=poly cell=heap
+  test/struct_yield_initialize_runtime_proc.rb: param bump o: ptr ty=obj:Pt may_nil -> boxed ty=poly
+  test/symbol_block_two_values.rb: local <main> y: scalar ty=int -> boxed ty=poly
+  test/toplevel_def_beats_kernel.rb: param raise v: scalar ty=int -> boxed ty=poly
+  test/yield_fresh_line_into_proc.rb: param Collect#add s: ptr ty=string handle may_nil -> boxed ty=poly
+  test/zlib_opt3_edge.rb: local StringIO#each_line s: ptr ty=string handle may_nil -> boxed ty=poly
+  test/zlib_opt3_edge.rb: param GzipReader#gets chomp: scalar ty=bool -> boxed ty=poly
+  test/zlib_opt3_edge.rb: param GzipReader#gets sep: ptr ty=string handle may_nil -> boxed ty=poly
+  test/zlib_opt3_edge.rb: param StringIO#each_line chomp: scalar ty=bool cell=heap -> boxed ty=poly cell=heap
+  test/zlib_opt3_edge.rb: param StringIO#each_line sep: ptr ty=string handle may_nil cell=heap -> boxed ty=poly cell=heap

@@ -1,0 +1,31 @@
+  packages/openssl/test/openssl_asn1_encode_each.rb: param Instance#update string: ptr ty=string handle -> boxed ty=poly
+  packages/openssl/test/openssl_digest_api.rb: param Instance#update string: ptr ty=string handle -> boxed ty=poly
+  packages/openssl/test/openssl_digest_file.rb: param Instance#update string: ptr ty=string handle -> boxed ty=poly
+  packages/openssl/test/send_computed_name_beside_module_functions.rb: param Instance#update string: ptr ty=string handle -> boxed ty=poly
+  packages/set/test/set_value_semantics.rb: param Set#superset? other: ptr ty=obj:Set -> boxed ty=poly
+  packages/set/test/set_value_semantics.rb: param __enum_all?__1 __self: ptr ty=obj:Set -> boxed ty=poly
+  packages/singleton/test/singleton_instance.rb: param Settings#[] key: scalar ty=symbol -> boxed ty=poly
+  test/binop_recv_root.rb: param Val#== o: scalar ty=int -> boxed ty=poly
+  test/complex_eql_part_kind.rb: ivar D @z: struct ty=complex -> boxed ty=poly
+  test/delegate_struct_to_ary_or_wrap.rb: ivar StructAnon_5 @foo: scalar ty=int -> boxed ty=poly
+  test/delegate_struct_to_ary_or_wrap.rb: local StructAnon_5#__enum_to_a __enum_e: scalar ty=int -> boxed ty=poly
+  test/enumerable_super_from_own_method.rb: ret Joiner#each: ptr ty=int_array -> boxed ty=poly
+  test/io_reader_forwards.rb: param show x: ptr ty=string handle may_nil -> boxed ty=poly
+  test/io_reader_forwards.rb: ret show: ptr ty=string handle -> boxed ty=poly
+  test/nonblock_io_no_args_on_mixed_value.rb: ret __bam_p9method_of_5a0p48gg51: ptr ty=string handle may_nil -> boxed ty=poly
+  test/nonblock_io_no_args_on_mixed_value.rb: ret __bam_p9method_of_5a0p48gg54: scalar ty=bool -> boxed ty=poly
+  test/nonblock_io_no_args_on_mixed_value.rb: ret __bam_p9method_of_5a0p48gg56: scalar ty=bool -> boxed ty=poly
+  test/nonblock_io_no_args_on_mixed_value.rb: ret __bam_p9method_of_5a0p48gg58: scalar ty=int -> boxed ty=poly
+  test/nonblock_io_no_args_on_mixed_value.rb: ret __bam_p9method_of_5a0p48gg61: scalar ty=int -> boxed ty=poly
+  test/nonblock_io_no_args_on_mixed_value.rb: ret __bam_p9method_of_5a0p48gg64: scalar ty=int -> boxed ty=poly
+  test/nonblock_io_no_args_on_mixed_value.rb: ret __bam_p9method_of_5a0p48gg67: scalar ty=int -> boxed ty=poly
+  test/nonblock_io_no_args_on_mixed_value.rb: ret __bam_p9method_of_5a0p48gg69: scalar ty=bool -> boxed ty=poly
+  test/nonblock_io_no_args_on_mixed_value.rb: ret __bam_p9method_of_5a0p48gg73: scalar ty=bool -> boxed ty=poly
+  test/object_space_weak_map.rb: param WeakMap#[] key: ptr ty=obj:Key -> boxed ty=poly
+  test/send_method_list_name_class_method.rb: local __enum_rfind__send i: opt ty=int may_nil -> boxed ty=poly
+  test/send_method_list_name_class_method.rb: ret __enum_tally__send: ptr ty=poly_poly_hash -> boxed ty=poly
+  test/set_operations.rb: param Set#superset? other: ptr ty=obj:Set -> boxed ty=poly
+  test/set_operations.rb: param __enum_all?__1 __self: ptr ty=obj:Set -> boxed ty=poly
+  test/struct_yield_initialize_runtime_proc.rb: param bump o: ptr ty=obj:Pt may_nil -> boxed ty=poly
+  test/toplevel_def_beats_kernel.rb: param raise v: scalar ty=int -> boxed ty=poly
+  test/yield_fresh_line_into_proc.rb: param Collect#add s: ptr ty=string handle may_nil -> boxed ty=poly

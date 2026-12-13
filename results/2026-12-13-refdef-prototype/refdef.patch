@@ -1,0 +1,478 @@
+diff --git a/builtins/enumerable.rb b/builtins/enumerable.rb
+index 6bb4bfc5d2..70a55dd816 100644
+--- a/builtins/enumerable.rb
++++ b/builtins/enumerable.rb
+@@ -813,4 +813,304 @@ module Enumerable
+   def __no_false(opt, what)
+     raise TypeError, "no implicit conversion of false into #{what}" if !opt && !opt.nil?
+   end
++  # ---- Experiment: reference definitions of eight Array methods ----
++  # (first, sort, min, max, reverse, include?, join, count). Under
++  # SPINEL_REFDEF=boxed a boxed receiver's call takes these when the value
++  # is an Array; under SPINEL_REFDEF=all a typed Array's call takes them
++  # too (desugar_builtin_enum_calls). Without the variable no call is sent
++  # here. Comparisons go through __cmpint, CRuby's rb_cmpint: a comparator
++  # block may answer any value, read by its sign.
++
++  def first(*args)
++    raise NoMethodError, "undefined method 'first' for nil" if nil.equal?(self)
++    raise ArgumentError, "wrong number of arguments (given #{args.size}, expected 0..1)" if args.size > 1
++    if args.empty?
++      found = nil
++      each do |x|
++        found = x
++        break
++      end
++      found
++    else
++      n = __enum_count_int(args[0])
++      raise ArgumentError, "negative array size" if n < 0
++      out = []
++      each do |x|
++        break if out.size >= n
++        out << x
++      end
++      out
++    end
++  end
++
++  def min(n = nil)
++    raise NoMethodError, "undefined method 'min' for nil" if nil.equal?(self)
++    if n.nil?
++      if block_given?
++        __min1(false) { |a, b| yield a, b }
++      else
++        __min1(false) { |a, b| a <=> b }
++      end
++    elsif block_given?
++      __nmin(__enum_count_int(n), false) { |a, b| yield a, b }
++    else
++      __nmin(__enum_count_int(n), false) { |a, b| a <=> b }
++    end
++  end
++
++  def max(n = nil)
++    raise NoMethodError, "undefined method 'max' for nil" if nil.equal?(self)
++    if n.nil?
++      if block_given?
++        __min1(true) { |a, b| yield a, b }
++      else
++        __min1(true) { |a, b| a <=> b }
++      end
++    elsif block_given?
++      __nmin(__enum_count_int(n), true) { |a, b| yield a, b }
++    else
++      __nmin(__enum_count_int(n), true) { |a, b| a <=> b }
++    end
++  end
++
++  def sort
++    raise NoMethodError, "undefined method 'sort' for nil" if nil.equal?(self)
++    if block_given?
++      __msort { |a, b| yield a, b }
++    else
++      __msort { |a, b| a <=> b }
++    end
++  end
++
++  def reverse
++    raise NoMethodError, "undefined method 'reverse' for nil" if nil.equal?(self)
++    a = []
++    each { |x| a << x }
++    out = []
++    i = a.length - 1
++    while i >= 0
++      out << a[i]
++      i -= 1
++    end
++    out
++  end
++
++  def include?(obj)
++    raise NoMethodError, "undefined method 'include?' for nil" if nil.equal?(self)
++    found = false
++    each do |x|
++      if x == obj
++        found = true
++        break
++      end
++    end
++    found
++  end
++
++  # nested Arrays are joined in place, with the same separator, by a
++  # stack of (Array, index) rather than a recursive call
++  def join(sep = nil)
++    raise NoMethodError, "undefined method 'join' for nil" if nil.equal?(self)
++    if !sep.nil? && !sep.is_a?(String)
++      raise TypeError, "no implicit conversion of #{(sep == true || sep == false) ? sep.inspect : sep.class} into String"
++    end
++    out = String.new
++    lead = true
++    items = []
++    each { |x| items << x }
++    arrs = [items]
++    idxs = [0]
++    while !arrs.empty?
++      a = arrs[-1]
++      i = idxs[-1]
++      if i >= a.length
++        arrs.pop
++        idxs.pop
++      else
++        idxs[-1] = i + 1
++        x = a[i]
++        if x.is_a?(Array)
++          k = 0
++          while k < arrs.length
++            raise ArgumentError, "recursive array join" if arrs[k].equal?(x)
++            k += 1
++          end
++          arrs << x
++          idxs << 0
++        else
++          out << sep if !lead && !sep.nil?
++          lead = false
++          out << (x.is_a?(String) ? x : x.to_s)
++        end
++      end
++    end
++    out
++  end
++
++  # min / max without a count: the first element as it comes, then each
++  # later one against the best so far, as rb_ary_min yields (v, best)
++  # count(item) (rb_ary_count with an argument: rb_equal(e, item), that is e == item)
++  def count_item(item)
++    raise NoMethodError, "undefined method 'count' for nil" if nil.equal?(self)
++    n = 0
++    each { |x| n += 1 if x == item }
++    n
++  end
++
++  def __min1(rev)
++    best = nil
++    found = false
++    each do |v|
++      if found
++        c = __cmpint(yield(v, best), v, best)
++        best = v if rev ? c > 0 : c < 0
++      else
++        best = v
++        found = true
++      end
++    end
++    best
++  end
++
++  # min(n) / max(n): CRuby's rb_nmin_run over the elements themselves, the
++  # cut (__nmin_cut) by the comparison the block gives, the kept ones
++  # sorted by it (__msort) and reversed for max
++  def __nmin(n, rev)
++    raise ArgumentError, "negative size (#{n})" if n < 0
++    if n == 0
++      []
++    else
++      buf = []
++      limit = nil
++      limited = false
++      each do |x|
++        keep = true
++        if limited
++          c = __cmpint(yield(x, limit), x, limit)
++          keep = rev ? c > 0 : c < 0
++        end
++        if keep
++          buf << x
++          if buf.size / 4 == n
++            limit = __nmin_cut(buf, n, rev) { |a, b| yield a, b }
++            limited = true
++          end
++        end
++      end
++      __nmin_cut(buf, n, rev) { |a, b| yield a, b } if buf.size > n
++      sorted = __msort_of(buf) { |a, b| yield a, b }
++      rev ? sorted.reverse! : sorted
++    end
++  end
++
++  # CRuby's nmin_filter over the elements (by = 0): leaves the n best first
++  # and answers the cut element, the last pivot
++  def __nmin_cut(buf, n, rev)
++    left = 0
++    right = buf.size - 1
++    store = 0
++    while true
++      piv = left + (right - left) / 2
++      t = buf[piv]; buf[piv] = buf[right]; buf[right] = t
++      piv = right
++      store = left
++      npiv = 1
++      i = left
++      while i <= right - npiv
++        c = __cmpint(yield(buf[i], buf[piv]), buf[i], buf[piv])
++        if c == 0
++          w = right - npiv
++          t = buf[i]; buf[i] = buf[w]; buf[w] = t
++          npiv += 1
++        else
++          if rev ? c > 0 : c < 0
++            t = buf[i]; buf[i] = buf[store]; buf[store] = t
++            store += 1
++          end
++          i += 1
++        end
++      end
++      j = store
++      i = right
++      while right - npiv < i
++        if j <= i
++          t = buf[i]; buf[i] = buf[j]; buf[j] = t
++          j += 1
++        end
++        i -= 1
++      end
++      break if store <= n && n <= store + npiv
++      if n < store
++        right = store - 1
++      else
++        left = store + npiv
++      end
++    end
++    limit = buf[store]
++    buf.pop while buf.size > n
++    limit
++  end
++
++  def __msort
++    a = []
++    each { |x| a << x }
++    __msort_of(a) { |x, y| yield x, y }
++  end
++
++  # a bottom-up merge sort, stable; two elements are compared once, (a[0],
++  # a[1]), as CRuby's sort compares them. Three or more are compared in
++  # another order than CRuby's qsort (a comparator with side effects shows it)
++  def __msort_of(src)
++    a = src
++    n = a.length
++    width = 1
++    while width < n
++      out = []
++      lo = 0
++      while lo < n
++        mid = lo + width
++        mid = n if mid > n
++        hi = lo + 2 * width
++        hi = n if hi > n
++        i = lo
++        j = mid
++        while i < mid && j < hi
++          if __cmpint(yield(a[i], a[j]), a[i], a[j]) <= 0
++            out << a[i]
++            i += 1
++          else
++            out << a[j]
++            j += 1
++          end
++        end
++        while i < mid
++          out << a[i]
++          i += 1
++        end
++        while j < hi
++          out << a[j]
++          j += 1
++        end
++        lo = hi
++      end
++      a = out
++      width *= 2
++    end
++    n < 2 ? a.dup : a
++  end
++
++  # CRuby's rb_cmpint: nil cannot order the pair; an Integer by its sign;
++  # anything else by its own > 0 and < 0
++  def __cmpint(v, a, b)
++    __nmin_cmp_fail(a, b) if v.nil?
++    if v.is_a?(Integer)
++      v > 0 ? 1 : (v < 0 ? -1 : 0)
++    elsif v > 0
++      1
++    elsif v < 0
++      -1
++    else
++      0
++    end
++  end
+ end
+diff --git a/src/analyze.c b/src/analyze.c
+index 024444d6e3..0c5bc4c5a6 100644
+--- a/src/analyze.c
++++ b/src/analyze.c
+@@ -16,6 +16,7 @@
+ #include "value_pos.h"
+ #include "builtin_names.h"
+ #include "holder.h"
++int refdef_mode(void);   /* experiment, analyze_desugar.c */
+ 
+ static int narrow_int_table_ivars(Compiler *c, int in_round);  /* declared early: the fixpoint calls it */
+ int callee_param_is_declared_kwarg(Compiler *c, Scope *m, const char *name);
+@@ -11568,9 +11569,16 @@ static void enum_chain_node(Compiler *c, LowerCtx *lc, int id) {
+        elements in max(n)'s answer is its selection's, and not followed.)
+        A count written as itself, `max(n)`, is read the same way, as `[n]`:
+        `[1, 2].max(0) { raise }` is [] and max(nil) is a bare max too. */
++/* Experiment (SPINEL_REFDEF): an Array receiver the reference
++   definitions serve keeps max(n) { cmp } as written, for
++   desugar_builtin_enum_calls to send to builtins/enumerable.rb's max */
++int refdef_keep = 0;
++{ int rm = refdef_mode();
++  if (rm) { TyKind mrt = infer_type(c, recv);
++            refdef_keep = mrt == TY_POLY || mrt == TY_UNKNOWN || (rm == 2 && (ty_is_array(mrt) || ty_is_obj_array(mrt) || nt_kind(nt, recv) == NK_ArrayNode)); } }
+     if (man == 1 && mbty && (mbk == NK_BlockNode || mek == NK_LocalVariableReadNode ||
+                              mek == NK_ConstantReadNode || mek == NK_SymbolNode) &&
+-        !nt_int(nt, id, "minmax_kept", 0)) {
++        !nt_int(nt, id, "minmax_kept", 0) && !refdef_keep) {
+       int own = minmax_n_branch(c, lc, id, recv, nm);
+       if (own == -2) return;
+       if (own >= 0) { id = own; mblk = nt_ref(nt, id, "block"); margs = nt_ref(nt, id, "arguments"); }
+diff --git a/src/analyze_desugar.c b/src/analyze_desugar.c
+index bc9913d5da..0cf439957f 100644
+--- a/src/analyze_desugar.c
++++ b/src/analyze_desugar.c
+@@ -21,6 +21,7 @@
+ #include <ctype.h>
+ #include <limits.h>
+ #include <stdlib.h>
++int refdef_mode(void);   /* experiment (SPINEL_REFDEF), below */
+ 
+ /* Does recv, or a call it is made by, carry a block (`y(o) { |v| v }`,
+    `y(o) { |v| [v] }[0]`), or is it a local such a call is written to? */
+@@ -26324,6 +26325,11 @@ static int enum_site_one(Compiler *c, const EnumSiteCtx *x, int id, int **nbp, i
+       }
+       cn0 = alias->target;
+     }
++    /* (experiment, SPINEL_REFDEF: count(item) is count_item's definition) */
++    if (cn0 && sp_streq(cn0, "count") && !super_site && !send_site && refdef_mode()) {
++      int cac = 0; nt_call_args(nt, id, &cac);
++      if (cac == 1 && builtin_enum_name_index("count_item") >= 0) cn0 = "count_item";
++    }
+     int bi = builtin_enum_name_index(cn0);
+     if (bi < 0 || !enum_site_has_gdef(x, bi)) RET(1);
+     if (enum_site_gdef_int(x, bi, "enum_self_only") && !nt_ignore_visibility(nt, id)) RET(1);
+@@ -28768,6 +28774,25 @@ static int poly_recv_cmethod_answers(Compiler *c, int id, const char *qn) {
+   }
+   return 0;
+ }
++/* Experiment (SPINEL_REFDEF): which receivers the eight reference
++   definitions serve. 0 none, 1 a boxed Array, 2 every Array. */
++int refdef_mode(void) {
++  static int m = -1;
++  if (m < 0) {
++    const char *e = getenv("SPINEL_REFDEF");
++    m = !e ? 0 : sp_streq(e, "all") ? 2 : sp_streq(e, "boxed") ? 1 : 0;
++  }
++  return m;
++}
++static int refdef_name(const char *n) {
++  static const char *const names[] = { "first", "sort", "min", "max", "reverse", "include?", "join", NULL };
++  for (int k = 0; names[k]; k++) if (sp_streq(n, names[k])) return 1;
++  return 0;
++}
++static int call_argc_nt(const NodeTable *nt, int id) {
++  int an = 0; call_args(nt, id, &an);
++  return an;
++}
+ static int desugar_builtin_enum_calls_held(Compiler *c) {
+   if (sp_builtin_enum_names_n == 0) return 0;
+   NodeTable *nt = (NodeTable *)c->nt;
+@@ -28885,6 +28910,41 @@ static int desugar_builtin_enum_calls_held(Compiler *c) {
+       }
+       else if (!ty_is_array(rft) && !rf_lit) continue;
+     }
++    /* Experiment (SPINEL_REFDEF): the eight Array methods builtins/enumerable.rb
++       gives reference definitions of (first, sort, min, max, reverse, include?,
++       join, and count with an argument) take that definition only for an
++       Array: "boxed" sends a boxed receiver that holds an Array there (the
++       call as written for any other class, as rfind does), "all" sends a
++       typed Array too. Unset, every such call keeps its route. */
++    if (name && refdef_name(name) && !sp_streq(name, "count")) {
++      int rm = refdef_mode();
++      int rr = nt_ref(nt, id, "receiver");
++      TyKind rrt = rr >= 0 ? infer_type(c, rr) : TY_UNKNOWN;
++      int rr_lit = rr >= 0 && nt_kind(nt, rr) == NK_ArrayNode;
++      /* (a typed Array that may be nil takes the definition too: its first
++         line raises CRuby's NoMethodError for nil) */
++      if (rm >= 1 && rrt == TY_POLY && !nt_int(nt, id, "enum_wo_own", 0) && builtin_enum_name_index(name) >= 0) {
++        bname = name; wo_arm = 1; wo_cls = "Array";
++      }
++      /* (max(n) { cmp } has no emitter: it was served by a lowering
++         through sort, which an Array receiver skips under the experiment,
++         so it takes the definition in either mode) */
++      else if (!((rm == 2 || (rm == 1 && (sp_streq(name, "min") || sp_streq(name, "max")) &&
++                              call_argc_nt(nt, id) == 1 && nt_ref(nt, id, "block") >= 0)) &&
++                 (ty_is_array(rrt) || ty_is_obj_array(rrt) || rr_lit))) continue;
++    }
++    /* count(item): its site's copy is count_item's definition (enum_site_copy
++       picks it under SPINEL_REFDEF; master's count, which serves the block
++       form, is left as it is). A boxed receiver takes it when the value is
++       an Array (the call as written otherwise), a typed Array only under
++       "all"; any other count(item) keeps its route. */
++    if (name && sp_streq(name, "count") && refdef_mode() && call_argc_nt(nt, id) == 1 &&
++        builtin_enum_name_index("count_item") >= 0) {
++      int cr = nt_ref(nt, id, "receiver");
++      TyKind crt = cr >= 0 ? infer_type(c, cr) : TY_UNKNOWN;
++      if (crt == TY_POLY && !nt_int(nt, id, "enum_wo_own", 0)) { wo_arm = 1; wo_cls = "Array"; }
++      else if (!(refdef_mode() == 2 && (ty_is_array(crt) || ty_is_obj_array(crt) || (cr >= 0 && nt_kind(nt, cr) == NK_ArrayNode)))) continue;
++    }
+     if (builtin_enum_name_index(bname ? bname : name) < 0) continue;
+     int recv = nt_ref(nt, id, "receiver");
+     if (recv < 0) continue;
+diff --git a/src/boot_tables.inc b/src/boot_tables.inc
+index 818afd2c68..50ecc843c3 100644
+--- a/src/boot_tables.inc
++++ b/src/boot_tables.inc
+@@ -10,11 +10,14 @@ static const char *const sp_gen_boot_builtins_comparable[] = {
+   "l:__cmp_repr", "m:between?", "m:clamp"
+ };
+ static const char *const sp_gen_boot_builtins_enumerable[] = {
+-  "l:__drop_while_enum", "l:__nmin_by", "l:__nmin_cmp_fail", "l:__nmin_filter", "l:__nmin_sort",
+-  "l:__no_false", "l:__take_while_enum", "m:all?", "m:any?", "m:count", "m:cycle", "m:drop_while",
+-  "m:each_with_index", "m:each_with_object", "m:filter_map", "m:find", "m:find_index", "m:flat_map",
+-  "m:grep", "m:grep_v", "m:group_by", "m:inject", "m:max_by", "m:min_by", "m:minmax", "m:minmax_by",
+-  "m:none?", "m:one?", "m:partition", "m:reduce", "m:rfind", "m:take_while", "m:tally"
++  "l:__cmpint", "l:__drop_while_enum", "l:__min1", "l:__msort", "l:__msort_of", "l:__nmin",
++  "l:__nmin_by", "l:__nmin_cmp_fail", "l:__nmin_cut", "l:__nmin_filter", "l:__nmin_sort",
++  "l:__no_false", "l:__take_while_enum", "m:all?", "m:any?", "m:count", "m:count_item", "m:cycle",
++  "m:drop_while", "m:each_with_index", "m:each_with_object", "m:filter_map", "m:find",
++  "m:find_index", "m:first", "m:flat_map", "m:grep", "m:grep_v", "m:group_by", "m:include?",
++  "m:inject", "m:join", "m:max", "m:max_by", "m:min", "m:min_by", "m:minmax", "m:minmax_by",
++  "m:none?", "m:one?", "m:partition", "m:reduce", "m:reverse", "m:rfind", "m:sort", "m:take_while",
++  "m:tally"
+ };
+ static const char *const sp_gen_boot_builtins_enumerator[] = {
+   "l:__enumw_each_cons", "l:__enumw_each_entry", "l:__enumw_each_slice",
+@@ -87,7 +90,7 @@ typedef struct { const char *lib; const char *const *entries; int n; } SpBootEnt
+ static const SpBootEntryTable sp_gen_boot_tables[] = {
+   { "backtrace_locations", sp_gen_boot_backtrace_locations, 2 },
+   { "builtins/comparable", sp_gen_boot_builtins_comparable, 3 },
+-  { "builtins/enumerable", sp_gen_boot_builtins_enumerable, 33 },
++  { "builtins/enumerable", sp_gen_boot_builtins_enumerable, 47 },
+   { "builtins/enumerator", sp_gen_boot_builtins_enumerator, 15 },
+   { "builtins/file_foreach_first", sp_gen_boot_builtins_file_foreach_first, 1 },
+   { "builtins/gem", sp_gen_boot_builtins_gem, 1 },
+@@ -116,9 +119,11 @@ static const char *const sp_gen_builtin_defs_enum[] = {
+   "minmax", "filter_map", "flat_map", "count", "any?", "all?", "none?", "one?", "find", "rfind",
+   "find_index", "each_with_index", "take_while", "drop_while", "__take_while_enum",
+   "__drop_while_enum", "inject", "reduce", "grep", "grep_v", "__nmin_by", "__nmin_filter",
+-  "__nmin_sort", "__nmin_cmp_fail", "__no_false"
++  "__nmin_sort", "__nmin_cmp_fail", "__no_false", "first", "min", "max", "sort", "reverse",
++  "include?", "join", "count_item", "__min1", "__nmin", "__nmin_cut", "__msort", "__msort_of",
++  "__cmpint"
+ };
+-#define SP_GEN_BUILTIN_DEFS_ENUM_N 33
++#define SP_GEN_BUILTIN_DEFS_ENUM_N 47
+ static const char *const sp_gen_builtin_defs_integer[] = {
+   "digits", "bit_length", "gcd", "lcm", "gcdlcm", "ceildiv", "remainder", "fdiv"
+ };
