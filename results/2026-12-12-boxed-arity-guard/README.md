@@ -137,3 +137,14 @@ change:
 
 The 20 case-mapping findings left were there before the change: `upcase!` and the others on a nil receiver, where
 Spinel raises ArgumentError and CRuby raises NoMethodError.
+
+[matz/spinel#15012](https://github.com/matz/spinel/pull/15012) fixes them. It is a draft until upstream's gate
+has run here. The call is emitted behind `sp_case_opts_check` (`emit_case_opts_guard` in `src/codegen_call.c`),
+which raised for a bad option whatever the receiver was. Where Spinel holds the receiver in a temp (one read out
+of an Array, or a computed one with a block), the receiver's nil check comes after that check. The check now
+returns on a nil receiver, after the arguments have run, and the call raises NoMethodError. The forms without `!`
+failed the same way (`[r][0].upcase(7)`), though the probe found none of them; the PR's test covers them.
+The probe ran every String and Symbol op (9,614 cases) on master f6560557f, with and without the change:
+
+- 20 cases are fixed, the same 20 by id.
+- No case is new or changed.
