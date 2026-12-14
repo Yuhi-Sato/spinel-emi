@@ -8,6 +8,10 @@
 # split  pick a method defined once in the file (a name no built-in class has) that is called at two or more places
 #        that ran, put a copy `name_emiN` right after the `def`, and call the copy from some of those places.
 #
+# merge  find methods of one class (or the top level) with the same parameters and body but different names, delete
+#        all but one and call the survivor from every call of the others. The one signature now sees the types of
+#        all of them (the same direction as widen.rb, made from the program's own code).
+#
 # ruby mutators/split.rb --limit 200 --mutants 4 [--mode split] [--jobs 4] [--seed 1] [--out out/split]
 require_relative '../lib/harness'
 
@@ -76,8 +80,56 @@ def mutate_split(src, rng, ctx, opt)
   [m, desc]
 end
 
+# defs keyed by [enclosing scope, parameters and body text]; a group of two or more is a merge candidate
+class Scopes < Prism::Visitor
+  attr_reader :groups
+
+  def initialize(src)
+    @src = src
+    @stack = [:top]
+    @groups = Hash.new { |h, k| h[k] = [] }
+    super()
+  end
+
+  def visit_class_node(n) = (@stack.push(n.location.start_offset); super; @stack.pop)
+  def visit_module_node(n) = (@stack.push(n.location.start_offset); super; @stack.pop)
+
+  def visit_def_node(n)
+    if n.receiver.nil?
+      t = @src.byteslice(n.location.start_offset, n.location.length)
+      sig = t.byteslice((n.name_loc.end_offset - n.location.start_offset)..)
+      @groups[[@stack.last, sig]] << n
+    end
+    super
+  end
+end
+
+def mutate_merge(src, rng, ctx, opt)
+  res = Prism.parse(src)
+  return nil unless res.success?
+  sc = Scopes.new(src)
+  res.value.accept(sc)
+  v = Collect.new(ctx[:coverage] || {})
+  res.value.accept(v)
+  groups = sc.groups.values.select do |g|
+    g.size >= 2 && g.map { |d| d.name.to_s }.uniq.size == g.size &&
+      g.all? { |d| d.name.to_s =~ NAME && !builtin_name?(d.name.to_s) && v.defs[d.name.to_s].size == 1 }
+  end
+  return nil if groups.empty?
+  g = groups.sample(random: rng)
+  keep = g.sample(random: rng)
+  edits = []
+  (g - [keep]).each do |d|
+    edits << [d.location.start_offset, d.location.length, '']
+    v.calls[d.name.to_s].each { |c| edits << [c[:loc].start_offset, c[:loc].length, keep.name.to_s] }
+  end
+  m = EMI.splice(src, edits)
+  return nil unless Prism.parse(m).success?
+  [m, ["merge #{g.map { |d| d.name.to_s }.join(', ')} into #{keep.name}"]]
+end
+
 def mutate(src, rng, ctx, opt)
-  mutate_split(src, rng, ctx, opt)
+  opt[:mode] == 'merge' ? mutate_merge(src, rng, ctx, opt) : mutate_split(src, rng, ctx, opt)
 end
 
 if $0 == __FILE__
