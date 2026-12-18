@@ -1,0 +1,334 @@
+build	block_local_fresh_in_yield_value-1	/tmp/emi-valuse-18734/block_local_fresh_in_yield_value/m1.rb:7: error: incompatible type for argument 2 of 'sp_IntArray_push'
+		use line 9 (LocalVariableWriteNode): emi_u0 = (…); p emi_u0 if ARGV.any? | use line 10 (IfNode): $emi_u1 = (…)
+build	builtin_new_chain_at_call-1	/tmp/emi-valuse-18734/builtin_new_chain_at_call/m1.rb:13: error: assignment to 'sp_IntArray *' from 'sp_int' {aka 'long int'} makes pointer 
+		use line 13 (CallNode): emi_u0 = (…); p emi_u0 if ARGV.any? | use line 14 (CallNode): emi_u1 = (…)
+build	builtin_new_chain_at_call-2	/tmp/emi-valuse-18734/builtin_new_chain_at_call/m2.rb:13: error: assignment to 'sp_IntArray *' from 'sp_int' {aka 'long int'} makes pointer 
+		use line 13 (CallNode): emi_u0 = (…); emi_u0.inspect if ARGV.any? | discard line 14 (CallNode): …; nil
+build	builtin_path_beside_nested_namesake_write-0	/tmp/emi-valuse-18734/builtin_path_beside_nested_namesake_write/m0.rb:10: error: invalid initializer
+		use line 10 (CallNode): (…).tap { } | use line 18 (CallNode): emi_u = (…)
+build	builtin_private_method_call_on_value-0	/tmp/emi-valuse-18734/builtin_private_method_call_on_value/m0.rb:6: error: incompatible types when assigning to type 'sp_RbVal' from type 's
+		use line 6 (LocalVariableWriteNode): [(…)] | discard line 41 (CallNode): …; nil
+build	ctor_initialize_redef_elsewhere-0	spinel: /tmp/emi-valuse-18734/ctor_initialize_redef_elsewhere/m0.rb:22: warning: Module#include is not supported (raises NotImplementedError
+		use line 22 (CallNode): emi_u = (…) | use line 15 (ForwardingSuperNode): (…).tap { }
+build	env_through_method_answer-0	
+		use line 23 (IfNode): (…).tap { }
+build	exc_reopen_unbuilt_exception_initialize-0	/tmp/spinel_out_22070_0.c:328: error: unknown type name 'sp_LoadError'
+		use line 8 (SuperNode): $emi_u0 = (…) | use line 17 (SuperNode): $emi_u1 = (…)
+build	exc_reopen_unbuilt_exception_initialize-1	/tmp/emi-valuse-18734/exc_reopen_unbuilt_exception_initialize/m1.rb:11: error: unknown type name 'sp_NoMemoryError'
+		use line 19 (CallNode): $emi_u0 = (…) | use line 11 (SuperNode): emi_u1 = (…)
+build	exc_reopen_unbuilt_exception_initialize-2	/tmp/emi-valuse-18734/exc_reopen_unbuilt_exception_initialize/m2.rb:17: error: unknown type name 'sp_SystemCallError'
+		use line 17 (SuperNode): (…).tap { } | discard line 8 (SuperNode): …; nil
+build	include_chain_super_builtin_reopen-2	spinel: /tmp/emi-valuse-18734/include_chain_super_builtin_reopen/m2.rb:3: warning: Module#include is not supported (raises NotImplementedErr
+		use line 3 (CallNode): emi_u0 = (…); emi_u0.inspect if ARGV.any? | use line 41 (CallNode): (…).tap { }
+build	inject_empty_seed_typed-1	/tmp/emi-valuse-18734/inject_empty_seed_typed/m1.rb:20: error: passing argument 1 of 'sp_oint_of' makes integer from pointer without a cast 
+		use line 20 (IfNode): emi_u0 = (…); emi_u0.inspect if ARGV.any? | use line 31 (CallNode): [(…)]
+build	int_pow_negative_bignum-0	/tmp/emi-valuse-18734/int_pow_negative_bignum/m0.rb:43: error: incompatible type for argument 1 of 'sp_oint_of'
+		use line 43 (CallNode): $emi_u0 = (…) | use line 27 (CallNode): emi_u1 = (…); emi_u1.inspect if ARGV.any?
+build	range_each_index_no_method-0	/tmp/emi-valuse-18734/range_each_index_no_method/m0.rb:8: error: invalid initializer
+		use line 8 (CallNode): (…).tap { }
+build	when_splat_rational_complex-0	/tmp/emi-valuse-18734/when_splat_rational_complex/m0.rb:18: error: invalid operands to binary == (have 'sp_int' {aka 'long int'} and 'sp_Rat
+		use line 18 (CaseNode): [(…)] | use line 27 (CaseNode): $emi_u1 = (…)
+build	when_splat_rational_complex-1	/tmp/emi-valuse-18734/when_splat_rational_complex/m1.rb:18: error: invalid operands to binary == (have 'sp_int' {aka 'long int'} and 'sp_Rat
+		use line 23 (CaseNode): (…).tap { } | use line 18 (CaseNode): emi_u1 = (…)
+wrong	absolute_class_reopen_inside_module-0	line 1: expected "\"hi2\"" got ""
+		use line 10 (CallNode): emi_u0 = (…); p emi_u0 if ARGV.any?
+wrong	absolute_class_reopen_inside_module-1	line 1: expected "\"hi2\"" got ""
+		use line 10 (CallNode): (…).tap { }
+wrong	absolute_class_reopen_inside_module-2	line 1: expected "\"hi2\"" got ""
+		use line 19 (CallNode): emi_u0 = (…); p emi_u0 if ARGV.any? | use line 10 (CallNode): (…).tap { }
+wrong	alias_of_send_program_send-1	line 2: expected "\"M send [:y]\"" got ""
+		use line 16 (CallNode): $emi_u0 = (…) | use line 27 (CallNode): [(…)]
+wrong	attr_accessor_in_extended_module_method-1	line 15: expected "2" got ""
+		use line 49 (CallNode): emi_u0 = (…) | use line 82 (CallNode): emi_u1 = (…); p emi_u1 if ARGV.any?
+wrong	attr_splat_local_and_singleton-2	line 9: expected "\"Panel\"" got ""
+		use line 29 (CallNode): emi_u0 = (…); p emi_u0 if ARGV.any?
+wrong	base_method_spliced_into_subclass_yielding_call-2	line 1: expected "[<label for=\"title\">Title</label>]" got ""
+		use line 17 (LocalVariableOrWriteNode): [(…)] | use line 49 (CallNode): emi_u1 = (…); p emi_u1 if ARGV.any?
+wrong	bigint_nullable_not_override-2	line 2: expected "true" got "false"
+		use line 17 (IfNode): emi_u0 = (…)
+wrong	block_arg_paren_sequence_proc-2	line 1: expected "[:a]" got "[0]"
+		use line 8 (CallNode): (…).tap { } | use line 10 (CallNode): (…).tap { }
+wrong	block_given_lifted_yield_memo_local-2	line 1: expected "[1, 2]" got ""
+		use line 7 (CallNode): emi_u0 = (…); p emi_u0 if ARGV.any?
+wrong	boxed_nil_into_typed_slot-0	line 10: expected "[nil, nil]" got ""
+		use line 41 (MultiWriteNode): emi_u0 = (…); p emi_u0 if ARGV.any? | use line 20 (IfNode): $emi_u1 = (…)
+wrong	boxed_string_prepend_duplicate_arguments-2	line 1: expected "312" got ""
+		use line 10 (CallNode): emi_u0 = (…)
+wrong	builtin_mixin_ivars-1	line 5: expected "FrozenError" got ""
+		use line 7 (CallNode): [(…)]
+wrong	builtin_prepended_forward_unknown_keyword_chain-0	line 1: expected "\"unknown keyword: :foo\"" got ""
+		use line 12 (CallNode): (…).tap { } | use line 9 (ForwardingSuperNode): emi_u1 = (…)
+wrong	case_when_object_value_eq-0	line 5: expected ":five" got ""
+		use line 23 (CallNode): $emi_u0 = (…)
+wrong	class_body_self_call_private_attr-2	line 6: expected "[6]" got "nil"
+		use line 36 (CallNode): emi_u0 = (…); p emi_u0 if ARGV.any? | use line 44 (InstanceVariableWriteNode): [(…)]
+wrong	class_eval_block_own_local_scope-2	line 1: expected "[11, 2]" got ""
+		use line 12 (CallNode): emi_u0 = (…); p emi_u0 if ARGV.any? | discard line 14 (CallNode): …; nil
+wrong	class_header_after_builder_through_call-2	line 1: expected "2" got ""
+		use line 3 (CallNode): emi_u = (…) | use line 14 (CallNode): $emi_u1 = (…)
+wrong	class_include_p_super-0	line 1: expected "false" got ""
+		use line 20 (SuperNode): $emi_u0 = (…) | use line 7 (CallNode): emi_u1 = (…); p emi_u1 if ARGV.any?
+wrong	class_new_superclass_ancestors-0	line 2: expected "C3 superclass must be an instance of Class (given an instanc" got ""
+		discard line 28 (CallNode): …; nil | use line 23 (CallNode): (…).tap { }
+wrong	class_new_superclass_ancestors-1	line 4: expected "C8 superclass must be an instance of Class (given an instanc" got ""
+		use line 48 (CallNode): $emi_u0 = (…)
+wrong	class_reopen_behind_extended_module-1	line 1: expected "[:tracker]" got ""
+		use line 34 (CallNode): emi_u = (…) | use line 23 (CallNode): (…).tap { }
+wrong	compile_time_define_method_direct-0	line 1: expected "42" got ""
+		use line 7 (CallNode): emi_u0 = (…); emi_u0.inspect if ARGV.any? | use line 2 (CallNode): (…).tap { }
+wrong	compile_time_define_method_direct-2	line 1: expected "42" got ""
+		use line 3 (CallNode): emi_u0 = (…); p emi_u0 if ARGV.any? | use line 2 (CallNode): [(…)]
+wrong	conditional_def_over_inherited-0	line 11: expected ":base" got ""
+		use line 88 (CallNode): (…).tap { } | use line 95 (CallNode): $emi_u1 = (…)
+wrong	conditional_def_over_inherited-1	line 7: expected "3" got ""
+		use line 55 (CallNode): [(…)]
+wrong	const_defined_builtin_scoped-0	line 17: expected "true" got ""
+		use line 20 (CallNode): emi_u0 = (…); p emi_u0 if ARGV.any?
+wrong	const_lookup_ancestors_on_collision-0	line 11: expected ":inner" got ""
+		use line 47 (CallNode): emi_u0 = (…); p emi_u0 if ARGV.any? | use line 60 (CallNode): emi_u1 = (…); emi_u1.inspect if ARGV.any?
+wrong	const_lookup_ancestors_on_collision-1	line 11: expected ":inner" got ""
+		use line 60 (CallNode): emi_u0 = (…); p emi_u0 if ARGV.any?
+wrong	const_lookup_ancestors_on_collision-2	line 8: expected "3" got ""
+		use line 26 (CallNode): emi_u0 = (…); emi_u0.inspect if ARGV.any?
+wrong	const_path_no_toplevel-0	line 1: expected "1" got ""
+		use line 21 (CallNode): emi_u0 = (…); emi_u0.inspect if ARGV.any?
+wrong	const_visibility_missing_name_error-2	line 4: expected "\"constant Ns::Deep::C not defined\"" got "\"undefined method 'private_constant' for class Ns::Deep\""
+		use line 35 (CallNode): emi_u = (…)
+wrong	cvar_default_from_module-0	line 4: expected "\"d1\"" got ""
+		use line 15 (CallNode): emi_u0 = (…); p emi_u0 if ARGV.any? | use line 13 (CallNode): [(…)]
+wrong	cvar_reflection_const_path-1	line 1: expected ":value" got ""
+		use line 31 (IfNode): [(…)] | use line 21 (CallNode): emi_u1 = (…); emi_u1.inspect if ARGV.any?
+wrong	define_method_kernel_instance_method_class_eval_def-1	line 1: expected "123" got ""
+		use line 31 (CallNode): emi_u0 = (…) | use line 7 (CallNode): $emi_u1 = (…)
+wrong	define_method_kernel_respond_to-0	line 10: expected "true" got ""
+		use line 29 (CallNode): $emi_u0 = (…)
+wrong	define_method_late_replaces_inherited-2	line 1: expected "\"plain 1\"" got ""
+		use line 11 (CallNode): emi_u0 = (…)
+wrong	define_method_module_def_in_begin-0	line 1: expected "\"b!\"" got ""
+		use line 15 (CallNode): emi_u0 = (…); emi_u0.inspect if ARGV.any? | use line 28 (CallNode): emi_u1 = (…)
+wrong	define_method_module_def_in_begin-1	line 1: expected "\"b!\"" got ""
+		use line 29 (CallNode): (…).tap { } | use line 28 (CallNode): (…).tap { }
+wrong	define_method_parameters-1	line 1: expected "10" got ""
+		use line 2 (CallNode): emi_u0 = (…); p emi_u0 if ARGV.any? | discard line 10 (CallNode): …; nil
+wrong	define_method_proc_value_runs_on_receiver-0	line 1: expected "205" got ""
+		use line 21 (CallNode): emi_u0 = (…); p emi_u0 if ARGV.any? | use line 65 (CallNode): emi_u1 = (…); emi_u1.inspect if ARGV.any?
+wrong	define_method_unbound_method-2	line 1: expected "40" got ""
+		use line 15 (CallNode): emi_u0 = (…); p emi_u0 if ARGV.any? | use line 6 (CallNode): (…).tap { }
+wrong	defined_const_path_scope_call_on_constant-0	line 9: expected "nil" got ""
+		use line 27 (CallNode): emi_u0 = (…)
+wrong	defined_const_path_scope_call_on_constant-2	line 9: expected "nil" got ""
+		use line 40 (CallNode): emi_u = (…) | use line 27 (CallNode): emi_u1 = (…); p emi_u1 if ARGV.any?
+wrong	enum_alias_outer_each-2	line 1: expected "[10, 20]" got ""
+		use line 6 (CallNode): [(…)] | use line 11 (CallNode): (…).tap { }
+wrong	enum_no_each_slice_var_count-1	line 1: expected "Enumerator" got ""
+		use line 24 (GlobalVariableOperatorWriteNode): (…).tap { } | use line 4 (CallNode): (…).tap { }
+wrong	enum_reopen_builtin_unowned_names_mixin-0	line 1: expected "[[:a, 1]]" got ""
+		use line 10 (CallNode): $emi_u0 = (…) | use line 20 (CallNode): $emi_u1 = (…)
+wrong	enum_subclass_own_map_defined_later-1	line 1: expected "before: [3, 6] Array" got ""
+		use line 5 (CallNode): [(…)] | discard line 29 (CallNode): …; nil
+wrong	enumerable_extrema_leading_nil-2	line 26: expected "1" got ""
+		use line 54 (CallNode): [(…)] | use line 45 (CallNode): emi_u1 = (…)
+wrong	enumerable_undef_self-2	line 40: expected ":each" got ""
+		use line 56 (CallNode): emi_u0 = (…) | use line 68 (CallNode): (…).tap { }
+wrong	extend_self_attr_accessor-0	line 7: expected "1" got ""
+		use line 31 (CallNode): emi_u0 = (…) | use line 21 (CallNode): emi_u1 = (…)
+wrong	feature_hook_class_eval_def-0	line 1: expected ":foo" got ""
+		use line 33 (CallNode): emi_u0 = (…) | use line 44 (CallNode): (…).tap { }
+wrong	feature_hook_class_eval_def-1	line 1: expected ":foo" got ""
+		use line 33 (CallNode): emi_u0 = (…); p emi_u0 if ARGV.any?
+wrong	feature_hook_class_eval_nesting-0	line 1: expected "Host::Inner" got ""
+		use line 33 (CallNode): $emi_u0 = (…) | use line 20 (CallNode): emi_u1 = (…); emi_u1.inspect if ARGV.any?
+wrong	feature_hook_class_eval_nesting-2	line 1: expected "Host::Inner" got ""
+		use line 7 (ForwardingSuperNode): [(…)]
+wrong	gvar_read_through_enum_helper_before_write-0	line 1: expected "[\"nil\"]" got ""
+		use line 26 (YieldNode): $emi_u0 = (…) | use line 13 (CallNode): $emi_u1 = (…)
+wrong	gvar_read_through_enum_helper_before_write-1	line 1: expected "[\"nil\"]" got ""
+		use line 13 (CallNode): emi_u0 = (…); p emi_u0 if ARGV.any? | use line 29 (LocalVariableWriteNode): [(…)]
+wrong	hook_param_class-0	line 2: expected "[Class, \"Class\", true]" got ""
+		use line 15 (CallNode): emi_u0 = (…)
+wrong	include_guarded_class_own_def-1	line 7: expected ":dep" got ""
+		use line 44 (CallNode): (…).tap { } | use line 58 (CallNode): emi_u1 = (…); p emi_u1 if ARGV.any?
+wrong	include_guarded_class_own_def-2	line 1: expected ":c1_own" got ""
+		use line 25 (CallNode): emi_u = (…) | discard line 56 (CallNode): …; nil
+wrong	include_guarded_removed_by_send-2	line 1: expected ":dep" got ""
+		use line 21 (CallNode): [(…)]
+wrong	include_guarded_super_dep_once-0	line 1: expected "[:own, [:dep, :root]]" got ""
+		use line 13 (CallNode): emi_u0 = (…) | use line 19 (CallNode): [(…)]
+wrong	include_guarded_super_dep_once-1	line 1: expected "[:own, [:dep, :root]]" got ""
+		use line 17 (CallNode): emi_u0 = (…); emi_u0.inspect if ARGV.any? | use line 8 (LocalVariableWriteNode): $emi_u1 = (…)
+wrong	include_guarded_super_dep_once-2	line 1: expected "[:own, [:dep, :root]]" got ""
+		use line 12 (CallNode): $emi_u0 = (…) | use line 9 (CallNode): emi_u1 = (…); p emi_u1 if ARGV.any?
+wrong	include_nested_module_super-1	line 1: expected "\"mid+base\"" got ""
+		use line 12 (CallNode): emi_u0 = (…); emi_u0.inspect if ARGV.any?
+wrong	include_skips_module_class_methods-1	line 1: expected "\"Hello\"" got ""
+		use line 8 (InstanceVariableWriteNode): $emi_u0 = (…) | use line 14 (CallNode): emi_u1 = (…)
+wrong	include_skips_module_class_methods-2	line 1: expected "\"Hello\"" got ""
+		use line 14 (CallNode): (…).tap { } | use line 9 (CallNode): [(…)]
+wrong	included_hook_return_in_inner_method-2	line 1: expected "check 42" got ""
+		use line 14 (CallNode): emi_u0 = (…) | discard line 15 (CallNode): …; nil
+wrong	included_hook_self_is_module-1	line 6: expected "note B" got ""
+		use line 8 (CallNode): [(…)] | use line 74 (CallNode): (…).tap { }
+wrong	included_hook_self_is_module-2	line 15: expected "top-level describe of E" got ""
+		use line 83 (CallNode): emi_u = (…)
+wrong	included_hook_text_rescue_block-0	line 1: expected "[10, 20]" got ""
+		use line 13 (CallNode): emi_u0 = (…) | use line 6 (CallNode): emi_u1 = (…)
+wrong	included_hook_text_rescue_block-2	line 1: expected "[10, 20]" got ""
+		use line 6 (CallNode): emi_u0 = (…); p emi_u0 if ARGV.any? | use line 13 (CallNode): emi_u = (…)
+wrong	includer_override_hides_module_method-2	line 1: expected "5" got ""
+		use line 7 (CallNode): emi_u0 = (…); p emi_u0 if ARGV.any? | use line 15 (CallNode): [(…)]
+wrong	index_store_stmt_receiver_first-0	line 3: expected "[\"a\", \"r\", \"c\"]" got "[\"a\", \"b\", \"c\"]"
+		use line 20 (CallNode): emi_u0 = (…)
+wrong	index_store_stmt_receiver_first_poly-2	line 5: expected "[\"a\", \"r\", \"c\"]" got "[\"a\", 1, \"c\"]"
+		use line 26 (CallNode): [(…)]
+wrong	instance_variable_defined_on_class_self-1	line 1: expected "true" got ""
+		use line 16 (CallNode): (…).tap { }
+wrong	instance_variable_set_in_class_body_block-0	line 3: expected "5" got ""
+		use line 19 (CallNode): (…).tap { }
+wrong	is_a_builtin_module_of_boxed_object-2	line 1: expected "Version: true false true" got ""
+		use line 10 (CallNode): emi_u0 = (…); emi_u0.inspect if ARGV.any?
+wrong	is_a_module_of_subclass_in_inherited_method-0	line 1: expected "fetches" got ""
+		use line 15 (CallNode): emi_u0 = (…); p emi_u0 if ARGV.any?
+wrong	kernel_reopen_method_defined_inherited-1	line 5: expected "true" got "false"
+		use line 8 (CallNode): [(…)] | use line 19 (CallNode): emi_u1 = (…)
+wrong	lazy_crosses_variable_and_method-1	line 9: expected "1" got ""
+		use line 15 (CallNode): emi_u = (…)
+wrong	main_chain_capture_merges_object_and_main_includes-2	line 1: expected "\"B#f\"" got ""
+		use line 10 (CallNode): emi_u0 = (…)
+wrong	method_capture_before_definition-1	line 14: expected "R" got ""
+		use line 24 (CallNode): (…).tap { } | use line 5 (CallNode): emi_u1 = (…)
+wrong	method_owner_prepended_builtin-0	line 1: expected "Str" got ""
+		use line 18 (CallNode): (…).tap { } | discard line 35 (CallNode): …; nil
+wrong	method_owner_prepended_builtin-1	line 1: expected "Str" got ""
+		use line 17 (CallNode): emi_u0 = (…); p emi_u0 if ARGV.any? | use line 25 (CallNode): (…).tap { }
+wrong	mixin_feature_hook_cancel-0	line 1: expected "false" got ""
+		use line 10 (CallNode): emi_u0 = (…); emi_u0.inspect if ARGV.any?
+wrong	mixin_feature_hook_cancel-2	line 1: expected "false" got ""
+		use line 13 (CallNode): $emi_u0 = (…) | use line 10 (CallNode): emi_u = (…)
+wrong	mixin_feature_hook_deps_array_each-0	line 1: expected "false" got ""
+		use line 29 (CallNode): $emi_u0 = (…) | use line 40 (CallNode): (…).tap { }
+wrong	mixin_reopen_after_call-0	line 5: expected "LOUD woof" got ""
+		use line 35 (CallNode): emi_u0 = (…); emi_u0.inspect if ARGV.any?
+wrong	mixin_undefined_constant_no_hook-0	line 2: expected "widget" got ""
+		use line 27 (CallNode): emi_u0 = (…) | use line 30 (CallNode): emi_u1 = (…); emi_u1.inspect if ARGV.any?
+wrong	mixin_undefined_constant_no_hook-1	line 2: expected "widget" got ""
+		use line 27 (CallNode): emi_u = (…)
+wrong	mixin_undefined_constant_no_hook-2	line 2: expected "widget" got ""
+		use line 30 (CallNode): emi_u0 = (…); p emi_u0 if ARGV.any? | use line 27 (CallNode): (…).tap { }
+wrong	module_body_word_include-0	line 14: expected "[NoMethodError, true, :e]" got ""
+		use line 33 (CallNode): emi_u0 = (…) | use line 36 (CallNode): emi_u1 = (…); p emi_u1 if ARGV.any?
+wrong	module_body_word_include-1	line 1: expected "[:before, :q, true, true, :q, :q, [:j, :q]]" got ""
+		use line 24 (CallNode): emi_u0 = (…); p emi_u0 if ARGV.any?
+wrong	module_body_word_include-2	line 8: expected "[NoMethodError, true, false]" got "[:n, true, false]"
+		use line 20 (CallNode): $emi_u0 = (…) | use line 34 (CallNode): $emi_u1 = (…)
+wrong	module_function_ancestor_order-0	line 1: expected "\"newer\"" got ""
+		use line 53 (CallNode): emi_u0 = (…); emi_u0.inspect if ARGV.any?
+wrong	module_function_ancestor_order-2	line 1: expected "\"newer\"" got ""
+		use line 83 (CallNode): (…).tap { }
+wrong	module_function_lookup-0	line 6: expected ":ok" got ""
+		use line 41 (CallNode): emi_u0 = (…)
+wrong	module_function_lookup-2	line 9: expected "NameError" got ""
+		use line 60 (CallNode): emi_u0 = (…); p emi_u0 if ARGV.any? | use line 64 (CallNode): emi_u1 = (…)
+wrong	module_function_private_on_includer-1	line 1: expected ":g" got ""
+		use line 19 (CallNode): $emi_u0 = (…) | use line 10 (CallNode): emi_u1 = (…); p emi_u1 if ARGV.any?
+wrong	module_include_transitive_ancestry-0	line 6: expected "[A, M3, M2, M1, Object]" got ""
+		use line 13 (CallNode): emi_u = (…)
+wrong	module_method_call_per_includer-0	line 1: expected "Pt to_s" got ""
+		use line 9 (CallNode): $emi_u0 = (…)
+wrong	module_method_call_per_includer-1	line 1: expected "Pt to_s" got ""
+		discard line 16 (CallNode): …; nil | use line 9 (CallNode): (…).tap { }
+wrong	module_method_dispatchers_link-1	line 1: expected "new: [nil, nil]" got ""
+		use line 41 (CallNode): [(…)] | use line 28 (CallNode): emi_u1 = (…); emi_u1.inspect if ARGV.any?
+wrong	module_method_dispatchers_link-2	line 1: expected "new: [nil, nil]" got ""
+		use line 28 (CallNode): [(…)] | use line 41 (CallNode): emi_u1 = (…)
+wrong	module_super_forward_reached_forwarder-1	line 1: expected "[:root, 1, 2, 5]" got ""
+		use line 24 (CallNode): (…).tap { } | use line 26 (CallNode): emi_u1 = (…); emi_u1.inspect if ARGV.any?
+wrong	module_super_forward_reached_forwarder-2	line 1: expected "[:root, 1, 2, 5]" got ""
+		use line 21 (CallNode): emi_u = (…) | use line 28 (CallNode): emi_u = (…)
+wrong	module_version_super_late_include-0	line 2: expected "[:p, 2]" got ""
+		use line 11 (CallNode): emi_u0 = (…); emi_u0.inspect if ARGV.any? | use line 10 (CallNode): emi_u1 = (…); p emi_u1 if ARGV.any?
+wrong	native_string_display-2	line 5: expected "#<struct DisplayRecord word=one\u0000two>" got "#<struct DisplayRecord word=one"
+		use line 33 (CallNode): emi_u0 = (…); emi_u0.inspect if ARGV.any? | use line 31 (CallNode): emi_u1 = (…)
+wrong	nilable_int_bitop_condition-0	line 2: expected "f" got ""
+		use line 34 (LocalVariableWriteNode): $emi_u0 = (…) | use line 8 (CallNode): emi_u = (…)
+wrong	obj_array_overridden_ops-2	line 1: expected "2" got ""
+		use line 8 (CallNode): emi_u0 = (…)
+wrong	obj_array_sort_typed-1	line 9: expected "[1, 3, 0, 2, 4]" got ""
+		use line 16 (CallNode): (…).tap { } | use line 37 (CallNode): (…).tap { }
+wrong	obj_class_cmethod_subclass_self-0	line 1: expected "[\"Base:x\", [\"Base\", :y]]" got ""
+		use line 6 (CallNode): $emi_u0 = (…)
+wrong	obj_range_nullable_succ_hook-2	line 1: expected "2" got ""
+		use line 4 (CallNode): [(…)]
+wrong	object_methods_bool_arg-0	line 1: expected "true" got ""
+		use line 16 (CallNode): [(…)]
+wrong	object_reopen_vis_main_def-1	line 6: expected "true" got ""
+		use line 10 (CallNode): emi_u = (…) | use line 9 (CallNode): emi_u1 = (…); p emi_u1 if ARGV.any?
+wrong	object_reopen_vis_main_def-2	line 1: expected "false" got "true"
+		use line 3 (CallNode): [(…)] | use line 15 (CallNode): (…).tap { }
+wrong	poly_cmp_nomethod-1	line 53: expected "true" got ""
+		use line 21 (CallNode): (…).tap { }
+wrong	prepend_constant_alias-0	line 9: expected "\"CROWD!\"" got ""
+		use line 36 (CallNode): emi_u0 = (…); emi_u0.inspect if ARGV.any?
+wrong	prepend_constant_alias-1	line 9: expected "\"CROWD!\"" got ""
+		use line 36 (CallNode): emi_u0 = (…)
+wrong	prepend_constant_alias-2	line 6: expected "[Quiet, Shout]" got ""
+		use line 25 (CallNode): $emi_u0 = (…)
+wrong	prepend_super_multi-2	line 1: expected "M2(M1(C))" got ""
+		use line 13 (CallNode): emi_u0 = (…) | use line 21 (CallNode): emi_u1 = (…); p emi_u1 if ARGV.any?
+wrong	promote_ivar_set_int_array-0	line 1: expected "[\"main\", 0]" got ""
+		use line 15 (CallNode): emi_u0 = (…)
+wrong	promote_rational_step_computed-1	line 6: expected "[(1/2), (1/1), (3/2), (2/1)]" got ""
+		use line 13 (CallNode): $emi_u0 = (…)
+wrong	protected_methods_object-2	line 1: expected "[:extra_protected, :own_prot]" got ""
+		use line 12 (CallNode): emi_u0 = (…)
+wrong	reader_over_inherited_def-0	line 1: expected "[\"send\", :call, [\"node\", :leaf]]" got "[\"node\", :call, [\"node\", :leaf]]"
+		use line 16 (CallNode): emi_u0 = (…); emi_u0.inspect if ARGV.any?
+wrong	reader_over_inherited_def-1	line 6: expected "\"<doc>\"" got "\"<untitled>\""
+		use line 38 (CallNode): (…).tap { }
+wrong	reopened_builtin_class_identity-0	line 1: expected "true" got ""
+		use line 20 (CallNode): (…).tap { }
+wrong	rescue_nested_builtin_namesake_toplevel-0	line 1: expected "WaitReadable rescued as ::WaitReadable" got ""
+		use line 12 (CallNode): $emi_u0 = (…)
+wrong	rescue_path_shared_mixins-0	line 1: expected "rescued M0::Held: h" got ""
+		use line 36 (CallNode): emi_u0 = (…); emi_u0.inspect if ARGV.any? | use line 38 (CallNode): $emi_u1 = (…)
+wrong	rescue_path_shared_mixins-1	line 1: expected "rescued M0::Held: h" got ""
+		use line 34 (CallNode): emi_u0 = (…); p emi_u0 if ARGV.any? | use line 24 (CallNode): $emi_u1 = (…)
+wrong	rescue_path_shared_mixins-2	line 1: expected "rescued M0::Held: h" got ""
+		use line 17 (CallNode): [(…)]
+wrong	respond_to_asks_respond_to_missing-2	line 1: expected "true" got ""
+		use line 22 (CallNode): emi_u0 = (…); emi_u0.inspect if ARGV.any?
+wrong	respond_to_in_base_sees_subclass-2	line 21: expected "true" got ""
+		use line 61 (CallNode): (…).tap { }
+wrong	respond_to_runtime_name_lists-0	line 1: expected "Plain: 11 01 11 11 11 00 01 01 00 00 00 00 00 00 01" got ""
+		use line 24 (CallNode): [(…)] | use line 8 (CallNode): [(…)]
+wrong	root_private_word_io-0	line 1: expected "NoMethodError" got "\"#<IO:0x0000558fe4bab668>\""
+		use line 1 (CallNode): $emi_u0 = (…) | discard line 2 (CallNode): …; nil
+wrong	root_private_word_io-1	line 1: expected "NoMethodError" got "\"#<IO:0x000055fd828217e8>\""
+		use line 1 (CallNode): $emi_u0 = (…) | use line 2 (BeginNode): emi_u1 = (…); emi_u1.inspect if ARGV.any?
+wrong	root_private_word_io-2	line 1: expected "NoMethodError" got "\"#<IO:0x000055d87fd53668>\""
+		use line 1 (CallNode): $emi_u0 = (…)
+wrong	send_splat_cond_module_method-2	line 1: expected "NoMethodError" got "\"Target.early bare\""
+		use line 11 (CallNode): emi_u0 = (…); p emi_u0 if ARGV.any? | use line 15 (UnlessNode): emi_u1 = (…); p emi_u1 if ARGV.any?
+wrong	sg_reader_object_after_respond_to-1	line 1: expected "\"errors\"" got ""
+		discard line 22 (CallNode): …; nil | use line 11 (InstanceVariableWriteNode): (…).tap { }
+wrong	singleton_class_attr_accessor-2	line 1: expected "\"errors\"" got ""
+		use line 15 (CallNode): [(…)] | use line 19 (CallNode): [(…)]
+wrong	singleton_class_attr_at_point-0	line 5: expected "9" got "nil"
+		use line 24 (InstanceVariableWriteNode): emi_u0 = (…); emi_u0.inspect if ARGV.any?
+wrong	singleton_class_attr_at_point-1	line 8: expected "3" got "nil"
+		use line 30 (InstanceVariableWriteNode): emi_u0 = (…); p emi_u0 if ARGV.any?
+wrong	singleton_class_const_lookup_order-2	line 8: expected ":added" got ""
+		use line 113 (CallNode): $emi_u0 = (…)
+wrong	sort_block_raising_tail-0	line 3: expected "NoMethodError nil_nope" got "[1, 3]"
+		use line 15 (CallNode): (…).tap { } | use line 14 (LocalVariableWriteNode): emi_u1 = (…); p emi_u1 if ARGV.any?
+wrong	sort_block_raising_tail-2	line 18: expected "NoMethodError zork" got ""
+		use line 30 (CallNode): $emi_u0 = (…) | use line 44 (CallNode): $emi_u1 = (…)
+wrong	struct_block_included_hook-0	line 5: expected "LM included" got "3"
+		use line 27 (LocalVariableWriteNode): emi_u0 = (…); emi_u0.inspect if ARGV.any? | use line 16 (CallNode): $emi_u1 = (…)
+wrong	struct_block_late_prepend-0	line 4: expected "\"p1d\"" got ""
+		discard line 4 (CallNode): …; nil | use line 21 (CallNode): emi_u1 = (…); emi_u1.inspect if ARGV.any?
+wrong	struct_block_late_prepend-2	line 4: expected "\"p1d\"" got ""
+		use line 21 (CallNode): emi_u0 = (…); emi_u0.inspect if ARGV.any? | use line 10 (CallNode): $emi_u1 = (…)
+wrong	struct_minmax-2	line 5: expected "[1, 3]" got ""
+		use line 10 (YieldNode): emi_u0 = (…); emi_u0.inspect if ARGV.any? | use line 8 (CallNode): emi_u1 = (…); emi_u1.inspect if ARGV.any?
+wrong	user_hook_self_rooted-1	line 1: expected "1" got ""
+		use line 10 (CallNode): emi_u0 = (…); p emi_u0 if ARGV.any?

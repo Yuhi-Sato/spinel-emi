@@ -1,0 +1,94 @@
+build	block_local_fresh_in_yield_value-1	/tmp/emi-valuse-6110/block_local_fresh_in_yield_value/m1.rb:7: error: incompatible type for argument 2 of 'sp_IntArray_push'
+		use line 9 (LocalVariableWriteNode): emi_u0 = (…); p emi_u0 if ARGV.any? | use line 10 (IfNode): $emi_u1 = (…)
+build	builtin_new_chain_at_call-1	/tmp/emi-valuse-6110/builtin_new_chain_at_call/m1.rb:13: error: assignment to 'sp_IntArray *' from 'sp_int' {aka 'long int'} makes pointer f
+		use line 13 (CallNode): emi_u0 = (…); p emi_u0 if ARGV.any? | use line 14 (CallNode): emi_u1 = (…)
+build	builtin_new_chain_at_call-2	/tmp/emi-valuse-6110/builtin_new_chain_at_call/m2.rb:13: error: assignment to 'sp_IntArray *' from 'sp_int' {aka 'long int'} makes pointer f
+		use line 13 (CallNode): emi_u0 = (…); emi_u0.inspect if ARGV.any? | discard line 14 (CallNode): …; nil
+build	builtin_path_beside_nested_namesake_write-0	/tmp/emi-valuse-6110/builtin_path_beside_nested_namesake_write/m0.rb:10: error: invalid initializer
+		use line 10 (CallNode): (…).tap { } | use line 18 (CallNode): emi_u = (…)
+build	builtin_prepended_forward_unknown_keyword_chain-0	/tmp/emi-valuse-6110/builtin_prepended_forward_unknown_keyword_chain/m0.rb:9: error: void value not ignored as it ought to be
+		use line 15 (CallNode): emi_u0 = (…); p emi_u0 if ARGV.any? | use line 9 (ForwardingSuperNode): emi_u = (…)
+build	builtin_prepended_forward_unknown_keyword_chain-2	/tmp/emi-valuse-6110/builtin_prepended_forward_unknown_keyword_chain/m2.rb:9: error: void value not ignored as it ought to be
+		discard line 16 (CallNode): …; nil | use line 9 (ForwardingSuperNode): emi_u = (…)
+build	builtin_private_method_call_on_value-0	/tmp/emi-valuse-6110/builtin_private_method_call_on_value/m0.rb:6: error: incompatible types when assigning to type 'sp_RbVal' from type 'sp
+		use line 6 (LocalVariableWriteNode): [(…)] | discard line 41 (CallNode): …; nil
+build	ctor_initialize_redef_elsewhere-0	/tmp/emi-valuse-6110/ctor_initialize_redef_elsewhere/m0.rb:27: error: invalid use of void expression
+		use line 27 (SuperNode): [(…)] | use line 15 (ForwardingSuperNode): (…).tap { }
+build	env_through_method_answer-0	
+		use line 23 (CallNode): (…).tap { }
+build	env_through_method_answer-2	
+		use line 25 (CallNode): emi_u0 = (…); emi_u0.inspect if ARGV.any? | use line 8 (GlobalVariableOperatorWriteNode): [(…)]
+build	exc_reopen_unbuilt_exception_initialize-0	/tmp/spinel_out_22220_0.c:328: error: unknown type name 'sp_LoadError'
+		use line 8 (SuperNode): $emi_u0 = (…) | use line 17 (SuperNode): $emi_u1 = (…)
+build	exc_reopen_unbuilt_exception_initialize-1	/tmp/emi-valuse-6110/exc_reopen_unbuilt_exception_initialize/m1.rb:11: error: unknown type name 'sp_NoMemoryError'
+		use line 19 (CallNode): $emi_u0 = (…) | use line 11 (SuperNode): emi_u1 = (…)
+build	exc_reopen_unbuilt_exception_initialize-2	/tmp/emi-valuse-6110/exc_reopen_unbuilt_exception_initialize/m2.rb:17: error: unknown type name 'sp_SystemCallError'
+		use line 17 (SuperNode): (…).tap { } | discard line 8 (SuperNode): …; nil
+build	inject_empty_seed_typed-1	/tmp/emi-valuse-6110/inject_empty_seed_typed/m1.rb:20: error: passing argument 1 of 'sp_oint_of' makes integer from pointer without a cast [
+		use line 20 (IfNode): emi_u0 = (…); emi_u0.inspect if ARGV.any? | use line 31 (CallNode): [(…)]
+build	int_pow_negative_bignum-0	/tmp/emi-valuse-6110/int_pow_negative_bignum/m0.rb:43: error: incompatible type for argument 1 of 'sp_oint_of'
+		use line 43 (CallNode): $emi_u0 = (…) | use line 27 (CallNode): emi_u1 = (…); emi_u1.inspect if ARGV.any?
+build	is_a_module_of_subclass_in_inherited_method-1	/tmp/emi-valuse-6110/is_a_module_of_subclass_in_inherited_method/m1.rb:21: error: invalid initializer
+		use line 21 (CallNode): (…).tap { } | use line 20 (LocalVariableWriteNode): emi_u1 = (…); p emi_u1 if ARGV.any?
+build	range_each_index_no_method-0	/tmp/emi-valuse-6110/range_each_index_no_method/m0.rb:8: error: invalid initializer
+		use line 8 (CallNode): (…).tap { }
+build	super_yield_beside_direct_call-0	/tmp/emi-valuse-6110/super_yield_beside_direct_call/m0.rb:54: error: passing argument 1 of 'sp_strface_h_bytes' from incompatible pointer ty
+		use line 80 (CallNode): emi_u0 = (…); emi_u0.inspect if ARGV.any? | use line 54 (YieldNode): emi_u1 = (…)
+build	when_splat_rational_complex-0	/tmp/emi-valuse-6110/when_splat_rational_complex/m0.rb:18: error: invalid operands to binary == (have 'sp_int' {aka 'long int'} and 'sp_Rati
+		use line 18 (CaseNode): [(…)] | use line 27 (CaseNode): $emi_u1 = (…)
+build	when_splat_rational_complex-1	/tmp/emi-valuse-6110/when_splat_rational_complex/m1.rb:18: error: invalid operands to binary == (have 'sp_int' {aka 'long int'} and 'sp_Rati
+		use line 23 (CaseNode): (…).tap { } | use line 18 (CaseNode): emi_u1 = (…)
+wrong	attr_forms_from_load_record-1	line 9: expected "10" got "nil"
+		use line 15 (InstanceVariableWriteNode): $emi_u0 = (…) | use line 31 (CallOperatorWriteNode): emi_u1 = (…)
+wrong	bigint_nullable_not_override-2	line 2: expected "true" got "false"
+		use line 17 (IfNode): emi_u0 = (…)
+wrong	block_arg_paren_sequence_proc-2	line 1: expected "[:a]" got "[0]"
+		use line 8 (CallNode): (…).tap { } | use line 10 (CallNode): (…).tap { }
+wrong	boxed_nil_into_typed_slot-0	line 10: expected "[nil, nil]" got ""
+		use line 41 (MultiWriteNode): emi_u0 = (…); p emi_u0 if ARGV.any? | use line 20 (IfNode): $emi_u1 = (…)
+wrong	class_eval_block_visibility_words-1	line 10: expected "true" got "false"
+		use line 46 (CallNode): (…).tap { }
+wrong	class_header_after_builder_through_call-2	line 1: expected "2" got ""
+		use line 3 (CallNode): emi_u = (…) | use line 14 (CallNode): $emi_u1 = (…)
+wrong	class_value_singleton_accessor-2	line 7: expected "3" got "nil"
+		use line 33 (CallNode): emi_u0 = (…) | use line 19 (InstanceVariableWriteNode): (…).tap { }
+wrong	const_visibility_missing_name_error-2	line 2: expected "\"constant P::Gone not defined\"" got "\"undefined method 'deprecate_constant' for class P\""
+		use line 14 (CallNode): emi_u = (…)
+wrong	defined_const_path_scope_call_on_constant-0	line 9: expected "nil" got ""
+		use line 27 (CallNode): emi_u0 = (…)
+wrong	defined_const_path_scope_call_on_constant-2	line 9: expected "nil" got ""
+		use line 40 (CallNode): emi_u = (…) | use line 27 (CallNode): emi_u1 = (…); p emi_u1 if ARGV.any?
+wrong	feature_hook_class_eval_nesting-2	line 1: expected "Host::Inner" got ""
+		use line 7 (ForwardingSuperNode): [(…)]
+wrong	index_store_stmt_receiver_first-0	line 3: expected "[\"a\", \"r\", \"c\"]" got "[\"a\", \"b\", \"c\"]"
+		use line 20 (CallNode): emi_u0 = (…)
+wrong	index_store_stmt_receiver_first_poly-2	line 5: expected "[\"a\", \"r\", \"c\"]" got "[\"a\", 1, \"c\"]"
+		use line 26 (CallNode): [(…)]
+wrong	instance_eval_rebound_self_call_forward-2	line 1: expected "[1]" got ""
+		use line 14 (InstanceVariableWriteNode): emi_u0 = (…) | use line 29 (IfNode): emi_u1 = (…)
+wrong	lazy_crosses_variable_and_method-1	line 9: expected "1" got ""
+		use line 15 (CallNode): emi_u = (…)
+wrong	main_chain_capture_merges_object_and_main_includes-2	line 1: expected "\"B#f\"" got "\"A#f\""
+		use line 12 (CallNode): [(…)]
+wrong	module_hook_ivar_get_override-1	line 14: expected "[:before_set, [:def_wrap, true], [:def_wrap, false]]" got "[:cls_inherit, [:base_wrap, :base_tag], [:base_wrap, :sub_ta"
+		use line 11 (CallNode): (…).tap { } | use line 155 (ForwardingSuperNode): emi_u1 = (…); p emi_u1 if ARGV.any?
+wrong	native_string_display-2	line 5: expected "#<struct DisplayRecord word=one\u0000two>" got "#<struct DisplayRecord word=one"
+		use line 33 (CallNode): emi_u0 = (…); emi_u0.inspect if ARGV.any? | use line 31 (CallNode): emi_u1 = (…)
+wrong	nilable_int_bitop_condition-0	line 2: expected "f" got ""
+		use line 34 (LocalVariableWriteNode): $emi_u0 = (…) | use line 8 (CallNode): emi_u = (…)
+wrong	promote_rational_step_computed-1	line 6: expected "[(1/2), (1/1), (3/2), (2/1)]" got ""
+		use line 13 (CallNode): $emi_u0 = (…)
+wrong	send_splat_cond_module_method-2	line 1: expected "NoMethodError" got "\"Target.early bare\""
+		use line 11 (CallNode): emi_u0 = (…); p emi_u0 if ARGV.any? | use line 15 (UnlessNode): emi_u1 = (…); p emi_u1 if ARGV.any?
+wrong	sg_reader_object_after_respond_to-1	line 1: expected "\"errors\"" got ""
+		discard line 25 (CallNode): …; nil | use line 11 (InstanceVariableWriteNode): (…).tap { }
+wrong	singleton_class_attr_accessor-2	line 1: expected "\"errors\"" got ""
+		use line 15 (CallNode): [(…)] | use line 19 (CallNode): [(…)]
+wrong	singleton_class_attr_at_point-0	line 5: expected "9" got "nil"
+		use line 24 (InstanceVariableWriteNode): emi_u0 = (…); emi_u0.inspect if ARGV.any?
+wrong	singleton_class_attr_at_point-1	line 8: expected "3" got "nil"
+		use line 30 (InstanceVariableWriteNode): emi_u0 = (…); p emi_u0 if ARGV.any?
+wrong	sort_block_raising_tail-0	line 3: expected "NoMethodError nil_nope" got "[1, 3]"
+		use line 15 (CallNode): (…).tap { } | use line 14 (LocalVariableWriteNode): emi_u1 = (…); p emi_u1 if ARGV.any?
+wrong	sort_block_raising_tail-2	line 18: expected "NoMethodError zork" got ""
+		use line 30 (CallNode): $emi_u0 = (…) | use line 44 (CallNode): $emi_u1 = (…)

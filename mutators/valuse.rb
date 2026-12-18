@@ -13,7 +13,13 @@
 # on any target, multiple assignment, `begin` / `rescue` / `ensure`, `case` (`when` and `in`), `if` / `unless`,
 # `while` / `until`, `yield`, `super`.
 #
-# ruby mutators/valuse.rb --limit 200 --mutants 4 [--mode mix|use|discard] [--jobs 4] [--seed 1] [--out out/valuse]
+# Calls on self that Spinel reads as declarations of the class body (`include`, `prepend`, `define_method`, `attr_*`,
+# `private`, `private_constant`, ...) are left alone unless `--decl keep`: Spinel takes them only as statements, and
+# with their value used it raises NotImplementedError or, for some, drops the declaration without a word
+# (results/2026-12-18-valuse-split).
+#
+# ruby mutators/valuse.rb --limit 200 --mutants 4 [--mode mix|use|discard] [--decl skip|keep] [--jobs 4] [--seed 1]
+#   [--out out/valuse]
 require_relative '../lib/harness'
 
 SITE_NODES = [
@@ -30,10 +36,17 @@ SITE_NODES = [
 # text that cannot be put in an expression position or whose value is bound to its place
 UNSAFE = /\b(break|next|redo|retry|return|__method__|binding|block_given\?)\b|\A\s*(def|class|module|alias|undef|BEGIN|END)\b/
 
+DECL = %i[include prepend extend define_method define_singleton_method attr attr_reader attr_writer attr_accessor
+          private public protected module_function private_constant public_constant private_class_method
+          public_class_method using refine].freeze
+
+def decl_call?(node) = node.is_a?(Prism::CallNode) && node.receiver.nil? && DECL.include?(node.name)
+
 class ValueSites < Prism::Visitor
   attr_reader :sites
 
-  def initialize(cov, src)
+  def initialize(cov, src, keep_decl: false)
+    @keep_decl = keep_decl
     @cov = cov
     @src = src
     @sites = []
@@ -50,7 +63,7 @@ class ValueSites < Prism::Visitor
 
   def visit_statements_node(n)
     n.body.each_with_index do |s, i|
-      if @no_site.zero? && SITE_NODES.any? { |c| s.is_a?(c) } && (c = @cov[s.location.start_line]) && c > 0
+      if @no_site.zero? && SITE_NODES.any? { |c| s.is_a?(c) } && (@keep_decl || !decl_call?(s)) && (c = @cov[s.location.start_line]) && c > 0
         text = @src.byteslice(s.location.start_offset, s.location.length)
         @sites << { start: s.location.start_offset, stop: s.location.end_offset, text: text,
                     last: i == n.body.size - 1, line: s.location.start_line, node: s.class } if text !~ UNSAFE
@@ -74,7 +87,7 @@ def mutate(src, rng, ctx, opt)
   return nil unless cov
   res = Prism.parse(src)
   return nil unless res.success?
-  v = ValueSites.new(cov, src)
+  v = ValueSites.new(cov, src, keep_decl: opt[:decl] == 'keep')
   res.value.accept(v)
   sites = v.sites
   return nil if sites.empty?
@@ -106,7 +119,7 @@ def mutate(src, rng, ctx, opt)
 end
 
 if $0 == __FILE__
-  opt = EMI.parse_opts(ARGV, mode: 'mix', mutants: 4)
+  opt = EMI.parse_opts(ARGV, mode: 'mix', decl: 'skip', mutants: 4)
   opt[:out] ||= File.join(EMI::ROOT, 'out', "valuse-#{opt[:mode]}")
   EMI.drive(opt, 'valuse') { |src, rng, ctx| mutate(src, rng, ctx, opt) }
 end

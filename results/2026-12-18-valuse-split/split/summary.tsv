@@ -1,0 +1,1 @@
+2026-12-18 15:29:59 +0000	split	seed=3	limit=3000	mode=split	build=10 mut_bad=184 no_mutant=5287 ok=3269 refused=20 seed_mismatch=12 seed_nobuild=2 seed_ruby_mismatch=59 wrong=11

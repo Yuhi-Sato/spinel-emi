@@ -78,7 +78,8 @@ coverage alone cannot justify (for example `raise` under a guard or a renamed me
 | `mutators/reorder.rb` | Swap two adjacent definitions of one body (`def`, `class`, `module`, `attr_*`, `alias`, `include` / `prepend` / `extend`, visibility words, constant writes of literals). Exercises when Spinel decides a definition takes effect (its load model). |
 | `mutators/rename.rb` | Rename one local, method or class everywhere to a fresh name that collides with C: keywords (`int`, `struct`), libc and macro names (`main`, `errno`, `printf`, `NULL`, `FILE`), the runtime's prefixes (`sp_int`, `lv_x`), very long and non-ASCII names. |
 | `mutators/widen.rb` | Widen one value of a built-in call that ran (the receiver, an argument or the answer) so that Spinel compiles it boxed: a local that dead code also assigns `nil`, an element of a mixed Array, a value of a mixed Hash, an ivar, a parameter or a block parameter that dead code also gives a String. `--exhaustive yes` fills the table call x position x path instead of sampling. |
-| `mutators/valuse.rb` | Flip whether a statement's value is used, on statements that ran: keep the value of one that was a statement (`emi_u = (S)`, `p emi_u if ARGV.any?`, `$emi_u = (S)`, `[(S)]`, `(S).tap { }`), or drop the value of the last statement of a body (`S; nil`, kept only if CRuby still prints the same). Sites: calls (destructive methods, `[]=`), `\|\|=` / `&&=` / `+=`, multiple assignment, `begin` / `rescue`, `case`, `if`, `while`, `yield`, `super`. Spinel emits different C when a value is needed. |
+| `mutators/valuse.rb` | Flip whether a statement's value is used, on statements that ran: keep the value of one that was a statement (`emi_u = (S)`, `p emi_u if ARGV.any?`, `$emi_u = (S)`, `[(S)]`, `(S).tap { }`), or drop the value of the last statement of a body (`S; nil`, kept only if CRuby still prints the same). Sites: calls (destructive methods, `[]=`), `\|\|=` / `&&=` / `+=`, multiple assignment, `begin` / `rescue`, `case`, `if`, `while`, `yield`, `super`. Spinel emits different C when a value is needed. Calls on self that declare (`include`, `prepend`, `define_method`, `attr_*`, `private`, ...) are skipped unless `--decl keep`. |
+| `mutators/split.rb` | Copy a method defined once (a name no built-in class has) and call the copy from some of its call sites that ran, so each copy sees fewer argument types (the opposite direction of `widen.rb`). `--mode merge` merges methods of one scope with the same parameters and body instead. |
 | `mutators/pollute.rb` | Append classes that are never instantiated, with methods named like built-in ones (`=~`, `==`, `each`, `to_s`, `[]`, `+`, ...) or like methods the seed calls. CRuby never calls them; Spinel resolves calls over the whole program partly by name, so they can change how calls on built-in values are compiled. |
 | `mutators/safepoint.rb` | Put an allocation in front of an operand that ran: `x.m(a)` -> `x.m((Object.new; a))`, and likewise a receiver, an Array element, a Hash or keyword value. Values and types stay the same; what changes is that a collection may now run while the earlier operands sit in C temporaries. Runs with `--gc-stress yes` unless told otherwise, so a temporary that is not a GC root is freed there. |
 
@@ -132,6 +133,8 @@ ruby mutators/rename.rb --limit 400 --mutants 3 --kind local|method|class|mix --
 ruby mutators/widen.rb --limit 300 --mutants 4 --path dead|array|hash|ivar|param|block|mix [--exhaustive yes] --out out/widen
 ruby mutators/pollute.rb --limit 300 --mutants 3 --edits 2 --names builtin|seed|mix --out out/pollute
 ruby mutators/safepoint.rb --limit 300 --mutants 3 [--gc-stress no] --out out/safepoint
+ruby mutators/valuse.rb --limit 300 --mutants 3 --mode mix|use|discard [--decl skip|keep] --out out/valuse
+ruby mutators/split.rb --limit 300 --mutants 3 --mode split|merge --out out/split
 ruby tools/recent_fixes.rb --repo ~/src/spinel-git --since 2026-11-01 --out out/recent
 ruby tools/fix_report.rb out/recent/fixes.tsv out/widen-recent
 ruby tools/reduce.rb out/delete/wrong/foo-0 [more case dirs]
@@ -164,6 +167,8 @@ Runs and their first-look triage are kept under `results/`, for example
 tests of Spinel's fixes since 2026-11-30).
 [`results/2026-12-11-array-builtin-row-repr`](results/2026-12-11-array-builtin-row-repr/README.md) splits the Array
 findings of Spinel's own `builtin_row_probe` by representation, with `repr_split.rb` and `repr_twin.rb`.
+[`results/2026-12-18-valuse-split`](results/2026-12-18-valuse-split/README.md) runs `valuse.rb` and `split.rb` on
+3,000 seeds, with the reduced candidates.
 
 ## License
 
