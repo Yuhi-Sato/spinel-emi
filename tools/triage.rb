@@ -8,7 +8,7 @@ ARGV.each do |out|
     read = ->(name) { File.read(File.join(d, name)).scrub { |b| b.bytes.map { |x| format('\\x%02X', x) }.join } }
     edits = read['edits.txt'].lines.map(&:strip).join(' | ')
     detail =
-      case tier
+      case tier.delete_prefix('widen_')
       when 'wrong', 'stress_wrong'
         exp = read['expected.txt'].lines
         got = read['got.txt'].lines
