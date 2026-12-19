@@ -80,9 +80,27 @@ module EMI
     [tier, so, se]
   end
 
+  # Tiers a widening warning can move aside (`--warn-widen yes`).
+  WIDEN_TIERS = %i[wrong build crash timeout compile_timeout stress_crash stress_wrong].freeze
+
+  # The warnings of Spinel's `--warn-widen` for `path` (a parameter or return that widened to untyped, the boxed slow
+  # path), without the file:line:col that a mutation shifts: one entry per warning, so a multiset can be compared.
+  # The flag stops Spinel pruning methods nothing calls, so it changes the C: it is a second compile, never the build
+  # that is checked.
+  def widen_warnings(spinel, path, dir, name)
+    _, ce, = run([spinel, '--warn-widen', path, '-o', File.join(dir, "#{name}-ww")], 120)
+    ce.to_s.lines.grep(/\bwarning: .*widened to untyped/).map { |l| l.sub(/\Aspinel: \S+?:\d+:\d+: /, '').strip }
+  end
+
+  # The widening warnings the mutant has and the seed has not ([] when none).
+  def new_widenings(seed_ww, mutant_ww)
+    left = seed_ww.tally
+    mutant_ww.reject { |w| left[w].to_i.positive? && (left[w] -= 1) }
+  end
+
   def parse_opts(argv, extra = {})
     opt = { tests: nil, limit: 100, mutants: 3, jobs: 4, seed: 1, edits: 2, out: nil, spinel: nil,
-            gc_stress: nil }.merge(extra)
+            gc_stress: nil, warn_widen: nil }.merge(extra)
     a = argv.dup
     until a.empty?
       k = a.shift
@@ -152,7 +170,7 @@ module EMI
     summary = stats.sort_by { |k, _| k.to_s }.map { |k, v| "#{k}=#{v}" }.join(' ')
     puts summary
     File.open(File.join(opt[:out], 'summary.tsv'), 'a') do |fh|
-      fh.puts "#{Time.now}\t#{tool}\tseed=#{opt[:seed]}\tlimit=#{opt[:limit]}\t#{opt.slice(:mode, :guard, :payload, :gc_stress).compact.map { |k, v| "#{k}=#{v}" }.join(' ')}\t#{summary}"
+      fh.puts "#{Time.now}\t#{tool}\tseed=#{opt[:seed]}\tlimit=#{opt[:limit]}\t#{opt.slice(:mode, :guard, :payload, :gc_stress, :warn_widen).compact.map { |k, v| "#{k}=#{v}" }.join(' ')}\t#{summary}"
     end
     FileUtils.rm_rf(work)
   end
@@ -231,6 +249,14 @@ module EMI
         st, sso, sse = gc_stress(mb, so, ss)
         tier, so, se = st, sso, sse if st
       end
+      # A difference whose mutant widens a parameter or return the seed did not (Spinel's --warn-widen) is a bug of
+      # the boxed path: kept apart as widen_<tier> and counted, so a report can leave it out.
+      ww = nil
+      if opt[:warn_widen] == 'yes' && WIDEN_TIERS.include?(tier)
+        ctx[:seed_ww] ||= widen_warnings(opt[:spinel], o0, dir, 'orig')
+        ww = new_widenings(ctx[:seed_ww], widen_warnings(opt[:spinel], mp, dir, "m#{mi}"))
+        tier = :"widen_#{tier}" unless ww.empty?
+      end
       bump[tier]
       next if %i[ok refused stress_timeout].include?(tier)
 
@@ -242,6 +268,7 @@ module EMI
       File.write(File.join(d, 'err.txt'), ce.to_s + (se ? "\n--- stderr\n#{se}" : ''))
       File.write(File.join(d, 'expected.txt'), out0)
       File.write(File.join(d, 'got.txt'), so.to_s) if so
+      File.write(File.join(d, 'widen.txt'), ww.join("\n") + "\n") if ww && !ww.empty?
       lock.synchronize { $stderr.print "[#{base}:#{tier}]" }
     end
   ensure

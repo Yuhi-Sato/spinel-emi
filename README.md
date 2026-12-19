@@ -94,6 +94,7 @@ checks that CRuby prints the same for each mutant, then builds and runs the muta
 | `tools/rails_seeds.rb` | Build seeds from Rails' ActiveSupport tests (a Rails checkout, `--rails`): one program per test method, with the ActiveSupport code it reaches inlined so that the mutators edit Rails' code too, kept when CRuby passes every assertion and Spinel prints the same. Programs Spinel gets wrong without any mutation go to `failing/`. |
 | `tools/fix_report.rb` | Per fix commit of `recent_fixes.rb`: whether a mutant of its tests differs on Spinel (the fix did not reach a neighbouring path), with the share of tested fixes that did. Needs the `seeds.tsv` of the run. |
 | `tools/reduce.rb` | Reduce the mutant of a case directory to `min.rb` with Spinel's `spinel-reduce`, keeping the kind of difference (the tier, and for `build` the C error message). |
+| `tools/nightly.rb` | One night's run: update and build Spinel, run the mutators with `--warn-widen yes` until a deadline, triage, reduce. |
 | `tools/triage.rb` | One line per case of an output directory: the edits and the first difference or C error. |
 | `tools/repr_split.rb` | Split the findings of a run of Spinel's own `tools/builtin_row_probe.rb` by the representation of the receiver and the arguments (all typed, a boxed argument, a boxed / nilable / RBS-typed receiver, a nil or wrong-class receiver), as rates per form and a status per op. |
 | `tools/repr_twin.rb` | For each finding of such a run with a boxed, nilable or RBS-typed receiver or a boxed argument, run it alone and run its typed twin (the same case with those values typed): a finding whose twin agrees with CRuby is caused by the representation. |
@@ -145,6 +146,14 @@ ruby tools/rails_seeds.rb --rails ~/src/rails --out out/rails-seeds --jobs 8   #
 `reorder.rb`, `rename.rb` and `pollute.rb` are metamorphic relations rather than EMI in the strict sense (the edit
 is not tied to the input), but they use the same driver and the same check: CRuby's output must not change, and then
 Spinel's must not either.
+
+With `--warn-widen yes`, a mutant that differs is compiled once more with Spinel's `--warn-widen`; if it names a
+parameter or return widened to untyped that the seed's compile did not, the case is a type-widening (boxed path) bug
+and goes to `widen_<tier>` (counted, kept apart from the tiers that are reported).
+
+`tools/nightly.rb` updates and builds Spinel, runs the mutators (all but `widen.rb`) in turn with `--warn-widen yes`
+until a deadline, then triages and reduces; `tools/nightly-report.md` is what the nightly scheduled task does with
+the result (checks, deduplicates against matz/spinel and files issues).
 
 `--seed` picks the seeds and the edits, so a run can be repeated. `--gc-stress yes` adds the run under GC stress to
 any of the mutators.
