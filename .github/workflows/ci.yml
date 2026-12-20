@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  # Every script parses, bin/spinel-emi lists them all, and the tests pass (they use test/support/fake_spinel, not
+  # Spinel).
+  check:
+    name: check (Ruby ${{ matrix.ruby }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        ruby: ["3.3", "3.4", "4.0"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby }}
+          bundler-cache: true
+      - name: Syntax
+        run: |
+          for f in bin/spinel-emi lib/*.rb mutators/*.rb tools/*.rb; do
+            bundle exec ruby -c "$f" >/dev/null || exit 1
+          done
+      - name: Load the harness
+        run: bundle exec ruby -e 'require_relative "lib/harness"'
+      - name: bin/spinel-emi lists every script
+        run: |
+          bundle exec bin/spinel-emi help > help.txt
+          cat help.txt
+          for f in mutators/*.rb tools/*.rb; do
+            name=$(basename "$f" .rb | tr _ -)
+            grep -q "^  $name " help.txt || { echo "missing: $name"; exit 1; }
+          done
+          if bundle exec bin/spinel-emi no-such-command 2>/dev/null; then echo "unknown command accepted"; exit 1; fi
+      - name: Tests
+        run: bundle exec rake test
+
+  # A short run of a few mutators against Spinel's current master, to show the harness still drives it. What the run
+  # finds in Spinel does not fail the job; only the harness failing does.
+  smoke:
+    runs-on: ubuntu-latest
+    needs: check
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: matz/spinel
+          path: spinel
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "4.0"
+          bundler-cache: true
+      - name: Build Spinel
+        working-directory: spinel
+        run: |
+          make deps
+          make -j"$(getconf _NPROCESSORS_ONLN)" all
+      - name: Run mutators
+        env:
+          SPINEL: ${{ github.workspace }}/spinel/spinel
+        run: |
+          for m in insert delete reorder; do
+            bundle exec bin/spinel-emi "$m" --limit 4 --mutants 1 --jobs 2 --seed 1 --out "out/smoke-$m"
+            test -s "out/smoke-$m/summary.tsv" || { echo "no summary for $m"; exit 1; }
+            tail -1 "out/smoke-$m/summary.tsv"
+          done
+      - name: Triage
+        run: bundle exec bin/spinel-emi triage out/smoke-insert out/smoke-delete out/smoke-reorder

@@ -1,0 +1,57 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# A stand-in for the Spinel compiler, so the harness can be tested without building Spinel.
+#
+#   fake_spinel [--warn-widen] SRC -o OUT
+#
+# OUT is a shell script that runs SRC with CRuby, so a build answers as CRuby does. FAKE_SPINEL_MODE makes it go wrong
+# on purpose, but only for a mutant (a program containing `ARGV.size > 99`, which insert.rb's `if` guard writes), never
+# for a seed:
+#   pass    (default) every build answers right
+#   wrong   the build prints one more line
+#   build   the C "does not compile" (an error: line, exit 1)
+#   refuse  Spinel "refuses" the program (spinel: FILE:LINE: message, exit 1)
+#   crash   the build dies of SIGSEGV after printing
+#   widen   like wrong, and --warn-widen reports a widened parameter
+
+require 'rbconfig'
+
+mode = ENV.fetch('FAKE_SPINEL_MODE', 'pass')
+args = ARGV.dup
+warn_widen = !args.delete('--warn-widen').nil?
+oi = args.index('-o') or abort 'fake_spinel: -o OUT is required'
+out = args.delete_at(oi + 1)
+args.delete_at(oi)
+src = args.first or abort 'fake_spinel: no source file'
+mutant = File.read(src).include?('ARGV.size > 99')
+
+if warn_widen
+  if mode == 'widen' && mutant
+    warn "spinel: #{src}:1:1: warning: parameter `x` of `f` widened to untyped (boxed poly slow path)"
+  end
+  exit 0
+end
+
+if mutant
+  case mode
+  when 'build'
+    warn "#{src}:1: error: incompatible pointer types"
+    warn 'spinel: C compilation failed'
+    exit 1
+  when 'refuse'
+    warn "spinel: #{src}:1: this form is not supported"
+    exit 1
+  end
+end
+
+script = +"#!/bin/sh\n"
+script << "#{RbConfig.ruby.inspect} --enable-frozen-string-literal #{File.expand_path(src).inspect}\n"
+script << "status=$?\n"
+if mutant
+  script << "echo EXTRA\n" if %w[wrong widen].include?(mode)
+  script << "kill -SEGV $$\n" if mode == 'crash'
+end
+script << "exit $status\n"
+File.write(out, script)
+File.chmod(0o755, out)
