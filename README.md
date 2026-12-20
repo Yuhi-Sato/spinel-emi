@@ -124,6 +124,19 @@ with `make`) that the compiler lives in.
 export SPINEL=~/src/spinel/spinel     # seeds: ~/src/spinel/test/*.rb
 ```
 
+`bin/spinel-emi` runs any of the scripts below by name, with the same arguments: `bin/spinel-emi insert --limit 400
+--out out/insert` is `ruby mutators/insert.rb --limit 400 --out out/insert`, and `bin/spinel-emi help` lists the
+commands. Link it into a directory on `PATH` to run it from anywhere. The only gem the harness needs is Prism, which
+Ruby 3.4 and later bundle; on an older Ruby, `bundle install` installs it from the `Gemfile` (then
+`bundle exec bin/spinel-emi ...`).
+
+The tests (`bundle install && bundle exec rake test`, about a minute) need no Spinel: `test/support/fake_spinel`
+stands in for the compiler, building a program into a script that runs it with CRuby. Each mutator runs end to end
+over the seeds in `test/fixtures/seeds/` and must keep every mutant's meaning; with `FAKE_SPINEL_MODE` set to `wrong`,
+`build`, `crash`, `refuse` or `widen`, the fake goes wrong on each mutant, and the harness must sort the cases into
+their tiers. CI (`.github/workflows/ci.yml`) also builds Spinel's `master` and runs a few mutators against it. Pushing
+a tag `vX.Y.Z` runs `.github/workflows/release.yml`, which publishes a GitHub release with a source archive.
+
 ```sh
 ruby mutators/insert.rb --limit 400 --mutants 3 --jobs 4 --seed 2 --out out/insert
 ruby mutators/insert.rb --payload new|classic|all --guard if|unless|modifier|while|case|and|each|rescue|false|mix ...

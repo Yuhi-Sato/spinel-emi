@@ -1,0 +1,55 @@
+name: Release
+
+# Push a tag vX.Y.Z to publish a GitHub release with a source archive. A pull request that changes this file builds
+# the archive and notes without publishing them (a dry run).
+on:
+  push:
+    tags: ["v*"]
+  pull_request:
+    paths:
+      - .github/workflows/release.yml
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    needs: ci
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Version
+        id: version
+        run: |
+          if [ "${GITHUB_REF_TYPE}" = tag ]; then
+            tag="${GITHUB_REF_NAME}"
+            echo "${tag}" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$' || { echo "tag ${tag} is not vX.Y.Z"; exit 1; }
+          else
+            tag="v0.0.0-dryrun"
+          fi
+          echo "tag=${tag}" >> "$GITHUB_OUTPUT"
+      - name: Source archive
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          mkdir dist
+          git archive --format=tar.gz --prefix="spinel-emi-${TAG}/" -o "dist/spinel-emi-${TAG}.tar.gz" HEAD
+          (cd dist && sha256sum "spinel-emi-${TAG}.tar.gz" > SHA256SUMS)
+          ls -l dist && cat dist/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - name: Publish
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: gh release create "$TAG" dist/* --title "$TAG" --generate-notes --verify-tag
