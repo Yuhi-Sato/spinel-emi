@@ -1,0 +1,1063 @@
+number	created	state	reason	names_emi	title
+9933	2026-10-22	closed	completed	no	`each_slice` with `map` in the block fails the C build when the Array is boxed
+9934	2026-10-22	closed	completed	no	`Socket.unix` / `Socket.tcp` build without a warning and raise NoMethodError at run time
+10210	2026-10-25	closed	completed	no	A program that never creates a thread pays for the threaded runtime when it mentions `Thread` or calls `Signal.trap`
+11341	2026-11-08	closed	completed	no	ffi package: `FFI::Pointer#read_bytes(0)` answers a frozen String
+11342	2026-11-08	closed	completed	no	`Struct.new(*names, keyword_init: true)` with names built at run time gets no members
+11343	2026-11-08	closed	completed	no	An optional parameter defaulting to nil that another call passes a Time is typed Time: `if t` is always true and the call without it segfaults
+11344	2026-11-08	closed	completed	no	`StringIO#read` on a binary StringIO answers a UTF-8 String
+11345	2026-11-08	closed	completed	no	Feature request: `String#downcase` / `upcase` beyond Latin-1 and Latin Extended-A, and `downcase(:fold)` on non-ASCII text
+11346	2026-11-08	closed	completed	no	A connection accepted from a `UNIXServer` is a `TCPSocket`
+11347	2026-11-08	closed	completed	no	Feature request: `Net::HTTPGenericRequest` in the bundled net/http
+11348	2026-11-08	closed	completed	no	`Digest::SHA256#dup` and `#clone` share the digest state with the original
+11349	2026-11-08	closed	completed	no	`s << t` used as a value cuts `t` at its first NUL byte
+11350	2026-11-08	closed	completed	no	ffi package: `attach_function ..., blocking: true` ignores `blocking:`, so a collection waits for the call
+11351	2026-11-08	closed	completed	no	`TCPServer.new` on a port in use raises `Errno::ECONNREFUSED` instead of `Errno::EADDRINUSE`
+11352	2026-11-08	closed	completed	no	`Time#strftime` is not thread-safe: concurrent calls return another thread's result
+11362	2026-11-08	closed	completed	no	ffi package: a literal `attach_function` call goes through `__ffi_call` and libffi on every call (1.4x CRuby ffi gem, ~60x `ffi_func`)
+11363	2026-11-08	closed	completed	no	Compile-time `ffi_lib`: a library file name becomes `-l<file>` and an Array emits no link flag
+11845	2026-11-14	closed	completed	no	`Marshal.load` from several threads at once segfaults or hangs
+11846	2026-11-14	closed	completed	no	`Array#sort` of a boxed Array and `String#crypt` are not thread-safe (more of #11352)
+11847	2026-11-14	closed	completed	no	BINARY Strings come back as UTF-8, or are read as UTF-8 characters, in seven more methods (the rest of #11344)
+11848	2026-11-14	closed	completed	no	`format`, `String#%` and `Time#strftime` stop at a NUL in the format String
+11849	2026-11-14	closed	completed	no	`Hash[h]` answers `h` itself, so the copy follows the original (as #11348)
+11850	2026-11-14	closed	completed	no	Three methods answer a frozen object where CRuby answers a new one (as #11341)
+11851	2026-11-14	closed	completed	no	`x&.` on a nil-defaulted parameter that is given a Regexp, a Proc or an Exception elsewhere does not answer nil (as #11343)
+11852	2026-11-14	closed	completed	no	`Integer#modulo` with a Bignum argument fails the C build, and `Integer#divmod` raises RangeError
+11853	2026-11-14	closed	completed	no	`Hash#dig` with two keys of another type than the Hash's fails the C build
+12767	2026-11-28	closed	completed	no	An override in a subclass that is never instantiated makes the C fail to build
+12768	2026-11-28	closed	completed	no	An include of a constant assigned a Module.new local is dropped when the local is also written another value
+12769	2026-11-28	closed	completed	no	inject(init, op) on a boxed Array raises NoMethodError when op is a Symbol local
+12770	2026-11-28	closed	completed	no	A Method taken from a boxed receiver calls a later definition or prepend
+12771	2026-11-28	closed	completed	no	A call without a block of a method that does proc(&b) emits C that reads an undeclared lv_b
+12772	2026-11-28	closed	completed	no	A Hash made by `Hash.new.tap { }` raises "undefined method 'new' for class Hash" on `[]=`
+12773	2026-11-28	closed	completed	no	`[].chunk_while { }.map(&:size)` answers an Array without `partition`, `take_while` and `drop_while`
+12774	2026-11-28	closed	completed	no	`String#crypt` hashes only the bytes before a NUL, and answers a UTF-8 String
+12775	2026-11-28	closed	completed	no	Appending to the String of `0.0.to_s`, `-0.0.to_s`, `Infinity` or `NaN` loses its text
+12779	2026-11-28	closed	completed	no	A yielding method inlined at its call site reads a block parameter's Array element without the conversion, and the C fails to build
+12780	2026-11-28	closed	completed	no	A block parameter reassigned in an inner block to Integer#gcd of a boxed value is declared sp_Bigint *, and the C fails to build
+12781	2026-11-28	closed	completed	no	A Float compared with an Array, or an Array minus an Integer used as a value, emits C that does not build instead of raising
+12788	2026-11-28	closed	completed	no	A boxed Thread raises NoMethodError for keys, fetch and the thread_variable methods
+12789	2026-11-28	closed	completed	no	defined?(obj.freeze) answers "method" for a boxed object of a BasicObject subclass
+12790	2026-11-28	closed	completed	no	String#clamp and Integer#clamp raise NoMethodError when the Range argument is boxed
+12791	2026-11-28	closed	completed	no	Object#<=> stops asking the program's == once == is called with an argument of another class
+12792	2026-11-28	closed	completed	no	detect in a parameter default walks a whole Range of objects when the parameter can hold another kind
+12793	2026-11-28	closed	completed	no	p of a boxed object whose inspect holds a NUL byte stops at the NUL
+12794	2026-11-28	closed	completed	no	values_at with no arguments on a boxed Struct raises NoMethodError
+12795	2026-11-28	closed	completed	no	A chain of seven block_given? methods answers nil when one link is also called with another argument type
+12796	2026-11-28	closed	completed	no	A block made from a boxed Symbol local raises "undefined method 'call' for an instance of Symbol"
+12797	2026-11-28	closed	completed	no	map over a boxed program Enumerable packs each multi-value yield into an Array
+12798	2026-11-28	closed	completed	no	each on a map, index or gsub! Enumerator raises NotImplementedError once the local holding it is also written another value
+12799	2026-11-28	closed	completed	no	prepend or concat with a block on a boxed Array raises NoMethodError
+12800	2026-11-28	closed	completed	no	freeze on a boxed Queue freezes it instead of raising TypeError
+12801	2026-11-28	closed	completed	no	downto(...).to_a and .size on a boxed Bignum raise "bignum too big to convert into 'long'"
+12802	2026-11-28	closed	completed	no	A never-run `h << x` on a Hash types the local as a String Array, and the C does not build
+12803	2026-11-28	closed	completed	no	A break out of scan's block emits C that does not build when a String subclass defines scan
+12804	2026-11-28	closed	completed	no	map with a break on a boxed endless Enumerator never returns
+12805	2026-11-28	closed	completed	no	`.to_s` on the answer of a yielding call is skipped when the String is stored or returned
+12806	2026-11-28	closed	completed	no	The Hash that `to_h` with a block makes from an empty Array literal raises NoMethodError for `filter_map`, `flat_map` and `min_by`
+12808	2026-11-28	closed	completed	no	A fresh String compared with `<`, `<=`, `>` or `>=` against a parenthesized allocating String can be collected before the compare
+12815	2026-11-28	closed	completed	no	`&.then { }` on what a `&b` block's `call` answers fails the C build when the block answers an Integer or a Float
+12816	2026-11-28	closed	completed	no	`case x when nil` on a Class value fails the C build
+12817	2026-11-28	closed	completed	no	`StringIO#to_set` and `Set.new(stringio)` raise "undefined method 'to_a' for an instance of StringIO"
+12818	2026-11-28	closed	completed	no	On a nil-defaulted parameter given a Class elsewhere, `x == nil` is false and `x&.then { }` runs its block when the parameter is nil (as #11851)
+12819	2026-11-28	closed	completed	no	`StringIO#truncate` to a length past the end does not extend the String with NUL bytes (again, #816)
+12820	2026-11-28	closed	completed	no	sub and gsub with a block drop what follows a NUL after the last match, and raise on a BINARY tail
+12821	2026-11-28	closed	completed	no	BINARY Strings come back as UTF-8, or are read as UTF-8 characters, in undump, format, chop and succ (more of #11847)
+12822	2026-11-28	closed	completed	no	format("%.Na") rounds the hex digits differently from CRuby
+12823	2026-11-28	closed	completed	no	to_proc on a Symbol read out of an Array or a Hash raises NoMethodError
+12824	2026-11-28	closed	completed	no	String#to_i without a base reads "0d24" as 0
+12825	2026-11-28	closed	completed	no	Integer#fdiv rounds the receiver to a Float first, so it answers a different Float above 2**53
+12868	2026-11-28	closed	completed	no	Without packages/ffi/sp_ffi.o, `require "ffi"` falls back silently and an `attach_function ... :pointer` call emits C that does not compile
+12957	2026-11-30	closed	completed	yes	An `include`, `prepend` or `attr_reader` / `attr_accessor` under a run-time condition in a class body is dropped even when the condition holds
+12958	2026-11-30	closed	completed	yes	An empty `[]` or `{}` that a method returns or a block `next`s early, beside `nil` on the other path, answers nil
+12959	2026-11-30	closed	completed	yes	`reduce` / `inject` whose block answers nil: the C does not build, or the seed comes back
+12960	2026-11-30	closed	completed	yes	The compiler segfaults on `m = m` inside a block given to `m.call`, `m` a Method
+12961	2026-11-30	closed	completed	yes	A builtin call on `yield`'s answer (`yield.succ`, `yield.slice!`) breaks once one block answers a value that may be of a third kind or nil: the C does not build, or the answer is nil
+12962	2026-11-30	closed	completed	yes	A `deconstruct_keys` that may answer nil or a Hash, used by `case`/`in {x:}`: the C does not build
+12963	2026-11-30	closed	completed	no	A `def` in the body of a top-level method replaces the top-level method from the program's start, before (or without) that body running
+12964	2026-11-30	closed	completed	no	In a class that prepends Comparable, Enumerable or Kernel, a method defined by a later reopening answers from the start
+12965	2026-11-30	closed	completed	no	`a[start, len]` with start out of range answers `[]` (or the wrong slice) instead of nil when `a` may also be nil or another value
+12966	2026-11-30	closed	completed	yes	A program class's own `method_defined?`, `public_method_defined?` or `const_get` on a boxed instance is answered by Module's reflection
+12967	2026-11-30	closed	completed	no	A class method named like a builtin method (count, first, take, sum) is not reached on a Class value that may be nil or another kind: wrong answers or NoMethodError
+12968	2026-11-30	closed	completed	no	An operator a String, Array or Hash subclass defines (<<, +, *, -, %) is skipped on a boxed instance: the builtin's runs
+12969	2026-11-30	closed	completed	no	A new Array a builtin answers (map, Array.new, to_a, sort, +), passed straight to a parameter that may also be nil and that stores another kind, raises TypeError
+12970	2026-11-30	closed	completed	yes	Integer `==` a program object whose `==` answers nil: the C does not build
+12971	2026-11-30	closed	completed	yes	An `||=` through a program writer with a body, whose right side names a method defined nowhere: the C does not build
+12972	2026-11-30	closed	completed	yes	`return yield(x)` inside `Mutex#synchronize { each { } }`, with a block that `return`s an Array: the C does not build
+12973	2026-11-30	closed	completed	yes	A method `yield ... rescue FrozenError` with an empty rescue, called with frozen-Array mutator blocks: the C does not build (void expression)
+12974	2026-11-30	closed	completed	yes	A constant assigned a call of a method defined nowhere (`X = zz`) runs on without NameError
+12975	2026-11-30	closed	completed	yes	A class that includes Enumerable (or Comparable) but defines no `each` (`<=>`) answers false to `respond_to?(:map)` / `method_defined?(:map)`
+12976	2026-11-30	closed	completed	no	Enumerable methods on a class whose each passes &blk to Hash#each_value raise NoMethodError for a method the element has
+12977	2026-11-30	closed	completed	no	--emit-rbs writes the compiler's own helper methods (`__enum_any?__0`, `self.__spinel_cg_L`); fed back with --rbs they do not parse, break the C build, or change the answer
+12978	2026-11-30	closed	completed	no	--emit-rbs writes `class A::::Item` for two classes of one name in different modules, and --rbs cannot parse it
+12979	2026-11-30	closed	completed	no	--emit-rbs writes one `def` per definition of a redefined method, and --rbs refuses the file as declaring the method twice
+12980	2026-11-30	closed	completed	no	--int-overflow=promote: `clamp` / `between?` on a Float computed from an Integer local emits C that does not build (sp_RbVal passed as sp_float)
+12981	2026-11-30	closed	completed	no	Zlib::Inflate.inflate, Zlib.gunzip and GzipReader#read raise Zlib::DataError when bytes follow the end of the compressed stream
+12982	2026-11-30	closed	completed	no	A package function bound with native_func, called with fewer arguments than it takes, emits C that does not build
+12983	2026-11-30	closed	completed	no	Extra arguments to a native_func package function, and keywords to StringScanner.new, are dropped instead of raising (as #6336)
+12984	2026-11-30	closed	completed	no	On a subclass of Set, |, &, -, ^, flatten, classify and divide answer a Set instead of the subclass
+12985	2026-11-30	closed	completed	no	step, % and minmax on a Range of Dates raise NoMethodError
+12986	2026-11-30	closed	completed	no	StringIO#seek with a negative offset and no whence answers 0 instead of raising Errno::EINVAL
+12987	2026-11-30	closed	completed	no	csv: the :integer, :float and :numeric converters leave "0x10", " 7", "1_000" and " 2.5" as Strings
+12988	2026-11-30	closed	completed	no	csv: CSV::Row#to_h keeps the last field of a duplicated header, where CRuby keeps the first
+12990	2026-11-30	closed	completed	no	`split`, `chars`, `bytes`, `codepoints` and `grapheme_clusters` with a block raise NoMethodError on a String held in a local that may also hold another kind
+12991	2026-11-30	closed	completed	no	`class_variables` on a Class value that may also be nil or another class raises NoMethodError
+12992	2026-11-30	closed	completed	no	A `then`, `sort_by` or `instance_exec` block that `next`s a String, Float or Integer beside an Array tail: the C does not build
+12993	2026-11-30	closed	completed	no	`name` of an anonymous Struct or Data class held in a local that may also hold another value answers "#<Class:0x...>" instead of nil
+12994	2026-11-30	closed	completed	no	A bound builtin Method (`[10, 20].method(:[])`, `h.method(:fetch)`, `s.method(:index)`) read from a local that may be nil, or out of an Array, raises NoMethodError on `call`
+12995	2026-11-30	closed	completed	no	`Method#to_proc` read from a local that may be nil, or out of an Array, reads an argument of another kind as raw bits
+12996	2026-11-30	closed	completed	no	A block parameter also written an Enumerator answers `count` 0 and `map` [] when it holds nil, and raises "undefined method 'to_a'" when it holds an Integer
+12997	2026-11-30	closed	completed	no	`StringIO#read(nil)` raises TypeError instead of reading to the end (and so does `IO#read(nil)` on a File held with another kind)
+12998	2026-11-30	closed	completed	no	`self.w = obj` whose value is used, in a class whose subclass's `w=` answers another kind: the C does not build
+12999	2026-11-30	closed	completed	no	A seeded `inject` / `reduce` whose block may answer another kind than the seed: the answer is converted to the seed's kind (`"5"`, `:""`), or the C does not build
+13006	2026-11-30	closed	completed	no	In a method, `h[k] = a[0]` into a String-keyed Integer Hash, with a String local as the key, emits C that does not build (sp_oint held in sp_int)
+13007	2026-11-30	closed	completed	no	--emit-rbs writes classes the program never named (`Lone::::sg::2`, `Class::::reopen`, `StructAnon::3r0pvl251a0pvl251`), and --rbs cannot parse them
+13008	2026-11-30	closed	completed	no	--rbs cannot read a class or method name with a non-ASCII letter (`class Révision`, `def café`), which --emit-rbs writes
+13009	2026-11-30	closed	completed	no	--emit-rbs writes a class-level instance variable as an instance variable of the class's objects (`@origin: String` for `self.@origin`), and with --rbs those objects inspect with `@origin=nil`
+13010	2026-11-30	closed	completed	no	--emit-rbs writes `-> Array[Integer]` for a method that passes its `&blk` to `map` or `select`, though without a block it answers an Enumerator, and with --rbs the blockless call breaks
+13011	2026-11-30	closed	completed	no	An instance variable an --rbs seed declares `Array[untyped]` or `Hash[untyped, untyped]` keeps its literal typed by the elements: a Float Array is refused as a contradiction, and a Hash raises TypeError on a store of another kind
+13012	2026-11-30	closed	completed	no	A parameter declared `Integer` by --rbs and given a Bignum raises "wrong argument type Integer (expected Integer)", and --emit-rbs writes that signature
+13013	2026-11-30	closed	completed	no	`merge` on a boxed Hash calls the argument's `to_hash` before it copies the receiver, so changes that `to_hash` makes to the receiver show up in the result
+13014	2026-11-30	closed	completed	no	A push through `Object.const_get(name)` with a run-time name still raises "cannot store Integer into an Array[String]" (#10058), unless the program also pushes through `instance_variable_get`
+13015	2026-11-30	closed	completed	no	A push in a subclass method onto the Array instance variable that the parent's `initialize` set raises "cannot store String into an Array[Integer]"
+13025	2026-11-30	closed	completed	yes	`Hash#<`, `<=`, `>` and `>=` raise "comparison of Hash with Hash failed" when the Hash is held in a local or parameter that may also hold another kind
+13026	2026-11-30	closed	completed	yes	`to_r` and `rationalize` on a Bignum held in a local or parameter that may also hold another kind raise NoMethodError
+13027	2026-11-30	closed	completed	yes	`Time#+` and `Time#-` with a Rational go through a Float: `(Time.at(0) + Rational(123456789, 10**9)).nsec` is 123456788
+13028	2026-11-30	closed	completed	yes	`to_a`, `to_ary` and `deconstruct` on an Array held in a local that may also hold another kind answer an object that is not `equal?` to the Array
+13029	2026-11-30	closed	completed	yes	`dup` of a frozen Proc or lambda held in a local that may also hold another kind answers a frozen Proc
+13030	2026-11-30	closed	completed	yes	`signo` and `signm` of a SignalException or Interrupt held in a local that may also hold a String or a Float raise NoMethodError
+13031	2026-11-30	closed	completed	yes	A `*pre` / `*post` local bound by a find pattern (`in [*pre, 2, *post]`) and written another kind in the arm: the C does not build
+13032	2026-11-30	closed	completed	yes	A `def` under a run-time `if` after a bare `module_function` is refused as "unsupported call ... `twice#__cond1`"
+13033	2026-11-30	closed	completed	yes	The value parameter of a `reject!`, `reject`, `select!`, `keep_if` or `delete_if` block is nil for a Hash filled in a block, when the local may also hold an Array
+13034	2026-11-30	closed	completed	yes	`*`, `-` or `/` with a Float operand on an Exception, a Range, a Regexp or a Proc emits C that does not build (with an Integer operand it is refused)
+13035	2026-11-30	closed	completed	yes	In a class that includes Comparable, Enumerable or Kernel, a `def` in a method's default argument replaces the method from the start
+13036	2026-11-30	closed	completed	yes	`sub` and `gsub` with a Hash replacement held in a local or parameter that may also hold another kind raise "no implicit conversion of Hash into String"
+13049	2026-11-30	closed	completed	yes	Array[...] / Hash[...] through a Class value in an instance variable, parameter or Array element answers nil or raises NoMethodError
+13050	2026-11-30	closed	completed	yes	Integer `&`, `|`, `^` and `ceildiv` with a Rational or an object that defines `coerce`: the C does not build
+13051	2026-11-30	closed	completed	yes	`loop do break *ary end` used as a value: the C does not build
+13052	2026-11-30	closed	completed	yes	`throw` inside a String interpolation: the C does not build
+13053	2026-11-30	closed	completed	yes	A `deconstruct` or `deconstruct_keys` that answers nil (or another non-Array / non-Hash): the C does not build instead of raising TypeError
+13054	2026-11-30	closed	completed	no	`proc(&l)` and `Proc.new(&l)` of a lambda held in a local that may also hold another value answer a non-lambda Proc, and `call([1, 2])` on it answers nil
+13055	2026-11-30	closed	completed	yes	`dup` of a Data instance made through a class value that may also hold another class answers an unfrozen object
+13056	2026-11-30	closed	completed	yes	`pr.call([])` on a Proc held in a local that may also hold another value: the C does not build
+13057	2026-11-30	closed	completed	no	`first` and `lazy...first` on a program Enumerable held in a local that may also hold an Integer or a String run `each` to the end
+13058	2026-11-30	closed	completed	no	`MatchData#values_at` with a Range on a MatchData held in a local or parameter that may also hold another value answers `[whole match]`
+13059	2026-11-30	closed	completed	yes	`Range#step` with no argument on a Range held in a local or parameter that may also hold another value raises NoMethodError
+13060	2026-11-30	closed	completed	yes	A method that adds to a Set in a block given to a method with `rescue => e; return e` segfaults when the Set local was rebound with `s = begin; s; end`
+13061	2026-11-30	closed	completed	no	`Struct#to_h` and `Data#to_h` with a block whose value is not an Array literal (a conditional, a local, a method call): the C does not build
+13062	2026-11-30	closed	completed	no	A keyword parameter named like another parameter that starts with `_` (`def m(_, _: nil)`, `proc { |_, _:| }`): the C does not build
+13063	2026-11-30	closed	completed	no	`/(?<name>...)/ =~ str` where the local `name` already holds an Integer, Float or Symbol: the C does not build
+13064	2026-11-30	closed	completed	no	`Array#fill(obj, start, length)` with a Bignum length: the C does not build (CRuby raises RangeError)
+13065	2026-11-30	closed	completed	no	A `deconstruct` that may answer nil beside its Array, or answers a non-Array, used by an array pattern: the C does not build (the Array side of #12962)
+13066	2026-11-30	closed	completed	no	A multiple assignment to attribute writers (`o.a, o.b = rhs`) whose single right-hand value is a long expression aborts the compiler: "a bound node's text is ... over the 159 a slot holds (ARGOV_TEXT_LEN)"
+13067	2026-11-30	closed	completed	no	`yield.to_s` answers "" when the block ends with `next 2`, and the C does not build for `next 1.5`, `next [1]`, or when the yield's value is the receiver of a program method
+13068	2026-11-30	closed	completed	no	In a program that defines its own `=~`, `str.strip =~ pattern` with a pattern parameter that may be nil answers nil for a match (and may crash)
+13069	2026-11-30	closed	completed	no	`format` / `String#%` raise "malformed format string - %$" for a width or precision taken from a numbered argument (`%1$*2$s`, `%*1$d`)
+13070	2026-11-30	closed	completed	no	`Math.lgamma` is off in the last two or three digits (`Math.lgamma(3.0)[0]` is 0.6931471805599505, log(2) is 0.6931471805599453)
+13149	2026-12-01	closed	completed	no	`select`, `map` and `each_slice` on a class that includes Enumerable run the whole `each` before the first block call
+13150	2026-12-01	closed	completed	no	`MatchData#match_length` answers the length in bytes, not characters
+13151	2026-12-01	closed	completed	no	An interpolated Regexp with the `o` flag (`/#{x}/o`) is built again on every evaluation
+13152	2026-12-01	closed	completed	no	`==` on a Regexp or MatchData held in a parameter that may hold either compares identity
+13153	2026-12-01	closed	completed	no	`format` ignores the width and the `+` / space flags for Infinity and NaN
+13157	2026-12-01	closed	completed	no	A bare `super` from `initialize(**kw)` in a Data or keyword_init Struct sets every member to nil
+13158	2026-12-01	closed	completed	no	`dup` and `clone` never call `initialize_dup` or `initialize_clone`
+13159	2026-12-01	closed	completed	no	Deleting the current key inside `Hash#each` or `each_key` skips the next entry
+13160	2026-12-01	closed	completed	no	A subclass of Numeric does not get Numeric's own methods (`abs`, `negative?`, `to_int`, ...), and `Numeric.new` raises NoMethodError
+13163	2026-12-01	closed	completed	no	`Float#to_r` answers 0/1 or a rounded Rational when the exact denominator does not fit 64 bits, and `Rational(1, 10**23).to_f` is off
+13164	2026-12-01	closed	completed	no	`Array[*a]` raises ArgumentError when `a` has more than two elements and its length is not known at compile time
+13165	2026-12-01	closed	completed	no	`Array#cycle` whose block empties the Array never returns
+13166	2026-12-01	closed	completed	no	`(..1).each { }` never returns instead of raising TypeError
+13167	2026-12-01	closed	completed	no	`(0..nil).end` passed to a method raises "no implicit conversion from nil to integer"
+13168	2026-12-01	closed	completed	no	Integer `^`, `|` and `&` with a Bignum held in a value of several kinds use only its low 64 bits
+13169	2026-12-01	closed	completed	no	`Integer#ceil` / `floor` with digits whose result passes 2**63 answer 0
+13170	2026-12-01	closed	completed	no	`Complex#*` with an infinite component answers NaN in the other component
+13171	2026-12-01	closed	completed	no	`Integer#remainder(Float::INFINITY)` with a negative receiver answers NaN
+13172	2026-12-01	closed	completed	no	`Array#slice!(range)` with a begin before the start removes and answers elements instead of nil
+13173	2026-12-01	closed	completed	no	Conversion methods of a program object are not used: `to_ary` in a multiple assignment, `Array.try_convert`, `Hash.try_convert`, `Regexp.try_convert`, and `dig` through it
+13174	2026-12-01	closed	completed	no	`Array#reverse_each` keeps reading old positions after the block shrinks the Array
+13175	2026-12-01	closed	completed	no	`pack` and `unpack` do not skip `#` comments in the template
+13176	2026-12-01	closed	completed	no	`Set#select!`, `reject!`, `classify`, `map!`, `delete_if`, `keep_if` and `filter!` without a block raise LocalJumpError instead of answering an Enumerator
+13177	2026-12-01	closed	completed	no	`lazy.map { |*args| }` over an `each` that does `yield(*ary)` packs the values once more
+13387	2026-12-02	closed	completed	yes	`for x in` an Array that a call answers (`mk`, `a.sort`, `h.keys`) does not root it: a collection in the body frees it, and a plain run reads other values
+13388	2026-12-02	closed	completed	yes	Two Rational, Complex or Range locals passed to parameters that take more than one kind: the first box is collected while the second is allocated, and a plain run answers wrong
+13389	2026-12-02	closed	completed	yes	A receiver that a call answers is collected while an interpolated String or Symbol argument is built: Hash `[]` / `key?` / `delete`, `MatchData#[]`, `Array#fill`, String `<` / `<=`
+13390	2026-12-02	closed	completed	yes	An operand written `(f; x)` leaves another operand of the call unrooted while `f` allocates: `first`, `MatchData#[]`, Bignum `*`, Hash `[]`, String `<=` and `*`, Array `&`, an Array literal
+13450	2026-12-02	closed	completed	yes	The Array argument of `String#%` is collected while the receiver is built, when the receiver is a `( ...; "fmt")` expression
+13451	2026-12-02	closed	completed	yes	`Enumerator::Yielder#yield` raises NoMethodError when the yielder is read back from an Array or a `( ...; y)` expression
+13452	2026-12-02	closed	completed	yes	`new` on `Random`, `BasicObject` or `Thread::SizedQueue` held in a Class value raises NoMethodError
+13453	2026-12-02	closed	completed	yes	`name` on a Class value raises NoMethodError when a program class defines its own `self.name`
+13454	2026-12-02	closed	completed	yes	A reopened `Integer#bit_length` is skipped for a Bignum read out of an Array or a Hash
+13455	2026-12-02	closed	completed	yes	`1 + (x; throw(:z, 3))` inside `catch`: the C does not build
+13456	2026-12-02	closed	completed	yes	`map` on a `lazy.with_index` of Strings held in a local that may be nil: the C does not build
+13462	2026-12-02	closed	completed	yes	respond_to? on a class value passed through a (Object.new; klass) operand answers false for a singleton method
+13463	2026-12-02	closed	completed	yes	Class-level ivar set in a Data.define block reads 0 after @made += 1 when the constant initializer is widened with nil
+13464	2026-12-02	closed	completed	yes	new on a boxed exception class value skips an initialize that StandardError was reopened with
+13465	2026-12-02	closed	completed	yes	A Kernel module function sent to a `Kernel` value that may be nil: `public_send(:Array, x)` raises "private method", `send(:Array, x)` answers nil
+13466	2026-12-02	closed	completed	yes	A Kernel module function sent to a `Kernel` value that may be nil: `public_send(:Array, x)` raises "private method", `send(:Array, x)` answers nil
+13468	2026-12-02	closed	completed	yes	`send(:Integer, "18")` on an Integer read out of a mixed Array raises "private method 'Integer' called"
+13469	2026-12-02	closed	completed	yes	`Kernel.private_method_defined?(name)` with a name that may be nil, and `method_defined?` on a `Kernel` value that may be nil, answer false for a method a `module Kernel` reopening defines
+13470	2026-12-02	closed	completed	yes	`Struct.new` with a member name that is not a literal: `new` raises "struct size differs", and `keyword_init:` rejects the member
+13471	2026-12-02	closed	completed	yes	`map` over a Range read out of an Array raises TypeError when the block answers nil
+13472	2026-12-02	closed	completed	yes	The compiler segfaults on `class A` when `A` was assigned `id(1).class`
+13473	2026-12-02	closed	not_planned	yes	A Kernel module function sent to a `Kernel` value that may be nil: `public_send(:Array, x)` raises "private method", `send(:Array, x)` answers nil
+13474	2026-12-02	closed	not_planned	yes	`Kernel.private_method_defined?(name)` with a name that may be nil, and `method_defined?` on a `Kernel` value that may be nil, answer false for a method a `module Kernel` reopening defines
+13475	2026-12-02	closed	completed	yes	`super(name, arg)` in `method_missing` passes no arguments when the name is a parenthesized expression or an Array element
+13476	2026-12-02	closed	completed	yes	Methods of a builtin module or class held in a value raise: `Math` functions, `const_get` of `IO` / `File` constants, `Process.const_defined?` / `pid`, `Dir.glob`, `Data.define`, `class_eval`, `singleton_methods`
+13477	2026-12-02	closed	completed	yes	`Enumerator#feed` on an Enumerator in a local that may be nil raises NoMethodError
+13478	2026-12-02	closed	completed	yes	`clone` skips the program's `initialize_clone` for an instance made by `new` on a Class value
+13480	2026-12-02	closed	not_planned	yes	`map` over a Range read out of an Array raises TypeError when the block answers nil
+13481	2026-12-02	closed	not_planned	yes	The compiler segfaults on `class A` when `A` was assigned `id(1).class`
+13482	2026-12-02	closed	completed	yes	`frozen?` on a Class or Module read out of an Array answers true
+13483	2026-12-02	closed	completed	yes	`Object.const_defined?` and `Object.const_get` find a constant of a module Object does not include (Comparable, Enumerable)
+13484	2026-12-02	closed	completed	yes	`Symbol#<=>` with a Symbol read out of a mixed Array answers nil
+13485	2026-12-02	closed	completed	yes	`[c.cause, 1][0]&.message` in a `rescue => c`: the C does not build
+13486	2026-12-02	closed	completed	yes	`Struct#dig` with an Integer index read out of a mixed Array: the C does not build
+13487	2026-12-02	closed	completed	yes	Blockless `rindex` on an Array that may be nil: the C does not build
+13491	2026-12-02	closed	completed	yes	The value of `obj.attr = []` (or `{}`, `Array.new`) through an `attr_accessor` or a Struct member is nil: a method that ends with it answers nil, `x = obj.attr = {}` does not build, and `<<` on it segfaults
+13492	2026-12-02	closed	completed	yes	frozen? on a class value held in a local that dead code also assigns nil answers true
+13493	2026-12-02	closed	completed	yes	singleton_class? and class_eval on a class value held in a local that dead code also assigns nil raise NoMethodError
+13513	2026-12-03	closed	completed	yes	An object with `to_int` or `to_str` read out of a mixed Array is not converted: `Array#[]`, `at`, `cycle` and `[]=` raise TypeError, `join` writes the separator's `inspect`, and `sub` / `gsub` / `scan` ask for a Regexp
+13541	2026-12-03	closed	completed	yes	`Rational("1", 3)` and `Rational(1, "3")` read the String as an address: `(1444561091/1)`
+13542	2026-12-03	closed	completed	yes	`instance_exec((f; @s)) { |t| t << "x" }` appends to a copy: the String in `@s` does not change
+13543	2026-12-03	closed	completed	yes	`Integer#remainder(Float::INFINITY)` answers a Float (`4.0`) when the Integer is held with another kind
+13544	2026-12-03	closed	completed	yes	On a receiver that may be nil, `push` evaluates a splat's statements before an earlier argument, and reads a local after a later argument rebinds it
+13545	2026-12-03	closed	completed	yes	`q.pop(**opts)` on a Queue held with nil raises "no implicit conversion of Hash into Integer"
+13546	2026-12-03	closed	completed	yes	`const_get` / `const_defined?` look in Object when the `inherit` flag is a local or parameter holding false
+13547	2026-12-03	closed	completed	yes	`private_method_defined?` on Kernel read out of an Array answers false for a private method the program defines in Kernel
+13548	2026-12-03	closed	completed	yes	`ceildiv` with nil, a Symbol or an Array on an Integer held with another kind raises ZeroDivisionError instead of TypeError
+13549	2026-12-03	closed	completed	yes	`Data.define(name)` with a member name a method answers defines no members: `D.new(n: 4)` raises "unknown keyword: :n"
+13550	2026-12-03	closed	completed	yes	`lazy.each_slice(n)` and `lazy...first(n)` with an `n` that may hold another kind: the C does not build
+13551	2026-12-03	closed	completed	yes	`Kernel.raise E` through a Kernel value in a Hash raises "private method 'raise' called for module Kernel" when E defines initialize
+13552	2026-12-03	closed	completed	yes	`each` with a block on an `each_slice` Enumerator held in a local answers an Array, not the receiver
+13554	2026-12-03	closed	completed	yes	`max`, `min`, `minmax` and `sort` on a Float Array in a local that holds NaN answer a value instead of raising ArgumentError
+13555	2026-12-03	closed	completed	yes	`throw (o), :ok` with the tag of an argumentless `catch` in parentheses raises UncaughtThrowError
+13556	2026-12-03	closed	completed	yes	`1.0.step(2.0, s)` with a String step in a local raises TypeError instead of ArgumentError
+13557	2026-12-03	closed	completed	yes	`(a)[1] += 0.5` on an Integer Array leaves the Array unchanged; with a Rational the C does not build
+13558	2026-12-03	closed	completed	yes	`combination`, `permutation`, `repeated_permutation` and `each_slice` with a block, used as a value: nil from a method or proc, and the C does not build as a block's value
+13559	2026-12-03	closed	completed	yes	`((f; succ) << upcase).call("Ruby")` answers a number like 43016929329: the String goes through the composition as an Integer
+13560	2026-12-03	closed	completed	yes	`s[name]` on a Struct with a String member name in a local raises "no member 'radio' in struct"
+13576	2026-12-03	closed	completed	yes	`(f; h).replace({1 => 2})` on a Hash made as `{}` raises NoMethodError; `x.update({5 => 6})` through a value that may be nil raises TypeError
+13577	2026-12-03	closed	completed	yes	`x = md.begin(1)` / `md.end(1)` for a group that did not take part in the match raises "no implicit conversion from nil to integer"
+13578	2026-12-03	closed	completed	yes	`defined?((f; a)[0] = 1)` answers "expression" for an Array or String receiver; CRuby answers "method"
+13581	2026-12-03	closed	completed	yes	`truncate(-n)`, `floor(-n)`, `round(-n)` and `ceil(-n)` on a Bignum that may be nil answer the Bignum unchanged
+13582	2026-12-03	closed	completed	yes	`m.values_at(r)` with a Range in a value that may be nil raises "no implicit conversion of Range into Integer"
+13583	2026-12-03	closed	completed	yes	`Time.at(v)` with an Integer or Rational held in a value of more than one type goes through a Float: `Time.at([2**53 + 1, nil][0]).to_i` is 9007199254740992
+13584	2026-12-03	closed	completed	yes	`k.new("M", :foo)` with `k` a NameError or NoMethodError class held in a value raises "wrong number of arguments (given 2, expected 0..1)"; `k.new("M").receiver` answers nil
+13585	2026-12-03	closed	completed	yes	`unshift("a")` / `push("a")` on a frozen Integer Array read from an ivar that may hold a String raises TypeError instead of FrozenError
+13591	2026-12-03	closed	completed	yes	`s.deconstruct_keys(k)` on a Struct with the key Array in a local raises "Struct#deconstruct_keys is not supported" (NotImplementedError)
+13592	2026-12-03	closed	completed	yes	`t.deconstruct_keys(k)` on a Time with the key Array in a local answers every key: `[]` gives the whole Hash instead of `{}`
+13593	2026-12-03	closed	completed	yes	`s.values_at(0..1, k)` on a Struct, a Range beside an index in a local, raises "no implicit conversion of Range into Integer"
+13594	2026-12-03	closed	completed	yes	`1.upto(s) { }` / `1.downto(s) { }` with a String limit in a local: the C does not build
+13595	2026-12-03	closed	completed	yes	`defined?(M.m::B)` answers nil when a singleton method answers the module that defines B; CRuby answers "constant"
+13598	2026-12-03	closed	completed	yes	`x <=> Complex(2)` with a real Complex in a value that may be nil answers nil; CRuby answers 1
+13599	2026-12-03	closed	completed	yes	`m[3..]`, `m[1..2]` and `m[1, 2]` on a MatchData that may be nil answer the whole match or nil instead of an Array of groups
+13600	2026-12-03	closed	completed	yes	`md.begin(s)` / `end` / `offset` / `match_length` / `[]` with a group name Symbol held in a value of more than one type raise "no implicit conversion of Symbol into Integer"
+13601	2026-12-03	closed	completed	yes	`e.exception(x)` with `x` the receiver itself, held in a value of more than one type, answers a copy instead of the receiver
+13602	2026-12-03	closed	completed	yes	`q.reverse_each.size` and `q.each.size` on a String Range that may be nil answer 26; CRuby answers nil
+13603	2026-12-03	closed	completed	yes	`Rational(c, 4)` / `Rational(c)` with a Bignum in a value that may be nil raises "bignum too big to convert into 'long'"
+13604	2026-12-03	closed	completed	yes	`defined?(k.puts)` with `Kernel` held in a value of more than one type answers "expression"; CRuby answers "method"
+13605	2026-12-03	closed	completed	yes	`"hello".sub(re, "o" => "0")` / `gsub` with a Hash replacement and a pattern held in a value of more than one type: the C does not build
+13606	2026-12-03	closed	completed	yes	`Time.at(0, 123, u)` with the unit Symbol held in a value of more than one type: the C does not build
+13609	2026-12-03	closed	completed	yes	`(1.0..2.0).step(0.5) { |x| p id(x) }` with `id` also given a String raises TypeError; given a Symbol it prints `:""`
+13610	2026-12-03	closed	completed	yes	`:a.casecmp?(s)` / `casecmp(s)` with a Symbol argument held in a value of more than one type answer nil
+13611	2026-12-03	closed	completed	yes	`Complex.polar(c)` with a real Complex held in a value of more than one type raises "can't convert 1+0.0i into Float"
+13612	2026-12-03	closed	completed	yes	`Hash[h]` and `h.to_h` keep the default proc of a Hash made by `k.new { }` with `k` the Hash class held in a value
+13613	2026-12-03	closed	completed	yes	`product(...) { }` on an Array read out of a mixed Array answers another object, not the receiver
+13619	2026-12-03	closed	completed	yes	`(-1..1).step(s)` with a Float step read out of a mixed Array raises "step can't be 0"
+13620	2026-12-03	closed	completed	yes	`333[r]` with a Range held in a value of more than one type raises "no implicit conversion of Range into Integer"
+13621	2026-12-03	closed	completed	yes	`q.first` on a beginless Range held in a value of more than one type answers -9223372036854775808 instead of raising RangeError
+13622	2026-12-03	closed	completed	yes	`q.first(3)` and `q.each { break ... }` on an endless String Range that may be nil raise "cannot convert endless range to an array"
+13623	2026-12-03	closed	completed	yes	`5.downto(f)` / `-5.upto(f)` with a Float or Rational bound read out of a mixed Array go one step too far
+13624	2026-12-03	closed	completed	yes	`g[{a: 1}]` on a `->(**x)` lambda read out of a mixed Array answers `{a: 1}` instead of raising ArgumentError
+13625	2026-12-03	closed	completed	yes	`id(a).fill { ... }` whose block raises leaves `a` unchanged; CRuby keeps the elements already filled
+13626	2026-12-03	closed	completed	yes	`a.fill(r) { }` / `a.fill(0, r)` with a Range read out of a mixed Array raise "no implicit conversion of Range into Integer"
+13627	2026-12-03	closed	completed	yes	`frozen?` on a frozen Proc held in a value of more than one type answers false
+13628	2026-12-03	closed	completed	yes	`s.bytesplice(r, "x")` with a Range held in a value of more than one type raises NoMethodError
+13629	2026-12-03	closed	completed	yes	`s.chomp!(x)` / `chomp(x)` with nil held in a value of more than one type raises "no implicit conversion of nil into String"
+13630	2026-12-03	closed	completed	yes	`t[re, 1] = "d"` with a Regexp held in a value of more than one type raises "no implicit conversion of Regexp into Integer"
+13631	2026-12-03	closed	completed	yes	`s.match(/./)` on a Symbol held in a value of more than one type raises "no implicit conversion of Symbol into String"
+13632	2026-12-03	closed	completed	yes	`defined?(id(@u))` with an instance variable that was never set answers "method"; CRuby answers nil
+13633	2026-12-03	closed	completed	yes	`[1].map(&o)` with an object that defines `to_proc`, read out of a mixed Array, raises "undefined method 'call'"
+13635	2026-12-03	closed	completed	yes	Under GC stress, an Integer operation with a Bignum argument written `(f; x)`, `Rational` with such a denominator, and `coerce` on a receiver written `(f; x)` still go wrong on 635c651f4
+13690	2026-12-04	closed	completed	no	A Kernel function called in a class method runs a subclass's class method of that name, also on the superclass
+13691	2026-12-04	closed	completed	no	`o.method(:format).call(...)` raises "private method 'format' called"; `o.method(:Integer)` raises NameError
+13692	2026-12-04	closed	completed	no	`K.send(:zork)` and `K.color = 1` do not reach a class-side method_missing (refused at compile time), and a class-side respond_to_missing? is not asked
+13693	2026-12-04	closed	completed	no	`[1, 2, 3].send(n) { |x| x * 2 }` with a computed name: the C does not build
+13702	2026-12-04	closed	completed	yes	A send whose computed name comes through `c ? a : "on_#{ev}"`, `if`, `case`, `begin`, `||` or `(f; n)` raises NoMethodError
+13703	2026-12-04	closed	completed	yes	Method objects of Kernel functions: `printf` passed to a method raises ArgumentError, `raise` does not build, and `exit`, `abort` and `putc` raise NoMethodError
+13704	2026-12-04	closed	completed	yes	`r.%(3) { |i| ... }` on a Range held in a value of more than one type does not run the block and answers an Array
+13705	2026-12-04	closed	completed	yes	A Method of a method the program adds to Array or String, called through a parameter, `[m][0]` or `(f; m)`, raises "wrong number of arguments (given 2, expected 0)"
+13706	2026-12-04	closed	completed	yes	A builtin class method on a receiver written `(f; Math)` or `begin; Math; end` is refused at compile time ("no class in the program defines a class method"); `(f; Data).define` raises NoMethodError
+13707	2026-12-04	closed	completed	yes	`Process.pid`, `ppid` and `kill` through an instance variable, a reader or `(f; m)` holding Process with another kind raise NoMethodError
+13708	2026-12-04	closed	completed	yes	Under GC stress, `(f; Hash.new(0))["#{k}"]` faults on the GC mark path
+13709	2026-12-04	closed	completed	yes	A never-instantiated class with a method named like a builtin one (`grapheme_clusters`, `hex`, `start_with?`, `[]=`, `exitstatus`, `each_char`, `pop`) breaks that builtin on values of more than one type
+13710	2026-12-04	closed	completed	yes	`x.method(:upcase)` on a value of more than one type that has no such method answers `#<Method: Object#upcase(__bam_r, *__bam_a)>` when a program class defines `upcase`
+13711	2026-12-04	closed	completed	yes	A program class whose `nil?` answers something other than true or false: `x.nil?` on a value of more than one type, `map(&:nil?)` and `min_by` / `max_by` do not build
+13713	2026-12-04	closed	completed	no	`c.instance_eval { cm }` on a Class value of more than one class raises NameError for the class method `cm`, and `c.instance_eval { @civ }` reads nil
+13715	2026-12-04	closed	completed	no	A reopened `NilClass#method_missing` is not reached from a receiver that may be nil (`a[5].foo`, `h[:b].bar`, a local nil or String): NoMethodError
+13716	2026-12-04	closed	completed	yes	A never-instantiated class with a method named `class_eval` or `class_exec` makes `A.class_eval { @z = 7 }` leave `@z` unset, and a `def` in a `class_eval` that never runs take effect
+13719	2026-12-04	closed	completed	yes	`a.tap { } << :k`, `(c ? b : [2.5]) << :k` and `a.then { |e| e } << :k` on a Float or Integer Array store `0.0` or `0` instead of the Symbol
+13720	2026-12-04	closed	completed	yes	`a[0] = v` and `a.fill(v)` raise "cannot store String into an Array[Float]" when a call on a receiver of more than one class passes `v` a String; `a << v` widens
+13721	2026-12-04	closed	completed	yes	A splat argument to `find`, `detect`, `each_with_object`, `cycle`, `upto`, `downto` or `step` with a block arrives as the Array itself
+13722	2026-12-04	closed	completed	yes	With `members` / `keyword_init?` defined on Object, `S.members` on a Struct or Data constant answers Object's method, and `k.members` on a class read out of an Array raises NoMethodError
+13723	2026-12-04	closed	completed	yes	On a module held in a value of more than one type, `new` and `allocate` raise NoMethodError without reaching the module's method_missing, and `superclass` answers Object
+13724	2026-12-04	closed	completed	yes	A store of another kind into a constant's Hash through a value that may hold something else (a local that may be nil, a mixed Array element) raises "the hash was not widened for this store"
+13725	2026-12-04	closed	completed	yes	`b[0][0] = "s"` on an Integer Array read out of a mixed Array stores into a copy: the Array the local holds stays `[1]` and `b[0]` is no longer the same object
+13726	2026-12-04	closed	completed	yes	On a class that includes Enumerable, `map` / `select` / `each_slice` on a receiver held in a value of more than one type, and `inject` / `sum` / `sort_by` / `group_by` and others on any receiver, still run the whole `each` before the first block call
+13727	2026-12-04	closed	completed	yes	`S = k.new(:x, :y)` with `k` the Struct class held in a value of more than one type: `S.new(1, 2)` answers a Struct whose members read `:y` and `:""`
+13728	2026-12-04	closed	completed	yes	`k[h]` with `k` the Hash class held in a value of more than one type keeps `h`'s default proc, default and frozen state
+13729	2026-12-04	closed	completed	yes	`reject` on a class that includes Enumerable never runs a block whose value is always nil (`{ |x| puts x }`), and raises TypeError for `{ |x| n += x if x > 5 }`
+13731	2026-12-04	closed	completed	yes	A never-instantiated class with a method named `public_send` makes `object.public_send(method)` on a value of more than one type raise "undefined method 'public_send'"
+13732	2026-12-04	closed	completed	no	Keywords passed to a builtin's Method object (`"a\nb\n".method(:lines).call(chomp: true)`) arrive as a positional Hash
+13734	2026-12-04	closed	completed	yes	`g[0][1] += 0.5` on `g = Array.new(2) { [0, 0] }` drops the fraction; with the row held in a local it raises TypeError
+13878	2026-12-05	closed	completed	yes	A program class with a method named `max` makes `(1..3).max(2) { |x, y| x <=> y }` raise "undefined method 'max' for an instance of Array"
+13879	2026-12-05	closed	completed	yes	A call of a method that never returns (`throw`, `exit`, `abort`, an `include` in an instance method) as a ternary arm, or as a block's value on a boxed receiver: the C does not build
+13880	2026-12-05	closed	completed	yes	`y = m.begin(1)` for a group that took no part in the match, on a MatchData held in a value of more than one type, still raises "no implicit conversion from nil to integer"
+13881	2026-12-05	closed	completed	yes	A call on a value of more than one type holding an object whose `method_missing` forwards with `target.__send__(m, *a, &b)` does not reach the hook: `map { }` answers `[]`, `size` raises NoMethodError
+13882	2026-12-05	closed	completed	yes	`break` in a block that a `method_missing` forwards with `@o.__send__(m, *a, &b)`, where `@o` holds a value of more than one type: the C does not build
+13883	2026-12-05	closed	completed	yes	`(w = s).send(n)` with `n = :upcase!` (a String method that changes its receiver, named by a variable) raises "undefined method 'upcase!' for an instance of String"
+13884	2026-12-05	closed	completed	yes	`show(r&.size)` with `r` always nil, where `show`'s parameter is also given a String, raises "no implicit conversion of Integer into String"; with an Integer parameter the C does not build
+13885	2026-12-05	closed	completed	yes	`y(o) { |v| v }.send("pu" + "b")`, with `o` a parameter and `y`'s parameter also given a String, raises NoMethodError for a method `o`'s class has
+13886	2026-12-05	closed	completed	yes	A program class with a method named `to_h`, `take`, `instance_eval` or `instance_variable_defined?` breaks the builtin of that name elsewhere
+13887	2026-12-05	closed	completed	no	In a method added to String or Hash, `instance_of?(String)` / `instance_of?(Hash)` answers true and `self.class` answers the builtin for an instance of a subclass
+13888	2026-12-05	closed	completed	no	`o.include?(self)` in a method added to Object answers false when self is a Module
+13889	2026-12-05	closed	completed	no	`o.respond_to?(:to_ary) ? (o.to_ary || [o]) : [o]` on a Struct, in a program that requires "delegate": the C does not build
+13890	2026-12-05	closed	completed	yes	The compiler segfaults on `(1; h).transform_values!(&block)` where `h` is a Hash subclass's `dup` that answers nil
+13891	2026-12-05	closed	completed	yes	A bare recursive call in a method added to Array that takes `&block` and passes it on: "too few arguments"
+13892	2026-12-05	closed	completed	yes	An instance variable write in a method added to Numeric: the C does not build
+13893	2026-12-05	closed	completed	yes	`<<` on an Array that comes back from a yielding method, then read by a recursive helper: TypeError
+13894	2026-12-05	closed	completed	yes	An alias added to Symbol is missing when the Symbol is held in a value of more than one type
+13895	2026-12-05	closed	completed	no	`[1, 2, 3].to_enum(:pick!)` for a method the program adds to Array or String raises "undefined method 'to_enum'"
+13896	2026-12-05	closed	completed	yes	`begin ... ensure` in a Hash subclass's `initialize` that calls `block_given?`, constructed in a method: gcc refuses the C ("can never be inlined because it uses setjmp")
+13897	2026-12-05	closed	completed	yes	`[1, 2].group_by { |e| [e, "a"][0] }` raises "no implicit conversion of nil into String" when the block's value may be a number or a String
+13898	2026-12-05	closed	completed	yes	`x.inject(0) { |s, e| s + show(e) }` on an Array that may be nil, with `show`'s parameter also given a String, raises "no implicit conversion of Integer into String"
+13899	2026-12-05	closed	completed	yes	`"abcabc".match("c", pos)` / `match?("c", pos)` with a position held in a value of more than one type raise "undefined method 'match' for an instance of String"
+13900	2026-12-05	closed	completed	yes	`m.synchronize { n if n > 5 }` on a Mutex that may be nil raises "no implicit conversion from nil to integer"
+13901	2026-12-05	closed	completed	yes	`a.rfind` without a block, and `s.scrub! { }` with one, on a value of more than one type raise NoMethodError for the receiver's own class
+13902	2026-12-05	closed	completed	yes	`def walk(t, &b) = t.reverse_each(&b)` with `t` that may be nil answers nil; `t.select!(&b)` raises "Array#select! is not supported"
+13903	2026-12-05	closed	completed	yes	A `def self.new` that a lambda makes answers from the start when the lambda is called through another variable, a parameter or a container
+13905	2026-12-05	closed	completed	yes	`m = 5.method(n)` with a name held in a variable raises "undefined method 'method' for an instance of Integer"
+13906	2026-12-05	closed	completed	yes	`Array.instance_method(:each).bind_call([1, 2]) { |x| out << show(x) }` raises "no implicit conversion of Integer into String" when `show` is also given a String
+13907	2026-12-05	closed	completed	yes	A forwarding `o.__send__(name_of(m), *a, &b)` called once without a block and once with one: the C does not build
+13910	2026-12-05	closed	completed	yes	`g = Array.new(2) { [0, 0] }; g.each { |row| row[1] += 0.5 }` leaves `g` unchanged (follow-up to #13734)
+13912	2026-12-05	closed	completed	no	`h.transform_keys! { |k| k.to_s }` through a parameter handed Hashes of two kinds raises TypeError, where `h[k] = v` widens
+13913	2026-12-05	closed	completed	no	A store of another kind through `self` in a method added to Hash or Array raises TypeError: `self["a"] = "s"` on `{ "a" => 1 }`
+13914	2026-12-05	closed	completed	no	`replace(o.merge(self))` in a method added to Hash drops `o`'s default proc; `replace(o)` raises TypeError
+13915	2026-12-05	closed	completed	no	An unfrozen instance of a String subclass used as a Hash key comes back as a plain String: `{ S.new("k") => 1 }.keys[0].class` is String
+13916	2026-12-05	closed	completed	yes	`k.new("x")` on a String subclass with no `initialize` of its own, held in a parameter or an Array element, raises "undefined method 'new' for class S"
+13917	2026-12-05	closed	completed	yes	The value of `String.class_eval { }` (or of another builtin class) raises "undefined method 'class_eval' for class String" where the program uses it
+13918	2026-12-05	closed	completed	no	`def run(o, pr) = o.instance_eval(&pr)` called with objects of two classes raises "undefined method 'instance_eval'"
+13919	2026-12-05	closed	completed	no	A method added to `Module` is not reached from a class or a module: `Kernel.hello` raises NoMethodError and a bare `hello` in a class body does nothing
+13920	2026-12-05	closed	completed	no	`Thread.handle_interrupt` and `Thread.pending_interrupt?` raise NoMethodError, with no warning at compile time
+13921	2026-12-05	closed	completed	no	`h.default_proc = x` raises NoMethodError when `x` is nil, or may be nil or of another class, with no warning at compile time
+13922	2026-12-05	closed	completed	no	A class's own `transform_keys!` / `transform_values!` is not called for a call with a block, and its `transform_keys` gets no argument for a call with a Hash
+13923	2026-12-05	closed	completed	no	`Hash#dig` / `Array#dig` do not call the `dig` of a Hash or Array subclass they reach, and answer nil
+13924	2026-12-05	closed	completed	no	`Hash#fetch_values(k, &b)` with a method's block parameter `b` raises KeyError for a missing key: the block is not called
+13925	2026-12-05	closed	completed	no	`send(*args, &b)` of a name only the run time knows, in a program that spells `throw`, `catch`, `exit` or `abort`: the C does not build
+13926	2026-12-05	closed	completed	no	`public_send(*args, &block)` in a method added to Object (`Object#try`) raises NoMethodError for `to_s` and some other builtin methods
+13927	2026-12-05	closed	completed	no	`instance_eval(&b)` with the block a method of String or Array receives raises "undefined method 'instance_eval'"
+13928	2026-12-05	closed	completed	no	`o.send(m)` of a name another class answers (`size`, a method of the program) does not reach `method_missing` of a class that lacks it
+13929	2026-12-05	closed	completed	no	`n.times(&b)` with `b` the block parameter of a method called without a block raises LocalJumpError, where CRuby answers an Enumerator (also `upto`, `downto`, `step`)
+13931	2026-12-05	closed	completed	yes	A `def` under a run-time condition in a reopened builtin (`module Kernel`, `module Comparable`, `class Hash`) is called by its internal name `hello#__cond1`: NoMethodError, a refusal or C that does not build
+13932	2026-12-05	closed	completed	yes	`-> { public }.call` or `proc { public }.call` in a class body does not change the default visibility of the defs after it (`1.times { public }` does)
+13933	2026-12-05	closed	completed	yes	`@h.is_a?(Float) ? @h * 1.0 : @h` with `@h` a Hash instance variable: the C does not build ("invalid operands to binary expression")
+13934	2026-12-05	closed	completed	yes	`h.replace(o)` with `o` an object that has `to_hash` raises "undefined method 'replace' for an instance of Hash"; `s.replace(o)` with `to_str` does not build
+14004	2026-12-06	closed	completed	no	`$/ = "\0"` is accepted but has no effect: `$/` still reads "\n" and `gets` splits on newlines
+14005	2026-12-06	closed	completed	no	`$\ = "\n"` is accepted but `print` ignores it
+14006	2026-12-06	closed	completed	no	`ARGV[3] ||= 5` compiles but the element is never stored
+14007	2026-12-06	closed	completed	no	A bare `gets` used as a statement compiles but raises NameError at run time
+14008	2026-12-06	closed	completed	no	A bare regex literal as a condition (`if /re/`, matching `$_`) is refused: "unsupported condition (non-bool): MatchLastLineNode"
+14009	2026-12-06	closed	completed	no	Support reading `$*` (the alias of `ARGV`)
+14010	2026-12-06	closed	completed	no	The `-n` / `-p` / `-l` / `-0` switches on a `#!ruby` line are silently ignored
+14159	2026-12-07	closed	completed	yes	`e.exception(s)` on an exception read out of a mixed Array makes the message a copy of `s`: appending to `s` does not show in `x.message`
+14160	2026-12-07	closed	completed	yes	`@io.readpartial(n, @chunk)` does not fill `@chunk` when the instance variable is also assigned an Array somewhere (dead code)
+14161	2026-12-07	closed	completed	yes	`@a = @b = []` in a method where `@a` is also assigned an Array elsewhere leaves `@a` and `@b` two different Arrays
+14162	2026-12-07	closed	completed	yes	A block forwarded with `o.__send__(m, &b)` whose own block does `yield x, y` gets nil for the second value when the receiver is a Hash and `go` is also called with an Array
+14163	2026-12-07	closed	completed	yes	`map { |*r| r }` on an Enumerator from `to_enum` of a method that yields two values answers `[[3]]` when the Enumerator is held in a value of more than one type
+14164	2026-12-07	closed	completed	yes	`self.instance_exec(&block)` in a method that takes `&block` and is called with blocks of two types: the C does not build ("passing 'sp_RbVal' to parameter of incompatible type 'sp_int'")
+14165	2026-12-07	closed	completed	yes	`a << {}` on a parameter that is given an Array of Floats (an instance variable) in a method: the C does not build ("passing 'sp_StrPolyHash *' ... to parameter of incompatible type 'sp_RbVal'")
+14166	2026-12-07	closed	completed	yes	`t { ra&.first(1, 2) }`, a safe-navigation call of the wrong arity that `t` rescues, does not build when dead code also calls `t()` and `maybe("x")`: "initializing 'sp_oint' with an expression of incompatible type 'sp_int'"
+14167	2026-12-07	closed	completed	yes	`def to_ary` added to String under `unless ARGV.any?` is not used by `map { |x, y| y }` on Strings: it answers `[nil, nil]`
+14168	2026-12-07	closed	completed	yes	`-> { attr_accessor :n }.call` in a class body defines no accessor: `A.new.n` raises NoMethodError
+14174	2026-12-07	closed	completed	yes	`include Comparable if ARGV.empty?` in a class body: `include?(Comparable)` answers false, `==` ignores `<=>` and `clamp` is missing (also `Enumerable`'s `include?`)
+14175	2026-12-07	closed	completed	yes	`k[:deprecated] = true` with `k` the `Warning` module read out of an Array that also holds a String raises "undefined method '[]=' for module Warning"
+14176	2026-12-07	closed	completed	yes	A local that `/(?<a>x)/ =~ str` defines, read inside a lambda: the C does not build ("use of undeclared identifier 'lv_a'")
+14177	2026-12-07	closed	completed	yes	`[2.5, 1.5].min { |x| (next [nil]) if ARGV.size > 99; -1 }`: the C does not build ("invalid operands to binary expression ('sp_RbVal' and 'int')")
+14178	2026-12-07	closed	completed	yes	`[10, 20, 30].fetch(1) { |i| next 0.1r if ARGV.size > 99; i * 100 }`: the C does not build ("assigning to 'sp_int' from incompatible type 'sp_Rational'")
+14179	2026-12-07	closed	completed	yes	`k.new(3) { }` with `k` the Array class read out of a mixed Array ignores the program's own `Array#initialize`
+14180	2026-12-07	closed	completed	yes	`o.method(:c)` of a name `o`'s class lacks, with `o` read out of a mixed Array, answers a Method instead of raising NameError
+14181	2026-12-07	closed	completed	yes	`attr_accessor :size if cond` in a reopened `Hash`, with an own `merge!`: the C does not build ("member reference type 'sp_RbVal' is not a pointer")
+14886	2026-12-12	closed	completed	no	`x.send(:sync=)` with no argument, on an IO read out of a mixed Array, raises no ArgumentError; `x.seek` with none answers the descriptor
+15013	2026-12-13	closed	completed	no	A comparator block with a rest parameter (`|*b|`) gets nil: `sort`, `sort!`, `min`, `max`, `min(n)` and `max(n)` on an Array leave it unsorted
+15014	2026-12-13	closed	completed	no	A comparator block that answers a String, an Array, a Symbol or true: `sort`, `min`, `max` and `min(n)` answer the natural order where CRuby raises
+15236	2026-12-14	closed	completed	yes	`"ab".split(:a, 1)` raises TypeError where CRuby answers `["ab"]`: with a limit of 1, CRuby returns the receiver without looking at the separator
+15374	2026-12-14	closed	completed	yes	`super(...)` in the `initialize` of a `StandardError` subclass answers nil instead of the exception; `super("m").tap { }` there does not build ("initializing 'sp_RbVal' with an expression of incompatible type 'const char *'")
+15375	2026-12-14	closed	completed	yes	`[1, 2]&.sum` (and `&.sum { }` on Integers) does not build: "incompatible operand types ('sp_oint' and 'sp_int')"
+15376	2026-12-14	closed	completed	yes	A global variable assigned only the value of `raise` (`$g = raise("x")`) is not declared: "use of undeclared identifier 'gv_g'"
+15377	2026-12-14	closed	completed	yes	`def s = yield.tap { }` called with blocks `{ 1 }` and `{ 1.5 }` answers `1` for both: the value of `yield` as the receiver of `tap` / `then` takes the first block's type
+15378	2026-12-14	closed	completed	yes	`x = private(:m)` in a `module Kernel` body raises "undefined method 'm' for module 'Kernel' (NameError)" for a method defined just above; `[(private :m)]` there leaves it public
+15379	2026-12-14	closed	completed	yes	`x = [M].each { |m| include m }` in a class body includes nothing and warns nothing: `include?(M)` is false and M's methods raise NoMethodError
+15380	2026-12-14	closed	completed	yes	A keyword default that assigns a local, in an `initialize` prepended to String or Hash with a bare `super`, does not run; `Hash.new` raises "undefined method 'new' for class Hash"
+15704	2026-12-16	closed	completed	yes	A call of a method that never returns (`throw`, `exit`) as the receiver of `tap` or `then` does not build: "initializing 'sp_RbVal' with an expression of incompatible type 'const char *'"
+15705	2026-12-16	closed	completed	yes	`alias_method :to_param, :to_query` in a reopened Hash or Array, with `Object#to_param` defined: `{ 1 => 2 }.to_param` runs Object's method
+15706	2026-12-16	closed	completed	yes	`x = @buf.each_with_index { }` with `@buf = Array.new(2, 0.0)` widened by `o << "str"` through an alias raises "an Array holding String reached a slot typed as a Float Array (TypeError)"
+15707	2026-12-16	closed	completed	yes	`[1, 2].each.join("-")` answers "1-2" where CRuby raises NoMethodError: a typed Enumerator from a blockless `each` / `map` answers Array's `join`
+15708	2026-12-16	closed	completed	yes	A method added to both `Comparable` and `Numeric`: `1.kind` answers Comparable's where CRuby answers Numeric's
+15709	2026-12-16	closed	completed	yes	`a != n` with `a` nil and `n` a method answering nil raises "undefined method '!=' for nil" when any class defines `!=`
+15710	2026-12-16	closed	completed	yes	`def t = (p yield)` called with blocks `{ true }` and `{ "s" }` answers `true` for both: the value of `p yield` takes the first block's type
+15711	2026-12-16	closed	completed	yes	`def try = (puts yield)` with `try { x = "s" }` does not build: "incompatible pointer types initializing 'const char *' with an expression of type 'sp_String *'"
+15712	2026-12-16	closed	completed	yes	`a = [r = 1r]` then `r.mark`, a method added to `Comparable`, is refused: "a method argument given a value of any class, which no conversion keeps in its sp_Rational slot"
+15713	2026-12-16	closed	completed	yes	`super(hash)` in a Hash subclass's `transform_keys(hash)` raises "undefined method 'transform_keys' for an instance of Hash"
+15720	2026-12-16	closed	completed	yes	`rescue => e` of a subclass of a reopened `RuntimeError`: `e.tag` answers the reopened RuntimeError's `tag`, not the subclass's override
+15722	2026-12-16	closed	completed	yes	`e = s.gsub!(/a/); e.with_index { "x" }` (or `e = a.map!; e.with_index { }`) as a statement leaves the receiver unchanged: the block runs but nothing is written back
+15723	2026-12-16	closed	completed	yes	`k = Class.new(Array) { }; i = k; i.new(2, 0)` raises "wrong number of arguments (given 2, expected 0)"
+15724	2026-12-16	closed	completed	yes	`b = [1]; b.tap { |x| (0; x).push(:b) }` leaves `b` as `[1, 0]`: the Symbol is stored as 0
+15725	2026-12-16	closed	completed	yes	A yielding method added to `Numeric` that calls itself (`ty if cond` in `def ty ... yield`) does not build: "too few arguments to function call, expected 2, have 1"
+15726	2026-12-16	closed	completed	yes	A program `def allocate = :pool` beside a `def self.allocate`, called on a local that may hold another class: the C does not build ("assigning to 'sp_sym' from incompatible type 'sp_RbVal'")
+15728	2026-12-16	closed	completed	yes	`Regexp.last_match(n)` and `$~[n]`, with `n = "x"` in a local that may also hold an Integer, raise "no implicit conversion of String into Integer"
+15729	2026-12-16	closed	completed	yes	`e = [1, 2].each` held in a boxed local: `e.each_with_index { }` answers the Enumerator instead of `[1, 2]`
+15730	2026-12-16	closed	completed	yes	`Array(a)` with `a = [1, 2]` in a local that may hold nil answers a copy: `Array(a) << 3` leaves `a` as `[1, 2]`
+15731	2026-12-16	closed	completed	yes	A Hash subclass with its own `to_a`, held in a boxed local: `Array(r)` and `[*r]` answer Hash#to_a (`[]`), not the subclass's `[:mine]`
+15732	2026-12-16	closed	completed	yes	After `undef to_proc` in a reopened class, `[1].map(&d)` on a boxed `d` still converts with the removed `to_proc`
+15733	2026-12-16	closed	completed	yes	In `self.append_features(base)`, `base = "x" if cond` before `base.class_eval("def hi = :yes")` makes the def silently disappear: NoMethodError for `hi`
+15734	2026-12-16	closed	completed	yes	An instance variable write in a method of a module that both `Object` and a class include: the C does not build ("no member named 'iv_a' in 'sp_RbVal'")
+15735	2026-12-16	closed	completed	yes	`Regexp.linear_time?(r)` with `r = /(a)\1/` in a boxed local answers true (CRuby: false)
+15736	2026-12-16	closed	completed	yes	`k.map { }` on a receiver that may also hold an Array answers `[]` when its class prepends a module whose `each` calls `super { }`
+15737	2026-12-16	closed	completed	yes	`Struct.new(:a, :b, keyword_init: true).new(h)` with `h = {b: 2}` that may also be nil raises "wrong number of arguments (given 1, expected 0)"
+15738	2026-12-16	closed	completed	yes	`v = [1, 3, 5, 7, 9, 11].bsearch` that may also be nil: `v.each { |w| w >= 8 }` answers the Array where CRuby answers 9
+15739	2026-12-16	closed	completed	yes	`t.clamp(a, b)` with Time `a` that may also be nil raises "comparison of Time with 2000-01-01 00:00:00 UTC failed"
+15740	2026-12-16	closed	completed	yes	`def +` added to Time is skipped when the receiver may also be nil: `(t + 5).to_i` answers 5 where CRuby answers 10
+15741	2026-12-16	closed	completed	yes	`("a".."e").step(1.5) { }` on a Range that may also be an Integer raises NoMethodError "undefined method 'step' for an instance of Range" where CRuby raises TypeError
+15742	2026-12-16	closed	completed	yes	`m = [V.new, "s"][0].method(:speak)` then a redefinition of `V#speak`: `m.call` runs the new method where CRuby runs the captured one
+15743	2026-12-16	closed	completed	yes	`e = [1, 2, 3].each; e.reverse_each { }` answers the Array `[1, 2, 3]` where CRuby answers the Enumerator
+15744	2026-12-16	closed	completed	yes	`e = [1, 2].each_with_index; e.map(&proc { |a| a })` answers `[[1, 0], [2, 1]]` where CRuby answers `[1, 2]`
+15745	2026-12-16	closed	completed	yes	`alias n m` under an `if` the run decides never takes effect: a call of `n` raises NoMethodError even when the branch ran
+15746	2026-12-16	closed	completed	yes	A conditional `def self.reg = (@reg ||= [])` called in a subclass body: the class-level ivar lands on a sibling subclass (`D.reg` answers `[1]`, `C.reg` answers `[]`)
+15747	2026-12-16	closed	completed	yes	`o.instance_eval { v }`, where `v` answers an Integer or nil, does not build: "assigning to 'sp_int' from incompatible type 'sp_oint'"
+15748	2026-12-16	closed	completed	yes	`r.send(:initialize, 1, 2)` on a Range subclass instance answers the Range where CRuby answers nil, and in a block's value does not build
+15749	2026-12-16	closed	completed	yes	`(tw << [pr].last).call("a")`: a Proc read out of an Array as the operand of `Proc#<<` / `>>` gets the String as an Integer
+15750	2026-12-16	closed	completed	yes	`$g = h1`, where `h1 = h0 = Hash.new(0)` and a later `h1 = 1` does not run: `$g` holds `0`, not the Hash
+15751	2026-12-16	closed	completed	yes	`g = (..5); g.reverse_each { ... }` raises "can't iterate from NilClass": a beginless Range read from a local or a parameter
+15752	2026-12-16	closed	completed	yes	`a.each.with_index.inject(0) { ... }` on an Array-or-nil local raises "undefined method 'inject' for an instance of Enumerator"
+15753	2026-12-16	closed	completed	yes	A module whose body is under an `if` the run decides: its `self.included` / `self.extended` hook is not fired by `include` / `extend`
+15754	2026-12-16	closed	completed	yes	A `def self.append_features(base)` under an `if` the run decides is not called by `include`
+15755	2026-12-16	closed	completed	yes	An `attr_accessor` an inherited class method makes, in a class opened under an `if`: a sibling subclass gets the accessor, and `instance_methods(false)` answers `[]`
+15756	2026-12-16	closed	completed	yes	A `def to_ary` under an `if` the run decides is not called by multiple assignment or block destructuring once another class also defines `to_ary`
+15757	2026-12-16	closed	completed	yes	`Leaf::SIZE = 6` for a class opened under an `if` or in a loop, then a top-level `SIZE = 0`: `Leaf::SIZE` reads `0`
+15759	2026-12-16	closed	completed	yes	`include U::M if cond` where `U` also has a constant of the name: a constant of `M` read after it raises NameError ("defined nowhere in the program")
+15761	2026-12-16	closed	completed	yes	A module whose body is under an `if` the run decides, included at the top level: a call of its method raises NameError
+15762	2026-12-16	closed	completed	yes	A `def go = public_send(:secret)` under an `if` the run decides calls the private `secret`, when another class also defines `go`
+15763	2026-12-16	closed	completed	yes	`KC.method(:k)` of a method defined nowhere answers a Method when `KC` is made under an `if`
+15764	2026-12-16	closed	completed	yes	In a class body under an `if`, `proc { f }.call` reaches a later reopening's `def self.f` once the body calls a yielding class method and defines `self.to_s`
+15765	2026-12-16	closed	completed	yes	`extend Concern if cond` turns off the `class_methods { }` pattern: the `const_set` the extended method makes is "defined nowhere" and reading it raises NameError
+15766	2026-12-16	closed	completed	yes	`String.class_eval do begin def bar = :b end end` raises "undefined method 'class_eval' for class String" at run time instead of being refused
+15767	2026-12-16	closed	completed	yes	Time.utc, Fiber.yield and a Range subclass's new on a Class value that may be nil raise NoMethodError or ArgumentError
+15768	2026-12-16	closed	completed	yes	`[k.new]` in a method whose parameter `k` holds one class does not build: "passing 'sp_RbVal' to parameter of incompatible type 'void *'"
+15769	2026-12-16	closed	completed	yes	`Thread#raise(RuntimeError, msg)` with a message that may be a String or an Integer does not build: "passing 'sp_RbVal' to parameter of incompatible type 'const char *'"
+15770	2026-12-16	closed	completed	yes	A `send` with a run-time name, beside a top-level `def self.foo` that no literal call reaches, does not build: "call to undeclared function 'sp_foo'"
+15771	2026-12-16	closed	completed	yes	On a receiver of more than one type, `String#sub(str, hash)` and `Array#fetch_values { }` raise NoMethodError
+15772	2026-12-16	closed	completed	yes	An ArithmeticSequence index or a Range argument to `Float#clamp`, held in a value that may be nil, raises TypeError or NoMethodError
+15773	2026-12-16	closed	completed	yes	`max(nil)` / `min(nil)` on an Array that may be nil raises "no implicit conversion from nil to integer"
+15774	2026-12-16	closed	completed	yes	`o.slot ||= v` in a superclass method, where `slot` is a subclass's protected method, raises NoMethodError on a receiver that may be another type, and does not build on a receiver of one class
+15775	2026-12-16	closed	completed	yes	`sum` with a block of three parameters, on an Array that may be another type, passes nil for every parameter after the second
+15776	2026-12-16	closed	completed	yes	`each_with_object(m) { |e, a| id(a << e) }`, with `id`'s parameter also given a String, raises "no implicit conversion of Array into String"
+15778	2026-12-16	closed	completed	yes	A lazy block that reads an instance variable, forced inside `instance_eval` on a value of two types, reads nil
+15779	2026-12-16	closed	completed	yes	On a value of more than one type, a superclass's method wins over the same-named method of Enumerable that the subclass includes
+15780	2026-12-16	closed	completed	yes	`values_at` with an exclusive Range of a Float end, in a value that may be nil, takes one element too many
+15781	2026-12-16	closed	completed	yes	`md[2r]` / `md[1.5]` on a MatchData that may be nil answers the whole match instead of the group
+15782	2026-12-16	closed	completed	yes	`class Point::Helper`, where the constant `Point` was written from an expression that answers a class, defines a top-level `Helper`
+15784	2026-12-16	closed	completed	yes	An `include` in an iterator block whose value is a call's argument, in a class body, includes nothing
+15785	2026-12-16	closed	completed	yes	A top-level method that passes its block on (`f(&b)`), called with a block from a class body: the C does not build ("call to undeclared function 'sp_f'")
+15786	2026-12-16	closed	completed	yes	`{ "k" => 1 }.include?(StandardError.new("e"))` (also `key?`): the C does not build ("passing 'sp_Exception *' to parameter of type 'const char *'")
+15787	2026-12-16	closed	completed	yes	A subclass of Array or Hash with a method that calls `super`, never instantiated: the link fails ("Undefined symbols: _sp_bsub_cls_of")
+15788	2026-12-16	closed	completed	yes	A method added to NilClass, called on a top-level `@s` that only dead code assigns an Integer, raises "undefined method 'foo' for an instance of Integer" while `@s` is nil
+15789	2026-12-16	closed	completed	yes	A NilClass method called with `"a".dup` on an instance variable that may be a String or nil: the C does not build ("passing 'sp_RbVal' to parameter of incompatible type 'const char *'")
+15790	2026-12-16	closed	completed	yes	A `def` inside an unrelated block makes `base.class_eval(&block)` raise "undefined method 'class_eval' for class Object" at run time
+15794	2026-12-16	closed	completed	yes	`w = x.map! { }` under `if x.is_a?(Array)`, with `x` an Array or an Integer: the C does not build ("assigning to 'sp_RbVal' from incompatible type 'sp_PolyArray *'")
+15795	2026-12-16	closed	completed	yes	A module prepended to `Class` calls `super`: with an instance variable write in the reopened `Class`'s method, `Foo.desc` (Foo < P) raises "super: no superclass method"
+15798	2026-12-16	closed	completed	yes	`h.replace(b: 12)` on a Hash subclass with its own `replace(o)`, read out of a mixed Array: the C does not build ("use of undeclared identifier '_t0'")
+15801	2026-12-16	closed	completed	yes	`h.default = x` with an Integer-or-nil (or Float-or-nil) `x` on a Hash that may hold another type emits C that does not build (sp_oint held in sp_int)
+15802	2026-12-16	closed	completed	yes	`["a"].send(m, Integer)` with a non-literal name: the send's `product` / `zip` arms take the Class argument as an Array, and the C does not build
+15839	2026-12-16	closed	completed	yes	A program's own `<<` on an unrelated class turns off the widening of `list << :x` on a local holding an Array-or-Range parameter: TypeError "cannot store Symbol into an Array[Integer]"
+15841	2026-12-16	closed	completed	yes	`(attr_reader :foo) if c` in a class body that sets a class-level instance variable: the C does not build ("use of undeclared identifier 'gv___spinel_ver_3'")
+15842	2026-12-16	closed	completed	yes	`m.to_s` on a String subclass instance in a local that may hold another class answers the instance itself (follow-up to #9968)
+15843	2026-12-16	closed	completed	yes	A row built by `Array.new(n) { ... }` whose block may `break` stays typed: `g[0][1] += 0.5` raises "cannot store Float into an Array[Integer]"
+15844	2026-12-16	closed	completed	yes	`prepend Comparable if c` in a reopened String, when `c` does not hold, takes away the methods the program added to Comparable: NoMethodError
+15845	2026-12-16	closed	completed	yes	`slice_before(pattern)` / `slice_after(pattern)` on an Array in a local that may hold another value: NoMethodError
+15846	2026-12-16	closed	completed	yes	`inject` / `sum` / `each_slice` with a block on an Enumerator.new in a local that may hold another value run the whole generator first: an endless one hangs
+15847	2026-12-16	closed	completed	yes	`f&.m` where `f` always answers nil: `f` is never called, its side effects are lost
+15849	2026-12-16	closed	completed	yes	`k.instance_methods(false)` on a class in a local makes the class body's own `instance_methods(false)` list methods a later reopening defines
+15850	2026-12-16	closed	completed	yes	`a = []; id(a) << "x"; a << 1`, where `id` may also answer a String: TypeError "cannot store String into an Array[Integer]"
+15852	2026-12-16	closed	completed	yes	`Err = mk` (a method answering `Class.new { ... }`) then `class Err`: the header makes a class of its own, the built class's methods are missing
+15853	2026-12-16	closed	completed	yes	`begin; private :kp; ensure; end` or `1.times { private :kp }` in a `module Kernel` body raises NameError for a method defined just above (follow-up to #15378)
+15854	2026-12-16	closed	completed	yes	`def mark(v) = (@x = v) if c` in a reopened Array, String or Hash: the C does not build ("no member named 'iv_x' in 'sp_RbVal'")
+15855	2026-12-16	closed	completed	yes	`def squeeze(*args) = to_str.squeeze(*args) if c` in a String subclass: the C does not build ("passing 'sp_PolyArray *' to parameter of incompatible type 'sp_RbVal'")
+15857	2026-12-16	closed	completed	yes	`class Base; private :b, :nope; nil; end` in a block: the NameError at `:nope` also undoes making `b` private
+15858	2026-12-16	closed	completed	yes	`include Comparable` in a `while` loop or a block in a class body: not followed (`is_a?(Comparable)` false, or Comparable's `==` / `between?` missing)
+15860	2026-12-16	closed	completed	yes	`extend Macros if c` in a class body never takes effect: NoMethodError for the module's method even when `c` holds
+15862	2026-12-16	closed	completed	yes	`0 ** b` with `b` a Float NaN in a local that may hold nil answers NaN (CRuby 0.0)
+15863	2026-12-16	closed	completed	yes	A pattern on a value of more than one class does not call `deconstruct_keys(*)` / `deconstruct(*)` with a rest parameter: `x in {a: 1}` answers false
+15864	2026-12-16	closed	completed	yes	Blockless `find_index` on a Range in a local that may hold another value: NoMethodError instead of an Enumerator
+15865	2026-12-16	closed	completed	yes	`r.all.values.flat_map(&:parts)` on an ivar Hash stored into through its reader from outside the class: NoMethodError for `flat_map`
+15866	2026-12-16	closed	completed	yes	`emi_id(st).instance_eval { @w = 1 }` in an instance method, on a value of more than one class: NoMethodError for `instance_eval` at run time, where a top-level def is refused
+15867	2026-12-16	closed	completed	yes	`k.new(4).each { }` on a Class value that may be nil, for a small class with a yielding `each`: the C does not build ("dereference with *")
+15868	2026-12-16	closed	completed	yes	`def initialize(s) = (@s = s) if c` with an explicit `initialize(s)` call in another method: the C does not build ("take the address with &")
+15869	2026-12-16	closed	completed	yes	`e.each { break [] if c; ... }` on a `to_enum(:odds)` Enumerator of a method added to Array answers the Enumerator instead of the method's value
+15871	2026-12-16	closed	completed	yes	`break` in a `when` arm of a `case` whose value is used (`x = case i when 3 then break end`) does not leave the loop
+15873	2026-12-16	closed	completed	yes	`h = Hash.new(0); $g = h` with a later `h = nil if c` that does not run: `$g[:missing]` answers nil (follow-up to #15750)
+15874	2026-12-16	closed	completed	yes	With a `method_missing` in the class, a bare call `hi` in an instance method does not reach the receiver's singleton `def s1.hi`
+15875	2026-12-16	closed	completed	yes	The value of `x.default = 1`, `x` a Hash or an object with `attr_accessor :default`: NoMethodError for `default=`
+15876	2026-12-16	closed	completed	yes	`1.times do RM = Math end`: `RM.sqrt(25)` raises "undefined method 'sqrt' for class"
+15877	2026-12-16	closed	completed	yes	A class body in `begin ... rescue ... end` used as a value, after a lambda that reopens the class has run: the lambda's def wins
+15878	2026-12-16	closed	completed	yes	`extend Enumerable` with a class-side `each`: `k.to_a` on the class held in a local raises NoMethodError
+15879	2026-12-16	closed	completed	yes	`[5, 6].count(6, &k.new)` with `k` a Class value that may be nil ignores the block argument instead of raising "no implicit conversion of Plain into Proc"
+15880	2026-12-16	closed	completed	yes	`emi_id(Point).new(1, 2) { }` on a Struct class with a yielding `initialize(*a)`: NoMethodError for `new`
+15881	2026-12-16	closed	completed	yes	`o.method(:z).original_name` of an alias answers `:z` when `o` was made through a class held in a local
+15882	2026-12-16	closed	completed	yes	`C.method(s)` with `s` naming an alias made in `class << self`: NameError "undefined method 'b' for class '#<Class:C>'"
+15883	2026-12-16	closed	completed	yes	`method_missing(m, *a, &b) = @o.__send__(m, *a, &b)` with `@o` an object or an Array: `d.take(1)` on a delegator that may be a String raises NoMethodError for the Array
+15884	2026-12-16	closed	completed	yes	`def ls(o, *a) = o.last(*a)` called with an Array and with `id(Ends).new` (own `last(*a)`): Array's `last` runs on the object, ArgumentError
+15885	2026-12-16	closed	completed	yes	`m & 1` / `m ^ 1` with `m` nil in a local that may hold a String: NoMethodError "undefined method '&' for nil"
+15886	2026-12-16	closed	completed	yes	`18446744073709551616[q]` with a Bignum index `q` in a local that may hold a String: RangeError "bignum too big to convert into 'long'"
+15887	2026-12-16	closed	completed	yes	A `Class.new` whose block has a conditional `def` answers the same class on every run of the site: `make == make` is true
+15888	2026-12-16	closed	completed	yes	A second `def show` in `class Class` (even under a condition that never holds) makes `W.show`'s `@sm` read the superclass's instance variable
+15889	2026-12-16	closed	completed	yes	`[5].each { |n| n = nil.to_a if c; [1].each { p n } }`: the C does not build ("assigning to 'sp_PolyArray *' from 'sp_int'"); in a lazy block, TypeError
+15890	2026-12-16	closed	completed	yes	`module_function :a` of a method the module gets from Object (a top-level `def a`): `M.a` raises "private method 'a' called for module M"
+15891	2026-12-16	closed	completed	yes	`def first = "mine"` added to Array is skipped (the builtin answers) when a later reopening has `def first() = 1 unless c` that never runs
+15892	2026-12-16	closed	completed	yes	A program's own `Array#each` together with `Array.new`: the C does not build ("use of undeclared identifier 'sp_Array'")
+15893	2026-12-16	closed	completed	yes	`alias orig_dup dup` in a reopened Array: `a.orig_dup` on an Array-or-nil local raises NoMethodError
+15894	2026-12-16	closed	completed	yes	`iterator?` in a method defined under a run-time condition answers false for a call with a block
+15895	2026-12-16	closed	completed	yes	`def dual3 = "cmp" if c` in `module Comparable`, beside `Object#dual3`: Object's answers on a Rational, String or Integer even when `c` holds
+15897	2026-12-16	closed	completed	yes	`def run(...) = super(...)` under a superclass reached through `include Lib if c`: the superclass method's optional parameter gets 0 instead of its default
+15898	2026-12-16	closed	completed	yes	`begin include S end` in a class body: the `included` hook's `base.send(:define_method, :twice) { 6 }` defines nothing
+15899	2026-12-16	closed	completed	yes	In a class opened under `if c`, `h.v[0]` with the `attr_accessor :v` holding nil answers nil instead of raising NoMethodError
+15900	2026-12-16	closed	completed	yes	`x = each_row(short) { |a| a }`, where `each_row` answers `table.each { |row| yield(row) }` and `short` is a local table: the C does not build ("assigning to 'sp_PolyArray *' from 'sp_PtrArray *'")
+15904	2026-12-16	closed	completed	yes	Array.new block whose next gives another kind than its last expression: C build error
+15905	2026-12-16	closed	completed	yes	map.with_index Enumerator's each with a block that may break answers the Enumerator when a Range each_entry Enumerator exists
+15906	2026-12-16	closed	completed	yes	x % 3.0 with x nil raises TypeError instead of NoMethodError
+15908	2026-12-16	closed	completed	yes	A block-taking method the program redefines on Array or Hash is skipped on a receiver that may hold another type
+15909	2026-12-16	closed	completed	yes	def g = [8] with a conditional def g = 1: a store of another kind into g's Array raises TypeError
+15910	2026-12-16	closed	completed	yes	Inline @rbs (String) parameter reassigned an Integer or object: C build error instead of the contradiction diagnostic
+15911	2026-12-16	closed	completed	yes	x = attr_writer :aw in Object: respond_to?(:aw=) on nil in an Integer-or-nil value answers false
+15912	2026-12-16	closed	completed	yes	super from a reopened Array#map, Array#select, Hash#select, Hash#count or Hash#min_by raises NoMethodError (follow-up #13758)
+15913	2026-12-16	closed	completed	yes	loop block with a break (its own or a while's) answers nil or 0 instead of the StopIteration result
+15914	2026-12-16	closed	completed	yes	super(&s) with a Symbol s that may be nil passes only the first yielded value (255.to_s instead of 255.to_s(16))
+15915	2026-12-16	closed	completed	yes	include Base if c (program module): Own::LIMIT and Own.const_get(:LIMIT, true) raise NameError
+15916	2026-12-16	closed	completed	yes	Program's Enumerable#to_set skipped on a receiver that may be a Range or another type: Set built instead
+15917	2026-12-16	closed	completed	yes	class P under if with D and module A::D: after include P::A, top-level D answers the class P
+15918	2026-12-16	closed	completed	yes	Module under if c with append_features that skips super: include still includes it
+15919	2026-12-16	closed	completed	yes	Class body [T1].each { |m| begin include m end } (or under if): the include is silently dropped
+15920	2026-12-16	closed	completed	yes	Conditional def self.mk with P.class_exec { def zz } that doesn't run: zz defined from the start when another class has a class method mk
+15921	2026-12-16	closed	completed	yes	Program Enumerable find block whose param an inner block may overwrite with an object: TypeError at run time
+15922	2026-12-16	closed	completed	yes	RuntimeError.new(text) with a boxed String holding NUL: message is a copy, not text (equal? false, Marshal link lost)
+15923	2026-12-16	closed	completed	yes	prepend/include L if c, where L defines initialize(x): E.new raises ArgumentError when c is false
+15924	2026-12-16	closed	completed	yes	Block given on to instance_exec(x, &b) whose Integer param may be set to nil: C build error
+15925	2026-12-16	closed	completed	yes	x = private in a class body inside a lambda: following defs stay public
+15926	2026-12-16	closed	completed	yes	merge!(*hs) / update(*hs) on a Hash in a value that may hold another type: NoMethodError
+15927	2026-12-16	closed	completed	yes	inject(init, s) / reduce(s) with a boxed Symbol s: NoMethodError for the program's method
+15928	2026-12-16	closed	completed	yes	Default parameter id(Integer).sqrt(81) on a boxed class value: NoMethodError for nil
+15929	2026-12-16	closed	completed	yes	Method#to_proc from a boxed receiver drops keywords: call(1, k: 3) raises ArgumentError
+15930	2026-12-16	closed	completed	yes	Top-level def called bare in "s".instance_exec { } or 5.instance_exec { }: NoMethodError
+15931	2026-12-16	closed	completed	yes	x = -> { private }.call in a class body: the following defs stay public
+15932	2026-12-16	closed	completed	yes	Regexp.linear_time? of a boxed Regexp with a backreference answers true
+15933	2026-12-16	closed	completed	yes	instance_of?(SizedQueue) on a boxed SizedQueue answers false
+15934	2026-12-16	closed	completed	yes	Boxed String + an object with to_str: TypeError instead of converting
+15935	2026-12-16	closed	completed	yes	alias orig_abs abs, then def abs, in Integer: boxed x.orig_abs raises NoMethodError
+15936	2026-12-16	closed	completed	yes	An instance method named new on a boxed receiver raises NoMethodError
+15937	2026-12-16	closed	completed	yes	r.public_send(name.to_sym) with a boxed receiver and another class at another call: NoMethodError
+15938	2026-12-16	closed	completed	yes	Boxed object respond_to? of a public top-level def answers false when another class has a private method of that name
+15939	2026-12-16	closed	completed	yes	Boxed Enumerator e.with_index(2).inject(0) { } raises NoMethodError
+15940	2026-12-16	closed	completed	yes	Boxed String delete_suffix! reads the receiver before the argument's to_str changes it
+15941	2026-12-16	closed	completed	yes	method(s).super_method with a Symbol in a local: NoMethodError for super_method
+15942	2026-12-16	closed	completed	yes	Array pattern on a boxed object whose deconstruct answers a non-Array: no TypeError, the pattern just fails
+15943	2026-12-16	closed	completed	yes	define_method(:f, ->(a) { }) under if c: calls with the wrong argument count raise no ArgumentError
+15944	2026-12-16	closed	completed	yes	class X < Base with Base = BasicObject if c: X.new.to_s answers instead of NoMethodError
+15945	2026-12-16	closed	completed	yes	class Bypass < Search::Base (undefined) in a module under if c: no NameError, the body runs
+15946	2026-12-16	closed	completed	yes	R.constants leaves out a constant set under if or in begin/ensure in the class body
+15947	2026-12-16	closed	completed	yes	Class body with include V inside 1.times { }: Person.const_get("PV") raises NameError
+15948	2026-12-16	closed	completed	yes	define_method(:e, Esc.instance_method(:h)) with h defined in begin/ensure: e is not defined
+15949	2026-12-16	closed	completed	yes	Block param holding a Regexp or a class, captured by a lambda: v.source (class's answers a Symbol) does not build
+15950	2026-12-16	closed	completed	yes	Struct subclass f= that may answer nil, called via S and V instance_method(:f=).bind_call: C build error
+15951	2026-12-16	closed	completed	yes	break in a define_method / define_singleton_method block: C build error (break not in loop)
+15952	2026-12-16	closed	completed	yes	Yielding top-level def called in a class body, with a later (def t() = 2) if c: undeclared sp_t__redef1, C build error
+15953	2026-12-16	closed	completed	yes	Block parameter set to another type by never-run code: C build error in map.with_index, Hash#select with _, Hash.new default block
+15954	2026-12-16	closed	completed	yes	Block's &ex captured by a lambda, with a never-run recursive call of the method: undeclared _cell_ identifier, C build error
+15957	2026-12-16	closed	completed	yes	Boxed object: attr_accessor writer called before a reopening's def x= runs the later def
+15958	2026-12-16	closed	completed	yes	Boxed curried lambda: arity and lambda? raise NoMethodError
+15960	2026-12-16	closed	completed	yes	(c << d).call(5) with d a lambda that may be nil and answers another type: c gets 5 or a garbage number
+15961	2026-12-16	closed	completed	yes	Program class >> / << whose parameter may become a String: m >> 1 on a block parameter raises NoMethodError
+15962	2026-12-16	closed	completed	yes	@d[sw(0)] = 0 where sw reassigns @d, with @d that may hold another type: the new @d is lost
+15967	2026-12-16	closed	completed	yes	return in a proc that calls block_given?, with define_method(:block_given?) in the class: undeclared _h, C build error
+15968	2026-12-16	closed	completed	yes	class C < A under if with def self.exception: raise A raises NameError for C, raise C skips A.exception
+15969	2026-12-16	closed	completed	yes	prepend P1 if c is lost once a later reopening of the class prepends P2
+15971	2026-12-16	closed	completed	yes	Method in an ivar Array called with [] answers 0 when the method may answer an Integer or a String
+15972	2026-12-16	closed	completed	yes	(c ? (Z = int_or_nil) : nil) as a class-body statement: C build error
+15974	2026-12-16	closed	completed	yes	alias after private :orig if c copies the method as public
+15976	2026-12-16	closed	completed	yes	Module with include MN if c and alias k m: an includer's k raises NoMethodError
+15977	2026-12-16	closed	completed	yes	method(:inspect) on main inside a lambda or a top-level def raises NoMethodError
+15978	2026-12-16	closed	completed	yes	class B; K = 2 under if, with another class's K: class C < B reads K as NameError
+15979	2026-12-16	closed	completed	yes	Reopened StandardError method calling a top-level def: NoMethodError on a TypeError instance
+15980	2026-12-16	closed	completed	yes	Process.clock_gettime(c) with c = :CLOCK_MONOTONIC in a local raises TypeError
+15981	2026-12-16	closed	completed	yes	Enumerable class with no each: blockless each_slice(n) with n in a local raises NoMethodError
+15982	2026-12-16	closed	completed	yes	respond_to?(s) with s = :label on an exception caught by rescue => e answers false
+15984	2026-12-16	closed	completed	yes	Range read from a mixed-value Hash used as an Array index answers one element ([10, 20, 30][y] gives 10)
+15985	2026-12-16	closed	completed	yes	Process.spawn("sh", "-c", c) with c a String that may hold another type drops c
+15986	2026-12-16	closed	completed	yes	IO::Buffer that may hold another type: &, |, ~ and slice raise NoMethodError
+15987	2026-12-16	closed	completed	yes	String Range first(n) with a huge n that may hold another type answers the whole range instead of ArgumentError
+15988	2026-12-16	closed	completed	yes	Time.public_send(:new, y, m, d, **opts) in a method, with d that may be nil: TypeError (Hash into Integer)
+15989	2026-12-16	closed	completed	yes	Boxed class respond_to? in an END block, before a def of that singleton method: internal error (version cell no reader kept)
+15990	2026-12-16	closed	completed	yes	Reopened String method: instance_eval on a value read from a mixed-value Hash: C build error
+15991	2026-12-16	closed	completed	yes	def m(...) = super(...) with a block and an extra keyword: no ArgumentError, the keyword is dropped
+15992	2026-12-16	closed	completed	yes	Self-referencing Struct in a value that may hold another type: equal structs give different hash
+15993	2026-12-16	closed	completed	yes	def self.count=(v) calling config.count = v on a boxed object: NoMethodError for count=
+15994	2026-12-16	closed	completed	yes	Data class method new(size: id(Size).new(...)) breaks a sibling's self.new(size: Size.new(...)): TypeError
+15995	2026-12-16	closed	completed	yes	s.gsub(re).with_index(1) { } answers nil when s may hold another type
+15997	2026-12-16	closed	completed	yes	break in a Hash.new default block: C build error (undeclared _brkslot)
+15998	2026-12-16	closed	completed	yes	undef of a top-level def inside a lambda or proc body has no effect
+15999	2026-12-16	closed	completed	yes	include M if c, where M has attr_reader: the reader is missing (attr_accessor: C build error)
+16000	2026-12-16	closed	completed	yes	Boxed Integer upto(5, &b) / downto with b nil answers the receiver instead of an Enumerator
+16001	2026-12-16	closed	completed	yes	Integer reopening under if that defines times: neither refused nor followed, 3.times { } raises NoMethodError
+16002	2026-12-16	closed	completed	yes	c ? (protected def pro = "p") : nil in a reopened Object: public_send(:pro) from another class answers instead of NoMethodError
+16003	2026-12-16	closed	completed	yes	Boxed object whose each comes from method_missing: Enumerable map raises NoMethodError
+16004	2026-12-16	closed	completed	yes	Class first opened under an if that does not run, reopened later: the conditional def is callable anyway
+16007	2026-12-16	closed	completed	yes	&box.h with an attr_accessor reader holding a Symbol: TypeError (no implicit conversion of Symbol into Proc)
+16008	2026-12-16	closed	completed	yes	break in v.sort { } where v is an Array or a program object with sort(&blk): C build error
+16009	2026-12-16	closed	completed	yes	a.chain with no argument on an Array that may be nil raises NoMethodError
+16010	2026-12-16	closed	completed	yes	r === o with r a Regexp that may hold another type: $~ not set after a match
+16011	2026-12-16	closed	completed	yes	Proc reassigning a captured String local that may also become a Symbol: the new value is lost
+16012	2026-12-16	closed	completed	yes	include Probe if c in an unrelated class: respond_to? (with super, beside define_method of Kernel's respond_to?) raises NoMethodError
+16013	2026-12-16	closed	completed	yes	Module defined under unless, prepended to a parent after a subclass exists: subclass still reads the parent's attr_accessor
+16014	2026-12-16	closed	completed	yes	send(:speed=, *args) on Vehicle-or-Boat, with Vehicle's attr_accessor under unless: NoMethodError for Boat's writer
+16015	2026-12-16	closed	completed	yes	F = Class.new(K) inside a while loop body: "defined nowhere", F raises NameError
+16017	2026-12-16	closed	completed	yes	{}.transform_keys(nil) answers {} instead of raising TypeError
+16018	2026-12-16	closed	completed	yes	Boxed receiver: w.!=(1, 2) skips the class's own !=(*a) and answers true
+16019	2026-12-16	closed	completed	yes	@s.chomp!(@s = +"b") with @s that may hold another type: the assignment in the argument is lost
+16020	2026-12-16	closed	completed	yes	begin class Class; def kt; end end beside Module#kt: C build error (undeclared sp_Class_oc_kt)
+16021	2026-12-16	closed	completed	yes	b.s[0, 1] = (b.swap!; begin "w" ensure nil end): the receiver is read after the value
+16022	2026-12-16	closed	completed	yes	o.__send__(name, *a, &b) with name read from a mixed-value Hash: C build error
+16023	2026-12-16	closed	completed	yes	ENV held in a value that may hold another type: env["K"] = nil raises TypeError
+16024	2026-12-16	closed	completed	yes	A later h = Float::NAN if c on a Hash local stops h["a"] = "s" from widening the Hash: TypeError
+16028	2026-12-16	closed	completed	yes	Enumerator read from an ivar: with_index { |q, i| q << "0" } segfaults
+16159	2026-12-17	closed	completed	no	[*x] on a value that may hold another type: to_a answered only by method_missing is not called
+16160	2026-12-17	closed	completed	no	Hash in a value that may hold another type: each_value.with_index { |q, i| q << "!" } segfaults
+16161	2026-12-17	closed	completed	no	true.method(n) / false.method(n) with an undefined name in a local: NoMethodError for method instead of NameError
+16162	2026-12-17	closed	completed	no	x.method(:f).super_method on a value that may hold another type answers nil
+16163	2026-12-17	closed	completed	no	Reopened Float#== / Integer#==: x != v with x that may be nil skips the reopened == and answers true
+16164	2026-12-17	closed	completed	no	P = id(Data.define(:x, :y)) / S = id(Struct.new(:a)) through a method: the constant does not name the class (name nil, inspect without the name)
+16165	2026-12-17	closed	completed	no	keyword_init: true Struct class in a value that may hold another type: inspect drops (keyword_init: true)
+16166	2026-12-17	closed	completed	no	A class with each but no include Enumerable answers find, map, select, include?, to_a, first instead of NoMethodError
+16167	2026-12-17	closed	completed	no	Exception subclass with private :key (KeyError) / private :name (NameError): respond_to? answers true on an instance made through a class value
+16168	2026-12-17	closed	completed	no	dup of an object made through id(Par).new runs an initialize_copy that a later reopening defines
+16170	2026-12-17	closed	completed	no	Struct.new(:a, :b).new(v, la.call) with a lambda that assigns v: passes the later v once the program calls id(Base).new
+16171	2026-12-17	closed	completed	no	[T.new].map(&sym) with a run-time Symbol in a local that may hold a String: NoMethodError for a defined method
+16172	2026-12-17	closed	completed	no	rescue App::H => e with a subclass raised: e.is_a?(c) answers false for c = App::H read out of a mixed Array
+16173	2026-12-17	closed	completed	no	(o = Object; o).private_method_defined?(:top_priv, false) answers false for a top-level def
+16174	2026-12-17	closed	completed	no	Host.class_eval(&m) / instance_eval(&m) with a Method in a local: TypeError (wrong argument type Class (expected Integer))
+16175	2026-12-17	closed	completed	no	"a" <=> R.new with <=> only in a reopened Object answers nil instead of -1 (the negated Object#<=>)
+16176	2026-12-17	closed	completed	no	[A, 2.5][0].instance_method(:m) raises NoMethodError for instance_method when class A is reopened later
+16177	2026-12-17	closed	completed	no	[Proc, 2.5][0].new { |a| a << "w" } called with a String aborts (exit 134)
+16178	2026-12-17	closed	completed	no	Reopened Rational#==: include?(2r) / index(2r) on an Array that may be nil or another type skips it and finds 2
+16182	2026-12-17	closed	completed	no	def all(arg) = [*arg] with a program object's to_a, a String and nil: C build error (sp_PolyArray from sp_IntArray), or NoMethodError for String#to_a
+16184	2026-12-17	closed	completed	no	s.scan(re) { s << "z" } with re a Regexp that may be a String: no "string modified" RuntimeError
+16185	2026-12-17	closed	completed	no	Hash#default_proc read into a value of more than one type, then call: inference does not converge, C build error
+16186	2026-12-17	closed	completed	no	[7, 8].__send__(m) { |tok, val| } with m = :then: NoMethodError for then; a literal :then is refused; through a method parameter the block gets nil, nil
+16187	2026-12-17	closed	completed	no	Array(v) with v nil in a local that may hold a String answers [nil] instead of []
+16188	2026-12-17	closed	completed	no	q === o with undef_method :== in q's class, q a value that may be a String: answers false instead of NoMethodError
+16189	2026-12-17	closed	completed	no	Bignum x.div(Float) with x in a value that may be nil: -(2**64).div(2.0 * 2**64) answers -1, the typed call answers 0
+16191	2026-12-17	closed	completed	no	h.public_send(Box.new(:tap2).v) { |x| x[:b] = "s" } with Object#tap2: C build error (sp_sym from sp_RbVal)
+16192	2026-12-17	closed	completed	no	[Y, []][0].new.collect_concat / find_all with readers of those names in another class: C build error
+16193	2026-12-17	closed	completed	no	private(:kb) run by a class method: K.private_method_defined?(m) with m a name that may be nil answers false
+16194	2026-12-17	closed	completed	no	Math.respond_to?(:cbrt), singleton_methods and defined? answer absent before a later def Math.cbrt, with [Math, 1][0].singleton_methods and a private_class_method under if false
+16195	2026-12-17	closed	completed	no	x = nil; x.size raises NoMethodError whose args is nil instead of []
+16196	2026-12-17	closed	completed	no	Struct in a value that may hold another type: x[:zz] and x[5] answer nil instead of NameError / IndexError
+16197	2026-12-17	closed	completed	no	Random in a value that may hold another type: dup does not copy the generator state
+16198	2026-12-17	closed	completed	no	Float Array with a hole made by a store through an object's reader: zip's block gets 0.0 for the nil element
+16199	2026-12-17	closed	completed	no	a[Box.new(x).v] = 9 with x a Range read out of a mixed Array: TypeError (no implicit conversion of Range into Integer)
+16200	2026-12-17	closed	completed	no	A never-instantiated class with def enum_for: boxed Array's enum_for(:filter) raises NoMethodError
+16202	2026-12-17	closed	completed	no	v.at(0) on a Struct-with-at / Array / String value: NoMethodError for the Array when a never-instantiated class defines []
+16203	2026-12-17	closed	completed	no	alias orig respond_to? / alias copy dup in a class: calling the alias on an object read out of a mixed Array raises NoMethodError
+16204	2026-12-17	closed	completed	no	v !~ r with v an Integer and r a Regexp that may be a String: answers true instead of NoMethodError
+16205	2026-12-17	closed	completed	no	Frozen empty Float Array in a value that may hold a String: pop raises no FrozenError
+16206	2026-12-17	closed	completed	no	rand(x) with x NaN in a value that may hold a String raises no FloatDomainError
+16207	2026-12-17	closed	completed	no	s[Idx.new] / a[Idx.new] with Idx#to_int, on a String or Array that may be an Integer: index not converted ("a", TypeError)
+16208	2026-12-17	closed	completed	no	C.include?(m) / Object.include?(m) with m a module that may be nil: refused (unsupported call) or NoMethodError for include?
+16209	2026-12-17	closed	completed	no	[Dyn, nil][0].new.respond_to?(:get_x) skips Dyn#respond_to_missing? when another class overrides respond_to?
+16210	2026-12-17	closed	completed	no	x.store(:k, "a") { } on a Hash read out of a mixed Array raises NoMethodError for store
+16211	2026-12-17	closed	completed	no	k.merge!(e) with e an object with to_hash read out of a mixed Array: TypeError instead of converting
+16212	2026-12-17	closed	completed	no	x.map!.with_index with x another local for the same Array: the block reads the element before map! wrote it
+16213	2026-12-17	closed	completed	no	x.gsub!(/a/) { |m| m } on a String read out of a mixed Array answers nil when the text is unchanged
+16214	2026-12-17	closed	completed	no	to_ary of a typed Array parameter routed through a local that may be nil answers a copy (equal? false)
+16215	2026-12-17	closed	completed	no	5.send(h) with a computed name h of a top-level def that may answer nil: C build error (sp_oint to sp_int)
+16216	2026-12-17	closed	completed	no	t&.slice!(1) with String#slice! and #<< reopened, t a String read out of a mixed Array: C build error (sp_String * to const char *)
+16217	2026-12-17	closed	completed	no	Top-level alias m2 hash: Object.public_method_defined?(n) with n a name that may be nil answers false
+16218	2026-12-17	closed	completed	no	Range#step with a Hash stride read out of a mixed Array: TypeError message differs from CRuby (String range, Float range)
+16220	2026-12-17	closed	completed	no	k.super_method on a Method in a local that may be nil: NoMethodError for super_method
+16222	2026-12-17	closed	completed	no	`[K, "s"][0].new { m = 1 }` where `initialize` runs the block with `instance_eval(&)`: the write to the outer local `m` is lost
+16223	2026-12-17	closed	completed	no	`x = (k = Point; k = nil if c; k).new` then `[x, 1][0]`: TypeError "no implicit conversion of Point into Integer" (`[x, "a"][0]` reads the String)
+16224	2026-12-17	closed	completed	no	`m === K`, where K extends the module m and m may be nil, answers false
+16225	2026-12-17	closed	completed	no	`b.values_at(0.5..1.5)` on an Array local that may be nil drops an element: [10] (CRuby [10, 20])
+16482	2026-12-19	closed	completed	yes	`&proc { |kv, m| }.tap { }` passed to each_with_object yields the wrong values
+16483	2026-12-19	closed	completed	yes	`x = (@a[i] = v)` stores into the Array the right side assigns, not the one read first
+16484	2026-12-19	closed	completed	yes	A method whose last statement is `x = [1, 2, 3].lazy` returns nil
+16485	2026-12-19	closed	completed	yes	`(x = 1r / 2).step(...)` raises NoMethodError for Rational#step
+16486	2026-12-19	closed	completed	yes	A NoMethodError in a `sort` block whose last call has `.tap { }` is lost
+16487	2026-12-19	closed	completed	yes	`y = (@x = 9)` in a class body does not set the class-level ivar
+16488	2026-12-19	closed	completed	yes	`!` of an `if` value that may be nil, 0 or a Bignum answers false for nil
+16489	2026-12-19	closed	completed	yes	A multiple assignment whose value is used raises TypeError when it stores nil into an Integer ivar
+16490	2026-12-19	closed	completed	yes	`(y = (x & 1)) ? ...` with `x` nil raises TypeError
+16491	2026-12-19	closed	completed	yes	`defined?(P.bad::B)` lets the exception of `P.bad` escape when its body is `x = raise(...)`
+16492	2026-12-19	open	-	yes	`r.method(:select).call(*a)` on a class with `def self.select` raises NoMethodError
+16493	2026-12-19	closed	completed	yes	`o.send(:merge, *a)` with three Hashes raises NoMethodError
+16494	2026-12-19	closed	completed	yes	`1.step(Float::INFINITY, 2)` yields Floats; CRuby yields Integers
+16495	2026-12-19	closed	completed	yes	`nil.slice(arg)` with a nil argument raises TypeError instead of NoMethodError
+16496	2026-12-19	closed	completed	yes	`undef` in a later reopening of the class does not remove a method an earlier method calls
+16497	2026-12-19	closed	completed	yes	C build fails (`sp_IntArray_push`) for `$g = (d ? 0 : q)` as a block value
+16498	2026-12-19	closed	completed	yes	C build fails for `x = (p Array.new(2, 0))` when Array#initialize is reopened
+16499	2026-12-19	closed	completed	yes	C build fails (`invalid initializer`) for `(p Process::Y).tap { }` beside a nested `Process` module
+16500	2026-12-19	closed	completed	yes	C build fails (`cannot convert to a pointer type`) for `[(r = yield)]` with `(1..2).method(:initialize).call`
+16501	2026-12-19	closed	completed	yes	C build fails (`unknown type name sp_LoadError`) for `x = super(...)` in a reopened LoadError#initialize
+16503	2026-12-19	closed	completed	yes	C build fails (`sp_oint_of`) for `x = (acc << i if cond)` in an inject block
+16504	2026-12-19	closed	completed	yes	C build fails (`sp_oint_of`) for `$g = (2.pow(-(2**63)))`
+16505	2026-12-19	closed	completed	yes	C build fails (`invalid initializer`) for `(p (1..3).each_index).tap { }`
+16506	2026-12-19	closed	completed	yes	C build fails (`sp_int == sp_Rational`) for `x = (case 1 when 0r ... end)`
+16507	2026-12-19	closed	completed	yes	The compiler segfaults on `ENV.each { |k, v| (r << v if ...).tap { } }` through a method
+16508	2026-12-19	closed	completed	yes	C build fails (implicit declaration) for two mutually recursive methods passing `&b`
+16509	2026-12-19	closed	completed	yes	C build fails (`_cell___anon_block` undeclared) for `&` forwarded from inside a block
+16510	2026-12-19	closed	completed	yes	C build fails (`self` undeclared) for a block reading `self` passed to a user-defined `instance_exec`
+16511	2026-12-19	closed	completed	yes	C build fails (`const char *` from `sp_RbVal`) for `{...}.rfind { }` beside a user `rfind`
+16512	2026-12-19	closed	completed	yes	C build fails (`sp_String_append_bin`) for `s << yield(1)` when the block does `break 5`
+16513	2026-12-19	closed	completed	yes	`pr = x = lambda { |s| s + "!" }` then `pr.call("a")` raises TypeError: the lambda's parameter is typed Integer
+16514	2026-12-19	closed	completed	yes	`&s` with `s` a Symbol returned by a method whose last statement is `x = names.first` raises NoMethodError for `call`
+16515	2026-12-19	closed	completed	yes	`Object.new.sum(3)` answers 3 instead of raising NoMethodError; `Object.new.inject(5)` raises TypeError
+16516	2026-12-19	closed	completed	yes	NoMethodError#args is nil when a built-in method name (`upcase`, `inject`, `first`, ...) is called on an Object instance
+16517	2026-12-19	closed	completed	yes	`def instance_exec(...) = super` raises "no superclass method" when it is called with two different argument counts
+16518	2026-12-19	closed	completed	yes	C build fails (`sp_RbVal` from `sp_int`) for `p(C.hidden).tap { }` with `hidden` a private alias of `name`
+16519	2026-12-19	closed	completed	yes	`x = (nil..5).begin` raises TypeError "no implicit conversion from nil to integer"
+16536	2026-12-19	closed	completed	no	A protected method called on an explicit receiver inside `instance_exec` / `instance_eval` raises NoMethodError
+16537	2026-12-19	closed	completed	no	A receiverless call of a class-side alias in a Proc run by `instance_exec(&pr)` raises NameError
+16538	2026-12-19	closed	completed	no	An `include` or `prepend` in an `ARGV.each { }` block of a class or module body is applied when the block never runs
+16541	2026-12-19	closed	completed	no	`Time.utc(2000, 1, 1, h)` with `h` an Integer-or-String holding "abc" answers 00:00 instead of raising ArgumentError
+16542	2026-12-19	closed	completed	no	An `alias` under an `if` the run decides, in a `class << R` outside the class, never takes effect: NoMethodError
+16543	2026-12-19	closed	completed	no	After a top-level `extend M`, a bare call of a name a top-level `def` also defines runs the top-level method, not M's
+16544	2026-12-19	closed	completed	no	A bare constant read finds a constant brought by an `include Shop if ...` that never ran (`defined?` answers "constant", CRuby nil)
+16545	2026-12-19	closed	completed	no	`defined?(M.m::B)` answers nil when M defines the class B under an `if` the run decides
+16546	2026-12-19	closed	completed	no	`sub` / `gsub` / `gsub!` with a String pattern and a Hash replacement read out of an Array raise "no implicit conversion of Hash into String"
+16547	2026-12-19	closed	completed	no	C build fails (`int` to `sp_oint`) for `h.public_send(name) { break 5 if c; ... }` with a computed name
+16548	2026-12-19	closed	completed	no	`s.index(*x)` in an each block reports the first iteration's argument count when `x` is also assigned in the block
+16549	2026-12-19	closed	completed	no	`p([3, 1].dup.map! { ... })` in a yielded block prints nothing when the map! block holds a guarded `def` of the yielding method
+16552	2026-12-19	closed	completed	no	C build fails for `["a"].map { |x| ARGV.each { x = 5 }; x.upcase }`: a block parameter assigned in a nested block keeps its type
+16553	2026-12-19	closed	completed	no	An `undef to_str` in a class opened under an `if` the run decides is missed by implicit conversions: `File.exist?(o)` and `"a" + o` answer instead of TypeError
+16554	2026-12-19	closed	completed	no	`rindex { |name, n = 0| ... }` raises TypeError when the optional block parameter is also assigned an Array
+16555	2026-12-19	closed	completed	no	`x.method(:size) == x.method(:length)` raises NameError (`__bam_7`) when `x` may also hold a Hash
+16556	2026-12-19	closed	completed	no	A method added to `Comparable` raises NoMethodError on a Rational in a local that may also hold an Array
+16557	2026-12-19	closed	completed	no	`2.5.round(nil, half: mode)` raises TypeError without evaluating the `half:` argument
+16558	2026-12-19	open	-	no	With `extend M if c; extend M`, a class method a later `class << C` defines is called before that body runs
+16559	2026-12-19	closed	completed	no	`x = (p obj)` stops at a NUL byte in the String `obj.inspect` answers
+16560	2026-12-19	closed	completed	no	`self.append_features(base)` that also assigns `base` is skipped: its statements before `super` never run
+16561	2026-12-19	closed	completed	no	A reopening with `extend Kernel if c` makes its `def` take effect before the reopening runs
+16562	2026-12-19	closed	completed	no	`c.frozen?` / `nil?` / `is_a?` before a later reopening defines them answers the reopening's method, not the builtin
+16563	2026-12-19	closed	completed	no	`(-> { private }.call).tap { }` in a class body leaves the defs after it public
+16564	2026-12-19	closed	completed	no	`def Struct.saved` is not found on a Struct class held in a local that may also hold an Integer
+16565	2026-12-19	closed	completed	no	C build fails for `[1, 2].inject(0) { |a| next "s" if c; a + 1 }`
+16566	2026-12-19	closed	completed	no	Two equal MatchData are different Hash keys: `{m1 => 1}[m3]` answers nil and `[m1, m3].uniq` keeps both
+16567	2026-12-19	closed	completed	no	A String reopening in a lambda with a `class << self` alias of `new` and an instance alias compiles, but `String.swapcase` raises NoMethodError
+16568	2026-12-19	closed	completed	no	A bare call of a top-level method before its `def` makes `self.mapx` in another class raise NoMethodError
+16569	2026-12-19	closed	completed	no	C build fails (`sp_PolyArray *` from `sp_PtrArray *`) for `$g = (rows = [])` then `rows << [0.5, 1.5]` passed to a method calling `each_with_index`
+16570	2026-12-19	closed	completed	no	`String.class_eval do begin; def hi ...; ensure; end end` raises "undefined method 'class_eval' for class String" at run time (#15766 with `ensure`)
+16571	2026-12-19	closed	completed	no	`include Mid if c`, where `Mid` includes Math: `Deep::E` raises NameError ("defined nowhere"), while `include Math if c` is refused
+16572	2026-12-19	closed	completed	no	`x = (m = K.instance_method(:name))` then `m.call` runs the method instead of raising NoMethodError
+16573	2026-12-19	closed	completed	no	C build fails (`sp_RbVal` from `int`) for `(super).tap { }` in the `initialize` of a `Struct.new` block
+16574	2026-12-19	closed	completed	no	A `Class.new` block with a `def` and a conditional call is built once: `make == make`, and `K.subclasses` counts a class never made
+16575	2026-12-19	closed	completed	no	`1r.div(x)` with `x = "x"` raises NoMethodError for `div` instead of TypeError (also `modulo`, `divmod`, `fdiv`, `remainder`)
+16576	2026-12-19	closed	completed	no	`def inspect` in a reopening under an `if` that does not run takes effect when the `if` is a value (`x = (if ... end)`, `(if ... end).tap { }`)
+16577	2026-12-19	closed	completed	no	NoMethodError#args is `[]` for `a.slice(9..10).reduce(1)` (nil from an Array-or-nil value, literal arguments)
+16578	2026-12-19	closed	completed	no	`Struct#to_h { 5 }` on a Struct in a local that may hold a Float raises with Array#to_h's message ("at 0")
+16579	2026-12-19	closed	completed	no	A local assigned in a block before it raises keeps its old value when the method that yields is defined under an `if`
+16580	2026-12-19	closed	completed	no	An `include M if c` in a class body inside a called Proc is never applied: NoMethodError, `include?` answers false
+16581	2026-12-19	closed	completed	no	`(nil; method(:Integer)).call("ff", 16)` raises ArgumentError (given 2, expected 1)
+16582	2026-12-19	closed	completed	yes	A block that yields an Array via next or a private constant read, printed by p yield: the C does not build
+16583	2026-12-19	closed	completed	yes	A block parameter reassigned to an exception in a rescue clause and captured by Thread.new: the C does not build
+16584	2026-12-19	closed	completed	yes	alias_method chain with a later conditional def of the wrapper raises SystemStackError
+16585	2026-12-19	closed	completed	no	A `send(:attr_accessor, ...)` or a hook's `send(:define_method, ...)` in `begin ... ensure ... end` of a class body declares nothing (#15898 with `ensure`)
+16586	2026-12-19	closed	completed	no	C build fails (`sp_RbVal` from `const char *`) for `(nil; v.method(:to_s)).call` with nil `v`, beside a class whose `to_s` answers an Integer
+16587	2026-12-19	closed	completed	no	`(nil; C.method(:tag)).super_method` answers nil; `[o.method(:m)][0].super_method` raises NoMethodError
+16588	2026-12-19	closed	completed	no	A `def ==` in a reopening of Integer under an `if` the run decides makes `1 == 2` raise SystemStackError
+16589	2026-12-19	closed	completed	no	`const_set(:Failed, (nil; Class.new(StandardError)))` in `class << self`: `rescue Failed` in a method there does not catch it
+16590	2026-12-19	closed	completed	no	A `class Class; include Mx; end` inside a block gives Mx's methods to modules too: `Kernel.respond_to?(:top)` answers true
+16591	2026-12-19	closed	completed	no	`private name` with a non-literal argument (a local, `(nil; :hi)`) is not applied; `private (nil; attr_writer :pw)` defines no writer
+16592	2026-12-19	closed	completed	no	C build fails for `h.to_h { |k, v| (k = nil) if c; [v, k] }`
+16593	2026-12-19	closed	completed	no	C build fails (`void` to `sp_int`) for a block ending in `m[0] = 1` on an Array subclass when the block can `break true`
+16594	2026-12-19	closed	completed	no	`transform_keys { break 0 if c; ... }` on a Hash with nil values raises "nil value read as an Integer"
+16595	2026-12-19	closed	completed	no	GC stress: the format of `(nil; "%#{w}d|") % (w += 1)` is collected before `%` reads it
+16596	2026-12-19	closed	completed	no	`class H < B` in a module, before the module defines its own `B`, raises NameError for `Outer::B` when the top-level `B` is defined under an `if`
+16597	2026-12-19	closed	completed	no	`v.method(:initialize).owner` answers BasicObject for a Regexp or String block parameter that is also assigned nil
+16598	2026-12-19	closed	completed	no	`remove_instance_variable(name)` with the name in a local raises NoMethodError on a user-class instance
+16599	2026-12-19	closed	completed	no	C build fails for a pin pattern `in ^r` with `r` a Regexp that may be nil
+16600	2026-12-19	closed	completed	no	C build fails (`continue` not in loop) for `send(:define_method, :m) { next [] if c; 6 }`
+16601	2026-12-19	closed	completed	no	C build fails for `h = nil; [7].each { |x| (h ||= []) << x }` when `h` may also hold a program object
+16602	2026-12-19	closed	completed	no	A class method with an `ensure` clause answers a later `def K.v` before it runs, when another class has a `to_s` that defines
+16603	2026-12-19	closed	completed	no	`K.extend(Loud)` has no effect when the class body holds `extend Loud if c` that did not run
+16604	2026-12-19	closed	completed	no	After `include A2 if c` has run, `J::Y` and `J.const_get(:Y)` answer the superclass's `Y`, not the module's
+16605	2026-12-19	closed	completed	no	`K::X` answers the superclass's `X` when an included module assigns `X` under an `if` that ran (`K.const_get(:X)` is right)
+16606	2026-12-19	closed	completed	no	C build fails for an `Array#fetch` block with `next 3.5` and a block parameter assigned nil
+16607	2026-12-19	closed	completed	no	`[1, 2, 3].fill(0..1) { |i| next Comparable if c; (i + 1).to_s }` raises TypeError (cannot store String into an Array[Integer])
+16608	2026-12-19	closed	completed	no	`a.method(:[]).call(1, 2)` on an Array that may be nil raises "wrong number of arguments (given 2, expected 1..2)"
+16609	2026-12-19	closed	completed	no	A class defined in a lambda body and reopened through a constant alias (`Goods = Shop::Item; class Goods`) misses the reopening's constants: NameError
+16610	2026-12-19	closed	completed	no	`(1..3).each.each { |x| x }` answers `[1, 2, 3]` instead of the Range
+16611	2026-12-19	closed	completed	no	`begin include M end` in a `class << Svc` body is dropped: `Svc.label` raises NoMethodError
+16612	2026-12-19	closed	completed	no	An alias-method chain over an included module's method, in a class opened under an `if`, raises SystemStackError
+16613	2026-12-19	closed	completed	no	GC stress: a user `def ! = !(Object.new; @b)` called as `!(Object.new; Neg.new(false))` reads a collected receiver
+16614	2026-12-19	closed	completed	no	A top-level `def sleep(n, &block)` (or `abort`, `exit`) called with a block it does not use does not reach the program's method: C build fails or Kernel's runs
+16615	2026-12-19	open	-	no	An `attr_reader` with a name of 299+ characters read as `[(p box.name)]` makes the next read raise TypeError (nil to integer)
+16616	2026-12-19	closed	completed	no	C build fails (`lv_x` undeclared) for `instance_exec((nil; x), &b)` with `x` a parameter
+16617	2026-12-19	closed	completed	no	C build fails (`sp_queue *` and `double`) for `q * 1.0` on a Thread::Queue in a branch that does not run
+16619	2026-12-19	closed	completed	no	C build fails (`sp_IntArray *` from `sp_int`) for `k.times { |i| p(i << 1) }` with `k` grown by `k *= 2` in a loop
+16620	2026-12-19	closed	completed	no	`x = h.store(1, 2, &fs[1])` with a Proc-or-Symbol block argument raises NoMethodError for `store`
+16621	2026-12-19	closed	completed	no	A `def` in `begin ... end` of a `module Kernel` body is lost: a bare call raises NameError
+16622	2026-12-19	closed	completed	no	`x = nil; p x.to_a` raises NoMethodError when `x` may also be assigned a String
+16623	2026-12-19	closed	completed	no	A `module_function :a` run by a block in a module body does not copy `a` to the module: `M.respond_to?(:a)` answers false
+16624	2026-12-19	closed	completed	no	`super` in a prepended module reaches a module it includes under an `if` that did not run
+16625	2026-12-19	closed	completed	no	`B.constants` leaves out a constant a lambda in the class body sets (`-> { Y = 2 }.call`)
+16626	2026-12-19	closed	completed	no	Inference stops at its round cap and the program raises TypeError for `v << [1, 2]` in a branch that does not run, with `v` an Enumerator::Chain or an Integer
+16627	2026-12-19	open	-	no	An attribute writer with a name of 256 or more characters raises NoMethodError on a local that is later reassigned (255 answers nil)
+16628	2026-12-19	closed	completed	no	Segmentation fault for `instance_exec(5, &obj)` when `obj.to_proc` assigns its parameter in an inner block that does not run
+16629	2026-12-19	closed	completed	no	C build fails (`sp_RbVal` returned as `sp_IntArray *`) for `c ? stop.tap { } : [1]` where `stop` never returns (#15704 in a branch)
+16630	2026-12-19	closed	completed	no	`include Units if c` that does not run hides a constant the top level includes: NameError for `Scale`
+16631	2026-12-19	closed	completed	no	`m.new(1, 2)` on a Range subclass in a local that may also hold an Integer raises NoMethodError (#15767 for Integer)
+16632	2026-12-19	closed	completed	no	NoMethodError for `2.num_pub` before a conditional `def num_pub` in Numeric names "an instance of Numeric", not Integer
+16633	2026-12-19	closed	completed	no	`(K.class_eval { def m ... }).tap { }` in a module body does not define `m`: NoMethodError
+16634	2026-12-19	closed	completed	no	A `def Inner.inherited(k)` hook does not fire when `Inner` was defined under an `if` the run decides
+16635	2026-12-19	closed	completed	no	Segmentation fault calling a lambda made in a `while` body that reassigns its parameter (`->(b) { b = b * 2; b }`)
+16636	2026-12-19	closed	completed	no	A nil-only local passed to an Integer-typed parameter raises "nil can't be coerced into Integer" once the local is copied back (`t = x; x = t`)
+16637	2026-12-19	closed	completed	no	A class opened in a lambda in a module body is not found by a later constant reference there: `Options` answers the top-level class
+16638	2026-12-19	closed	completed	no	`defined?(self::PRIV)` answers "constant" for an included module's constant made private by `begin private_constant :PRIV end`
+16639	2026-12-19	closed	completed	no	A class's own `def self.private(name)` is not called by `private :m` in its body: the builtin runs and makes `m` private
+16640	2026-12-19	closed	completed	no	The compiler segfaults on `(nil; ... (nil; s).concat("x") ...).concat("x")` nested 20 levels (inference cap from 13 levels)
+16641	2026-12-19	closed	completed	no	NoMethodError for a backtick command in `5.instance_eval { }` before a `def` of Kernel's backtick method under an `if`
+16642	2026-12-19	closed	completed	no	The right-hand side of `h.r = (puts "w"; nil)` runs twice when `h` may be nil and `r` may hold a String
+16644	2026-12-19	closed	completed	no	`(nil; b).send(:initialize, 2, 7)` on an Array raises NoMethodError for `initialize`
+16645	2026-12-19	closed	completed	no	`ENV.merge!(h, &proc { |k, o, n| ARGV.each { k = 5 }; "#{k}!" })` reads `k` as a pointer-sized number
+16646	2026-12-19	closed	completed	no	`(nil; h).each_entry { }` on an empty Hash local raises NoMethodError for `each_entry`
+16647	2026-12-19	closed	completed	no	`String.class_eval do x = 1; def bar2 = :b2; end` raises "undefined method 'class_eval' for class String" at run time
+16648	2026-12-19	closed	completed	no	`M.const_defined?(:Foo)` with `M` defined nowhere answers false instead of raising "uninitialized constant M"
+16649	2026-12-19	closed	completed	no	`private_constant n` with the name in a local has no effect: the constant stays public and a missing name raises nothing
+16650	2026-12-19	closed	completed	no	`o.public_send((nil; name)) { }` raises NoMethodError for one of the names once the program has 256 String literals
+16651	2026-12-19	closed	completed	no	FrozenError message lists `@x=nil` for an ivar write when the method also holds `@x = nil if c` that did not run
+16652	2026-12-19	closed	completed	no	`e = arr.each; e.with_index.inject(0) { }` raises "undefined method 'inject' for an instance of Enumerator"
+16653	2026-12-19	closed	completed	no	C build fails for blocks `{ next 7 if c; NilClass.allocate }` and `{ Integer.allocate }` yielded to one method
+16654	2026-12-19	closed	completed	no	`[10, 20, 30][(nil; h)[:k]]` with a Range read from a mixed-value Hash raises "no implicit conversion of Range into Integer"
+16655	2026-12-19	closed	completed	no	`h = %w[a b].collect; h.with_index(1) { |x, i| break "s" if c; ... }` answers the Enumerator
+16656	2026-12-19	closed	completed	no	`Class.new(A::E::Base)` in a compact `module A::E` resolves to `B::E::Base` when `A::E` is defined under an `if` (#15222 with a conditional module)
+16657	2026-12-19	closed	completed	no	A block that may `break`, called again after its method rescued an exception, raises TypeError as if its captured local were still nil
+16658	2026-12-19	closed	completed	no	`include Greet` in an instance method whose `def` is wrapped in `begin … end` is skipped instead of raising NoMethodError
+16659	2026-12-19	closed	completed	no	`alias new_open open` in `class << IO` succeeds after `undef_method :open` there under an `if`: no NameError
+16660	2026-12-19	closed	completed	no	`[1, 2].repeated_permutation(2) { |x| x = "s" if c; r << x }` raises TypeError (cannot store Array into an Array[String])
+16661	2026-12-19	closed	completed	no	`x.tap { C.method_defined?(:m) }` answers true before the later reopening that defines `m` has run
+16662	2026-12-19	closed	completed	no	`[1, 2].map(&b[0])` after `(nil; b).fill { :pred }` raises "undefined method 'call' for an instance of Symbol"
+16663	2026-12-19	closed	completed	no	C build fails for `raise "FAIL" unless yield` when a block calls an undefined method on `(p 1; Gadget.new)`
+16665	2026-12-19	closed	completed	no	`o.instance_variable_defined?(n)` with the name in a local raises NoMethodError on a user-class instance
+16666	2026-12-19	closed	completed	no	C build fails for `out << (nil; stub.join("."))` where `stub` only raises (sp_RbVal to const char *)
+16668	2026-12-19	closed	completed	no	`include IO::WaitReadable if c` in an exception class has no effect: `rescue IO::WaitReadable` misses it and `is_a?` answers false
+16669	2026-12-19	closed	completed	no	C build fails (`lv_callback` undeclared) for `callback.call(1) { break 0 if c; "inner" }` on a `&callback` parameter
+16670	2026-12-19	closed	completed	no	`n = nil; p(n =~ /x/)` raises "undefined method '=~' for an instance of Array" when `n` may also be assigned `nil.to_a`
+16672	2026-12-19	closed	completed	no	A class method reached by `super` builds the superclass when its `new` takes `(Object.new; s)`: `Sub.parse` answers a Base
+16673	2026-12-19	closed	completed	no	`alias block_given? custom` in a class body's `1.times do ... end` or `while` loop has no effect: `block_given?` still answers false
+16674	2026-12-19	closed	completed	no	`private :saved if c` in a `class << self` body raises NameError "undefined method 'saved' for class 'R'" for a method the body defines
+16675	2026-12-19	closed	completed	no	`alias include a1` in `class << self` of a class defined under an `if` is ignored: the body's `include M` mixes M in
+16676	2026-12-19	closed	completed	no	`Z.foo` raises NoMethodError for a `def self.foo` under an `if` in a class body used as a value, when another class has a class method `foo`
+16678	2026-12-19	closed	completed	no	`class Settings::Loader` in a class defined under an `if` reopens the top-level `Settings::Loader` instead of the included module's `Plugin::Settings`
+16679	2026-12-19	closed	completed	no	`include Pub if c` does not put the module's public `m` before the superclass's private `m`: NoMethodError
+16680	2026-12-19	closed	completed	no	C build fails (`sp_StrPolyHash *` to `sp_RbVal`) for a method returning an Integer, `nil` or `{}` from `if`/`elsif`/`else` arms
+16681	2026-12-19	closed	completed	no	C build fails for `(1..100).bsearch { |x| next "s" if c; x >= 40 }`
+16682	2026-12-19	closed	completed	no	An unrelated class with `def coerce` makes `n = n * 256 + "a".ord` (own String#ord) raise "integer overflow" instead of growing into a Bignum
+16683	2026-12-19	closed	completed	no	C build fails for `catch { |o| o = ->(v) { v } if c; catch(o) { throw o, :v } }`
+16684	2026-12-19	closed	completed	no	C build fails for `e = Hash.new("d")` when `e` may also be assigned `{ "k" => 1 }`
+16685	2026-12-19	closed	completed	no	A module's `def self.extend_object` or `def self.append_features` under an `if` is not called by `extend M` / `include M`: the module is mixed in
+16686	2026-12-19	closed	completed	no	`alias saved []` in `class << Row` (a Struct) raises NoMethodError on a local that may also hold another value
+16689	2026-12-19	closed	completed	no	C build fails (`_cell_label` undeclared) when a `Thread.new` block nested in another assigns the method's parameter
+16690	2026-12-19	open	-	no	`$g = (A.class_eval { def zz_a ... end } if flag)` in a class method: the def is there before the block has run
+16691	2026-12-19	closed	completed	no	`def self.append_features(base)` / `prepend_features` that reads the value of `super` (`x = super`) is not called by `include` / `prepend`
+16692	2026-12-19	closed	completed	no	C build fails for `break 7 if c` in a `Data.define` or `Struct.new` block
+16693	2026-12-19	closed	completed	no	An `attr_reader :v` in `ARGV.each { }` of a class body replaces `def v` when the block never runs
+16694	2026-12-19	closed	completed	no	alias_method before prepend M answers M's method when M's def is under a condition
+16695	2026-12-19	closed	completed	no	k = k on a local holding an Array subclass: k.new(2, 0) raises "wrong number of arguments (given 2, expected 0)" (#15723 follow-up)
+16696	2026-12-19	closed	completed	no	A block of a call no class answers, in begin…ensure, yielded where another block gives Integer: C does not build (sp_RbVal to sp_int)
+16697	2026-12-19	closed	completed	no	A push of another kind through a class variable holding a Float Array parameter (@@h = a; @@h << 1) is lost: the caller's Array is unchanged
+16698	2026-12-19	closed	completed	no	module M::A over M::A = "..." assigned under if in M's body raises no TypeError ("A is not a module")
+16699	2026-12-19	closed	completed	no	def t = (yield if c) with blocks { 2 } and { 1.5 }: the second call answers 1
+16700	2026-12-19	closed	completed	no	C build fails (passing 'void' to sp_int) for (c ? super : nil) as a non-last statement in initialize
+16701	2026-12-19	closed	completed	no	C build fails (sp_RbVal to sp_int) for acc += yield(1) with a block { |x| begin break x + 1 end }
+16702	2026-12-19	closed	completed	no	C build fails for `obj.instance_eval { break({}) if c; value }` with an Integer value
+16703	2026-12-19	closed	completed	no	#: (String, ?String) signature on a def under if: an object with to_str for the optional parameter is dropped by a + b
+16704	2026-12-19	closed	completed	no	C build fails (`sp_oint` to `sp_int`) for `try { $g = Plain.new.off }` where `off` is a def under a run-time `if`
+16705	2026-12-19	closed	completed	no	include M if c in the block of Struct.new(:x) { ... }.new(1) (no constant) has no effect: NoMethodError for M's method
+16706	2026-12-19	closed	completed	no	private :methods if c in a reopened Object is not applied: "s".methods answers, "s".methods(false, 2) raises ArgumentError
+16708	2026-12-19	closed	completed	no	NoMethodError#args from a (super if c) in def m(...) drop the keyword Hash: [7] for m(flag: 7)
+16709	2026-12-19	closed	completed	no	include Outer::Ext, Outer::Ext defined under if: its included hook does not run when a top-level Ext also has one (#15753 follow-up)
+16710	2026-12-19	closed	completed	no	C build fails (`sp_Base_whisper` undeclared) for `b.extend(Soft)` when the class body holds `include Soft if c`
+16711	2026-12-19	closed	completed	no	C build fails (`sp_` undeclared) for `ARGV.each { prepend Kernel }` in an included module, where `prepend Kernel if c` is refused
+16712	2026-12-19	closed	completed	no	`defined?(o.__id__)` answers "expression" for a BasicObject subclass instance in a local that may be nil
+16713	2026-12-19	closed	completed	no	`(1..5).count { |i| ARGV.each { i = Integer }; i.even? }` calls `even?` on the class Integer
+16714	2026-12-19	closed	completed	no	K.constants leaves out the constants of a module K includes under if (include P if c) or in a block
+16715	2026-12-19	closed	completed	no	alias n m if c (modifier form) still never takes effect: NoMethodError (#15745 follow-up)
+16717	2026-12-19	closed	completed	no	`h.send(:initialize) { |_, k| ARGV.each { _ = -0.0 }; ... }` raises "can't convert Hash into Float"
+16718	2026-12-19	closed	completed	no	def under nested if after module_function (or under if after a conditional module_function) is still refused as m#__cond1 (#13032 follow-up)
+16719	2026-12-19	closed	completed	no	include M if c plus extend M: M's alias is missing on instances (K.new.un2 raises NoMethodError)
+16721	2026-12-19	closed	completed	no	class Bypass < Base finds Views::Base, a class of a module opened in 1.times do ... end, instead of raising NameError
+16722	2026-12-19	closed	completed	no	begin; include C; ensure; end followed by include D in a reopening: a call before the reopening already reaches C
+16723	2026-12-19	closed	completed	no	begin attr_reader :label end in a subclass: the superclass's def show = label still calls the superclass's label
+16724	2026-12-19	closed	completed	no	include M4 of a module defined in a top-level lambda raises NameError (uninitialized constant C4::M4)
+16736	2026-12-19	closed	completed	no	C build fails (`take the address with &`) for `foo.send(:initialize, 2)` as a statement on a local holding a small class instance
+16737	2026-12-19	closed	completed	no	`(0..3).bsearch { |x| "a" if c }` raises "wrong argument type NilClass (must be numeric, true, false or nil)" when the block answers nil
+16738	2026-12-19	closed	completed	no	`respond_to?(:feed)` answers false for an Enumerator held as a boxed value, or asked with a computed name
+16739	2026-12-19	closed	completed	no	A Struct member named to_ary is not used by multiple assignment once another class defines to_ary: x, y = S.new([5, 6]) gives the struct and nil (#15756 for Struct)
+16740	2026-12-19	closed	completed	no	NameError message drops the namespace (`uninitialized constant Holder::Part`) for a nested module of a class defined under `if`
+16741	2026-12-19	closed	completed	no	NoMethodError#name / NameError#name answer nil for a method or local name of 128 or more characters (a constant name is cut to 127)
+16742	2026-12-19	closed	completed	no	C build fails (`void` assigned to `sp_A *`) for `(e.send(:initialize, 5) if c)` as a statement
+16743	2026-12-19	closed	completed	no	Class body with include V inside a block after a conditional statement: Q.const_get(:PV) still raises NameError (#15947 follow-up)
+16744	2026-12-19	closed	completed	no	A Method or UnboundMethod captured before a reopening calls the `def` the reopening makes under `if` (`um.bind_call` answers the later method)
+16745	2026-12-19	closed	completed	no	`include M if c` (or `begin; include M; end`) in a `class << self` body has no effect: NoMethodError for the class method
+16746	2026-12-19	closed	completed	no	`4.times.with_index { |x, i| p(x << 1) }` segfaults: `<<` on a with_index block parameter over an Integer enumerator treats it as an Array
+16747	2026-12-19	closed	completed	no	A `def` under `if` in a subclass of a reopened `StandardError` is skipped for an exception caught by `rescue => e`: the reopening's method answers
+16748	2026-12-19	closed	completed	no	Module body with `0.times { prepend P }` and `include P if c`, neither run: P's method answers for the module's and its `super` raises NoMethodError
+16749	2026-12-19	open	-	no	`def self.append_features(base)` / `prepend_features` that assigns `base` (even `base = base`, or under an `if` that does not run) is not called by `include` / `prepend`
+16750	2026-12-19	closed	completed	no	C build fails (`continue` not in loop) for `5.tap do begin ... ensure ... end end` as a statement
+16751	2026-12-19	closed	completed	no	`defined?(M.m::B)` answers nil when `M` is defined under an `if` (#13595 follow-up)
+16752	2026-12-19	closed	completed	no	`def f = /x/; f.match?("xy", 0)` raises "undefined method 'match?' for an instance of Regexp"
+16753	2026-12-19	closed	completed	no	A class's own `def self.<` is not called on the class returned by a method: `def g = Foo; g < 7` raises "compared with non class/module"
+16754	2026-12-19	closed	completed	no	`p(pick::BUF[(puts "i"; 0)] = (puts "v"; "Z"))` calls `pick` twice
+16755	2026-12-19	closed	completed	no	`a.send(:initialize_copy, o)` raises NoMethodError for an object of the program's held in an untyped value (also `initialize_dup` / `initialize_clone`)
+16756	2026-12-19	closed	completed	no	`class << (begin; self; end)` in a class body defines nothing: NoMethodError for its methods
+16757	2026-12-19	closed	completed	no	C build fails for `["a", "b"].map { |x| [].each { x = 1 }; x }`: a String block parameter assigned another type in an inner block
+16758	2026-12-19	closed	completed	no	An ivar a lambda or proc assigns in `initialize` is lost (nil) for a small class with only readers
+16759	2026-12-19	closed	completed	no	A class body in `1.times do ... end`: its `extend` / `include` takes effect from the start of the body
+16760	2026-12-19	closed	completed	no	`Par::Helper` raises NameError for `Par = (c ? Foo : nil)` when another class also defines a `Helper`
+16761	2026-12-19	closed	completed	no	`(puts "r"; s)[@c = 1, @c += 1]` runs `@c += 1` before the receiver and the first argument: NoMethodError for nil
+16762	2026-12-19	closed	completed	no	`def with(&block) = (with() if c; instance_eval(&block))`: the block reads the receiver's ivars as nil (`@n + 3` raises TypeError)
+16764	2026-12-19	closed	completed	no	A class defined under `if`: a later top-level `def K.v` answers from the start (`K.v` before it runs the later method)
+16765	2026-12-19	closed	completed	no	A lambda run in a class body before the body assigns `V` reads `V` as the class's: NameError for `D::V` instead of the top-level `V`
+16766	2026-12-19	open	reopened	no	An `include` before a reopening that redefines `self.included` under `if` runs no hook: the first `included` is skipped
+16767	2026-12-19	closed	completed	no	`t[r] = "Y"` on a String raises TypeError for a Float-ended Range held in an untyped value (`r = [1.5..2].first`)
+16768	2026-12-19	closed	completed	no	C build fails (`sp_int` from `const char *`) for `return 1 if !block_given?; r = yield; r` called with a block answering a String
+16769	2026-12-19	closed	completed	no	`Tools::FLAG` raises NameError for a `module Tools` nested in a class under `if`, when another class also has a nested `Tools`
+16770	2026-12-19	closed	completed	no	`x = 0.method(:nonzero?).call; p x` raises "no implicit conversion from nil to integer"
+16771	2026-12-19	closed	completed	no	`(1.times { include B }).tap { }` at the top level, with `class Object; end` in the program: `f` of B raises NameError from main
+16772	2026-12-19	closed	completed	no	`x = lk = Struct.new(:a) do puts "body" end` does not run the block (also Data.define)
+16773	2026-12-19	closed	completed	no	`defined?(yield)` answers nil for a call whose block holds `def g = 1 if c` of the called method `g`
+16774	2026-12-19	closed	completed	no	`Q.method(:zz)` answers a Method for an undefined class method when `Q` is defined in a lambda (#15763 for a lambda)
+16775	2026-12-19	closed	completed	no	NoMethodError from `super` in `def zz(...)` with no superclass method has nil `args` and `name`
+16776	2026-12-19	open	-	no	C build fails (`unknown type name 'sp_Regexp'`) for a `def` in `begin ... end` or under `if` in a reopened `Regexp`
+16777	2026-12-19	closed	completed	no	C build fails (`continue` not in loop) for `proc { begin; private; ensure; ...; end }.call` in a class body
+16778	2026-12-19	closed	completed	no	`a.method(:size).unbind == a.method(:length).unbind` answers false for an Array local that may be nil
+16780	2026-12-19	closed	completed	no	A `def` under `if` after `private` in a class body inside a lambda stays public (#15925 with a conditional def)
+16781	2026-12-19	closed	completed	no	C build fails (sp_Bigint * into sp_int) when one arm of a Bignum-returning method is `begin ... ensure ... end`
+16782	2026-12-19	closed	completed	no	A builtin class reopened inside `begin ... ensure ... end` takes effect before it runs ("a".upcase answers the later def)
+16783	2026-12-19	closed	completed	no	A class or module opened in a lambda body is there before the lambda runs: defined?(K) answers "constant" and a read does not raise NameError
+16784	2026-12-19	closed	completed	no	C build fails (`sp_Bigint *` into `sp_int`) for `x = ($s -= 2**63)`, the value of a global op-assign (#6963 follow-up)
+16785	2026-12-19	closed	completed	no	`Class.new { if c then def self.x = 1 else 2 end }` in a method answers the same class on every call (#15887 with an else arm)
+16786	2026-12-19	closed	completed	no	`Leaf::SIZE = 6` through a class or alias set under `if`, with another `Leaf` in the program, then a top-level `SIZE = 0`: the read answers 0 (#15757 follow-up)
+16787	2026-12-19	closed	completed	no	`K = k` of a Class.new local, then `class K ... end`: K.new lacks the block's methods when k is written again later (`k = k`)
+16788	2026-12-19	closed	completed	no	Refused with "unsupported global variable read" for `if c then def g = 1 end; p g; def g = 2` at top level
+16789	2026-12-19	closed	completed	no	`if c then alias o m end` in a subclass, for an inherited `m`: D.new.o raises NoMethodError (#16715 block form)
+16790	2026-12-19	closed	completed	no	`undef foo` / `undef_method :foo` of a method the class does not have raises no NameError
+16791	2026-12-19	closed	completed	no	`o.method(:x).call` for an attr_accessor reader raises NameError "undefined method __bam_21" after `o = [o].map { |v| v }[0]`
+16792	2026-12-19	closed	completed	no	C build fails for `q * 1.0` under `if q.is_a?(Float)` with q a Queue (sp_queue * and double)
+16793	2026-12-19	closed	completed	no	A singleton attr_accessor declared in `1.times` in `class << self`: a subclass's own singleton accessor is skipped by a bare call from the base's class method
+16795	2026-12-19	closed	completed	no	`self::MAX` in a class method of Float defined under `if` raises NameError ("defined nowhere in the program")
+16798	2026-12-19	closed	completed	no	After `class Object; include Kernel; end`, a later reopening of Object answers from the start (a later `include Late` makes `nil.then { }` raise; #12964 for include on Object)
+16799	2026-12-19	closed	completed	no	A module's `def self.append_features` is not called by `include` once an unrelated class defines `def include`
+16800	2026-12-19	closed	completed	no	`[1, 2].each_slice(1).select.size` raises "private method 'select' called for an instance of Enumerator" once an unrelated class defines `def size`
+16801	2026-12-19	closed	completed	no	`begin PK = 1 end` in a class body, beside another class's PK: `const_get(:PK)` in a class method raises NameError
+16802	2026-12-19	closed	completed	no	A private method of a module included under `if` is callable from outside: `D.new.v` answers instead of raising NoMethodError
+16803	2026-12-19	closed	completed	no	C build fails (`const char *` into `sp_RbVal`) for `x = (yield.instance_variable_get(:@s) << "?")` with a block answering a mixed-Array element
+16804	2026-12-19	closed	completed	no	A module opened under `if` in `module Kernel` is "defined nowhere" for a Kernel method's bare read when another `Late` exists (Z::Late)
+16805	2026-12-19	closed	completed	no	`def to_int(&b)` under `if`, beside another class's to_int: a boxed Array index raises "no implicit conversion of I into Integer"
+16806	2026-12-19	closed	completed	no	A module's `def method(n) = super` raises "no superclass method 'method'" once an unrelated class also defines `method`
+16807	2026-12-19	closed	completed	no	C build fails (sp_RbVal and long long) for `case f when 2r` with f an Integer-or-Float value (#16506 for a boxed subject)
+16808	2026-12-19	closed	completed	no	C build fails (undeclared sp_Both_secret___cond1) for `include Secret; extend self` when Secret defines a method under `if`
+16809	2026-12-19	closed	completed	no	`alias saved h` of a def made under `if`, then a later `def h`: saved answers the later body
+16813	2026-12-19	closed	completed	no	`include Ca; include Cb; include Ca` with Cb's `Y` set under `if`: a bare `Y` in the class answers Ca's
+16814	2026-12-19	closed	completed	no	`class Foo < Foo` in `module B::C` resolves its superclass to the top-level Foo when `B::Foo` is opened under `if`
+16815	2026-12-19	closed	completed	no	A def in `begin ... end` in a reopened `module Comparable` (or Enumerable) is not added: `1.dual3` raises NoMethodError
+16816	2026-12-19	closed	completed	no	C build fails (`sp_Other_d` undeclared) for `A.instance_method(:d).bind_call(a)` on an attr_reader once an unrelated class defines `d`
+16817	2026-12-19	closed	completed	no	`q.equal?(q)` on a nil local that a later `q ||= 1.5` makes Float raises "can't convert nil into Float"
+16818	2026-12-19	closed	completed	no	`["ab"].map(&rev)` with `rev = "esrever".reverse.to_sym`, later `rev = { k: rev }.fetch(:k)`: NoMethodError for String#reverse
+16819	2026-12-19	closed	completed	no	A private class method is callable on `k` in `[C, D].each { |k| k.foo }` once an unrelated class defines `def foo`
+16821	2026-12-19	closed	completed	no	Enumerable method on an instance of a class with no `each` names itself, not `each`, in NoMethodError once a subclass with `each` is instantiated
+16822	2026-12-19	closed	completed	no	`if c then protected :m end` in `class << K` outside the class raises "undefined method 'protected' for main"
+16823	2026-12-19	closed	completed	no	A program's `NilClass#word = $word` answers a copy of the String for a receiver that may be nil, an Integer or a Bignum (`r.word.equal?($word)` is false)
+16824	2026-12-19	closed	completed	no	A bare `instance_method(:ser)` in a class method called on a subclass finds the superclass's `ser` (subclass under `if`, or method from an extended module)
+16825	2026-12-19	closed	completed	no	`include Flag` under `if` in a reopened Integer or String: `3.flag?` raises NoMethodError
+16826	2026-12-19	closed	completed	no	`a.n = 2**70; a.n = 3` on a receiver that may be an Integer: the second write raises "undefined method n="
+16827	2026-12-19	closed	completed	no	`if c then alias t2 t1 end` of a def made in `begin ... ensure ... end` never takes effect: NoMethodError
+16828	2026-12-19	closed	completed	no	`begin prepend L end` in a later reopening of D: a subclass's earlier `super` already reaches L's method
+16829	2026-12-19	open	-	no	C build fails (`sp_` undeclared) for a module method calling `kept`, which a later top-level `def kept` and a later `include Tail` both define
+16830	2026-12-19	closed	completed	no	`D.method(:tag).super_method.to_proc.call` runs with self = P instead of D when the Method local is written again later
+17064	2026-12-20	closed	completed	yes	A &blk block parameter written a Bignum inside an inner block: the C does not build
+17065	2026-12-20	closed	completed	yes	A reduce block that nexts a Range beside an Array tail: the C does not build
+17066	2026-12-20	closed	completed	yes	reverse_each with a destructured pair and an Integer#<< by a Float on the parameter: the C does not build
+17067	2026-12-20	closed	completed	yes	method(:frozen?).call on a value that may be an Integer or a String raises NameError for an internal name
+17068	2026-12-20	closed	completed	yes	yield.cycle when the block answers an Array or a Range raises NoMethodError for Array#cycle
+17069	2026-12-20	closed	completed	yes	(range).each.each_with_index block parameter written another type: wrong answer or C build error instead of a refusal
+17363	2026-12-21	open	-	yes	method(:fresh).super_method on an alias of a builtin (alias fresh to_s) raises NameError instead of answering nil
+17364	2026-12-21	open	-	yes	alias reset initialize (then public :reset) of an initialize defined under a run-time if: the C does not build
+17365	2026-12-21	open	-	yes	b.a |= [2] on an attr_accessor Array, with b a local that may later hold an Integer: the C does not build
+17366	2026-12-21	open	-	yes	A false local later set by a splat multiple assignment, compared with == nil while a class defines ==: the C does not build (sp_bool passed as sp_RbVal)
+17367	2026-12-21	open	-	yes	include?/index/count/delete with a user == on an Array read out of a mixed Array, operands written (f; x): the GC faults under GC stress
+17368	2026-12-21	open	-	yes	Blockless bsearch_index then .each on a String Array a later statement rewrites: the C does not build
+17369	2026-12-21	open	-	yes	[-> { attr_writer :v }.call] in a class body does not define v=
+17370	2026-12-21	open	-	yes	class_variable_set on a value that may be a class or an Integer raises NoMethodError
+17371	2026-12-21	open	-	yes	Hash#rfind (no such method) in a block whose NoMethodError a begin/rescue value catches, with a class that defines rfind under a run-time if: the C does not build
+17372	2026-12-21	open	-	yes	C = h, where h = h.then { |v| v } holds a Hash: the constant is lost (uninitialized constant C, 'defined nowhere' warning)
+17373	2026-12-21	open	-	yes	A top-level def inside an ARGV.each block that never runs replaces the method
+17374	2026-12-21	open	-	yes	(1; h.each_value).with_index { |q, i| q << i.to_s }: the build dies of SIGSEGV
+17375	2026-12-21	open	-	yes	(f; [])[0..] answers nil instead of [] under GC stress
+17376	2026-12-21	open	-	yes	(1; (1..4).enum_for(:find_all)).each(&:even?): the build dies of SIGSEGV
+17377	2026-12-21	open	-	yes	obj.extend(M) where M#bump calls super of a method that may answer nil: the C does not build (sp_oint returned as sp_int)
+17378	2026-12-21	open	-	yes	Hash#fetch_values block with a keyword parameter a rescue may write a String: the C does not build
+17379	2026-12-21	open	-	yes	Array#fill block whose parameter may be written a String: TypeError storing the Float result
+17380	2026-12-21	open	-	yes	self::EPSILON in a class << self of Float under a run-time if: uninitialized constant Float::EPSILON
+17381	2026-12-21	open	-	yes	Deleting the current key in each_key skips entries when the Hash local may later hold another type
+17382	2026-12-21	open	-	yes	base.send(:define_method, ...) inside a while loop in self.included does not define the method
+17383	2026-12-21	open	-	yes	IO#each_codepoint on a value that may be an IO or a String raises NoMethodError once a class defines each_codepoint
+17384	2026-12-21	open	-	yes	u = (@iv = clear) with clear answering nil, after @iv = "x": an unrelated method's String parameter raises TypeError (no implicit conversion of nil into String)
+17385	2026-12-21	open	-	yes	public_send(:puts, ...) in a reopened Kernel's body raises NoMethodError (private method 'puts')
+17386	2026-12-21	open	-	yes	pr[*args] where args may be rewritten by args * 1.0 under is_a?(Float): ArgumentError (given 3, expected 1..2)
+17387	2026-12-21	open	-	yes	$~[(f; name)] faults on the GC mark path under GC stress; m[(f; name)] on a local does not
+17388	2026-12-21	open	-	yes	lazy.size of an endless Range that a begin/ensure answers: 9223372036854775807 instead of Infinity
+17389	2026-12-21	closed	completed	yes	A long parameter name in respond_to_missing?: internal error 'a bound node's text is over the 159 a slot holds (ARGOV_TEXT_LEN)'
+17390	2026-12-21	open	-	yes	def self.foo at the top level, then o = self; o.foo raises NoMethodError for main
+17391	2026-12-21	open	-	yes	a.map! held as an Enumerator, each_with_index whose index may be the receiver of << :sym: the C does not build
+17392	2026-12-21	open	-	yes	A map block over an Array and over a Hash (one method, two call sites) with (f; e).is_a?(Symbol): the GC marks a freed slot (GC stress)
+17393	2026-12-21	open	-	yes	@other, y = @buf, 1 then @other << "str" raises TypeError: the Float array is kept typed through the multiple-assignment alias
+17394	2026-12-21	open	-	yes	instance_exec(&I.method(m)) with m a Symbol picked at run time raises TypeError (expected Integer)
+17395	2026-12-21	open	-	yes	module_function inside begin/end, then a def under a run-time if: refused as 'unsupported call ... m#__cond1'
+17396	2026-12-21	open	-	yes	module_function :nc for a method an included module defines under a run-time condition: refused as 'unsupported call ... nc#__cond1'
+17397	2026-12-21	open	-	yes	send with a block to a method_missing that yields, nested 5 deep: NoMethodError 'send'; compile time grows with the depth
+17398	2026-12-21	open	-	yes	(f; @c)[k] = v with @c still nil: the build dies of SIGSEGV instead of raising NoMethodError
+17399	2026-12-21	open	-	yes	Operands written (f; x) in several call forms: the C does not build
+17400	2026-12-21	open	-	yes	An operand written (f; x) changes the answer (no GC stress needed)
+17401	2026-12-21	open	-	yes	Array#pack on an empty Array whose format operand allocates: the GC marks a freed slot (GC stress)
+17402	2026-12-21	open	-	yes	(proc { private }).call in a class body does not make later defs private; without the parentheses it does
+17403	2026-12-21	open	-	yes	keep(&box.h), where box may be nil and h holds a Symbol, raises TypeError: no implicit conversion of Symbol into Proc
+17404	2026-12-21	open	-	yes	Rows of [[1, 2], [3, 4]] reached through [a1, nil][0].each stay Array[Integer]: unshift(1.5) raises TypeError
+17405	2026-12-21	closed	completed	yes	send(:initialize_copy, other) on a value that may be nil raises NoMethodError for initialize_copy
+17406	2026-12-21	open	-	yes	Struct reached through a local that may be nil: k.new(:a) raises NoMethodError for Struct.new
+17407	2026-12-21	closed	completed	yes	Range#step with an Array or Hash stride in lambdas: the C does not build ('pointer cannot be cast to type sp_float')
+17408	2026-12-21	open	-	yes	A method that forwards its anonymous block (&) to itself, with an argument written (f; x): the GC faults under GC stress
+17409	2026-12-21	open	-	yes	rescue UncaughtThrowError => e, where e was earlier a RuntimeError rebound with e = e.itself, loses UncaughtThrowError#tag
+17410	2026-12-21	closed	completed	yes	(1; s&.each_char)&.with_index { } over a nil and a String: the build dies of SIGSEGV
+17411	2026-12-21	open	-	yes	A self.new that calls itself for each element, with operands written (f; x): the GC faults under GC stress
+17412	2026-12-21	open	-	yes	(f; s).shuffle(random: Random.new(9)) differs from s.shuffle(random: Random.new(9)) under GC stress: the Random is collected while the receiver is built
+17413	2026-12-21	open	-	yes	String#split with a block and a limit operand that allocates: a built receiver is collected (GC stress), one piece instead of two
+17414	2026-12-21	open	-	yes	Under GC stress, the safepoint mutant of test/obj_range_max_overlap.rb differs (not reduced yet; the mutant is the reproducer)
+17415	2026-12-21	open	-	yes	Under GC stress, the safepoint mutant of test/user_method_named_eval.rb differs (not reduced yet; the mutant is the reproducer)
+17416	2026-12-21	closed	completed	yes	String#tap with a block |s = nil|, once a class defines tap: the build dies of SIGSEGV
+17417	2026-12-21	closed	completed	yes	alias saved [] and def [] in a class << StructClass under a run-time if: Point.saved(3) never returns
+17418	2026-12-21	closed	completed	yes	A Struct class in a local that may also receive << [nil]: the C does not build
+17419	2026-12-21	closed	completed	yes	Rebinding a Symbol local with t = { k: t }.fetch(:k) after keep(&t.to_proc) makes Symbol#to_proc raise NoMethodError
+17420	2026-12-21	closed	completed	yes	A parameter a Thread block captures, rewritten in a later block that yields: the C does not build (undeclared _cell_flipper)
+17421	2026-12-21	closed	completed	yes	r.first of a Time range answers nil once the end's local is rewritten through [1, b].last
+17422	2026-12-21	closed	completed	yes	A top-level def named printf or abort, called with a block: Spinel calls Kernel's (printf answers nil, abort exits)
+17423	2026-12-21	closed	completed	yes	singleton_methods(false) through a local that may be nil lists v from def Twice.v inside a method that is never called
+17424	2026-12-21	closed	completed	yes	y { nil }.method([:inspect, "emi"][0]).owner: the C does not build (variable has incomplete type void)

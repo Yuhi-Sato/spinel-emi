@@ -1,0 +1,63 @@
+number	created	state	title
+11840	2026-11-14	merged	A collection skips the exception context of a fiber that is running
+11841	2026-11-14	merged	TCPServer.new and UNIXServer.new listen with SOMAXCONN, as CRuby
+11842	2026-11-14	merged	OpenSSL::HMAC.new hashes the padded key once for SHA256 and SHA1
+11843	2026-11-14	merged	Digest::Instance keeps the running hash state instead of the data
+11844	2026-11-14	merged	SHA-256's portable block writes out sixteen rounds a pass over a 16-word schedule
+11997	2026-11-16	merged	An Array or Hash literal takes its buffer at its length
+12653	2026-11-26	merged	Only a slice assignment puts its value's elements into the receiver in the class facts
+12695	2026-11-27	merged	A multiple assignment's write through an attribute or an index reaches the class facts
+12696	2026-11-27	merged	A send of a computed name hands the class facts what a builtin's store keeps
+12697	2026-11-27	merged	SPINEL_GC_HEADROOM_KB caps what the adaptive threshold adds to the survivors
+13909	2026-12-05	merged	Format ISO 8601 civil fields directly
+13911	2026-12-05	merged	Skip fork tracking for read-only SQLite connections
+13954	2026-12-05	merged	Scan plain ASCII in blocks when generating JSON strings
+13972	2026-12-05	merged	Share MatchData#values_at range selection across typed and boxed calls
+13973	2026-12-05	merged	Preserve nil from MatchData offset readers through boxed calls
+13974	2026-12-05	merged	Trace indexed and yielded row writes through the same Array sources
+14000	2026-12-06	merged	Release closed writable SQLite connections from fork tracking
+14011	2026-12-06	merged	Run Process._fork hooks from Kernel#fork
+14012	2026-12-06	merged	Shrink sparse C extension handle tables after large results
+14781	2026-12-11	merged	pop, shift, rotate! and the other builtins that run no block take one on a boxed receiver
+14848	2026-12-12	merged	A boxed receiver with no pop, shift, delete_at or insert raises before its index converts
+14869	2026-12-12	merged	A frozen Array raises FrozenError before pop, shift, insert, slice! or []= converts its index
+14882	2026-12-12	merged	A boxed receiver raises ArgumentError for a count its class refuses where another class takes it
+14883	2026-12-12	merged	A boxed Time, Rational, Proc or other builtin raises ArgumentError for a count its method refuses
+14884	2026-12-12	merged	A boxed File raises ArgumentError for a count its method refuses
+14940	2026-12-12	merged	Case mappings given options take a block on a boxed String or Symbol
+14943	2026-12-12	merged	A frozen boxed Array raises FrozenError before pop, shift, insert or []= converts its index
+15009	2026-12-13	merged	Handle character sets and unused blocks on boxed String#strip, lstrip and rstrip
+15012	2026-12-13	merged	Case mappings given options on a nil String raise NoMethodError
+16287	2026-12-17	merged	Answer [] for Kernel#Array of a String that may be nil
+16294	2026-12-18	closed	Raise FrozenError for pop and shift of a frozen empty boxed typed Array
+16295	2026-12-18	merged	Raise from a statement rand whose bound is boxed
+16296	2026-12-18	merged	Truncate a boxed Bignum's div by a Float, as the typed one does
+16297	2026-12-18	closed	Read a Bignum's bit at a boxed Bignum index past the word
+16298	2026-12-18	merged	Raise for a boxed Struct's [] of a missing member or offset
+16299	2026-12-18	closed	Answer the receiver from a boxed gsub! or sub! that matched the same text
+16300	2026-12-18	closed	Convert a boxed merge! argument through a program object's to_hash
+16301	2026-12-18	merged	Copy the generator for dup and clone of a boxed Random
+16302	2026-12-18	closed	Select the run a Float Range covers in a boxed Array's values_at
+16303	2026-12-18	merged	Inspect a boxed keyword_init Struct class with its suffix
+16304	2026-12-18	merged	Answer is_a? of a program's exception with a class value by its class chain
+16450	2026-12-18	merged	Warn, at the call, for a builtin called on a boxed receiver
+16521	2026-12-19	open	Answer nil to #begin of a Range literal whose begin is written as nil
+16522	2026-12-19	open	Link a class-body ivar write whose value is used to the class reader
+16523	2026-12-19	merged	Raise NoMethodError for sum and inject on an Object held boxed
+16524	2026-12-19	merged	Hold a nilable Integer argument of a boxed slice with its nil
+16525	2026-12-19	open	Test a Rational or imaginary when in a case whose value is used
+16526	2026-12-19	open	Hold a nilable number on a multiple assignment right side with its nil
+16528	2026-12-19	merged	Answer the number from a block tail that writes a nilable variable
+16530	2026-12-19	merged	Write nil into a Bignum local as NULL where the write's value is used
+16531	2026-12-19	merged	Follow a write's value for the Symbols a `&` argument can be
+16532	2026-12-19	merged	Look through `tap` for a comparator tail that answers nothing
+16533	2026-12-19	merged	Type `super` into Exception#initialize as `self` reads
+17209	2026-12-21	open	Unwrap defs in a class_eval do-block whose rescue clause never runs
+17271	2026-12-21	open	Count a boxed Symbol's size in characters past a NUL byte
+17326	2026-12-21	open	Use a parenthesized operand's last statement as the parentheses are
+17332	2026-12-21	open	Raise a builtin key's missing method though a user class owns the name
+17341	2026-12-21	open	Read a nil count from an attribute nothing writes as the count left out
+17346	2026-12-21	merged	Follow a method answering its parameter to the Array a gap write lands in
+17360	2026-12-21	merged	Raise NoMethodError on the true or false side whose class lacks the method
+17478	2026-12-21	merged	Store h[range] = v as a key on a Hash held boxed
+17516	2026-12-21	open	Answer nothing from an instance_exec whose block ends in return

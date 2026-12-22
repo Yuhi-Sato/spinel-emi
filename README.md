@@ -173,10 +173,15 @@ any of the mutators.
 
 ## Results
 
-From late November 2026, these tools found 50 bugs that were filed on matz/spinel, for example
+As of 2026-12-22, Yuhi-Sato has filed 1,062 issues on matz/spinel, of which 1,004 are closed (1,000 as completed), and
+47 of 62 pull requests are merged. 564 of the issues name EMI or a mutator of this repository in their text; others
+came from these tools without saying so, and some from other sources. Bugs these tools found include
 [#12768](https://github.com/matz/spinel/issues/12768), [#12798](https://github.com/matz/spinel/issues/12798),
 [#12960](https://github.com/matz/spinel/issues/12960) (a compiler segfault) and
 [#12975](https://github.com/matz/spinel/issues/12975).
+[`results/2026-12-22-upstream-issues`](results/2026-12-22-upstream-issues/README.md) lists every issue and pull
+request, with counts by kind of bug. The largest kinds are built-ins called with boxed values (276) and where a
+declaration takes effect (219).
 
 Before filing a candidate:
 
