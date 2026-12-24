@@ -11,6 +11,8 @@ class MutatorsTest < Minitest::Test
   MUTATORS = {
     'insert' => %w[--guard mix --payload all],
     'delete' => [],
+    'ignored_block' => [],
+    'indirect' => [],
     'live' => [],
     'pollute' => [],
     'rename' => [],

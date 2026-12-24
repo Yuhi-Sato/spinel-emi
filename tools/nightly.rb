@@ -17,6 +17,8 @@ ROOT = EMI::ROOT
 MUTATORS = [
   %w[insert --payload all --guard mix],
   %w[valuse --mode mix],
+  %w[indirect --mode mix],
+  %w[ignored_block --mode mix],
   %w[delete],
   %w[split --mode split],
   %w[live --mode mix],
