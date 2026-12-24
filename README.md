@@ -119,7 +119,8 @@ of this checkout, with the mutator's mode where it has one (`out/live-mix`); git
 | `tools/rails_seeds.rb` | Build seeds from Rails' ActiveSupport tests (a Rails checkout, `--rails`): one program per test method, with the ActiveSupport code it reaches inlined so that the mutators edit Rails' code too, kept when CRuby passes every assertion and Spinel prints the same. Programs Spinel gets wrong without any mutation go to `failing/`. |
 | `tools/fix_report.rb` | Per fix commit of `recent_fixes.rb`: whether a mutant of its tests differs on Spinel (the fix did not reach a neighbouring path), with the share of tested fixes that did. Needs the `seeds.tsv` of the run. |
 | `tools/reduce.rb` | Reduce the mutant of a case directory to `min.rb` with Spinel's `spinel-reduce`, keeping the kind of difference (the tier, and for `build` the C error message). |
-| `tools/nightly.rb` | One night's run: update and build Spinel, run the mutators with `--warn-widen yes` until a deadline, triage, reduce. |
+| `tools/nightly.rb` | One night's run: update and build Spinel, run the mutators until a deadline, triage, reduce. |
+| `tools/open_cap.rb` | The night's cap on the account's open issues upstream: raised by 20 while they are closed as fast as they are filed. |
 | `tools/triage.rb` | One line per case of an output directory: the edits and the first difference or C error. |
 | `tools/repr_split.rb` | Split the findings of a run of Spinel's own `tools/builtin_row_probe.rb` by the representation of the receiver and the arguments (all typed, a boxed argument, a boxed / nilable / RBS-typed receiver, a nil or wrong-class receiver), as rates per form and a status per op. |
 | `tools/repr_twin.rb` | For each finding of such a run with a boxed, nilable or RBS-typed receiver or a boxed argument, run it alone and run its typed twin (the same case with those values typed): a finding whose twin agrees with CRuby is caused by the representation. |
@@ -182,7 +183,7 @@ ruby tools/triage.rb out/delete
 ruby tools/rails_seeds.rb --rails ~/src/rails --out out/rails-seeds --jobs 8   # then --tests 'out/rails-seeds/seeds/*.rb'
 ```
 
-`tools/nightly.rb` updates and builds Spinel, runs the mutators (all but `widen.rb`) in turn with `--warn-widen yes`
+`tools/nightly.rb` updates and builds Spinel, runs the mutators in turn
 until a deadline, then triages and reduces; `tools/nightly-report.md` is what the nightly scheduled task does with
 the result (checks, deduplicates against matz/spinel and files issues).
 
