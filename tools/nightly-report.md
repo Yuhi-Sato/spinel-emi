@@ -24,7 +24,7 @@ cd ~/spinel-emi && RBENV_VERSION=4.0.10 ruby tools/nightly.rb --until 23:00
 
 Run it in the background and wait for it to finish (3 to 4 hours; it also reduces up to 60 cases at the end, 20 to 50 minutes). It
 writes `out/nightly/<DATE>/`: `nightly.log`, `spinel-sha.txt`, one directory per mutator, `triage.txt`, and
-`reduced.txt` (the case directories whose `min.rb` was written).
+`reduced.txt` (the case directories whose `min.rb` was written) and `causes.txt` (see step 2).
 
 Type-widening bugs (a value that may hold more than one type, Spinel's boxed path) are reported like any other since
 2026-12-22: `widen.rb` is one of the mutators, and no case is set aside in a `widen_<tier>/`.
@@ -47,7 +47,17 @@ For each directory in `reduced.txt` (`<mutator>/<tier>/<seed>-<n>`):
 4. `stress_wrong` / `stress_crash` cases (GC stress, not reduced by the script): check by hand that `mutant.rb`
    still fails under `SPINEL_GC_STRESS=2 SPINEL_GC_VERIFY=1` and answers right without it, shrink it by hand, and
    treat it like the others; the issue says it needs those variables.
-5. Group cases that are the same bug (same construct, same wrong behaviour); keep the smallest.
+5. Hold back the causes upstream asked to hold back
+   ([comment of 2026-12-25](https://github.com/matz/spinel/issues/19297#issuecomment-8038255609)): a block on a call
+   that never runs it, `send` of a name known only at run time, a Method object of a built-in method, a declaration that
+   comes later or may not run, a class held in a value, and an Array or a Hash whose element type has to widen. Until
+   matz writes on that issue that the work on them is on master, file nothing of these six and open no pull request for
+   them. `causes.txt` marks each case `hold` or `file` (`ruby tools/cause.rb DIR` after shrinking by hand). It reads the
+   program, not the reason of the bug: look at a `hold` case that prints a wrong answer without an error, or crashes the
+   compiler, and file it if it fails without the marked code too; and hold a `file` case that you see is one of the six.
+   List what was held in `out/nightly/<DATE>/held.tsv` (case directory, cause numbers, one line on the bug).
+6. Group cases that share a cause (same construct, same wrong behaviour): they go into one issue, the smallest program
+   first and the others below it. Silent wrong answers and compiler crashes come first.
 
 ## 3. Deduplicate against upstream
 
@@ -90,7 +100,7 @@ repository's issues, nor of one night's.
 
 ## 4a. File issues (issue mode)
 
-File every bug that passes the checks above, one issue per bug, as long as the account's open total stays within
+File every bug that passes the checks above, one issue per cause, as long as the account's open total stays within
 the cap (step 4; there is no cap per night). Spinel's CONTRIBUTING: an issue says "I will not work on
 this"; describe the why, keep it short. Title in English, concise (what construct, what goes wrong). Body:
 
@@ -110,6 +120,8 @@ Spinel (<short sha>):
 ```
 <Spinel output, or the C error / crash message>
 ```
+
+<when other programs share the cause: "The same cause:", then each of them with its two outputs>
 
 Found by EMI testing (mutator `<name>`, seed test `test/<seed>.rb`).
 ````
@@ -159,7 +171,7 @@ mode may try them again.
 Write `out/nightly/<DATE>/report.md` in Japanese: Spinel sha, totals per mutator (from each `summary.tsv`, with
 `widen` as one of them), the mode of the night (issue or PR, with the open-issue count, the cap and
 its reason), the
-issues filed or PRs opened (links, and the gate summary of each PR), bugs held back (possible duplicates, unclear) with
+issues filed or PRs opened (links, and the gate summary of each PR), bugs held back (possible duplicates, unclear, and the count per cause in `held.tsv`) with
 why, and any problem with the run itself. End the session with a short Japanese summary of the same.
 
 Outside PR mode, do not change `~/spinel` beyond `git pull` and `make`, and never commit or push in `~/spinel-emi`.

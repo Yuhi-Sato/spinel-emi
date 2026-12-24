@@ -2,6 +2,7 @@
 # they found, for a report (and issues upstream) the next step writes.
 #
 # ruby tools/nightly.rb [--repo ~/spinel] [--until 23:00] [--jobs 6] [--limit 150] [--max-reduce 60] [--out DIR]
+#                       [--hold yes]
 #
 # Bugs of the boxed path (a value that may hold more than one type) are reported like any other: widen.rb is one of the
 # mutators, and `--warn-widen` is not passed. The seed of each run is the date, so a night can be run again.
@@ -13,6 +14,10 @@
 # Temporary files go to a directory of this run, emptied after each mutator run and each reduction and removed at the
 # end: a compiler killed part way leaves its spinel_split_* (hundreds of MB) behind. A start also removes what earlier
 # runs left: the directories of dead runs, and spinel_split_* that nothing has written to for 12 hours.
+#
+# With `--hold yes` (the default since 2026-12-25) the mutators that make the causes upstream asked to hold
+# back are left out (HELD), and tools/cause.rb says which of the reduced cases are of such a cause: OUT/causes.txt. Pass
+# `--hold no` once upstream has said that the work on those causes is on master.
 #
 # Writes OUT/spinel-sha.txt, OUT/<mutator>/ (each mutator's output), OUT/triage.txt and OUT/reduced.txt (the case
 # dirs whose min.rb was written, one case per seed and tier).
@@ -38,18 +43,22 @@ MUTATORS = [
   %w[safepoint],
   %w[split --mode merge]
 ].freeze
+HELD = %w[indirect ignored_block].freeze
 REDUCE_TIERS = %w[wrong build crash timeout].freeze
 
-opt = { repo: File.expand_path('~/spinel'), until: '23:00', jobs: '6', out: nil, limit: '150', max_reduce: '60' }
+opt = { repo: File.expand_path('~/spinel'), until: '23:00', jobs: '6', out: nil, limit: '150', max_reduce: '60',
+        hold: 'yes' }
 args = ARGV.dup
 until args.empty?
   k = args.shift
   key = k.delete_prefix('--').tr('-', '_').to_sym
   unless k.start_with?('--') && opt.key?(key) && !args.empty?
-    abort 'usage: ruby tools/nightly.rb [--repo DIR] [--until HH:MM] [--jobs N] [--limit N] [--max-reduce N] [--out DIR]'
+    abort 'usage: ruby tools/nightly.rb [--repo DIR] [--until HH:MM] [--jobs N] [--limit N] [--max-reduce N] [--out DIR] [--hold yes|no]'
   end
   opt[key] = args.shift
 end
+abort "--hold takes yes or no, not #{opt[:hold]}" unless %w[yes no].include?(opt[:hold])
+mutators = opt[:hold] == 'yes' ? MUTATORS.reject { |tool, *| HELD.include?(tool) } : MUTATORS
 abort "--until takes HH:MM, not #{opt[:until]}" unless opt[:until].match?(/\A([01]?\d|2[0-3]):[0-5]\d\z/)
 started = Time.now
 date = (started - 12 * 3600).strftime('%Y-%m-%d')
@@ -111,8 +120,8 @@ say["spinel #{sha}"]
 seed = date.delete('-').to_i % 100_000
 i = 0
 while Time.now < deadline - 300
-  tool, *rest = MUTATORS[i % MUTATORS.size]
-  name = [tool, *rest.each_slice(2).map(&:last), i / MUTATORS.size].join('-')
+  tool, *rest = mutators[i % mutators.size]
+  name = [tool, *rest.each_slice(2).map(&:last), i / mutators.size].join('-')
   dir = File.join(out, name)
   cmd = ['ruby', File.join(ROOT, 'mutators', "#{tool}.rb"), *rest, '--spinel', spinel, '--limit', opt[:limit],
          '--mutants', '3', '--jobs', opt[:jobs], '--seed', (seed + i).to_s, '--out', dir]
@@ -152,4 +161,9 @@ reduced = picked.select do |d|
   File.exist?(File.join(d, 'min.rb'))
 end
 File.write(File.join(out, 'reduced.txt'), reduced.map { |d| d.chomp('/') }.join("\n") + "\n")
+unless reduced.empty?
+  causes = IO.popen(['ruby', File.join(ROOT, 'tools', 'cause.rb'), *reduced], &:read)
+  File.write(File.join(out, 'causes.txt'), causes)
+  say["causes: #{causes.lines.count { |l| l.start_with?('hold') }} to hold back, #{causes.lines.count { |l| l.start_with?('file') }} of none of them"]
+end
 say["reduced #{reduced.size}; finished"]
