@@ -82,10 +82,12 @@ coverage alone cannot justify (for example `raise` under a guard or a renamed me
 | `mutators/split.rb` | Copy a method defined once (a name no built-in class has) and call the copy from some of its call sites that ran, so each copy sees fewer argument types (the opposite direction of `widen.rb`). `--mode merge` merges methods of one scope with the same parameters and body instead. |
 | `mutators/pollute.rb` | Append classes that are never instantiated, with methods named like built-in ones (`=~`, `==`, `each`, `to_s`, `[]`, `+`, ...) or like methods the seed calls. CRuby never calls them; Spinel resolves calls over the whole program partly by name, so they can change how calls on built-in values are compiled. |
 | `mutators/safepoint.rb` | Put an allocation in front of an operand that ran: `x.m(a)` -> `x.m((Object.new; a))`, and likewise a receiver, an Array element, a Hash or keyword value. Values and types stay the same; what changes is that a collection may now run while the earlier operands sit in C temporaries. Runs with `--gc-stress yes` unless told otherwise, so a temporary that is not a GC root is freed there. |
+| `mutators/indirect.rb` | Make a call that ran an indirect one, with the same receiver, arguments and block: a send with a literal name (`x.m(a)` -> `x.public_send(:m, a)`), a send with a name picked at run time (`x.public_send([:m, :itself][ARGV.size], a)`), or a call through a Method object (`x.method(:m).call(a)`). Sites: named calls, `x[i]` and operators, but not calls that declare (`K.include(M)`). Spinel lowers each along a path of its own. |
+| `mutators/ignored_block.rb` | Give a call that ran a block it does not use: `x.m(a) { }`, `{ \|emi_b\| emi_b }`, `{ \|*\| break 9 }` or `x.m(a, &nil)`. Spinel picks a call's lowering partly by whether it has a block, and types it from the block's `break`. |
 
-`reorder.rb`, `rename.rb` and `pollute.rb` are metamorphic relations rather than EMI in the strict sense (the edit
-is not tied to the input), but they use the same driver and the same check: CRuby's output must not change, and then
-Spinel's must not either.
+`reorder.rb`, `rename.rb`, `pollute.rb`, `indirect.rb` and `ignored_block.rb` are metamorphic relations rather than
+EMI in the strict sense (the edit is not tied to the input), but they use the same driver and the same check: CRuby's
+output must not change, and then Spinel's must not either.
 
 ### How a mutant is checked
 
@@ -159,6 +161,8 @@ ruby mutators/pollute.rb --limit 300 --mutants 3 --edits 2 --names builtin|seed|
 ruby mutators/safepoint.rb --limit 300 --mutants 3 [--gc-stress no] --out out/safepoint
 ruby mutators/valuse.rb --limit 300 --mutants 3 --mode mix|use|discard [--decl skip|keep] --out out/valuse
 ruby mutators/split.rb --limit 300 --mutants 3 --mode split|merge --out out/split
+ruby mutators/indirect.rb --limit 300 --mutants 3 --mode mix|send|name|method --out out/indirect
+ruby mutators/ignored_block.rb --limit 300 --mutants 3 --mode mix|empty|value|break|nil --out out/ignored_block
 ```
 
 With `--warn-widen yes`, a mutant that differs is compiled once more with Spinel's `--warn-widen`; if it names a
