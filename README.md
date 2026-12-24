@@ -72,7 +72,7 @@ coverage alone cannot justify (for example `raise` under a guard or a renamed me
 
 | Mutator | Strategy |
 |---|---|
-| `mutators/insert.rb` | Insert code that never runs, under a guard Spinel cannot decide at compile time (`if ARGV.size > 99`, `unless`, `while`, `case`, `&&`, `ARGV.each { }`, an empty `rescue`, ...). Payloads: assignments of another type, `<<`, calls with other argument types, `x = nil`, `def` of an existing name, `include` / `prepend`, `raise` / `return` / `break`, wrong arity, ... |
+| `mutators/insert.rb` | Insert code that never runs, under a guard Spinel cannot decide at compile time (`if ARGV.size > 99`, `unless`, `while`, `case`, `&&`, `ARGV.each { }`, an empty `rescue`, ...). Payloads: assignments of another type, `<<`, calls with other argument types, `x = nil`, `def` of an existing name, `include` / `prepend` / `extend` (of a builtin module only where Spinel does not refuse it), `raise` / `return` / `break`, wrong arity, ... |
 | `mutators/delete.rb` | Delete code that CRuby's line coverage says never ran (statements, uncalled `def`s, `else` / `when` / `in` / `rescue` arms). Orion, Le et al., PLDI 2014. |
 | `mutators/live.rb` | Semantics-preserving edits to code that runs: identities on locals (`x = [x][0]`, ...) and wrappers that still run a statement once (`if ARGV.size < 100`, `begin ... ensure`, `1.times`, a lambda, ...). Hermes, Sun et al., OOPSLA 2016. |
 | `mutators/reorder.rb` | Swap two adjacent definitions of one body (`def`, `class`, `module`, `attr_*`, `alias`, `include` / `prepend` / `extend`, visibility words, constant writes of literals). Exercises when Spinel decides a definition takes effect (its load model). |

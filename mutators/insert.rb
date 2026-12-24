@@ -16,7 +16,8 @@
 #   classic   another-typed assignment to a local / ivar, `<<` of another-typed value, a call of a program method
 #             with other-typed arguments
 #   new       `x = nil`; a local / ivar set to an instance of a program class; `def` of an existing method name with
-#             another return type; `include` / `prepend` / `extend` of a program or builtin module in a class body;
+#             another return type; `include` / `prepend` / `extend` of a program or builtin module in a class body
+#             (not where Spinel refuses a builtin one under the guard, see `refused_mixin?`);
 #             `raise`, `return v`, `break v`, `next v`; calls with too few / too many arguments; more value kinds
 #
 # Run without arguments, the inserted code never runs, so Spinel's output must not change.
@@ -42,6 +43,17 @@ GUARDS = {
   'false' => ->(s) { "if false then #{s} end; " }
 }.freeze
 BUILTIN_MODULES = %w[Comparable Enumerable Kernel].freeze
+
+# Whether Spinel refuses `stmt`, a mixin of a builtin module, under `guard` in a body of `kind` (:class or :module):
+# a mixin that may not run has to be of a module the ancestry holds already (docs/limitations.md of Spinel), which
+# leaves Kernel, included or extended. A refused mutant tests nothing. `if false` is decided at compile time, so
+# nothing is refused under it.
+def refused_mixin?(stmt, guard, kind)
+  how, mod = stmt.split
+  return false if guard == 'false' || !%w[include prepend extend].include?(how) || !BUILTIN_MODULES.include?(mod)
+  return true if mod != 'Kernel' || how == 'prepend'
+  how == 'extend' ? %w[modifier and].include?(guard) : kind == :module && %w[if unless].include?(guard)
+end
 
 class Sites < Prism::Visitor
   # Insertion points: before the last statement of each def body, block body, class / module body and the top level,
@@ -218,7 +230,9 @@ def mutate(src, rng, n, opt)
       end
     next if choices.empty?
     g = opt[:guard] == 'mix' ? GUARDS.keys.sample(random: rng) : opt[:guard]
-    inserts << [s[:offset], 0, GUARDS.fetch(g).call(choices.sample(random: rng))]
+    stmt = choices.sample(random: rng)
+    stmt = choices.reject { |c| refused_mixin?(c, g, s[:kind]) }.sample(random: rng) if refused_mixin?(stmt, g, s[:kind])
+    inserts << [s[:offset], 0, GUARDS.fetch(g).call(stmt)]
   end
   return nil if inserts.empty?
   [EMI.splice(src, inserts), inserts.map(&:last)]
