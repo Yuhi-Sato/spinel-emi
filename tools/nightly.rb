@@ -34,6 +34,8 @@ MUTATORS = [
   %w[indirect --mode mix],
   %w[ignored_block --mode mix],
   %w[widen --path mix],
+  %w[outline --mode mix],
+  %w[blockform --mode mix],
   %w[delete],
   %w[split --mode split],
   %w[live --mode mix],

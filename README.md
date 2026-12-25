@@ -84,10 +84,12 @@ coverage alone cannot justify (for example `raise` under a guard or a renamed me
 | `mutators/safepoint.rb` | Put an allocation in front of an operand that ran: `x.m(a)` -> `x.m((Object.new; a))`, and likewise a receiver, an Array element, a Hash or keyword value. Values and types stay the same; what changes is that a collection may now run while the earlier operands sit in C temporaries. Runs with `--gc-stress yes` unless told otherwise, so a temporary that is not a GC root is freed there. |
 | `mutators/indirect.rb` | Make a call that ran an indirect one, with the same receiver, arguments and block: a send with a literal name (`x.m(a)` -> `x.public_send(:m, a)`), a send with a name picked at run time (`x.public_send([:m, :itself][ARGV.size], a)`), or a call through a Method object (`x.method(:m).call(a)`). Sites: named calls, `x[i]` and operators, but not calls that declare (`K.include(M)`). Spinel lowers each along a path of its own. |
 | `mutators/ignored_block.rb` | Give a call that ran a block it does not use: `x.m(a) { }`, `{ \|emi_b\| emi_b }`, `{ \|*\| break 9 }` or `x.m(a, &nil)`. Spinel picks a call's lowering partly by whether it has a block, and types it from the block's `break`. |
+| `mutators/outline.rb` | Move a call that ran into a helper with this one call site, so its receiver and arguments arrive through a method's parameters, keywords, splat or `...`, a lambda, an object's ivars, or its block through `&b` / `yield` / `b.call`: `x.m(a)` -> `emi_f0(x, a)` with `def emi_f0(emi_r, *emi_a) = emi_r.m(*emi_a)`. Unlike `widen.rb` nothing gets wider, and unlike `indirect.rb` the call keeps its name. |
+| `mutators/blockform.rb` | Write a block that ran another way, with the same values and body: `it` / `_1`, `\|(a, b)\|`, more parameters (`\|v, *\|`, `\|v = nil\|`), `\|*a\|`, `next (S)`, `for v in x`, or another iterator (`each_with_index`, `upto`, `flat_map { [S] }`, `!none?`, ...). Spinel compiles most built-in iterators from the shape of the block. |
 
-`reorder.rb`, `rename.rb`, `pollute.rb`, `indirect.rb` and `ignored_block.rb` are metamorphic relations rather than
-EMI in the strict sense (the edit is not tied to the input), but they use the same driver and the same check: CRuby's
-output must not change, and then Spinel's must not either.
+`reorder.rb`, `rename.rb`, `pollute.rb`, `indirect.rb`, `ignored_block.rb`, `outline.rb` and `blockform.rb` are
+metamorphic relations rather than EMI in the strict sense (the edit is not tied to the input), but they use the same
+driver and the same check: CRuby's output must not change, and then Spinel's must not either.
 
 ### How a mutant is checked
 

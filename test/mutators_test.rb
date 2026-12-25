@@ -10,10 +10,12 @@ class MutatorsTest < Minitest::Test
   # The mutators and the options that make them find something in the fixture seeds.
   MUTATORS = {
     'insert' => %w[--guard mix --payload all],
+    'blockform' => [],
     'delete' => [],
     'ignored_block' => [],
     'indirect' => [],
     'live' => [],
+    'outline' => [],
     'pollute' => [],
     'rename' => [],
     'reorder' => [],
