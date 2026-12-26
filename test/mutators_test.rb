@@ -12,6 +12,7 @@ class MutatorsTest < Minitest::Test
     'insert' => %w[--guard mix --payload all],
     'blockform' => [],
     'delete' => [],
+    'failcall' => [],
     'ignored_block' => [],
     'indirect' => [],
     'live' => [],

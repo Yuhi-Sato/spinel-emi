@@ -86,10 +86,11 @@ coverage alone cannot justify (for example `raise` under a guard or a renamed me
 | `mutators/ignored_block.rb` | Give a call that ran a block it does not use: `x.m(a) { }`, `{ \|emi_b\| emi_b }`, `{ \|*\| break 9 }` or `x.m(a, &nil)`. Spinel picks a call's lowering partly by whether it has a block, and types it from the block's `break`. |
 | `mutators/outline.rb` | Move a call that ran into a helper with this one call site, so its receiver and arguments arrive through a method's parameters, keywords, splat or `...`, a lambda, an object's ivars, or its block through `&b` / `yield` / `b.call`: `x.m(a)` -> `emi_f0(x, a)` with `def emi_f0(emi_r, *emi_a) = emi_r.m(*emi_a)`. Unlike `widen.rb` nothing gets wider, and unlike `indirect.rb` the call keeps its name. |
 | `mutators/blockform.rb` | Write a block that ran another way, with the same values and body: `it` / `_1`, `\|(a, b)\|`, more parameters (`\|v, *\|`, `\|v = nil\|`), `\|*a\|`, `next (S)`, `for v in x`, or another iterator (`each_with_index`, `upto`, `flat_map { [S] }`, `!none?`, ...). Spinel compiles most built-in iterators from the shape of the block. |
+| `mutators/failcall.rb` | In front of a call that ran, make the same call wrongly and rescue it: too many or too few arguments, a splat of too many, an unknown keyword, a first argument of another kind, or a destructive method on a frozen copy: `x.m(a)` -> `(begin; x.m(a, 9, 9, 9, 9); puts "emi: no error"; rescue StandardError, NotImplementedError; end; x.m(a))`. CRuby raises, so the line never prints; where Spinel misses the check, it does. |
 
-`reorder.rb`, `rename.rb`, `pollute.rb`, `indirect.rb`, `ignored_block.rb`, `outline.rb` and `blockform.rb` are
-metamorphic relations rather than EMI in the strict sense (the edit is not tied to the input), but they use the same
-driver and the same check: CRuby's output must not change, and then Spinel's must not either.
+`reorder.rb`, `rename.rb`, `pollute.rb`, `indirect.rb`, `ignored_block.rb`, `outline.rb`, `blockform.rb` and
+`failcall.rb` are metamorphic relations rather than EMI in the strict sense (the edit is not tied to the input), but
+they use the same driver and the same check: CRuby's output must not change, and then Spinel's must not either.
 
 ### How a mutant is checked
 
@@ -166,6 +167,7 @@ ruby mutators/safepoint.rb --limit 300 --mutants 3 [--gc-stress no] --out out/sa
 ruby mutators/valuse.rb --limit 300 --mutants 3 --mode mix|use|discard [--decl skip|keep] --out out/valuse
 ruby mutators/split.rb --limit 300 --mutants 3 --mode split|merge --out out/split
 ruby mutators/indirect.rb --limit 300 --mutants 3 --mode mix|send|name|method --out out/indirect
+ruby mutators/failcall.rb --limit 300 --mutants 3 --mode mix|more|splat|keyword|fewer|type|frozen --out out/failcall
 ruby mutators/ignored_block.rb --limit 300 --mutants 3 --mode mix|empty|value|break|nil --out out/ignored_block
 ```
 
