@@ -20,6 +20,7 @@ class MutatorsTest < Minitest::Test
     'pollute' => [],
     'rename' => [],
     'reorder' => [],
+    'scribble' => [],
     'safepoint' => %w[--gc-stress no],
     'split' => %w[--mode split],
     'valuse' => [],
