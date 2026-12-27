@@ -37,6 +37,7 @@ MUTATORS = [
   %w[outline --mode mix],
   %w[blockform --mode mix],
   %w[failcall --mode mix],
+  %w[scribble --mode mix],
   %w[delete],
   %w[split --mode split],
   %w[live --mode mix],
