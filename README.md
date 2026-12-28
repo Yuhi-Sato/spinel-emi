@@ -88,9 +88,11 @@ coverage alone cannot justify (for example `raise` under a guard or a renamed me
 | `mutators/blockform.rb` | Write a block that ran another way, with the same values and body: `it` / `_1`, `\|(a, b)\|`, more parameters (`\|v, *\|`, `\|v = nil\|`), `\|*a\|`, `next (S)`, `for v in x`, or another iterator (`each_with_index`, `upto`, `flat_map { [S] }`, `!none?`, ...). Spinel compiles most built-in iterators from the shape of the block. |
 | `mutators/failcall.rb` | In front of a call that ran, make the same call wrongly and rescue it: too many or too few arguments, a splat of too many, an unknown keyword, a first argument of another kind, or a destructive method on a frozen copy: `x.m(a)` -> `(begin; x.m(a, 9, 9, 9, 9); puts "emi: no error"; rescue StandardError, NotImplementedError; end; x.m(a))`. CRuby raises, so the line never prints; where Spinel misses the check, it does. |
 | `mutators/scribble.rb` | Change a value in place where another one must not see it: a first answer of the call (`x.m(a)` -> `(begin; t = (x.m(a)); t.clear; rescue StandardError; end; x.m(a))`), or a copy of the receiver or first argument after the call has answered (`(t = x.dup; v = t.m(a); (begin; t.clear; rescue StandardError; end); v)`). Finds storage that Spinel shares and CRuby does not. |
+| `mutators/defform.rb` | Write a definition another way: a method through a module that is included, prepended or reached by `super`, an `alias`, a wrapper that forwards `...`, `define_method`, `return (S)`, `class << self` or `extend`, and `attr_reader` as a plain `def`: `def m(a) S end` -> `module EmiM0; def m(a) S end; end; include EmiM0; def m(...) = super`. Finds hooks and conversions (`each`, `to_ary`, `respond_to_missing?`) that Spinel looks for in one kind of definition only. |
+| `mutators/convert.rb` | Hand a call that ran an object that converts to its argument: `x.first(2)` -> `x.first(EmiInt.new(2))` with a `to_int`, and the same with `to_str`, `to_ary`, `to_hash`, `to_proc` behind `&`, or a subclass of String, Array or Hash. Finds conversions that Spinel leaves out or runs at another place. |
 
 `reorder.rb`, `rename.rb`, `pollute.rb`, `indirect.rb`, `ignored_block.rb`, `outline.rb`, `blockform.rb`,
-`failcall.rb` and `scribble.rb` are metamorphic relations rather than EMI in the strict sense (the edit is not tied to the input), but
+`failcall.rb`, `scribble.rb`, `defform.rb` and `convert.rb` are metamorphic relations rather than EMI in the strict sense (the edit is not tied to the input), but
 they use the same driver and the same check: CRuby's output must not change, and then Spinel's must not either.
 
 ### How a mutant is checked
@@ -170,6 +172,8 @@ ruby mutators/split.rb --limit 300 --mutants 3 --mode split|merge --out out/spli
 ruby mutators/indirect.rb --limit 300 --mutants 3 --mode mix|send|name|method --out out/indirect
 ruby mutators/failcall.rb --limit 300 --mutants 3 --mode mix|more|splat|keyword|fewer|type|frozen --out out/failcall
 ruby mutators/scribble.rb --limit 300 --mutants 3 --mode mix|answer|receiver|argument --out out/scribble
+ruby mutators/defform.rb --limit 300 --mutants 3 --mode mix|module|super|alias|forward|block|return|singleton|attr --out out/defform
+ruby mutators/convert.rb --limit 300 --mutants 3 --mode mix|int|str|ary|hash|proc|sub --out out/convert
 ruby mutators/ignored_block.rb --limit 300 --mutants 3 --mode mix|empty|value|break|nil --out out/ignored_block
 ```
 
