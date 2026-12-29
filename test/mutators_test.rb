@@ -24,6 +24,7 @@ class MutatorsTest < Minitest::Test
     'reorder' => [],
     'scribble' => [],
     'safepoint' => %w[--gc-stress no],
+    'sigform' => [],
     'split' => %w[--mode split],
     'valuse' => [],
     'widen' => []
