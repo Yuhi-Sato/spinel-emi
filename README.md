@@ -91,10 +91,12 @@ coverage alone cannot justify (for example `raise` under a guard or a renamed me
 | `mutators/defform.rb` | Write a definition another way: a method through a module that is included, prepended or reached by `super`, an `alias`, a wrapper that forwards `...`, `define_method`, `return (S)`, `class << self` or `extend`, and `attr_reader` as a plain `def`: `def m(a) S end` -> `module EmiM0; def m(a) S end; end; include EmiM0; def m(...) = super`. Finds hooks and conversions (`each`, `to_ary`, `respond_to_missing?`) that Spinel looks for in one kind of definition only. |
 | `mutators/convert.rb` | Hand a call that ran an object that converts to its argument: `x.first(2)` -> `x.first(EmiInt.new(2))` with a `to_int`, and the same with `to_str`, `to_ary`, `to_hash`, `to_proc` behind `&`, or a subclass of String, Array or Hash. Finds conversions that Spinel leaves out or runs at another place. |
 | `mutators/sigform.rb` | Write the parameters of a method that ran another way, so that every call still fits: `def m(a, b)` -> `def m(a = nil, b = nil)`, `def m(*emi_r); a, b = emi_r`, `def m(*, a, b)`, `def m(a, b, emi_o = 1)`, `def m(a, b, **emi_k)`, or keywords, with `m(1, 2)` -> `m(a: 1, b: 2)` at every call. Half of the picks are methods that Ruby calls by itself (`===`, `eql?`, `coerce`, `append_features`, ...), which Spinel may look for with the plain signature only. |
+| `mutators/inherit.rb` | Give an object a class that answers the same, one step away from the one it had: a singleton class (`o = C.new` -> `o = C.new; def o.emi_own = 0`), an empty child (`C.new` -> `EmiS.new` with `class EmiS < C; end`), or a parent that holds the body, its first half or nothing (`class C < P; S end` -> `class EmiP < P; S end; class C < EmiP; end`). Finds places where `self.class`, class-level ivars and method lookup depend on the exact class. |
 
 `reorder.rb`, `rename.rb`, `pollute.rb`, `indirect.rb`, `ignored_block.rb`, `outline.rb`, `blockform.rb`,
-`failcall.rb`, `scribble.rb`, `defform.rb`, `convert.rb` and `sigform.rb` are metamorphic relations rather than EMI in
-the strict sense (the edit is not tied to the input), but they use the same driver and the same check: CRuby's output must not change, and then Spinel's must not either.
+`failcall.rb`, `scribble.rb`, `defform.rb`, `convert.rb`, `sigform.rb` and `inherit.rb` are metamorphic relations rather
+than EMI in the strict sense (the edit is not tied to the input), but they use the same driver and the same check:
+CRuby's output must not change, and then Spinel's must not either.
 
 ### How a mutant is checked
 
@@ -173,6 +175,7 @@ ruby mutators/split.rb --limit 300 --mutants 3 --mode split|merge --out out/spli
 ruby mutators/indirect.rb --limit 300 --mutants 3 --mode mix|send|name|method --out out/indirect
 ruby mutators/failcall.rb --limit 300 --mutants 3 --mode mix|more|splat|keyword|fewer|type|frozen --out out/failcall
 ruby mutators/scribble.rb --limit 300 --mutants 3 --mode mix|answer|receiver|argument --out out/scribble
+ruby mutators/inherit.rb --limit 300 --mutants 3 --mode mix|own|child|parent|half|between --out out/inherit
 ruby mutators/defform.rb --limit 300 --mutants 3 --mode mix|module|super|alias|forward|block|return|singleton|attr --out out/defform
 ruby mutators/convert.rb --limit 300 --mutants 3 --mode mix|int|str|ary|hash|proc|sub --out out/convert
 ruby mutators/ignored_block.rb --limit 300 --mutants 3 --mode mix|empty|value|break|nil --out out/ignored_block

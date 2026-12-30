@@ -41,6 +41,7 @@ MUTATORS = [
   %w[defform --mode mix],
   %w[convert --mode mix],
   %w[sigform --mode mix],
+  %w[inherit --mode mix],
   %w[delete],
   %w[split --mode split],
   %w[live --mode mix],

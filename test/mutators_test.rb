@@ -17,6 +17,7 @@ class MutatorsTest < Minitest::Test
     'failcall' => [],
     'ignored_block' => [],
     'indirect' => [],
+    'inherit' => [],
     'live' => [],
     'outline' => [],
     'pollute' => [],
