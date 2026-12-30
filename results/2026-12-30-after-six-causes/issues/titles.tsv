@@ -1,0 +1,24 @@
+01	A Method taken with super_method calls a method defined after it was taken
+02	module_function :f then public :f leaves f private in an including class when f calls super
+03	The message of an exception made with an object answering to_str is the object's inspect
+04	h.merge(x) { } loses the instance variables of the Hash; without the block it keeps them
+05	A splat hides the argument count: c.a(*[1, 2]) on a reader and [1, 2].each(*[9]) { } do not raise ArgumentError
+06	p nil prints nil when a reopened NilClass#inspect answers nil
+07	(1..3).each_slice(n) still walks after undef each in class Range when n answers to_int
+08	y.dup.freeze << 1 on an Enumerator::Yielder yields the value instead of raising ArgumentError
+09	String#sub with a replacement that answers to_hash raises TypeError
+10	Process.kill with a signal name that answers to_str raises ArgumentError
+11	An own flat_map defined later in the program is called before its definition runs
+12	x.reduce([], :concat) { } on an Array out of a mixed Array raises NoMethodError
+13	t.method(:class).call raises NameError when t is a Time or nil
+14	pr.method(:call).call(a): a String stored into the Array by the block raises TypeError
+15	T.method(:at).call(0) with T a Time subclass raises NoMethodError
+16	r.new(x, **k) with r a Struct class given as S.itself raises NoMethodError
+17	(t1..t2).step(-3600) { |t| }: t passed to a lambda in the block is an Integer
+18	Class.new(Hash) through a value that holds Class raises NoMethodError
+19	m.h { |*| break 9 }.dup of a Hash raises TypeError when a value of another type is stored
+20	next [1, 2][0].exception("z") in a block: the C does not build
+21	h.transform_keys(&b) given &:to_sym at one call and a block at another does not build
+22	7.div(obj) does not build when obj's coerce is def coerce(...)
+23	The compiler reads past its class table for x.new.method(:depth).call: the C names a class with garbage bytes
+24	Signal.trap(("emi".dup; "USR1")) { }: under GC stress the mark reaches a freed slot
