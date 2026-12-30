@@ -47,15 +47,16 @@ For each directory in `reduced.txt` (`<mutator>/<tier>/<seed>-<n>`):
 4. `stress_wrong` / `stress_crash` cases (GC stress, not reduced by the script): check by hand that `mutant.rb`
    still fails under `SPINEL_GC_STRESS=2 SPINEL_GC_VERIFY=1` and answers right without it, shrink it by hand, and
    treat it like the others; the issue says it needs those variables.
-5. Hold back the causes upstream asked to hold back
-   ([comment of 2026-12-25](https://github.com/matz/spinel/issues/19297#issuecomment-8038255609)): a block on a call
-   that never runs it, `send` of a name known only at run time, a Method object of a built-in method, a declaration that
-   comes later or may not run, a class held in a value, and an Array or a Hash whose element type has to widen. Until
-   matz writes on that issue that the work on them is on master, file nothing of these six and open no pull request for
-   them. `causes.txt` marks each case `hold` or `file` (`ruby tools/cause.rb DIR` after shrinking by hand). It reads the
-   program, not the reason of the bug: look at a `hold` case that prints a wrong answer without an error, or crashes the
-   compiler, and file it if it fails without the marked code too; and hold a `file` case that you see is one of the six.
-   List what was held in `out/nightly/<DATE>/held.tsv` (case directory, cause numbers, one line on the bug).
+5. Hold back the refusals of forms upstream knows it does not support
+   ([comment of 2026-12-28](https://github.com/matz/spinel/issues/19297#issuecomment-8135799624)): `send` of a name known
+   only at run time on `Math` or `File`; `parameters` of a builtin's Method object, and `Kernel.method(:format)`;
+   `undef_method` in a block; `define_method` on a value of any class, and `alias_method` with a name known only at run
+   time; a builtin module mixed in, or a `def` of a name another method answers, under a condition only the run decides.
+   A refusal at compile time or a `NotImplementedError` in one of these is not filed. A silent wrong answer or C that
+   does not compile is, also in these forms. `causes.txt` marks each case `hold` or `file` (`ruby tools/cause.rb DIR`
+   after shrinking by hand). It reads the program and what Spinel printed, not the reason of the bug: look at a `hold`
+   case whose refusal names something else. List what was held in `out/nightly/<DATE>/held.tsv` (case directory, form
+   numbers, one line on the refusal).
 6. Group cases that share a cause (same construct, same wrong behaviour): they go into one issue, the smallest program
    first and the others below it. Silent wrong answers and compiler crashes come first.
 

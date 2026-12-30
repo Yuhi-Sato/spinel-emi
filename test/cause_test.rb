@@ -3,56 +3,58 @@
 require_relative 'test_helper'
 require_relative '../tools/cause'
 
-# tools/cause.rb: the causes upstream asked to hold back.
+# tools/cause.rb: the forms upstream knows are not supported.
 class CauseTest < Minitest::Test
   include TestSupport
 
-  def causes(source, output = '') = EMI::Cause.of(source, output).keys
+  def causes(source) = EMI::Cause.of(source).keys
 
-  def test_a_block_on_a_call_that_does_not_run_it
-    assert_equal [1], causes('p "a".strip { |*| break 9 }')
-    assert_equal [1], causes('p [].length { }')
-    assert_equal [1], causes('p [].length { |b| b }')
-    assert_empty causes('p [1].map { |v| v }')
-    assert_empty causes("def y(v) = yield(v)\np y(1) { |v| v }")
+  def test_send_of_a_run_time_name_on_math_or_file
+    assert_equal [1], causes('p Math.send([:sin, :cos][ARGV.size], 0)')
+    assert_empty causes('p Math.send(:sin, 0)')
+    assert_empty causes('p [1].send([:first, :last][ARGV.size])')
   end
 
-  def test_send_of_a_name_known_at_run_time
-    assert_equal [2], causes('p [1].send([:first, :itself][ARGV.size])')
-    assert_empty causes('p [1].send(:first)')
+  def test_parameters_of_a_method_object
+    assert_equal [2], causes('p [1].method(:push).parameters')
+    assert_equal [2], causes('p Kernel.method(:format).call("%d", 1)')
+    assert_empty causes('p [1].method(:first).call')
   end
 
-  def test_a_method_object
-    assert_equal [3], causes('p [1].method(:first).call')
+  def test_undef_method_in_a_block
+    assert_equal [3], causes("class A; def f = 1; end\n[1].each { A.undef_method(:f) }")
+    assert_empty causes("class A; undef_method :to_s; end")
   end
 
-  def test_a_declaration_that_may_not_run_or_comes_later
-    assert_equal [4], causes("class A\n  include Comparable if ARGV.empty?\nend")
-    assert_equal [4], causes("class A\n  begin\n    def f = 1\n  end\nend\np A.new.f")
-    assert_equal [4], causes("class A; end\nputs A.new\nclass A\n  def to_s = \"late\"\nend")
-    assert_equal [4], causes("p \"a\".respond_to?(:shout)\ndef shout = 1")
-    assert_empty causes("class A\n  include Comparable\n  def f = 1\n  private :f\nend\np A.new")
+  def test_define_method_on_a_value_and_alias_method_of_a_run_time_name
+    assert_equal [4], causes("k = [String, 1][0]\nk.define_method(:f) { 1 }")
+    assert_equal [4], causes("class A; alias_method :f, [:to_s, :hash][0]; end")
+    assert_empty causes("class A; define_method(:f) { 1 }; alias_method :g, :f; end")
   end
 
-  def test_a_class_held_in_a_value
-    assert_equal [5], causes("k = Struct\np k")
-    assert_equal [5], causes("class A; end\np [A, 1][0].new")
-    assert_empty causes("class A; end\nS = Struct.new(:a)\nC = Class.new(A)\np 1.is_a?(Integer), S.new(1)")
+  def test_a_declaration_only_the_run_decides
+    assert_equal [5], causes("class A\n  include Comparable if ARGV.empty?\nend")
+    assert_equal [5], causes("class A\n  if ARGV.empty?\n    def to_s = 'a'\n  end\nend")
+    assert_empty causes("class A\n  include Comparable\n  def f = 1\nend\nB = Class.new { def g = 1 }")
   end
 
-  def test_an_element_type_that_has_to_widen_is_seen_in_what_spinel_printed
-    error = 'cannot store String into an Array[Integer]: a typed array holds one kind of element (TypeError)'
-    assert_equal [6], causes("a = [1]\na << \"s\"\np a", error)
-    assert_empty causes("a = [1]\na << \"s\"\np a", 'undefined method for nil')
+  def test_what_spinel_said
+    assert EMI::Cause.refused?('spinel: Class#define_method is not supported on a value (NotImplementedError)')
+    assert EMI::Cause.refused?('spinel: a.rb:2: include of Comparable is not supported')
+    refute EMI::Cause.refused?("spinel: a.rb:2: warning: x\na.rb:3: error: y\nspinel: C compilation failed")
+    refute EMI::Cause.refused?("undefined method 'f' for nil (NoMethodError)")
   end
 
-  def test_command
+  def test_only_a_refusal_is_held_back
     FileUtils.mkdir_p(dir = File.join(@tmp = Dir.mktmpdir('emi-test'), 'wrong', 'seed-0'))
-    File.write(File.join(dir, 'min.rb'), "p 1.method(:+).call(2)\n")
-    File.write(plain = File.join(@tmp, 'plain.rb'), "p 1 + 2\n")
-    so, _, st = spinel_emi('cause', dir, plain)
+    File.write(File.join(dir, 'min.rb'), "p [1].method(:push).parameters\n")
+    File.write(File.join(dir, 'got.txt'), "[]\n")
+    so, _, st = spinel_emi('cause', dir)
     assert st.success?
-    assert_equal "hold\t3\t#{dir}\tmethod: 1.method(:+)\nfile\t\t#{plain}\n", so
+    assert_equal "file\t2\t#{dir}\tparameters: [1].method(:push).parameters\n", so
+    File.write(File.join(dir, 'err.txt'), 'parameters is not supported (NotImplementedError)')
+    so, = spinel_emi('cause', dir)
+    assert_equal "hold\t2\t#{dir}\tparameters: [1].method(:push).parameters\n", so
     _, _, st = spinel_emi('cause')
     refute st.success?
   ensure
