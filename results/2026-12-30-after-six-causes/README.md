@@ -5,4 +5,4 @@
 - The 1,799 programs of the 1,696 issues filed before, on `a84540748d`: 1,760 answer as CRuby 4.0.10 does.
 - All 21 mutators, `--limit 60 --mutants 3`, on `a84540748d`: 45 cases differ. After reduction, 24 causes, all still there on `b03714d459`.
 
-`issues/` holds the text of each issue (`titles.tsv`: number and title), `reply.md` the answer to upstream.
+Filed upstream as #20882 to #20892, #20894 to #20901 and #20903 to #20907, in the order of `issues/titles.tsv`; `issues/` holds their texts, `reply.md` the answer to upstream.
