@@ -40,6 +40,8 @@ MUTATORS = [
   %w[convert --mode mix],
   %w[sigform --mode mix],
   %w[inherit --mode mix],
+  %w[decoy --mode mix],
+  %w[access --mode mix],
   %w[delete],
   %w[split --mode split],
   %w[live --mode mix],
