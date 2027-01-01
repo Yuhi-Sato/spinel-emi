@@ -141,73 +141,98 @@ of this checkout, with the mutator's mode where it has one (`out/live-mix`); git
 
 ## Usage
 
-The compiler is `--spinel PATH`, else `$SPINEL`, else `spinel` on `PATH`. The seeds are `--tests GLOB` (or
-`--tests @FILE`, a file with one path per line), else `$SPINEL_TESTS`, else `test/*.rb` of the Spinel checkout (built
-with `make`) that the compiler lives in.
-
-```sh
-export SPINEL=~/src/spinel/spinel     # seeds: ~/src/spinel/test/*.rb
-```
-
-`bin/spinel-emi` runs any of the scripts below by name, with the same arguments: `bin/spinel-emi insert --limit 400
---out out/insert` is `ruby mutators/insert.rb --limit 400 --out out/insert`, and `bin/spinel-emi help` lists the
-commands. Link it into a directory on `PATH` to run it from anywhere. The only gem the harness needs is Prism, which
-Ruby 3.4 and later bundle; on an older Ruby, `bundle install` installs it from the `Gemfile` (then
-`bundle exec bin/spinel-emi ...`).
-
-The tests (`bundle install && bundle exec rake test`, about a minute) need no Spinel: `test/support/fake_spinel`
-stands in for the compiler, building a program into a script that runs it with CRuby. Each mutator runs end to end
-over the seeds in `test/fixtures/seeds/` and must keep every mutant's meaning; with `FAKE_SPINEL_MODE` set to `wrong`,
-`build`, `crash`, `refuse` or `widen`, the fake goes wrong on each mutant, and the harness must sort the cases into
-their tiers. CI (`.github/workflows/ci.yml`) also builds Spinel's `master` and runs a few mutators against it. Pushing
-a tag `vX.Y.Z` runs `.github/workflows/release.yml`, which publishes a GitHub release with a source archive.
+`bin/spinel-emi help` lists the commands. Each command runs the matching script in `mutators/` or `tools/` with
+the same arguments. For example, `bin/spinel-emi ignored-block` runs `ruby mutators/ignored_block.rb`.
+Both `ignored-block` and `ignored_block` work. You can link `bin/spinel-emi` into a directory on `PATH`.
 
 ### Running the mutators
 
+The driver looks for the compiler and seeds in the following order.
+
+| Input | Command line | Environment | Default |
+|---|---|---|---|
+| Compiler | `--spinel PATH` | `SPINEL` | `spinel` on `PATH` |
+| Seeds | `--tests GLOB` or `--tests @FILE` | `SPINEL_TESTS` | `test/*.rb` in the compiler's checkout |
+
+Quote a glob so the driver receives it as one argument. In an `@FILE` list, use one path per line.
+Relative paths start at the directory containing the list. Each seed needs a matching `.rb.expected` file.
+
 ```sh
-ruby mutators/insert.rb --limit 400 --mutants 3 --jobs 4 --seed 2 --out out/insert
-ruby mutators/insert.rb --payload new|classic|all --guard if|unless|modifier|while|case|and|each|rescue|false|mix ...
-ruby mutators/delete.rb --limit 12100 --mutants 4 --jobs 4 --seed 2 --out out/delete
-ruby mutators/live.rb --limit 300 --mutants 4 --mode ident|wrap|mix --out out/live
-ruby mutators/reorder.rb --limit 400 --mutants 3 --edits 2 --out out/reorder
-ruby mutators/rename.rb --limit 400 --mutants 3 --kind local|method|class|mix --out out/rename
-ruby mutators/widen.rb --limit 300 --mutants 4 --path dead|array|hash|ivar|param|block|mix [--exhaustive yes] --out out/widen
-ruby mutators/pollute.rb --limit 300 --mutants 3 --edits 2 --names builtin|seed|mix --out out/pollute
-ruby mutators/safepoint.rb --limit 300 --mutants 3 [--gc-stress no] --out out/safepoint
-ruby mutators/valuse.rb --limit 300 --mutants 3 --mode mix|use|discard [--decl skip|keep] --out out/valuse
-ruby mutators/split.rb --limit 300 --mutants 3 --mode split|merge --out out/split
-ruby mutators/indirect.rb --limit 300 --mutants 3 --mode mix|send|name|method --out out/indirect
-ruby mutators/failcall.rb --limit 300 --mutants 3 --mode mix|more|splat|keyword|fewer|type|frozen --out out/failcall
-ruby mutators/scribble.rb --limit 300 --mutants 3 --mode mix|answer|receiver|argument --out out/scribble
-ruby mutators/inherit.rb --limit 300 --mutants 3 --mode mix|own|child|parent|half|between --out out/inherit
-ruby mutators/decoy.rb --limit 300 --mutants 3 --mode mix|over|again|alias|undef|attr|above|below --out out/decoy
-ruby mutators/access.rb --limit 300 --mutants 3 --mode mix|const|define|ivar|write|self|safe --out out/access
-ruby mutators/visible.rb --limit 300 --mutants 3 --mode mix|declare|probe --out out/visible
-ruby mutators/defform.rb --limit 300 --mutants 3 --mode mix|module|super|alias|forward|block|return|singleton|attr --out out/defform
-ruby mutators/convert.rb --limit 300 --mutants 3 --mode mix|int|str|ary|hash|proc|sub --out out/convert
-ruby mutators/ignored_block.rb --limit 300 --mutants 3 --mode mix|empty|value|break|nil --out out/ignored_block
+bundle exec bin/spinel-emi live --tests 'test/fixtures/seeds/*.rb' --mode wrap --out out/live
+bundle exec bin/spinel-emi widen --limit 4 --path array --exhaustive yes --mutants 4 --out out/widen
 ```
 
-With `--warn-widen yes`, a mutant that differs is compiled once more with Spinel's `--warn-widen`; if it names a
-parameter or return widened to untyped that the seed's compile did not, the case is a type-widening (boxed path) bug
-and goes to `widen_<tier>` (counted, kept apart from the tiers that are reported).
+`--limit` caps the number of seeds. `--mutants` sets the number of attempts per seed. For mutators that combine
+edits, `--edits` caps the edits per mutant. Use `--jobs` to set the number of workers. To repeat a run, keep
+the same seeds, options, and `--seed` value. Choose a fresh `--out` directory to keep the results separate.
 
-`--seed` picks the seeds and the edits, so a run can be repeated. `--gc-stress yes` adds the run under GC stress to
-any of the mutators.
+The first value in each row is the default. Choose one value per option. `delete` uses only the common options.
+`safepoint` enables [GC stress](#how-a-mutant-is-checked) by default. Pass `--gc-stress no` to disable it or
+`--gc-stress yes` to enable it for another mutator.
+
+| Command | Option | Values |
+|---|---|---|
+| `access` | `--mode` | `mix`, `const`, `define`, `ivar`, `write`, `self`, `safe` |
+| `blockform` | `--mode` | `mix`, `it`, `numbered`, `destructure`, `more`, `rest`, `next`, `for`, `iter` |
+| `convert` | `--mode` | `mix`, `int`, `str`, `ary`, `hash`, `proc`, `sub` |
+| `decoy` | `--mode` | `mix`, `over`, `again`, `alias`, `undef`, `attr`, `above`, `below` |
+| `defform` | `--mode` | `mix`, `module`, `super`, `alias`, `forward`, `block`, `return`, `singleton`, `attr` |
+| `failcall` | `--mode` | `mix`, `more`, `splat`, `keyword`, `fewer`, `type`, `frozen` |
+| `ignored-block` | `--mode` | `mix`, `empty`, `value`, `break`, `nil` |
+| `indirect` | `--mode` | `mix`, `send`, `name`, `method` |
+| `inherit` | `--mode` | `mix`, `own`, `child`, `parent`, `half`, `between` |
+| `insert` | `--guard` | `if`, `unless`, `modifier`, `while`, `case`, `and`, `each`, `rescue`, `false`, `mix` |
+| `insert` | `--payload` | `classic`, `new`, `all` |
+| `live` | `--mode` | `mix`, `ident`, `wrap` |
+| `outline` | `--mode` | `mix`, `def`, `kw`, `rest`, `forward`, `lambda`, `obj`, `block` |
+| `pollute` | `--names` | `mix`, `builtin`, `seed` |
+| `rename` | `--kind` | `mix`, `local`, `method`, `class` |
+| `reorder` | `--mode` | `mix`, `swap`, `split` |
+| `scribble` | `--mode` | `mix`, `answer`, `receiver`, `argument` |
+| `sigform` | `--mode` | `mix`, `opt`, `rest`, `post`, `extra`, `copy`, `kw` |
+| `split` | `--mode` | `split`, `merge` |
+| `valuse` | `--mode` | `mix`, `use`, `discard` |
+| `valuse` | `--decl` | `skip`, `keep` |
+| `visible` | `--mode` | `mix`, `declare`, `probe` |
+| `widen` | `--path` | `mix`, `dead`, `array`, `hash`, `ivar`, `param`, `block` |
+
+With `--warn-widen yes`, the driver recompiles a differing mutant and its seed with Spinel's `--warn-widen`.
+If the mutant produces a new warning about a parameter or return type widening to untyped, the driver saves
+the case under `widen_<tier>`.
 
 ### Running the tools
 
+To check recent fixes, use the Git checkout you built Spinel from. The first command lists the tests added
+by each fix. The second runs `widen` on a sample of those tests. The third reports the results by commit.
+
 ```sh
-ruby tools/recent_fixes.rb --repo ~/src/spinel-git --since 2026-11-01 --out out/recent
-ruby tools/fix_report.rb out/recent/fixes.tsv out/widen-recent
-ruby tools/reduce.rb out/delete/wrong/foo-0 [more case dirs]
-ruby tools/triage.rb out/delete
-ruby tools/rails_seeds.rb --rails ~/src/rails --out out/rails-seeds --jobs 8   # then --tests 'out/rails-seeds/seeds/*.rb'
+bundle exec bin/spinel-emi recent-fixes --repo ~/src/spinel --since 2026-11-01 --out out/recent
+bundle exec bin/spinel-emi widen --tests @out/recent/seeds.txt --limit 4 --out out/widen-recent
+bundle exec bin/spinel-emi fix-report out/recent/fixes.tsv out/widen-recent
 ```
 
-`tools/nightly.rb` updates and builds Spinel, runs the mutators in turn
-until a deadline, then triages and reduces; `tools/nightly-report.md` is what the nightly scheduled task does with
-the result (checks, deduplicates against matz/spinel and files issues).
+Use `triage` to list saved cases. To shrink a case, pass its directory to `reduce`.
+For example, `bundle exec bin/spinel-emi reduce out/delete/wrong/foo-0` writes `min.rb` in that directory.
+
+To use Rails tests as seeds, point `--rails` at a Rails checkout.
+
+```sh
+bundle exec bin/spinel-emi rails-seeds --rails ~/src/rails --out out/rails-seeds --jobs 8
+bundle exec bin/spinel-emi live --tests 'out/rails-seeds/seeds/*.rb' --out out/live-rails
+```
+
+`nightly` updates and builds Spinel, runs the mutators until a deadline, then triages and reduces the cases.
+The [nightly reporting procedure](tools/nightly-report.md) covers verification, duplicate checks, and filing issues.
+
+## Tests and releases
+
+The tests run every script in `mutators/` against the seeds in `test/fixtures/seeds/`. The stand-in compiler runs
+the programs with CRuby. Set `FAKE_SPINEL_MODE` to `wrong`, `build`, `crash`, `refuse`, or `widen` to simulate
+a failure on a mutant with the `ARGV.size > 99` guard.
+
+[CI](.github/workflows/ci.yml) also builds Spinel's `master` and runs a few mutators against it.
+Pushing a tag `vX.Y.Z` starts the [release workflow](.github/workflows/release.yml), which publishes a GitHub
+release with a source archive.
 
 ## Results
 
