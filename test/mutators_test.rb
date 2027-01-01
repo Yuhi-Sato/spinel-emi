@@ -2,10 +2,9 @@
 
 require_relative 'test_helper'
 
-# Each mutator runs end to end over the fixture seeds, with test/support/fake_spinel standing in for Spinel.
 class MutatorsTest < Minitest::Test
   include TestSupport
-  parallelize_me! # each test has its own TMPDIR and out dir, and runs its mutator as a child process
+  parallelize_me!
 
   FIXTURE_ARGS = {
     'insert' => %w[--guard mix --payload all],
@@ -13,16 +12,6 @@ class MutatorsTest < Minitest::Test
     'split' => %w[--mode split]
   }.freeze
 
-  def setup
-    @tmp = Dir.mktmpdir('emi-test')
-  end
-
-  def teardown
-    FileUtils.rm_rf(@tmp)
-  end
-
-  # A compiler that answers as CRuby does: every mutant a mutator keeps must be ok, so a mutator that breaks a
-  # program's meaning, or a harness error, shows here.
   Dir.glob(File.join(ROOT, 'mutators', '*.rb')).each do |path|
     name = File.basename(path, '.rb')
     args = FIXTURE_ARGS.fetch(name, [])
@@ -39,20 +28,14 @@ class MutatorsTest < Minitest::Test
   end
 
   def test_insert_is_repeatable_with_the_same_seed
-    a, = run_mutator('insert', '--limit', '3', '--mutants', '3', out: File.join(@tmp, 'a'))
-    b, = run_mutator('insert', '--limit', '3', '--mutants', '3', out: File.join(@tmp, 'b'))
+    a, = run_mutator('insert', '--limit', '3', '--mutants', '3', out: File.join(tmpdir, 'a'))
+    b, = run_mutator('insert', '--limit', '3', '--mutants', '3', out: File.join(tmpdir, 'b'))
     assert_equal a, b
   end
 
-  # A compiler that goes wrong on every mutant (never on a seed): each kind of difference lands in its tier, with the
-  # files a report reads.
-  {
-    'wrong' => 'wrong',
-    'build' => 'build',
-    'crash' => 'crash'
-  }.each do |mode, tier|
-    define_method(:"test_a_#{mode}_mutant_is_written_to_#{tier}") do
-      summary, out, = run_mutator('insert', '--limit', '3', '--mutants', '2', '--guard', 'if', mode: mode)
+  %w[wrong build crash].each do |tier|
+    define_method(:"test_a_#{tier}_mutant_is_written_to_#{tier}") do
+      summary, out, = run_mutator('insert', '--limit', '3', '--mutants', '2', '--guard', 'if', mode: tier)
       assert_equal 6, summary[tier.to_sym], summary.inspect
       dirs = cases(out)
       assert_equal 6, dirs.size
@@ -77,7 +60,7 @@ class MutatorsTest < Minitest::Test
     d = File.join(out, cases(out).first)
     assert_match(/widened to untyped/, File.read(File.join(d, 'widen.txt')))
     plain, = run_mutator('insert', '--limit', '3', '--mutants', '2', '--guard', 'if', mode: 'widen',
-                                                                                     out: File.join(@tmp, 'plain'))
+                                                                                     out: File.join(tmpdir, 'plain'))
     assert_equal 6, plain[:wrong], 'without --warn-widen the same cases stay in wrong'
   end
 end

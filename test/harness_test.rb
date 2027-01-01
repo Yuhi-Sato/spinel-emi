@@ -5,23 +5,13 @@ require_relative 'test_helper'
 class HarnessTest < Minitest::Test
   include TestSupport
 
-  def setup
-    @tmp = Dir.mktmpdir('emi-test')
-  end
-
-  def teardown
-    FileUtils.rm_rf(@tmp)
-  end
-
   def write(name, body, mode: nil)
-    path = File.join(@tmp, name)
+    path = File.join(tmpdir, name)
     FileUtils.mkdir_p(File.dirname(path))
     File.write(path, body)
     File.chmod(mode, path) if mode
     path
   end
-
-  # --- splice
 
   def test_splice_applies_edits_by_byte_offset_in_any_order
     src = "a = 1\nb = 2\n"
@@ -37,8 +27,6 @@ class HarnessTest < Minitest::Test
     assert_equal Encoding::UTF_8, out.encoding
   end
 
-  # --- new_widenings
-
   def test_new_widenings_compares_as_a_multiset
     seed = ['w: a', 'w: a', 'w: b']
     mutant = ['w: a', 'w: a', 'w: a', 'w: c', 'w: b']
@@ -46,22 +34,20 @@ class HarnessTest < Minitest::Test
     assert_empty EMI.new_widenings(seed, ['w: b', 'w: a'])
   end
 
-  # --- test_files / default_tests / seeds
-
   def test_test_files_reads_a_glob_or_an_at_file_relative_to_it
     a = write('seeds/a.rb', '')
     b = write('seeds/b.rb', '')
-    assert_equal [a, b], EMI.test_files(File.join(@tmp, 'seeds', '*.rb')).sort
+    assert_equal [a, b], EMI.test_files(File.join(tmpdir, 'seeds', '*.rb')).sort
     list = write('list.txt', "seeds/b.rb\n\nseeds/a.rb\nseeds/b.rb\n")
     assert_equal [b, a], EMI.test_files("@#{list}")
   end
 
   def test_default_tests_is_test_dir_of_the_compilers_checkout
     bin = write('checkout/bin/spinel', "#!/bin/sh\n", mode: 0o755)
-    link = File.join(@tmp, 'spinel')
+    link = File.join(tmpdir, 'spinel')
     File.symlink(bin, link)
     with_env('SPINEL_TESTS' => nil) do
-      assert_equal File.join(File.realpath(@tmp), 'checkout', 'test', '*.rb'), EMI.default_tests(link)
+      assert_equal File.join(File.realpath(tmpdir), 'checkout', 'test', '*.rb'), EMI.default_tests(link)
     end
     with_env('SPINEL_TESTS' => '/x/*.rb') { assert_equal '/x/*.rb', EMI.default_tests(link) }
   end
@@ -74,14 +60,12 @@ class HarnessTest < Minitest::Test
     write('s/side.rb', "p 1\n")
     write('s/side.rb.expected', "1\n")
     write('s/side.rb.stdin', "x\n")
-    opt = { tests: File.join(@tmp, 's', '*.rb'), limit: 10, seed: 1 }
+    opt = { tests: File.join(tmpdir, 's', '*.rb'), limit: 10, seed: 1 }
     assert_equal keep.sort, EMI.seeds(opt).sort
     two = EMI.seeds(opt.merge(limit: 2))
     assert_equal 2, two.size
     assert_equal two, EMI.seeds(opt.merge(limit: 2)), 'the same --seed picks the same seeds'
   end
-
-  # --- parse_opts
 
   def test_parse_opts_coerces_integers_and_dashes
     with_env('SPINEL' => nil) do
@@ -97,8 +81,6 @@ class HarnessTest < Minitest::Test
   def test_parse_opts_rejects_a_bare_word
     assert_raises(RuntimeError) { EMI.parse_opts(['limit', '3']) }
   end
-
-  # --- run / gc_stress / coverage
 
   def test_run_captures_output_and_status
     so, se, st = EMI.run([RbConfig.ruby, '-e', 'puts 1; warn 2; exit 3'], 10)
@@ -125,7 +107,7 @@ class HarnessTest < Minitest::Test
 
   def test_coverage_counts_the_lines_that_ran
     prog = write('cov.rb', "if 1 > 2\n  puts :dead\nend\nputs :live\n")
-    cov = EMI.coverage(prog, @tmp)
+    cov = EMI.coverage(prog, tmpdir)
     assert_equal 0, cov[2]
     assert_equal 1, cov[4]
   end
