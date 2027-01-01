@@ -107,9 +107,6 @@ def outline(node, mode, id, rng)
   end
 end
 
-# Where helpers go: after the comments at the top, which may be magic.
-def helper_offset(src) = src.b[/\A(?:[ \t]*(?:#[^\n]*)?\n)*/n].bytesize
-
 def mutate(src, rng, ctx, opt)
   raise ArgumentError, "unknown --mode #{opt[:mode]}" unless ['mix', *MODES].include?(opt[:mode])
   cov = ctx[:coverage]
@@ -136,7 +133,7 @@ def mutate(src, rng, ctx, opt)
   end
   return nil if edits.empty?
   m = EMI.splice(src, edits)
-  m = EMI.splice(m, [[helper_offset(src), 0, helpers.join]]) unless helpers.empty?
+  m = EMI.splice(m, [[EMI.helper_offset(src), 0, helpers.join]]) unless helpers.empty?
   return nil unless Prism.parse(m).success?
   [m, desc]
 end
