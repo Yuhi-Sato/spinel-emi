@@ -37,6 +37,12 @@ class DecoyTest < Minitest::Test
     assert_equal ["#{src}; class EmiS < C; def m(); :emi_decoy; end; end; EmiS.allocate"], mutants(src, 'below')
   end
 
+  def test_object_decoy_follows_the_header
+    header = "# frozen_string_literal: true\n\n  # café\n"
+    body = "class C\ndef m = 1\nend"
+    assert_includes mutants(header + body, 'above'), "#{header}class Object; def m(); :emi_decoy; end; end\n#{body}"
+  end
+
   def test_what_is_left_alone
     assert_equal [nil], mutants('private def m = 1', 'over')
     assert_equal [nil], mutants("class C\ndef m = super\nend", 'above')

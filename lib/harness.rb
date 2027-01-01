@@ -295,6 +295,8 @@ module EMI
     [so, se]
   end
 
+  def helper_offset(src) = src.b[/\A(?:[ \t]*(?:#[^\n]*)?\n)*/n].bytesize
+
   # Apply [offset, length, replacement] edits (byte offsets into src).
   def splice(src, edits)
     out = src.b.dup

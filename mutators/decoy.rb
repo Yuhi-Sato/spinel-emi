@@ -95,7 +95,7 @@ def above(site, src, on, lead)
   n, owner = site.node, site.owner
   return [] if owner.nil? || owner.is_a?(Prism::SingletonClassNode)
   ways = lead[' module', "module EmiD; #{decoy(n)}; end; #{on ? 'extend' : 'include'} EmiD"]
-  ways << [' Object', [[after_comments(src), 0, "class Object; #{decoy(n)}; end\n"]]] unless n.name == :initialize
+  ways << [' Object', [[EMI.helper_offset(src), 0, "class Object; #{decoy(n)}; end\n"]]] unless n.name == :initialize
   return ways unless owner.is_a?(Prism::ClassNode) && site.first
   sup = owner.superclass
   from = owner.location.start_offset
@@ -109,9 +109,6 @@ def below(site, fake)
   return [] unless owner.is_a?(Prism::ClassNode)
   [['', [[owner.location.end_offset, 0, "; class EmiS < #{owner.constant_path.slice}; #{fake}; end; EmiS.allocate"]]]]
 end
-
-# The place after the comments at the top (a magic comment must stay first).
-def after_comments(src) = src.b[/\A(?:[ \t]*(?:#[^\n]*)?\n)*/n].bytesize
 
 def mutate(src, rng, ctx, opt)
   raise ArgumentError, "unknown --mode #{opt[:mode]}" unless ['mix', *MODES].include?(opt[:mode])
