@@ -161,9 +161,12 @@ of this checkout, with the mutator's mode where it has one (`out/live-mix`); git
 | `tools/rails_seeds.rb` | Build seeds from Rails' ActiveSupport tests (a Rails checkout, `--rails`): one program per test method, with the ActiveSupport code it reaches inlined so that the mutators edit Rails' code too, kept when CRuby passes every assertion and Spinel prints the same. Programs Spinel gets wrong without any mutation go to `failing/`. |
 | `tools/fix_report.rb` | Per fix commit of `recent_fixes.rb`: whether a mutant of its tests differs on Spinel (the fix did not reach a neighbouring path), with the share of tested fixes that did. Needs the `seeds.tsv` of the run. |
 | `tools/reduce.rb` | Reduce the mutant of a case directory to `min.rb` with Spinel's `spinel-reduce`, keeping the kind of difference (the tier, and for `build` the C error message). |
-| `tools/nightly.rb` | One night's run: update and build Spinel, run the mutators until a deadline, triage, reduce. |
+| `tools/campaign.rb` | Update and build Spinel, run every mutator in turn for `--hours`, then triage, reduce and compare what they found. |
 | `tools/cause.rb` | Whether a reduced case is only a refusal of a form upstream said on 2026-12-28 it does not support (`hold`) or is to be filed (`file`), with the code that matched. |
-| `tools/open_cap.rb` | The night's cap on the account's open issues upstream: raised by 20 while they are closed as fast as they are filed. |
+| `tools/fingerprint.rb` | The marks that tell a reduced case's cause from another's: how Spinel failed, the edits that make it right while CRuby prints the same, what the builtin calls are made on, and the program's shape. One JSON line per case. |
+| `tools/group.rb` | From those lines, the cases most like each case (`--near 5`) or groups of them (`--at`), with the marks they share. A list to check, not a verdict: see [`results/2027-01-01-cause-groups`](results/2027-01-01-cause-groups/README.md). |
+| `tools/ledger.rb` | The bugs reported so far with their fingerprints (`ledger/known.jsonl`): `near` shows for each new case the five known bugs and the three new ones most like it, with their programs, to compare by hand; `add` records a filed issue. |
+| `tools/open_cap.rb` | The day's cap on the account's open issues upstream: raised by 20 while they are closed as fast as they are filed. |
 | `tools/triage.rb` | One line per case of an output directory: the edits and the first difference or C error. |
 | `tools/repr_split.rb` | Split the findings of a run of Spinel's own `tools/builtin_row_probe.rb` by the representation of the receiver and the arguments (all typed, a boxed argument, a boxed / nilable / RBS-typed receiver, a nil or wrong-class receiver), as rates per form and a status per op. |
 | `tools/repr_twin.rb` | For each finding of such a run with a boxed, nilable or RBS-typed receiver or a boxed argument, run it alone and run its typed twin (the same case with those values typed): a finding whose twin agrees with CRuby is caused by the representation. |
@@ -250,8 +253,8 @@ bundle exec bin/spinel-emi rails-seeds --rails ~/src/rails --out out/rails-seeds
 bundle exec bin/spinel-emi live --tests 'out/rails-seeds/seeds/*.rb' --out out/live-rails
 ```
 
-`nightly` updates and builds Spinel, runs the mutators until a deadline, then triages and reduces the cases.
-The [nightly reporting procedure](tools/nightly-report.md) covers verification, duplicate checks, and filing issues.
+`campaign` updates and builds Spinel, runs the mutators for a given time, then triages, reduces and compares the cases.
+The [reporting procedure](tools/campaign-report.md) covers verification, duplicate checks, and filing issues.
 
 ## Tests and releases
 
