@@ -10,6 +10,31 @@ It works well on Spinel because Spinel's type inference sees code that never run
 `x = nil if ARGV.size > 99` never runs, but it widens the type of `x`, so the same program is compiled along a
 different path (boxed or poly values instead of typed ones). Any change in Spinel's output is a bug.
 
+## Requirements
+
+Use CRuby 3.3 or later. The mutators need Prism 1.0 or later.
+From this checkout, use Bundler to install the gems and run the tests.
+
+```sh
+bundle install
+bundle exec bin/spinel-emi help
+bundle exec rake test
+```
+
+The tests use [a stand-in compiler](test/support/fake_spinel). To check Spinel itself, build it with `make deps`
+and `make` in its checkout. Set `SPINEL` to the resulting executable, then run these commands in `spinel-emi`.
+
+```sh
+export SPINEL=~/src/spinel/bin/spinel
+bundle exec bin/spinel-emi insert --limit 4 --mutants 1 --jobs 2 --seed 1 --out out/insert
+bundle exec bin/spinel-emi triage out/insert
+```
+
+`insert` samples up to four of Spinel's tests and prints counts. Check `out/insert/seeds.tsv` for each seed's
+result. `triage` prints one entry per saved case and prints nothing if there are none.
+
+See [Usage](#usage) for options, [Mutators](#mutators) for strategies, and [Tools](#tools) for reporting and reduction.
+
 ## What EMI is
 
 EMI was introduced by Le, Afshari and Su for testing C compilers (PLDI 2014, see [Papers](#papers)).
@@ -59,12 +84,6 @@ coverage alone cannot justify (for example `raise` under a guard or a renamed me
   OOPSLA 2015. [doi:10.1145/2814270.2814319](https://doi.org/10.1145/2814270.2814319) (Athena)
 - Chengnian Sun, Vu Le, Zhendong Su. *Finding Compiler Bugs via Live Code Mutation.* OOPSLA 2016.
   [doi:10.1145/2983990.2984038](https://doi.org/10.1145/2983990.2984038) (Hermes)
-
-## Requirements
-
-- CRuby 3.3 or later (uses the bundled `prism` and `coverage`). CRuby is used to check that each mutant still means
-  the same thing.
-- A Spinel build. Seeds are Spinel's own tests (`test/*.rb` with a `.expected` file).
 
 ## Mutators
 
