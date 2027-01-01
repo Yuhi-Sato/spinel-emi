@@ -1,5 +1,6 @@
-# Metamorphic testing by consistent renaming: rename one local variable, method or class of the seed everywhere it
-# occurs, to a name that is fresh in the program. CRuby checks that the output is unchanged; then Spinel's must be too.
+# Rename a local variable, method, class or module throughout the seed to test C identifier collisions.
+#
+# The new name is fresh in the Ruby program. If CRuby's output stays the same, Spinel's must too.
 #
 # Spinel turns Ruby names into C identifiers (locals, methods, classes, ivars, symbols). The new names are chosen to
 # collide with C: keywords (`int`, `struct`, `default`), libc and macro names (`main`, `errno`, `printf`, `NULL`,
