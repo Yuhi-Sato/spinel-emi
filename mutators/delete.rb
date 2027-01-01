@@ -1,5 +1,7 @@
-# EMI by deletion (Orion, Le et al. PLDI 2014): run the seed once under CRuby with line coverage, then delete random
-# subsets of the code that did not run. Same (empty) input, so the output must not change.
+# Delete a random subset of the code that CRuby's line coverage says never ran.
+#
+# EMI by deletion (Orion, Le et al. PLDI 2014). Run the seed once with line coverage. On the same empty input,
+# deleting unexecuted code should leave the output unchanged.
 #
 # Deleting code removes evidence for Spinel's whole-program type inference (fewer writes, fewer call sites, fewer
 # methods), so locals and parameters get narrower types and different C. That is the opposite direction from the

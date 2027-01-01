@@ -1,5 +1,7 @@
-# EMI (Equivalence Modulo Inputs), insertion into dead code: insert a statement that never runs, but that a compiler
-# cannot know never runs without running the program.
+# Insert a statement that never runs on the seed's input.
+#
+# For EMI (Equivalence Modulo Inputs), the guard usually depends on ARGV so Spinel cannot rule out the statement
+# at compile time.
 #
 # Guards (--guard, default `if`; `mix` picks one per insertion):
 #   if        `if ARGV.size > 99 then S end; `           (the original guard)

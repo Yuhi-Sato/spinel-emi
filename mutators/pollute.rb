@@ -1,9 +1,8 @@
-# Name pollution: append classes that are never instantiated, whose methods share names with built-in methods
-# (`=~`, `==`, `each`, `to_s`, `[]`, `+`, ...) or with methods the seed calls.
+# Append unused classes with method names taken from built-ins or calls in the seed.
 #
-# CRuby never calls these methods, so the output does not change. Spinel resolves calls over the whole program, partly
-# by method name: a user-defined `each` or `=~` anywhere can change how every `x.each` or `x =~ y` is compiled, even on
-# values of built-in types.
+# CRuby never calls these methods (`=~`, `==`, `each`, `to_s`, `[]`, `+`, ...), so the output does not change.
+# Spinel resolves calls over the whole program, partly by method name. A user-defined `each` or `=~` anywhere
+# can change how Spinel compiles every `x.each` or `x =~ y`, even on values of built-in types.
 #
 # Each mutant appends 1..--edits classes, each with 1..4 methods. A method takes the arity of the name (or of a call
 # to it in the seed) and returns a value of another type than the built-in one.

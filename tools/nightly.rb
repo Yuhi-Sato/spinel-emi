@@ -1,5 +1,6 @@
-# One night's run: update and build Spinel, run the mutators in turn until a deadline, then triage and reduce what
-# they found, for a report (and issues upstream) the next step writes.
+# Update and build Spinel, run mutators until a deadline, then triage and reduce the findings.
+#
+# The next step uses the reduced cases to write a report and file issues upstream.
 #
 # ruby tools/nightly.rb [--repo ~/spinel] [--until 23:00] [--jobs 6] [--limit 150] [--max-reduce 60] [--out DIR]
 #

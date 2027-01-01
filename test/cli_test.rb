@@ -18,7 +18,8 @@ class CliTest < Minitest::Test
     so, _, st = spinel_emi('help')
     assert st.success?
     Dir.glob(File.join(ROOT, '{mutators,tools}', '*.rb')).each do |f|
-      assert_match(/^  #{Regexp.escape(File.basename(f, '.rb').tr('_', '-'))} /, so)
+      name = File.basename(f, '.rb').tr('_', '-')
+      assert_match(/^  #{Regexp.escape(name)} +\S.*[.?!]$/, so, "missing or incomplete help for #{name}")
     end
   end
 
