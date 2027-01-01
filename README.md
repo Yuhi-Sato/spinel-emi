@@ -94,9 +94,11 @@ coverage alone cannot justify (for example `raise` under a guard or a renamed me
 | `mutators/inherit.rb` | Give an object a class that answers the same, one step away from the one it had: a singleton class (`o = C.new` -> `o = C.new; def o.emi_own = 0`), an empty child (`C.new` -> `EmiS.new` with `class EmiS < C; end`), or a parent that holds the body, its first half or nothing (`class C < P; S end` -> `class EmiP < P; S end; class C < EmiP; end`). Finds places where `self.class`, class-level ivars and method lookup depend on the exact class. |
 | `mutators/decoy.rb` | Give a method that ran another definition of its name, which must lose: one written over at once, aliased or undefined first, an `attr_reader`, or one in an included module, a new parent, class Object or a child: `def m(a) S end` -> `def m(a); :emi_decoy; end; def m(a) S end`. Finds definitions that Spinel puts in effect too early or in the wrong order. |
 | `mutators/access.rb` | Reach the same name by another spelling: a constant by `::C`, `Object::C` or `const_get`, its definition by `Object::C = v`, `C \|\|= v` or a multiple assignment, an ivar by `instance_variable_get` / `_set` or `instance_eval { @x }`, a method of self by `self.m`, any call by `x&.m` or `x::m`. Finds names and nils that Spinel gets right in one spelling only. |
+| `mutators/visible.rb` | Change who may call a method, where no call minds (`private def m`, `protected :m`, `private :m; public :m`, a private decoy first), or add a call that the visibility must stop: `C.new(a)` -> `(begin; puts "emi: m ran" if (EmiV.new(a).m; true); rescue NoMethodError, NameError, TypeError; end; C.new(a))` with `class EmiV < C; private :m; end`, by `x.m`, `&:m`, `public_method`, `respond_to?`, an operator, a pattern or a Range. CRuby never prints the line; where Spinel misses the check, it does. |
 
 `reorder.rb`, `rename.rb`, `pollute.rb`, `indirect.rb`, `ignored_block.rb`, `outline.rb`, `blockform.rb`,
-`failcall.rb`, `scribble.rb`, `defform.rb`, `convert.rb`, `sigform.rb`, `inherit.rb`, `decoy.rb` and `access.rb` are
+`failcall.rb`, `scribble.rb`, `defform.rb`, `convert.rb`, `sigform.rb`, `inherit.rb`, `decoy.rb`, `access.rb`
+and `visible.rb` are
 metamorphic relations rather than EMI in the strict sense (the edit is not tied to the input), but they use the same
 driver and the same check: CRuby's output must not change, and then Spinel's must not either.
 
@@ -180,6 +182,7 @@ ruby mutators/scribble.rb --limit 300 --mutants 3 --mode mix|answer|receiver|arg
 ruby mutators/inherit.rb --limit 300 --mutants 3 --mode mix|own|child|parent|half|between --out out/inherit
 ruby mutators/decoy.rb --limit 300 --mutants 3 --mode mix|over|again|alias|undef|attr|above|below --out out/decoy
 ruby mutators/access.rb --limit 300 --mutants 3 --mode mix|const|define|ivar|write|self|safe --out out/access
+ruby mutators/visible.rb --limit 300 --mutants 3 --mode mix|declare|probe --out out/visible
 ruby mutators/defform.rb --limit 300 --mutants 3 --mode mix|module|super|alias|forward|block|return|singleton|attr --out out/defform
 ruby mutators/convert.rb --limit 300 --mutants 3 --mode mix|int|str|ary|hash|proc|sub --out out/convert
 ruby mutators/ignored_block.rb --limit 300 --mutants 3 --mode mix|empty|value|break|nil --out out/ignored_block

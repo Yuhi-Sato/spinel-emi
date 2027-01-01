@@ -30,6 +30,7 @@ class MutatorsTest < Minitest::Test
     'sigform' => [],
     'split' => %w[--mode split],
     'valuse' => [],
+    'visible' => [],
     'widen' => []
   }.freeze
 
