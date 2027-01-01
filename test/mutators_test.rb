@@ -7,31 +7,10 @@ class MutatorsTest < Minitest::Test
   include TestSupport
   parallelize_me! # each test has its own TMPDIR and out dir, and runs its mutator as a child process
 
-  # The mutators and the options that make them find something in the fixture seeds.
-  MUTATORS = {
+  FIXTURE_ARGS = {
     'insert' => %w[--guard mix --payload all],
-    'access' => [],
-    'blockform' => [],
-    'convert' => [],
-    'decoy' => [],
-    'defform' => [],
-    'delete' => [],
-    'failcall' => [],
-    'ignored_block' => [],
-    'indirect' => [],
-    'inherit' => [],
-    'live' => [],
-    'outline' => [],
-    'pollute' => [],
-    'rename' => [],
-    'reorder' => [],
-    'scribble' => [],
     'safepoint' => %w[--gc-stress no],
-    'sigform' => [],
-    'split' => %w[--mode split],
-    'valuse' => [],
-    'visible' => [],
-    'widen' => []
+    'split' => %w[--mode split]
   }.freeze
 
   def setup
@@ -44,7 +23,9 @@ class MutatorsTest < Minitest::Test
 
   # A compiler that answers as CRuby does: every mutant a mutator keeps must be ok, so a mutator that breaks a
   # program's meaning, or a harness error, shows here.
-  MUTATORS.each do |name, args|
+  Dir.glob(File.join(ROOT, 'mutators', '*.rb')).each do |path|
+    name = File.basename(path, '.rb')
+    args = FIXTURE_ARGS.fetch(name, [])
     define_method(:"test_#{name}_keeps_meaning_under_a_compiler_that_answers_right") do
       summary, out, so, se, st = run_mutator(name, '--limit', '3', '--mutants', '3', *args)
       assert st.success?, "#{name} failed:\n#{so}#{se}"
