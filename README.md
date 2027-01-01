@@ -107,6 +107,16 @@ driver and the same check: CRuby's output must not change, and then Spinel's mus
 The mutators share one driver, `lib/harness.rb`: it picks seeds, builds each one with Spinel and checks it against
 `.expected`, checks that CRuby prints the same for each mutant, then builds and runs the mutant with Spinel.
 
+Some counts explain why a run produced no saved cases.
+
+| Count | Meaning |
+|---|---|
+| `seed_filtered` | The mutator skipped the seed before compiling it. |
+| `seed_ruby_mismatch` | Local CRuby timed out or its output differed from `.expected`. Check the Ruby version used to generate the file. Even the formatting of a printed hash can differ. |
+| `no_mutant` | The mutator returned no variant for this attempt. |
+| `mut_bad` | CRuby printed different output for the mutant, so the driver discarded it. |
+| `ok` | The compiled mutant passed the checks. |
+
 Each mutant is kept only if CRuby's output is unchanged. A kept mutant whose Spinel build differs is sorted into a
 tier: `wrong` (output differs), `build` (the C does not compile), `crash`, `timeout` or `refused` (Spinel refuses the
 program; counted only).
