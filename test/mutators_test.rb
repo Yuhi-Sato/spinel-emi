@@ -47,6 +47,16 @@ class MutatorsTest < Minitest::Test
     end
   end
 
+  def test_parallel_run_counts_each_seed_once
+    summary, out, _, err, status = run_mutator('insert', '--jobs', '3', '--mutants', '2', '--guard', 'if')
+    assert status.success?, err
+    seeds = Dir.glob(SEEDS)
+    rows = File.readlines(File.join(out, 'seeds.tsv'), chomp: true)
+    assert_equal seeds.map { |path| "#{path}\tok=2" }.sort, rows.sort
+    assert_equal({ ok: seeds.size * 2 }, summary)
+    assert_equal "ok=#{seeds.size * 2}", File.read(File.join(out, 'summary.tsv')).chomp.split("\t").last
+  end
+
   def test_a_refused_mutant_is_counted_only
     summary, out, = run_mutator('insert', '--limit', '3', '--mutants', '2', '--guard', 'if', mode: 'refuse')
     assert_equal 6, summary[:refused]
