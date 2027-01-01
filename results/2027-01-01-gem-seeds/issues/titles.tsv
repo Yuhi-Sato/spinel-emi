@@ -1,8 +1,6 @@
 01	alias of a method that overrides an attr_reader: the method itself then answers the attr_reader
-02	@ivar in a block forwarded with &blk to Hash#fetch is read from the forwarding object
 04	An object taken from a stack array becomes nil in the else branch of is_a?
 05	blk.respond_to?(:call) is true when no block was given
-06	Date.__send__(:parse, ...) stops the compiler with an internal error
 07	Hash#fetch with a block that calls warn(uplevel: 3) raises NoMethodError on a Hash made by Hash[*array]
 08	private :with in a reopened Data class raises NameError at load
 09	String subclass: gsub with a block whose parameter has a default passes nil
