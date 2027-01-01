@@ -4,15 +4,9 @@ require_relative 'test_helper'
 
 # What decoy.rb writes for each kind of definition.
 class DecoyTest < Minitest::Test
-  MUTATOR = Module.new
-  load(File.join(TestSupport::ROOT, 'mutators', 'decoy.rb'), MUTATOR)
-  DECOY = Object.new.extend(MUTATOR)
-  EVERY_LINE = { coverage: Hash.new(1) }.freeze
+  DECOY = TestSupport.load_mutator('decoy')
 
-  # Every program it can write for `src`, over many random seeds.
-  def mutants(src, mode)
-    Array.new(60) { |i| DECOY.send(:mutate, src, Random.new(i), EVERY_LINE, { mode: mode })&.first }.uniq
-  end
+  def mutants(src, mode) = TestSupport.sample_mutants(DECOY, src, mode).uniq
 
   def test_the_decoy_is_written_over
     src = 'def m(a, b = 1) = a'

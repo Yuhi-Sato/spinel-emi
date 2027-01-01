@@ -4,15 +4,9 @@ require_relative 'test_helper'
 
 # What outline.rb writes for each shape of call.
 class OutlineTest < Minitest::Test
-  MUTATOR = Module.new
-  load(File.join(TestSupport::ROOT, 'mutators', 'outline.rb'), MUTATOR)
-  OUTLINE = Object.new.extend(MUTATOR)
-  EVERY_LINE = { coverage: Hash.new(1) }.freeze
+  OUTLINE = TestSupport.load_mutator('outline')
 
-  # Every program it can write for `src` with one edit, over a few random seeds.
-  def mutants(src, mode)
-    Array.new(30) { |i| OUTLINE.send(:mutate, src, Random.new(i), EVERY_LINE, { mode: mode, edits: 1 })&.first }.uniq
-  end
+  def mutants(src, mode) = TestSupport.sample_mutants(OUTLINE, src, mode, seeds: 30).uniq
 
   {
     ['x.m(a)', 'def'] => "def emi_f0(emi_r, emi_a0) = emi_r.m(emi_a0)\nemi_f0(x, a)",

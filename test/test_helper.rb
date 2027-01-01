@@ -12,6 +12,19 @@ module TestSupport
   BIN = File.join(ROOT, 'bin', 'spinel-emi')
   FAKE_SPINEL = File.join(ROOT, 'test', 'support', 'fake_spinel')
   SEEDS = File.join(ROOT, 'test', 'fixtures', 'seeds', '*.rb')
+  EVERY_LINE = { coverage: Hash.new(1).freeze }.freeze
+
+  def self.load_mutator(name)
+    mod = Module.new
+    load(File.join(ROOT, 'mutators', "#{name}.rb"), mod)
+    mod.extend(mod)
+  end
+
+  def self.sample_mutants(mutator, src, mode, seeds: 60, ctx: EVERY_LINE)
+    Array.new(seeds) do |i|
+      mutator.send(:mutate, src, Random.new(i), ctx, { mode: mode, edits: 1 })&.first
+    end
+  end
 
   # Run bin/spinel-emi with this Ruby; [stdout, stderr, status].
   def spinel_emi(*args, env: {})

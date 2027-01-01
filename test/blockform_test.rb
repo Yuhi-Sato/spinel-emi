@@ -4,15 +4,10 @@ require_relative 'test_helper'
 
 # What blockform.rb writes for each shape of block.
 class BlockformTest < Minitest::Test
-  MUTATOR = Module.new
-  load(File.join(TestSupport::ROOT, 'mutators', 'blockform.rb'), MUTATOR)
-  BLOCKFORM = Object.new.extend(MUTATOR)
-  EVERY_LINE = { coverage: Hash.new(1) }.freeze
+  BLOCKFORM = TestSupport.load_mutator('blockform')
 
-  # Every program it can write for `src` with one edit, over a few random seeds; one line each.
   def mutants(src, mode)
-    got = Array.new(60) { |i| BLOCKFORM.send(:mutate, src, Random.new(i), EVERY_LINE, { mode: mode, edits: 1 })&.first }
-    got.uniq.map { |m| m&.tr("\n", ' ') }.sort_by(&:to_s)
+    TestSupport.sample_mutants(BLOCKFORM, src, mode).uniq.map { |m| m&.tr("\n", ' ') }.sort_by(&:to_s)
   end
 
   {

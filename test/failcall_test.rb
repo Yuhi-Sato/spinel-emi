@@ -4,17 +4,11 @@ require_relative 'test_helper'
 
 # What failcall.rb writes for each shape of call.
 class FailcallTest < Minitest::Test
-  MUTATOR = Module.new
-  load(File.join(TestSupport::ROOT, 'mutators', 'failcall.rb'), MUTATOR)
-  FAILCALL = Object.new.extend(MUTATOR)
-  EVERY_LINE = { coverage: Hash.new(1) }.freeze
+  FAILCALL = TestSupport.load_mutator('failcall')
   HEAD = "a = x = i = b = nil\n"
 
-  # Every program it can write for `src` with one edit, over a few random seeds; the locals of HEAD are known.
   def mutants(src, mode)
-    Array.new(40) do |i|
-      FAILCALL.send(:mutate, HEAD + src, Random.new(i), EVERY_LINE, { mode: mode, edits: 1 })&.first&.delete_prefix(HEAD)
-    end.uniq
+    TestSupport.sample_mutants(FAILCALL, HEAD + src, mode, seeds: 40).map { |m| m&.delete_prefix(HEAD) }.uniq
   end
 
   def wrap(wrong, right) = "(begin; #{wrong}; puts \"emi: no error\"; rescue StandardError, NotImplementedError; end; #{right})"

@@ -4,17 +4,11 @@ require_relative 'test_helper'
 
 # What scribble.rb writes for each shape of call.
 class ScribbleTest < Minitest::Test
-  MUTATOR = Module.new
-  load(File.join(TestSupport::ROOT, 'mutators', 'scribble.rb'), MUTATOR)
-  SCRIBBLE = Object.new.extend(MUTATOR)
-  EVERY_LINE = { coverage: Hash.new(1) }.freeze
+  SCRIBBLE = TestSupport.load_mutator('scribble')
   HEAD = "a = x = b = nil\n"
 
-  # Every program it can write for `src` with one edit, over many random seeds; the locals of HEAD are known.
   def mutants(src, mode)
-    Array.new(120) do |i|
-      SCRIBBLE.send(:mutate, HEAD + src, Random.new(i), EVERY_LINE, { mode: mode, edits: 1 })&.first&.delete_prefix(HEAD)
-    end.uniq
+    TestSupport.sample_mutants(SCRIBBLE, HEAD + src, mode, seeds: 120).map { |m| m&.delete_prefix(HEAD) }.uniq
   end
 
   def on_copy(of, call) = "(emi_t0 = #{of}.dup; abort if Module === emi_t0; emi_v0 = (#{call}); (begin; emi_t0.clear; rescue StandardError; end); emi_v0)"
@@ -33,7 +27,7 @@ class ScribbleTest < Minitest::Test
   end
 
   def test_every_change_is_used
-    assert_equal MUTATOR::CHANGES.size, mutants('x.m(a)', 'answer').size
+    assert_equal SCRIBBLE::CHANGES.size, mutants('x.m(a)', 'answer').size
   end
 
   def test_values_without_a_copy_are_left_alone

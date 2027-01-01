@@ -4,16 +4,11 @@ require_relative 'test_helper'
 
 # What convert.rb writes for each kind of argument.
 class ConvertTest < Minitest::Test
-  MUTATOR = Module.new
-  load(File.join(TestSupport::ROOT, 'mutators', 'convert.rb'), MUTATOR)
-  CONVERT = Object.new.extend(MUTATOR)
-  EVERY_LINE = { coverage: Hash.new(1) }.freeze
+  CONVERT = TestSupport.load_mutator('convert')
   HEAD = "# é\na = x = nil\n"
 
-  # Every program it can write for `src` with one edit, over many random seeds: [helper class, text after HEAD].
   def mutants(src, mode)
-    Array.new(60) do |i|
-      m = CONVERT.send(:mutate, HEAD + src, Random.new(i), EVERY_LINE, { mode: mode, edits: 1 })&.first
+    TestSupport.sample_mutants(CONVERT, HEAD + src, mode).map do |m|
       next unless m
       lines = m.lines
       assert_equal "# é\n", lines[0]
