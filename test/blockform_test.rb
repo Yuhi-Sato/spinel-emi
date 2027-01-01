@@ -2,7 +2,6 @@
 
 require_relative 'test_helper'
 
-# What blockform.rb writes for each shape of block.
 class BlockformTest < Minitest::Test
   BLOCKFORM = TestSupport.load_mutator('blockform')
 
@@ -32,14 +31,12 @@ class BlockformTest < Minitest::Test
     assert_equal [(RUBY_VERSION >= '3.4' ? 'x.m { it + it }' : nil)], mutants('x.m { |v| v + v }', 'it')
   end
 
-  # `it` and `_1` cannot be written, nor read in a block inside.
   def test_implicit_parameters_need_a_body_that_only_reads
     ['x.m { |v| v += 1 }', 'x.m { |v| y.n { v } }', 'x.m { |v| 1 }', 'x.m { |v| f(v:) }'].each do |src|
       assert_equal [nil], mutants(src, 'numbered'), src
     end
   end
 
-  # flat_map { [next 1] } would drop the Array around the answer.
   def test_a_body_that_jumps_keeps_its_iterator
     assert_equal [nil], mutants('x.map { |v| next 1 if v; v }', 'iter')
   end

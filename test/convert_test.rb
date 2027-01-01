@@ -2,7 +2,6 @@
 
 require_relative 'test_helper'
 
-# What convert.rb writes for each kind of argument.
 class ConvertTest < Minitest::Test
   CONVERT = TestSupport.load_mutator('convert')
   HEAD = "# é\na = x = nil\n"

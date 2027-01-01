@@ -2,7 +2,6 @@
 
 require_relative 'test_helper'
 
-# What outline.rb writes for each shape of call.
 class OutlineTest < Minitest::Test
   OUTLINE = TestSupport.load_mutator('outline')
 

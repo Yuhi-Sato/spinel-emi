@@ -2,7 +2,6 @@
 
 require_relative 'test_helper'
 
-# What scribble.rb writes for each shape of call.
 class ScribbleTest < Minitest::Test
   SCRIBBLE = TestSupport.load_mutator('scribble')
   HEAD = "a = x = b = nil\n"

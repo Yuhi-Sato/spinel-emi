@@ -2,7 +2,6 @@
 
 require_relative 'test_helper'
 
-# What decoy.rb writes for each kind of definition.
 class DecoyTest < Minitest::Test
   DECOY = TestSupport.load_mutator('decoy')
 

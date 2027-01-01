@@ -2,7 +2,6 @@
 
 require_relative 'test_helper'
 
-# Which mixins of builtin modules insert.rb leaves out: those Spinel refuses to compile under the guard.
 class InsertTest < Minitest::Test
   INSERT = TestSupport.load_mutator('insert')
 

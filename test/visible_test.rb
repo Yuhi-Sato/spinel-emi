@@ -2,7 +2,6 @@
 
 require_relative 'test_helper'
 
-# What visible.rb writes for a definition and for an object of a class.
 class VisibleTest < Minitest::Test
   VISIBLE = TestSupport.load_mutator('visible')
 
@@ -35,7 +34,6 @@ class VisibleTest < Minitest::Test
     assert(mutants("class C; attr_reader :r; end\nC.new", 'probe').any? { |m| m.include?('public_method(:r)') }, 'a reader')
   end
 
-  # CRuby stops every probe, so none of them prints.
   def test_no_probe_prints_in_cruby
     src = <<~'RUBY'
       class C

@@ -2,7 +2,6 @@
 
 require_relative 'test_helper'
 
-# What failcall.rb writes for each shape of call.
 class FailcallTest < Minitest::Test
   FAILCALL = TestSupport.load_mutator('failcall')
   HEAD = "a = x = i = b = nil\n"
@@ -29,12 +28,18 @@ class FailcallTest < Minitest::Test
   end
 
   def test_other_calls_are_left_alone
-    ['foo(1)', 'self.m(1)', 'K.m(1)', 'x.m.n', 'x.m(a.n)', 'x.m = 1', 'x[0] = 1', 'x&.m', 'x.m(*a)', 'x.m(k: 1)',
+    ['foo(1)', 'self.m(1)', 'K.m(1)', 'x.m = 1', 'x[0] = 1', 'x&.m', 'x.m(*a)', 'x.m(k: 1)',
      'x.m(&b)', 'x.m { break 1 }', 'x == a', 'x.send(:m)', "x.m(<<~T)\n  hi\nT\n"].each do |src|
-      got = mutants(src, 'mix')
-      got = got.reject { |m| m&.end_with?('; x.m).n', '; a.n))') } if ['x.m.n', 'x.m(a.n)'].include?(src) # the inner call
-      assert_empty got.compact, src
+      assert_equal [nil], mutants(src, 'mix'), src
     end
+  end
+
+  def test_only_the_inner_call_can_fail
+    args = ['9, 9, 9, 9', 'nil, nil, nil, nil', '*[9, 9, 9, 9]', 'emi_k: 1']
+    receivers = args.map { |a| "#{wrap("x.m(#{a})", 'x.m')}.n" }
+    arguments = args.map { |a| "x.m(#{wrap("a.n(#{a})", 'a.n')})" }
+    assert_equal receivers.sort, mutants('x.m.n', 'mix').sort
+    assert_equal arguments.sort, mutants('x.m(a.n)', 'mix').sort
   end
 
   def test_calls_that_take_anything_are_not_given_more

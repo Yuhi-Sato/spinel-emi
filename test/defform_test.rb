@@ -2,7 +2,6 @@
 
 require_relative 'test_helper'
 
-# What defform.rb writes for each kind of definition.
 class DefformTest < Minitest::Test
   DEFFORM = TestSupport.load_mutator('defform')
 
@@ -10,7 +9,6 @@ class DefformTest < Minitest::Test
     TestSupport.sample_mutants(DEFFORM, src, mode, ctx: ctx).uniq
   end
 
-  # The same for a definition in a class body, without the class around it.
   def mutants(defn, mode) = programs("class É\n#{defn}\nend", mode).map { |m| m&.delete_prefix("class É\n")&.delete_suffix("\nend") }
 
   MOD = "module EmiM0; def m(a) = a\nend"

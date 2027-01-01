@@ -2,7 +2,6 @@
 
 require_relative 'test_helper'
 
-# What indirect.rb and ignored_block.rb write for each shape of call.
 class CallShapesTest < Minitest::Test
   INDIRECT = TestSupport.load_mutator('indirect')
   IGNORED_BLOCK = TestSupport.load_mutator('ignored_block')
