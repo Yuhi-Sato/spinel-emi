@@ -1,5 +1,6 @@
-# Metamorphic testing by reordering definitions: swap two adjacent definitions of one body (top level, class or
-# module body). CRuby checks that the output is unchanged; then Spinel's must be too.
+# Swap adjacent definitions or split a class or module into two definitions.
+#
+# A swap stays within one body (top level, class or module). If CRuby's output stays the same, Spinel's must too.
 #
 # Spinel decides at compile time when a definition takes effect (its load model: a method a later reopening defines,
 # a mixin, an attribute, a constant). Moving a definition past another one, where CRuby answers the same, exercises

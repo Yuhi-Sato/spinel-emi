@@ -2,17 +2,10 @@
 
 require_relative 'test_helper'
 
-# What sigform.rb writes for each kind of method.
 class SigformTest < Minitest::Test
-  MUTATOR = Module.new
-  load(File.join(TestSupport::ROOT, 'mutators', 'sigform.rb'), MUTATOR)
-  SIGFORM = Object.new.extend(MUTATOR)
-  EVERY_LINE = { coverage: Hash.new(1) }.freeze
+  SIGFORM = TestSupport.load_mutator('sigform')
 
-  # Every program it can write for `src` with one edit, over many random seeds.
-  def mutants(src, mode)
-    Array.new(80) { |i| SIGFORM.send(:mutate, src, Random.new(i), EVERY_LINE, { mode: mode, edits: 1 })&.first }.uniq
-  end
+  def mutants(src, mode) = TestSupport.sample_mutants(SIGFORM, src, mode, seeds: 80).uniq
 
   {
     'opt' => ['def m(a = nil, b = nil) a end', 'def m(a, b = raise(ArgumentError)) a end'],
@@ -51,7 +44,9 @@ class SigformTest < Minitest::Test
 
   def test_methods_ruby_calls_are_picked_more_often
     src = "#{Array.new(9) { |i| "def m#{i}(a) = a\n" }.join}def ===(a) = a\n"
-    picks = Array.new(200) { |i| SIGFORM.send(:mutate, src, Random.new(i), EVERY_LINE, { mode: 'extra', edits: 1 }).last[0] }
+    picks = Array.new(200) do |i|
+      SIGFORM.send(:mutate, src, Random.new(i), TestSupport::EVERY_LINE, { mode: 'extra', edits: 1 }).last[0]
+    end
     assert_operator picks.count { |d| d.include?('===(') }, :>, 70
   end
 end

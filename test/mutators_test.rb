@@ -2,49 +2,19 @@
 
 require_relative 'test_helper'
 
-# Each mutator runs end to end over the fixture seeds, with test/support/fake_spinel standing in for Spinel.
 class MutatorsTest < Minitest::Test
   include TestSupport
-  parallelize_me! # each test has its own TMPDIR and out dir, and runs its mutator as a child process
+  parallelize_me!
 
-  # The mutators and the options that make them find something in the fixture seeds.
-  MUTATORS = {
+  FIXTURE_ARGS = {
     'insert' => %w[--guard mix --payload all],
-    'access' => [],
-    'blockform' => [],
-    'convert' => [],
-    'decoy' => [],
-    'defform' => [],
-    'delete' => [],
-    'failcall' => [],
-    'ignored_block' => [],
-    'indirect' => [],
-    'inherit' => [],
-    'live' => [],
-    'outline' => [],
-    'pollute' => [],
-    'rename' => [],
-    'reorder' => [],
-    'scribble' => [],
     'safepoint' => %w[--gc-stress no],
-    'sigform' => [],
-    'split' => %w[--mode split],
-    'valuse' => [],
-    'visible' => [],
-    'widen' => []
+    'split' => %w[--mode split]
   }.freeze
 
-  def setup
-    @tmp = Dir.mktmpdir('emi-test')
-  end
-
-  def teardown
-    FileUtils.rm_rf(@tmp)
-  end
-
-  # A compiler that answers as CRuby does: every mutant a mutator keeps must be ok, so a mutator that breaks a
-  # program's meaning, or a harness error, shows here.
-  MUTATORS.each do |name, args|
+  Dir.glob(File.join(ROOT, 'mutators', '*.rb')).each do |path|
+    name = File.basename(path, '.rb')
+    args = FIXTURE_ARGS.fetch(name, [])
     define_method(:"test_#{name}_keeps_meaning_under_a_compiler_that_answers_right") do
       summary, out, so, se, st = run_mutator(name, '--limit', '3', '--mutants', '3', *args)
       assert st.success?, "#{name} failed:\n#{so}#{se}"
@@ -58,20 +28,14 @@ class MutatorsTest < Minitest::Test
   end
 
   def test_insert_is_repeatable_with_the_same_seed
-    a, = run_mutator('insert', '--limit', '3', '--mutants', '3', out: File.join(@tmp, 'a'))
-    b, = run_mutator('insert', '--limit', '3', '--mutants', '3', out: File.join(@tmp, 'b'))
+    a, = run_mutator('insert', '--limit', '3', '--mutants', '3', out: File.join(tmpdir, 'a'))
+    b, = run_mutator('insert', '--limit', '3', '--mutants', '3', out: File.join(tmpdir, 'b'))
     assert_equal a, b
   end
 
-  # A compiler that goes wrong on every mutant (never on a seed): each kind of difference lands in its tier, with the
-  # files a report reads.
-  {
-    'wrong' => 'wrong',
-    'build' => 'build',
-    'crash' => 'crash'
-  }.each do |mode, tier|
-    define_method(:"test_a_#{mode}_mutant_is_written_to_#{tier}") do
-      summary, out, = run_mutator('insert', '--limit', '3', '--mutants', '2', '--guard', 'if', mode: mode)
+  %w[wrong build crash].each do |tier|
+    define_method(:"test_a_#{tier}_mutant_is_written_to_#{tier}") do
+      summary, out, = run_mutator('insert', '--limit', '3', '--mutants', '2', '--guard', 'if', mode: tier)
       assert_equal 6, summary[tier.to_sym], summary.inspect
       dirs = cases(out)
       assert_equal 6, dirs.size
@@ -81,6 +45,16 @@ class MutatorsTest < Minitest::Test
       assert_includes File.read(File.join(d, 'mutant.rb')), 'ARGV.size > 99'
       assert_equal File.read(File.join(d, 'got.txt')), "#{File.read(File.join(d, 'expected.txt'))}EXTRA\n" if tier == 'wrong'
     end
+  end
+
+  def test_parallel_run_counts_each_seed_once
+    summary, out, _, err, status = run_mutator('insert', '--jobs', '3', '--mutants', '2', '--guard', 'if')
+    assert status.success?, err
+    seeds = Dir.glob(SEEDS)
+    rows = File.readlines(File.join(out, 'seeds.tsv'), chomp: true)
+    assert_equal seeds.map { |path| "#{path}\tok=2" }.sort, rows.sort
+    assert_equal({ ok: seeds.size * 2 }, summary)
+    assert_equal "ok=#{seeds.size * 2}", File.read(File.join(out, 'summary.tsv')).chomp.split("\t").last
   end
 
   def test_a_refused_mutant_is_counted_only
@@ -96,7 +70,7 @@ class MutatorsTest < Minitest::Test
     d = File.join(out, cases(out).first)
     assert_match(/widened to untyped/, File.read(File.join(d, 'widen.txt')))
     plain, = run_mutator('insert', '--limit', '3', '--mutants', '2', '--guard', 'if', mode: 'widen',
-                                                                                     out: File.join(@tmp, 'plain'))
+                                                                                     out: File.join(tmpdir, 'plain'))
     assert_equal 6, plain[:wrong], 'without --warn-widen the same cases stay in wrong'
   end
 end

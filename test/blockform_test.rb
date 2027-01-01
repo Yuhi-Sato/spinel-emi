@@ -2,17 +2,11 @@
 
 require_relative 'test_helper'
 
-# What blockform.rb writes for each shape of block.
 class BlockformTest < Minitest::Test
-  MUTATOR = Module.new
-  load(File.join(TestSupport::ROOT, 'mutators', 'blockform.rb'), MUTATOR)
-  BLOCKFORM = Object.new.extend(MUTATOR)
-  EVERY_LINE = { coverage: Hash.new(1) }.freeze
+  BLOCKFORM = TestSupport.load_mutator('blockform')
 
-  # Every program it can write for `src` with one edit, over a few random seeds; one line each.
   def mutants(src, mode)
-    got = Array.new(60) { |i| BLOCKFORM.send(:mutate, src, Random.new(i), EVERY_LINE, { mode: mode, edits: 1 })&.first }
-    got.uniq.map { |m| m&.tr("\n", ' ') }.sort_by(&:to_s)
+    TestSupport.sample_mutants(BLOCKFORM, src, mode).uniq.map { |m| m&.tr("\n", ' ') }.sort_by(&:to_s)
   end
 
   {
@@ -37,14 +31,12 @@ class BlockformTest < Minitest::Test
     assert_equal [(RUBY_VERSION >= '3.4' ? 'x.m { it + it }' : nil)], mutants('x.m { |v| v + v }', 'it')
   end
 
-  # `it` and `_1` cannot be written, nor read in a block inside.
   def test_implicit_parameters_need_a_body_that_only_reads
     ['x.m { |v| v += 1 }', 'x.m { |v| y.n { v } }', 'x.m { |v| 1 }', 'x.m { |v| f(v:) }'].each do |src|
       assert_equal [nil], mutants(src, 'numbered'), src
     end
   end
 
-  # flat_map { [next 1] } would drop the Array around the answer.
   def test_a_body_that_jumps_keeps_its_iterator
     assert_equal [nil], mutants('x.map { |v| next 1 if v; v }', 'iter')
   end

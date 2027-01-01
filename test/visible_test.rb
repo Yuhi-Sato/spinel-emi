@@ -2,17 +2,10 @@
 
 require_relative 'test_helper'
 
-# What visible.rb writes for a definition and for an object of a class.
 class VisibleTest < Minitest::Test
-  MUTATOR = Module.new
-  load(File.join(TestSupport::ROOT, 'mutators', 'visible.rb'), MUTATOR)
-  VISIBLE = Object.new.extend(MUTATOR)
-  EVERY_LINE = { coverage: Hash.new(1) }.freeze
+  VISIBLE = TestSupport.load_mutator('visible')
 
-  # Every program it can write for `src`, over many random seeds.
-  def mutants(src, mode)
-    Array.new(200) { |i| VISIBLE.send(:mutate, src, Random.new(i), EVERY_LINE, { mode: mode })&.first }.uniq
-  end
+  def mutants(src, mode) = TestSupport.sample_mutants(VISIBLE, src, mode, seeds: 200).uniq
 
   def test_a_definition_changes_its_visibility
     assert_equal ['class C; def m = 1; private :m; end', 'class C; def m = 1; private :m; public :m; end',
@@ -41,7 +34,6 @@ class VisibleTest < Minitest::Test
     assert(mutants("class C; attr_reader :r; end\nC.new", 'probe').any? { |m| m.include?('public_method(:r)') }, 'a reader')
   end
 
-  # CRuby stops every probe, so none of them prints.
   def test_no_probe_prints_in_cruby
     src = <<~'RUBY'
       class C

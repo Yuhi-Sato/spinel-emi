@@ -2,23 +2,15 @@
 
 require_relative 'test_helper'
 
-# bin/spinel-emi and tools/triage.rb.
 class CliTest < Minitest::Test
   include TestSupport
-
-  def setup
-    @tmp = Dir.mktmpdir('emi-test')
-  end
-
-  def teardown
-    FileUtils.rm_rf(@tmp)
-  end
 
   def test_help_lists_every_mutator_and_tool
     so, _, st = spinel_emi('help')
     assert st.success?
     Dir.glob(File.join(ROOT, '{mutators,tools}', '*.rb')).each do |f|
-      assert_match(/^  #{Regexp.escape(File.basename(f, '.rb').tr('_', '-'))} /, so)
+      name = File.basename(f, '.rb').tr('_', '-')
+      assert_match(/^  #{Regexp.escape(name)} +\S.*[.?!]$/, so, "missing or incomplete help for #{name}")
     end
   end
 
@@ -61,7 +53,7 @@ class CliTest < Minitest::Test
   private
 
   def write_case(tier, name, expected: nil, got: nil, err: '', edits: '')
-    out = File.join(@tmp, 'out')
+    out = File.join(tmpdir, 'out')
     d = File.join(out, tier, name)
     FileUtils.mkdir_p(d)
     File.write(File.join(d, 'edits.txt'), edits)

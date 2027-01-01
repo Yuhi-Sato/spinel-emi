@@ -1,5 +1,4 @@
-# EMI by indirect calls: call the same method on the same receiver with the same arguments, but not by writing its name
-# after a dot.
+# Call the same method through send, public_send, __send__ or a Method object.
 #
 # Spinel resolves a call written as `x.m(a)` where it stands. A send, or a call through a Method object, is lowered
 # along paths of its own, which must evaluate the receiver, the arguments and the block as the plain call does.

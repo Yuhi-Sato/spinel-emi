@@ -1,5 +1,6 @@
-# Build EMI seeds from Rails' ActiveSupport tests: one program per test method, with the ActiveSupport source the test
-# reaches inlined, so that the mutators edit Rails' code as well as the test.
+# Build one EMI seed per Rails ActiveSupport test method.
+#
+# Each seed includes the ActiveSupport source the test reaches so the mutators edit Rails' code as well as the test.
 #
 # For each test method:
 #   1. Take the test class's helpers (defs, constants, nested classes, `setup` / `teardown` in any of their forms), the

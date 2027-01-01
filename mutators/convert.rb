@@ -86,9 +86,6 @@ end
 # `EmiH.new` takes a default, not the pairs.
 def converted(helper, text) = helper == 'EmiH' ? "EmiH.new.merge!(#{text})" : "#{helper}.new(#{text})"
 
-# After the leading comments (magic comments keep their place), where the helper classes go.
-def head(src) = src.b[/\A(?:[ \t]*(?:#[^\n]*)?\n)*/n].bytesize
-
 def mutate(src, rng, ctx, opt)
   raise ArgumentError, "unknown --mode #{opt[:mode]}" unless ['mix', *MODES].include?(opt[:mode])
   cov = ctx[:coverage]
@@ -113,7 +110,7 @@ def mutate(src, rng, ctx, opt)
     helpers |= [helper]
     desc << "#{mode} line #{loc.start_line}: #{node.slice.lines.first.strip[0, 80]}"
   end
-  edits << [head(src), 0, helpers.map { |h| "#{HELPERS[h]}\n" }.join]
+  edits << [EMI.helper_offset(src), 0, helpers.map { |h| "#{HELPERS[h]}\n" }.join]
   m = EMI.splice(src, edits)
   return nil unless Prism.parse(m).success?
   [m, desc]

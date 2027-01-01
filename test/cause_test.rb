@@ -3,7 +3,6 @@
 require_relative 'test_helper'
 require_relative '../tools/cause'
 
-# tools/cause.rb: the forms upstream knows are not supported.
 class CauseTest < Minitest::Test
   include TestSupport
 
@@ -46,7 +45,8 @@ class CauseTest < Minitest::Test
   end
 
   def test_only_a_refusal_is_held_back
-    FileUtils.mkdir_p(dir = File.join(@tmp = Dir.mktmpdir('emi-test'), 'wrong', 'seed-0'))
+    dir = File.join(tmpdir, 'wrong', 'seed-0')
+    FileUtils.mkdir_p(dir)
     File.write(File.join(dir, 'min.rb'), "p [1].method(:push).parameters\n")
     File.write(File.join(dir, 'got.txt'), "[]\n")
     so, _, st = spinel_emi('cause', dir)
@@ -57,7 +57,5 @@ class CauseTest < Minitest::Test
     assert_equal "hold\t2\t#{dir}\tparameters: [1].method(:push).parameters\n", so
     _, _, st = spinel_emi('cause')
     refute st.success?
-  ensure
-    FileUtils.rm_rf(@tmp)
   end
 end

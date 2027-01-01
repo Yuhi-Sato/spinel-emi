@@ -2,17 +2,10 @@
 
 require_relative 'test_helper'
 
-# What inherit.rb writes for each kind of class and object.
 class InheritTest < Minitest::Test
-  MUTATOR = Module.new
-  load(File.join(TestSupport::ROOT, 'mutators', 'inherit.rb'), MUTATOR)
-  INHERIT = Object.new.extend(MUTATOR)
-  EVERY_LINE = { coverage: Hash.new(1) }.freeze
+  INHERIT = TestSupport.load_mutator('inherit')
 
-  # Every program it can write for `src`, over many random seeds.
-  def mutants(src, mode)
-    Array.new(60) { |i| INHERIT.send(:mutate, src, Random.new(i), EVERY_LINE, { mode: mode })&.first }.uniq
-  end
+  def mutants(src, mode) = TestSupport.sample_mutants(INHERIT, src, mode).uniq
 
   def test_the_class_moves_to_a_parent
     src = 'class C < P; X = 1; def a = 2; end'

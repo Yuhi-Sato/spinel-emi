@@ -2,19 +2,13 @@
 
 require_relative 'test_helper'
 
-# What defform.rb writes for each kind of definition.
 class DefformTest < Minitest::Test
-  MUTATOR = Module.new
-  load(File.join(TestSupport::ROOT, 'mutators', 'defform.rb'), MUTATOR)
-  DEFFORM = Object.new.extend(MUTATOR)
-  EVERY_LINE = { coverage: Hash.new(1) }.freeze
+  DEFFORM = TestSupport.load_mutator('defform')
 
-  # Every program it can write for `src` with one edit, over many random seeds.
-  def programs(src, mode, cov = EVERY_LINE)
-    Array.new(60) { |i| DEFFORM.send(:mutate, src, Random.new(i), cov, { mode: mode, edits: 1 })&.first }.uniq
+  def programs(src, mode, ctx = TestSupport::EVERY_LINE)
+    TestSupport.sample_mutants(DEFFORM, src, mode, ctx: ctx).uniq
   end
 
-  # The same for a definition in a class body, without the class around it.
   def mutants(defn, mode) = programs("class É\n#{defn}\nend", mode).map { |m| m&.delete_prefix("class É\n")&.delete_suffix("\nend") }
 
   MOD = "module EmiM0; def m(a) = a\nend"
