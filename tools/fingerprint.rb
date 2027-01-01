@@ -339,7 +339,11 @@ if $PROGRAM_NAME == __FILE__
     if File.directory?(path)
       file = %w[min.rb mutant.rb].map { |f| File.join(path, f) }.find { |f| File.exist?(f) } or abort "no program in #{path}"
     end
-    print_of = EMI::Fingerprint.new(File.read(file), spinel: spinel, stress: stress).take
+    begin
+      print_of = EMI::Fingerprint.new(File.read(file), spinel: spinel, stress: stress).take
+    rescue StandardError => e
+      next warn("#{path}: no fingerprint: #{e.class}: #{e.message.lines.first}")
+    end
     next warn("#{path}: Spinel agrees with CRuby") unless print_of
     puts JSON.generate({ case: path, size: File.size(file) }.merge(print_of.to_h))
   end

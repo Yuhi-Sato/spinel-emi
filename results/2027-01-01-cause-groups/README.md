@@ -31,17 +31,35 @@ Issues with a partner (a bug the same commit mended) at the top of the list, or 
 | at random | 2 | 8 | 8 |
 | error | 14 | 27 | 24 |
 | code (the C) | 16 | 30 | 22 |
-| sense | 18 | 40 | 39 |
+| sense | 17 | 39 | 39 |
 | cure | 20 | 45 | 30 |
-| shape | 35 | 56 | 50 |
-| error + code + shape, the first plan | 32 | 54 | 47 |
-| **error + cure + sense + shape, the default** | **40** | **70** | **60** |
-| all five | 36 | 65 | 56 |
+| shape | 30 | 53 | 48 |
+| error + code + shape, the first plan | 31 | 57 | 48 |
+| **error + cure + sense + shape, the default** | **39** | **70** | **60** |
+| all five | 35 | 67 | 56 |
 
 Without the cause of ten, the default finds 60 of 67, and 50 of 61 with one Spinel.
 
 The lines of Spinel's own source that run for the bug and not for its nearest cured form (gcov) were tried too: alone,
 36 of 71 in five, and 57 instead of 60 together with the default. They need an instrumented build, so they are not in the tool.
+
+## The ledger
+
+`ledger/known.jsonl` holds 1,582 of the 1,720 issues, each with the fingerprint from a Spinel that still had the bug. The
+others answered right in every build tried (most were mended before the oldest, of 2026-11-30) or have no program.
+Among so many the partner is harder to find (`ledger_score.rb`):
+
+| Candidates | issues | nearest | in five | in ten |
+|---|---|---|---|---|
+| the whole ledger | 105 | 31 | 53 | 69 |
+| the issues open when the bug was filed (213 in the middle case) | 74 | 26 | 54 | 65 |
+
+So `tools/ledger.rb near` lists the open issues apart, before the closed ones, and the new bugs of the run apart from both.
+
+On the bugs of 2026-12-30 (23 of the 24 issues, as new, against the rest), reading the lists gave one pair to file
+together, #20896 and #20897 (`Method#call` on a Proc and on a builtin class), which upstream did mend with one commit.
+That commit was known to the reader, so this shows that the lists put the pair in view, not that it would be judged right.
+Five more sat beside closed issues of the same construct: #20888, #20890, #20895, #20898 and #20900.
 
 ## The groups
 
@@ -63,5 +81,6 @@ together though two commits mended them, and 75 of one commit are apart.
 ```sh
 ruby results/2027-01-01-cause-groups/score.rb
 ruby results/2027-01-01-cause-groups/score.rb results/2027-01-01-cause-groups/one-version.jsonl
+ruby results/2027-01-01-cause-groups/ledger_score.rb
 ruby tools/group.rb --near 5 results/2027-01-01-cause-groups/fingerprints.jsonl
 ```

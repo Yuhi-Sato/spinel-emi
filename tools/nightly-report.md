@@ -24,7 +24,7 @@ cd ~/spinel-emi && RBENV_VERSION=4.0.10 ruby tools/nightly.rb --until 23:00
 
 Run it in the background and wait for it to finish (3 to 4 hours; it also reduces up to 60 cases at the end, 20 to 50 minutes). It
 writes `out/nightly/<DATE>/`: `nightly.log`, `spinel-sha.txt`, one directory per mutator, `triage.txt`, and
-`reduced.txt` (the case directories whose `min.rb` was written) and `causes.txt` (see step 2).
+`reduced.txt` (the case directories whose `min.rb` was written) and `causes.txt` and `near.md` (see step 2).
 
 Type-widening bugs (a value that may hold more than one type, Spinel's boxed path) are reported like any other since
 2026-12-22: `widen.rb` is one of the mutators, and no case is set aside in a `widen_<tier>/`.
@@ -57,8 +57,35 @@ For each directory in `reduced.txt` (`<mutator>/<tier>/<seed>-<n>`):
    after shrinking by hand). It reads the program and what Spinel printed, not the reason of the bug: look at a `hold`
    case whose refusal names something else. List what was held in `out/nightly/<DATE>/held.tsv` (case directory, form
    numbers, one line on the refusal).
-6. Group cases that share a cause (same construct, same wrong behaviour): they go into one issue, the smallest program
-   first and the others below it. Silent wrong answers and compiler crashes come first.
+6. Group cases that share a cause: they go into one issue, the smallest program first and the others below it. Silent
+   wrong answers and compiler crashes come first. `near.md` has for each case the three other cases of the night and the
+   five known bugs most like it, with the marks they share. Read the programs side by side and decide for each pair:
+   - **one cause:** the same value, call or declaration goes wrong in the same way, and the rest of the two programs only
+     brings it about. Sharing the way a value gets boxed (`x = nil if ARGV.size > 99`, `y(v) { |v| v }`) or the text of
+     the error is not enough: most pairs that looked alike only for that had two causes.
+   - **not sure:** try the edit that cures one (its `cures` in `fingerprints.jsonl`) on the other. If it is still not
+     clear, treat them as two causes and say in the report that they may be one. Never drop a case for being near.
+   - **two causes:** go on.
+
+   The likeness is a hint for the order of reading and has no value from which two bugs are one. Nor does the list
+   prove that a cause is new: on past issues the five open ones held the partner for 54 of 74, and the five of the whole
+   ledger for 53 of 105. So do step 3 all the same.
+
+   When a case is of one cause with a known bug:
+   - the known issue is open: do not file it; list it in the report as `same cause as #N`.
+   - the known issue is closed and its fix is in the `master` under test: the fix did not reach this case. File it, with
+     `Related to #N, which is fixed.` in the body.
+
+   Write the decisions to `out/nightly/<DATE>/same.tsv`: case directory, `same` / `unsure` / `new`, the other case or
+   issue, one line on why. After shrinking a case by hand, make the list again for it:
+
+   ```sh
+   RBENV_VERSION=4.0.10 ruby tools/fingerprint.rb --spinel ~/spinel/spinel DIR... > out/nightly/<DATE>/fingerprints.jsonl
+   RBENV_VERSION=4.0.10 ruby tools/ledger.rb near --ledger ledger/known.jsonl --ledger out/nightly/ledger.jsonl \
+     --repo ~/spinel out/nightly/<DATE>/fingerprints.jsonl > out/nightly/<DATE>/near.md
+   ```
+
+   Cases that need GC stress take `--stress` in the first command, in a run of their own.
 
 ## 3. Deduplicate against upstream
 
@@ -131,7 +158,13 @@ Found by EMI testing (mutator `<name>`, seed test `test/<seed>.rb`).
 gh issue create -R matz/spinel --title "<title>" --body-file <file>
 ```
 
-Append one line per filed issue to `out/nightly/filed.tsv`: date, issue URL, title, case directory.
+Append one line per filed issue to `out/nightly/filed.tsv`: date, issue URL, title, case directory. Then add it to the
+ledger of this machine, once for the smallest program of the issue, so that the next night knows it:
+
+```sh
+RBENV_VERSION=4.0.10 ruby tools/ledger.rb add --to out/nightly/ledger.jsonl --issue <N> --title "<title>" \
+  --fingerprints out/nightly/<DATE>/fingerprints.jsonl <case directory>
+```
 
 If `gh auth status` says it is not logged in, do not file anything: write the drafts to `out/nightly/<DATE>/issues/`
 and say in the report that `gh auth login` is needed.
@@ -172,7 +205,7 @@ mode may try them again.
 Write `out/nightly/<DATE>/report.md` in Japanese: Spinel sha, totals per mutator (from each `summary.tsv`, with
 `widen` as one of them), the mode of the night (issue or PR, with the open-issue count, the cap and
 its reason), the
-issues filed or PRs opened (links, and the gate summary of each PR), bugs held back (possible duplicates, unclear, and the count per cause in `held.tsv`) with
+issues filed or PRs opened (links, and the gate summary of each PR), bugs held back (possible duplicates, those of one cause with an open issue, unclear, and the count per cause in `held.tsv`) with
 why, and any problem with the run itself. End the session with a short Japanese summary of the same.
 
 Outside PR mode, do not change `~/spinel` beyond `git pull` and `make`, and never commit or push in `~/spinel-emi`.

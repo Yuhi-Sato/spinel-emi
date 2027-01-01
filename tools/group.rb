@@ -21,10 +21,14 @@ module EMI
     # The C counts for nothing: with it the partners of fewer bugs were found (results/2027-01-01-cause-groups).
     WEIGHTS = { 'error' => 1.0, 'cure' => 1.0, 'code' => 0.0, 'sense' => 1.0, 'shape' => 1.0 }.freeze
 
+    # Marks of the lines that only show a result (`p`, `rescue => e` with `puts e.message`), in most programs whatever
+    # their bug. They find no fewer partners without them, and the reasons read better.
+    SHOWS = /ErrorHighlight|#message|(?:^| )(?:message|rescue|begin|p|puts|top)(?: |$)/
+
     def initialize(prints, weights: WEIGHTS)
       @prints = prints
       @weights = weights.select { |_, w| w.positive? }
-      @marks = prints.map { |p| @weights.keys.to_h { |kind| [kind, p['marks'].fetch(kind, []).to_set] } }
+      @marks = prints.map { |p| @weights.keys.to_h { |kind| [kind, p['marks'].fetch(kind, []).reject { |m| %w[sense shape].include?(kind) && m.match?(SHOWS) }.to_set] } }
       @rarity = @weights.keys.to_h do |kind|
         seen = @marks.flat_map { |m| m[kind].to_a }.tally
         [kind, seen.transform_values { |n| Math.log((prints.size + 1.0) / n) }]

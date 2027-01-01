@@ -16,7 +16,8 @@
 # runs left: the directories of dead runs, and spinel_split_* that nothing has written to for 12 hours.
 #
 # tools/cause.rb says which of the reduced cases are a refusal of a form upstream knows it does not support:
-# OUT/causes.txt.
+# OUT/causes.txt. tools/fingerprint.rb and tools/ledger.rb list for each of them the known bugs most like it, for the
+# next step to compare: OUT/fingerprints.jsonl and OUT/near.md.
 #
 # Writes OUT/spinel-sha.txt, OUT/<mutator>/ (each mutator's output), OUT/triage.txt and OUT/reduced.txt (the case
 # dirs whose min.rb was written, one case per seed and tier).
@@ -171,5 +172,14 @@ unless reduced.empty?
   causes = IO.popen(['ruby', File.join(ROOT, 'tools', 'cause.rb'), *reduced], &:read)
   File.write(File.join(out, 'causes.txt'), causes)
   say["causes: #{causes.lines.count { |l| l.start_with?('hold') }} to hold back, #{causes.lines.count { |l| l.start_with?('file') }} of none of them"]
+  prints = File.join(out, 'fingerprints.jsonl')
+  system('ruby', File.join(ROOT, 'tools', 'fingerprint.rb'), '--spinel', spinel, *reduced.map { |d| d.chomp('/') },
+         out: prints, err: [File.join(out, 'fingerprint.log'), 'a'])
+  clean[]
+  # the bugs filed since the ledger of the repository was made are in the one next to filed.tsv
+  system('ruby', File.join(ROOT, 'tools', 'ledger.rb'), 'near', '--ledger', File.join(ROOT, 'ledger', 'known.jsonl'),
+         '--ledger', File.join(ROOT, 'out', 'nightly', 'ledger.jsonl'), '--repo', opt[:repo], prints,
+         out: File.join(out, 'near.md'), err: [File.join(out, 'fingerprint.log'), 'a'])
+  say["near: #{File.readlines(prints).size} of #{reduced.size} cases compared with the ledger"]
 end
 say["reduced #{reduced.size}; finished"]
