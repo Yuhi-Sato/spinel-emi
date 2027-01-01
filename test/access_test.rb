@@ -4,15 +4,9 @@ require_relative 'test_helper'
 
 # What access.rb writes for each kind of name.
 class AccessTest < Minitest::Test
-  MUTATOR = Module.new
-  load(File.join(TestSupport::ROOT, 'mutators', 'access.rb'), MUTATOR)
-  ACCESS = Object.new.extend(MUTATOR)
-  EVERY_LINE = { coverage: Hash.new(1) }.freeze
+  ACCESS = TestSupport.load_mutator('access')
 
-  # Every program it can write for `src`, over many random seeds.
-  def mutants(src, mode)
-    Array.new(60) { |i| ACCESS.send(:mutate, src, Random.new(i), EVERY_LINE, { mode: mode })&.first }.uniq
-  end
+  def mutants(src, mode) = TestSupport.sample_mutants(ACCESS, src, mode).uniq
 
   def test_a_constant_is_read
     src = "class C; end\nfoo C"

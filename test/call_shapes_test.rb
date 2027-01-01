@@ -4,21 +4,10 @@ require_relative 'test_helper'
 
 # What indirect.rb and ignored_block.rb write for each shape of call.
 class CallShapesTest < Minitest::Test
-  # A mutator's file, loaded into a module of its own (every mutator defines `mutate`).
-  def self.load_mutator(name)
-    mod = Module.new
-    load(File.join(TestSupport::ROOT, 'mutators', "#{name}.rb"), mod)
-    Object.new.extend(mod)
-  end
+  INDIRECT = TestSupport.load_mutator('indirect')
+  IGNORED_BLOCK = TestSupport.load_mutator('ignored_block')
 
-  INDIRECT = load_mutator('indirect')
-  IGNORED_BLOCK = load_mutator('ignored_block')
-  EVERY_LINE = { coverage: Hash.new(1) }.freeze
-
-  # Every program `mutator` can write for `src` with one edit, over a few random seeds.
-  def mutants(mutator, src, mode)
-    Array.new(20) { |i| mutator.send(:mutate, src, Random.new(i), EVERY_LINE, { mode: mode, edits: 1 })&.first }.uniq
-  end
+  def mutants(mutator, src, mode) = TestSupport.sample_mutants(mutator, src, mode, seeds: 20).uniq
 
   {
     'x.m' => 'x.method(:m).call()',
