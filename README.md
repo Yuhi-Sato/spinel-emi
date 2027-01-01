@@ -134,6 +134,8 @@ of this checkout, with the mutator's mode where it has one (`out/live-mix`); git
 | `tools/reduce.rb` | Reduce the mutant of a case directory to `min.rb` with Spinel's `spinel-reduce`, keeping the kind of difference (the tier, and for `build` the C error message). |
 | `tools/nightly.rb` | One night's run: update and build Spinel, run the mutators until a deadline, triage, reduce. |
 | `tools/cause.rb` | Whether a reduced case is only a refusal of a form upstream said on 2026-12-28 it does not support (`hold`) or is to be filed (`file`), with the code that matched. |
+| `tools/fingerprint.rb` | The marks that tell a reduced case's cause from another's: how Spinel failed, the edits that make it right while CRuby prints the same, what the builtin calls are made on, and the program's shape. One JSON line per case. |
+| `tools/group.rb` | From those lines, the cases most like each case (`--near 5`) or groups of them (`--at`), with the marks they share. A list to check, not a verdict: see [`results/2027-01-01-cause-groups`](results/2027-01-01-cause-groups/README.md). |
 | `tools/open_cap.rb` | The night's cap on the account's open issues upstream: raised by 20 while they are closed as fast as they are filed. |
 | `tools/triage.rb` | One line per case of an output directory: the edits and the first difference or C error. |
 | `tools/repr_split.rb` | Split the findings of a run of Spinel's own `tools/builtin_row_probe.rb` by the representation of the receiver and the arguments (all typed, a boxed argument, a boxed / nilable / RBS-typed receiver, a nil or wrong-class receiver), as rates per form and a status per op. |
