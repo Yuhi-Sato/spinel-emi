@@ -2,7 +2,6 @@
 
 require_relative 'test_helper'
 
-# What sigform.rb writes for each kind of method.
 class SigformTest < Minitest::Test
   SIGFORM = TestSupport.load_mutator('sigform')
 

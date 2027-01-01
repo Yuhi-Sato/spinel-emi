@@ -2,7 +2,6 @@
 
 require_relative 'test_helper'
 
-# What inherit.rb writes for each kind of class and object.
 class InheritTest < Minitest::Test
   INHERIT = TestSupport.load_mutator('inherit')
 

@@ -2,7 +2,6 @@
 
 require_relative 'test_helper'
 
-# What access.rb writes for each kind of name.
 class AccessTest < Minitest::Test
   ACCESS = TestSupport.load_mutator('access')
 
