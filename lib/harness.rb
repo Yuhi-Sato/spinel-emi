@@ -1,10 +1,3 @@
-# Shared driver for the mutators (mutators/*.rb).
-#
-# For each seed (one of Spinel's own tests): build it with Spinel, check its output matches `.expected`, then ask the
-# mutator for mutants. A mutant is kept only when CRuby prints the same as for the seed (so the mutation preserves
-# meaning on this input); then any change in Spinel's output (or a failed build / crash / hang) is a bug candidate.
-# With `--gc-stress yes`, a build that answers right is run once more under Spinel's GC stress and must answer the same.
-#
 # A mutator is a block: (src, rng, ctx) -> [mutant_src, [edit descriptions]] or nil.
 # ctx[:coverage] lazily gives CRuby line coverage of the seed ({line_number => count}, nil for non-code lines).
 require 'prism'
@@ -16,7 +9,6 @@ require 'rbconfig'
 Encoding.default_external = 'UTF-8'
 
 module EMI
-  # This checkout. A run writes to ROOT/out/<tool> unless --out names another place.
   ROOT = File.expand_path('..', __dir__)
   RUBY = ['ruby', '--enable-frozen-string-literal'].freeze
   SKIP_SRC = /ARGV|require|__FILE__|__LINE__|\$0|caller|STDIN|gets|backtrace|source_location|__method__|ObjectSpace|GC\.|Coverage|TracePoint|binding|local_variables|RUBY_ENGINE|RUBY_VERSION|RUBY_PLATFORM|RUBY_DESCRIPTION|RUBY_PATCHLEVEL/
@@ -40,7 +32,6 @@ module EMI
     end
   end
 
-  # CRuby line coverage of `path` (the program's own stdout is discarded).
   COV_WRAPPER = <<~'RUBY'
     require 'coverage'
     require 'json'
@@ -80,7 +71,6 @@ module EMI
     [tier, so, se]
   end
 
-  # Tiers a widening warning can move aside (`--warn-widen yes`).
   WIDEN_TIERS = %i[wrong build crash timeout compile_timeout stress_crash stress_wrong].freeze
 
   # The warnings of Spinel's `--warn-widen` for `path` (a parameter or return that widened to untyped, the boxed slow
@@ -92,7 +82,6 @@ module EMI
     ce.to_s.lines.grep(/\bwarning: .*widened to untyped/).map { |l| l.sub(/\Aspinel: \S+?:\d+:\d+: /, '').strip }
   end
 
-  # The widening warnings the mutant has and the seed has not ([] when none).
   def new_widenings(seed_ww, mutant_ww)
     left = seed_ww.tally
     mutant_ww.reject { |w| left[w].to_i.positive? && (left[w] -= 1) }
@@ -122,7 +111,6 @@ module EMI
     File.readlines(list, chomp: true).reject(&:empty?).map { |l| File.expand_path(l, File.dirname(list)) }.uniq
   end
 
-  # The compiler: $SPINEL, else `spinel` on PATH.
   def default_spinel
     return ENV['SPINEL'] unless ENV['SPINEL'].to_s.empty?
     ENV['PATH'].to_s.split(File::PATH_SEPARATOR).map { |d| File.join(d, 'spinel') }.find { |f| File.executable?(f) }
@@ -145,18 +133,21 @@ module EMI
     files.shuffle(random: Random.new(opt[:seed])).first(opt[:limit])
   end
 
+  def format_counts(counts)
+    counts.sort_by { |key, _| key.to_s }.map { |key, n| "#{key}=#{n}" }.join(' ')
+  end
+
   # prefilter: optional ->(src, ctx) { bool }, run before the seed is built (cheap checks such as "has dead code")
   def drive(opt, tool, prefilter: nil, &mutator)
-    files = seeds(opt)
+    queue = Queue.new(seeds(opt)).close
     work = File.join(ENV['TMPDIR'] || '/tmp', "emi-#{tool}-#{Process.pid}")
     FileUtils.mkdir_p(work)
-    q = Queue.new
-    files.each { |f| q << f }
+    FileUtils.mkdir_p(opt[:out])
     stats = Hash.new(0)
     lock = Mutex.new
     Array.new(opt[:jobs]) do
       Thread.new do
-        while (f = (q.pop(true) rescue nil))
+        while (f = queue.pop)
           begin
             one_seed(f, opt, work, stats, lock, prefilter, &mutator)
           rescue StandardError => e
@@ -166,8 +157,7 @@ module EMI
       end
     end.each(&:join)
     $stderr.puts
-    FileUtils.mkdir_p(opt[:out])
-    summary = stats.sort_by { |k, _| k.to_s }.map { |k, v| "#{k}=#{v}" }.join(' ')
+    summary = format_counts(stats)
     puts summary
     File.open(File.join(opt[:out], 'summary.tsv'), 'a') do |fh|
       fh.puts "#{Time.now}\t#{tool}\tseed=#{opt[:seed]}\tlimit=#{opt[:limit]}\t#{opt.slice(:mode, :guard, :payload, :gc_stress, :warn_widen).compact.map { |k, v| "#{k}=#{v}" }.join(' ')}\t#{summary}"
@@ -177,8 +167,7 @@ module EMI
 
   def one_seed(f, opt, work, stats, lock, prefilter)
     base = File.basename(f, '.rb')
-    mine = Hash.new(0)
-    bump = ->(k) { lock.synchronize { stats[k] += 1; mine[k] += 1 } }
+    counts = Hash.new(0)
     dir = File.join(work, base)
     FileUtils.mkdir_p(dir)
     src = File.read(f, encoding: 'UTF-8')
@@ -188,7 +177,7 @@ module EMI
     ctx[:dir] = dir
     ctx[:opt] = opt
     if prefilter && !prefilter.call(src, ctx)
-      bump[:seed_filtered]
+      counts[:seed_filtered] += 1
       return
     end
     # The local CRuby must agree with `.expected` (written by a newer CRuby): otherwise coverage and the meaning check
@@ -196,30 +185,30 @@ module EMI
     expected = File.read("#{f}.expected")
     r0, _, rs0 = run([*RUBY, o0], 20)
     if rs0 == :timeout || r0 != expected
-      bump[:seed_ruby_mismatch]
+      counts[:seed_ruby_mismatch] += 1
       return
     end
     _, _, cs = run([opt[:spinel], o0, '-o', File.join(dir, 'orig')], 120)
     unless cs != :timeout && cs.success?
-      bump[:seed_nobuild]
+      counts[:seed_nobuild] += 1
       return
     end
     out0, _, rs = run([File.join(dir, 'orig')], 20)
     if rs == :timeout || out0 != expected
-      bump[:seed_mismatch]
+      counts[:seed_mismatch] += 1
       return
     end
-    # GC stress is a check of the mutants only when the seed itself passes it; otherwise they get the plain check only
-    stress = false
+    stress_mutants = false
     if opt[:gc_stress] == 'yes'
-      st, = gc_stress(File.join(dir, 'orig'), out0, rs)
-      st ? bump[:"seed_#{st}"] : stress = true
+      seed_failure, = gc_stress(File.join(dir, 'orig'), out0, rs)
+      counts[:"seed_#{seed_failure}"] += 1 if seed_failure
+      stress_mutants = seed_failure.nil?
     end
     rng = Random.new(opt[:seed] * 100_003 + base.sum)
     opt[:mutants].times do |mi|
       m, edits = yield(src, rng, ctx)
       unless m
-        bump[:no_mutant]
+        counts[:no_mutant] += 1
         next
       end
       next if m == src
@@ -227,7 +216,7 @@ module EMI
       File.write(mp, m)
       rm, = run([*RUBY, mp], 20)
       if rm != r0
-        bump[:mut_bad]
+        counts[:mut_bad] += 1
         next
       end
       mb = File.join(dir, "m#{mi}")
@@ -245,19 +234,17 @@ module EMI
           else :ok
           end
         end
-      if tier == :ok && stress
+      if tier == :ok && stress_mutants
         st, sso, sse = gc_stress(mb, so, ss)
         tier, so, se = st, sso, sse if st
       end
-      # A difference whose mutant widens a parameter or return the seed did not (Spinel's --warn-widen) is a bug of
-      # the boxed path: kept apart as widen_<tier> and counted, so a report can leave it out.
       ww = nil
       if opt[:warn_widen] == 'yes' && WIDEN_TIERS.include?(tier)
         ctx[:seed_ww] ||= widen_warnings(opt[:spinel], o0, dir, 'orig')
         ww = new_widenings(ctx[:seed_ww], widen_warnings(opt[:spinel], mp, dir, "m#{mi}"))
         tier = :"widen_#{tier}" unless ww.empty?
       end
-      bump[tier]
+      counts[tier] += 1
       next if %i[ok refused stress_timeout].include?(tier)
 
       d = File.join(opt[:out], tier.to_s, "#{base}-#{mi}")
@@ -273,13 +260,10 @@ module EMI
     end
   ensure
     FileUtils.rm_rf(dir) if dir
-    # one line per seed: what happened to it and to its mutants, for reports per seed (fix_report.rb)
-    if mine
-      lock.synchronize do
-        FileUtils.mkdir_p(opt[:out])
-        line = "#{f}\t#{mine.sort_by { |k, _| k.to_s }.map { |k, v| "#{k}=#{v}" }.join(' ')}"
-        File.open(File.join(opt[:out], 'seeds.tsv'), 'a') { |fh| fh.puts line }
-      end
+    line = "#{f}\t#{format_counts(counts)}"
+    lock.synchronize do
+      counts.each { |key, n| stats[key] += n }
+      File.open(File.join(opt[:out], 'seeds.tsv'), 'a') { |fh| fh.puts line }
     end
   end
 
