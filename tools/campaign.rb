@@ -1,15 +1,14 @@
-# Update and build Spinel, run mutators until a deadline, then triage and reduce the findings.
+# Update and build Spinel, run every mutator in turn for a given time, then triage, reduce and compare what they found.
 #
-# The next step uses the reduced cases to write a report and file issues upstream.
+# ruby tools/campaign.rb [--hours 3] [--repo ~/spinel] [--jobs 6] [--limit 150] [--max-reduce 60] [--seed N] [--out DIR]
 #
-# ruby tools/nightly.rb [--repo ~/spinel] [--until 23:00] [--jobs 6] [--limit 150] [--max-reduce 60] [--out DIR]
+# It prints OUT, by default out/campaigns/<start time>, for the next step (tools/campaign-report.md) to write a report
+# and issues from. --hours is the time for the mutators; the reductions come after it. It can be started at any time,
+# but one at a time, since a campaign builds --repo: a second one stops at once. --repo has to be on master with no
+# tracked changes. The seed is in campaign.log; --seed gives it again.
 #
 # Bugs of the boxed path (a value that may hold more than one type) are reported like any other: widen.rb is one of the
-# mutators, and `--warn-widen` is not passed. The seed of each run is the date, so a night can be run again.
-#
-# A run started before noon belongs to the night before (its date names OUT and the seed). A night is run once: when
-# its nightly.log exists, or ~/spinel is not on master with no tracked changes, nothing is started. When --until has
-# passed or is more than 8 hours away (a late start), the run takes 3 hours from now instead.
+# mutators, and `--warn-widen` is not passed.
 #
 # Temporary files go to a directory of this run, emptied after each mutator run and each reduction and removed at the
 # end: a compiler killed part way leaves its spinel_split_* (hundreds of MB) behind. A start also removes what earlier
@@ -19,11 +18,9 @@
 # OUT/causes.txt. tools/fingerprint.rb and tools/ledger.rb list for each of them the known bugs most like it, for the
 # next step to compare: OUT/fingerprints.jsonl and OUT/near.md.
 #
-# Writes OUT/spinel-sha.txt, OUT/<mutator>/ (each mutator's output), OUT/triage.txt and OUT/reduced.txt (the case
-# dirs whose min.rb was written, one case per seed and tier).
-require 'date'
+# Writes OUT/campaign.log, OUT/spinel-sha.txt, OUT/<mutator>/ (each mutator's output), OUT/triage.txt and
+# OUT/reduced.txt (the case dirs whose min.rb was written, one case per seed and tier).
 require 'fileutils'
-require 'time'
 require 'tmpdir'
 require_relative '../lib/harness'
 
@@ -56,35 +53,42 @@ MUTATORS = [
 ].freeze
 REDUCE_TIERS = %w[wrong build crash timeout].freeze
 
-opt = { repo: File.expand_path('~/spinel'), until: '23:00', jobs: '6', out: nil, limit: '150', max_reduce: '60' }
+opt = { hours: '3', repo: File.expand_path('~/spinel'), jobs: '6', limit: '150', max_reduce: '60', seed: nil, out: nil }
 args = ARGV.dup
 until args.empty?
   k = args.shift
   key = k.delete_prefix('--').tr('-', '_').to_sym
   unless k.start_with?('--') && opt.key?(key) && !args.empty?
-    abort 'usage: ruby tools/nightly.rb [--repo DIR] [--until HH:MM] [--jobs N] [--limit N] [--max-reduce N] [--out DIR]'
+    abort 'usage: ruby tools/campaign.rb [--hours N] [--repo DIR] [--jobs N] [--limit N] [--max-reduce N] [--seed N] [--out DIR]'
   end
   opt[key] = args.shift
 end
-abort "--until takes HH:MM, not #{opt[:until]}" unless opt[:until].match?(/\A([01]?\d|2[0-3]):[0-5]\d\z/)
+hours = Float(opt[:hours], exception: false)
+abort "--hours takes a number of hours, not #{opt[:hours]}" unless hours&.positive?
 started = Time.now
-date = (started - 12 * 3600).strftime('%Y-%m-%d')
-out = File.expand_path(opt[:out] || File.join(ROOT, 'out', 'nightly', date))
-abort "already run (or running): #{out}/nightly.log exists" if File.exist?(File.join(out, 'nightly.log'))
+seed = Integer(opt[:seed] || started.to_i % 100_000)
+campaigns = File.join(ROOT, 'out', 'campaigns')
+out = File.expand_path(opt[:out] || File.join(campaigns, started.strftime('%Y-%m-%d-%H%M%S')))
+abort "#{out} holds a campaign already" if File.exist?(File.join(out, 'campaign.log'))
+opt[:repo] = File.expand_path(opt[:repo])
+abort "no checkout at #{opt[:repo]}" unless File.directory?(opt[:repo])
+# Held until this process ends, however it ends.
+lock = File.open(File.join(Dir.tmpdir, "spinel-emi-campaign-#{opt[:repo].tr('/', '_')}.lock"), 'w')
+abort "another campaign is using #{opt[:repo]}" unless lock.flock(File::LOCK_EX | File::LOCK_NB)
 branch = IO.popen(['git', '-C', opt[:repo], 'branch', '--show-current'], &:read).strip
 changed = IO.popen(['git', '-C', opt[:repo], 'status', '--porcelain', '--untracked-files=no'], &:read).strip
 abort "#{opt[:repo]} is on #{branch.inspect}, not master" unless branch == 'master'
 abort "#{opt[:repo]} has tracked changes:\n#{changed}" unless changed.empty?
 FileUtils.mkdir_p(out)
-puts "night #{date}: #{out}"
+puts "campaign: #{out}"
 $stdout.flush
-log = File.open(File.join(out, 'nightly.log'), 'a')
+log = File.open(File.join(out, 'campaign.log'), 'a')
 say = ->(s) { log.puts("#{Time.now.strftime('%H:%M:%S')} #{s}"); log.flush }
 
 # Temporary files (see the top).
 tmp_base = Dir.tmpdir
 idle = ->(d) { Dir.glob(File.join(d, '**', '*'), File::FNM_DOTMATCH).push(d).all? { |f| File.lstat(f).mtime < started - 12 * 3600 } }
-stale = Dir.glob(File.join(tmp_base, 'spinel-emi-nightly-*')).select do |d|
+stale = Dir.glob(File.join(tmp_base, 'spinel-emi-campaign-*')).select do |d|
   Process.kill(0, Integer(d[/\d+\z/])) && false
 rescue Errno::ESRCH
   true
@@ -95,26 +99,19 @@ stale += Dir.glob(File.join(tmp_base, 'spinel_split_*')).select { |d| idle[d] re
 stale.select! { |d| File.directory?(d) && !File.symlink?(d) && File.owned?(d) }
 stale.each { |d| FileUtils.rm_rf(d) }
 say["removed #{stale.size} leftover temporary directories"]
-tmp = File.join(tmp_base, "spinel-emi-nightly-#{Process.pid}")
+tmp = File.join(tmp_base, "spinel-emi-campaign-#{Process.pid}")
 FileUtils.mkdir_p(tmp)
 main_pid = Process.pid
 at_exit { FileUtils.rm_rf(tmp) if Process.pid == main_pid }
 clean = -> { FileUtils.rm_rf(Dir.children(tmp).map { |f| File.join(tmp, f) }) }
 ENV['TMPDIR'] = tmp
 
-h, m = opt[:until].split(':').map(&:to_i)
-deadline = Time.new(started.year, started.month, started.day, h, m)
-if deadline < started - 8 * 3600 # an hour after midnight, given in the evening
-  tomorrow = started.to_date + 1
-  deadline = Time.new(tomorrow.year, tomorrow.month, tomorrow.day, h, m)
-end
-deadline = started + 3 * 3600 if deadline <= started || deadline > started + 8 * 3600
-say["until #{deadline.strftime('%Y-%m-%d %H:%M')}"]
+say["seed #{seed}, mutators for #{opt[:hours]} hours"]
 
 # Update and build Spinel. A failed build keeps the binary of the last build that worked.
 spinel = File.join(opt[:repo], 'spinel')
 Dir.chdir(opt[:repo]) do
-  say["git pull: #{`git pull -q --ff-only 2>&1`.strip}"]
+  say["git pull: #{`git pull -q --no-progress --ff-only 2>&1`.strip}"]
   ok = system('make -j8 > build.log 2>&1')
   say["make: #{ok ? 'ok' : 'FAILED (see build.log)'}"]
 end
@@ -124,9 +121,9 @@ File.write(File.join(out, 'spinel-sha.txt'), "#{sha}\n")
 say["spinel #{sha}"]
 
 # The mutators in turn, each with a fresh seed, until the deadline (a run in progress is killed there).
-seed = date.delete('-').to_i % 100_000
+deadline = Time.now + hours * 3600
 i = 0
-while Time.now < deadline - 300
+while Time.now < deadline
   tool, *rest = MUTATORS[i % MUTATORS.size]
   name = [tool, *rest.each_slice(2).map(&:last), i / MUTATORS.size].join('-')
   dir = File.join(out, name)
@@ -137,7 +134,7 @@ while Time.now < deadline - 300
   done = nil
   until (done = Process.wait(pid, Process::WNOHANG))
     break if Time.now >= deadline
-    sleep 10
+    sleep((deadline - Time.now).clamp(0, 10))
   end
   unless done
     Process.kill('KILL', -pid) rescue nil
@@ -178,7 +175,7 @@ unless reduced.empty?
   clean[]
   # the bugs filed since the ledger of the repository was made are in the one next to filed.tsv
   system('ruby', File.join(ROOT, 'tools', 'ledger.rb'), 'near', '--ledger', File.join(ROOT, 'ledger', 'known.jsonl'),
-         '--ledger', File.join(ROOT, 'out', 'nightly', 'ledger.jsonl'), '--repo', opt[:repo], prints,
+         '--ledger', File.join(campaigns, 'ledger.jsonl'), '--repo', opt[:repo], prints,
          out: File.join(out, 'near.md'), err: [File.join(out, 'fingerprint.log'), 'a'])
   say["near: #{File.readlines(prints).size} of #{reduced.size} cases compared with the ledger"]
 end
