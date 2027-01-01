@@ -1,36 +1,24 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
-# One entry point for the mutators and tools of this checkout:
-#
-#   bin/spinel-emi insert --limit 400 --mutants 3 --out out/insert
-#   bin/spinel-emi reduce out/insert/wrong/foo-0
-#   bin/spinel-emi help            # list the commands
-#
-# A command is the name of a script in mutators/ or tools/ (`recent-fixes` and `recent_fixes` both work); its
-# arguments are passed on as they are. The script runs with the same Ruby as this one. Link this file into a directory
-# on PATH to run it from anywhere.
+require 'rbconfig'
 
-ROOT = File.expand_path('..', File.dirname(File.realpath(__FILE__)))
-DIRS = %w[mutators tools].freeze
-
-def commands
-  DIRS.to_h do |dir|
-    [dir, Dir.glob(File.join(ROOT, dir, '*.rb')).sort.to_h { |f| [File.basename(f, '.rb').tr('_', '-'), f] }]
-  end
+ROOT = File.expand_path('..', __dir__)
+COMMANDS = %w[mutators tools].to_h do |dir|
+  paths = Dir.glob(File.join(ROOT, dir, '*.rb'))
+  [dir, paths.to_h { |path| [File.basename(path, '.rb').tr('_', '-'), path] }]
 end
 
-# The first line of a script's header comment, for the list.
 def summary(path)
-  File.foreach(path).find { |l| l.start_with?('# ') }.to_s.sub(/\A#\s*/, '').strip
+  File.foreach(path).find { |line| line.start_with?('# ') }.to_s.delete_prefix('# ').strip
 end
 
 def usage(out = $stdout)
   out.puts 'usage: spinel-emi COMMAND [ARGS...]', ''
-  commands.each do |dir, cmds|
+  COMMANDS.each do |dir, scripts|
     out.puts "#{dir}:"
-    width = cmds.keys.map(&:size).max
-    cmds.each { |name, path| out.puts "  #{name.ljust(width)}  #{summary(path)}" }
+    width = scripts.keys.map(&:size).max
+    scripts.each { |name, path| out.puts "  #{name.ljust(width)}  #{summary(path)}" }
     out.puts
   end
   out.puts 'The compiler is --spinel PATH, else $SPINEL, else spinel on PATH (see README.md, Usage).'
@@ -44,12 +32,10 @@ when nil, 'help', '-h', '--help'
 end
 
 name = cmd.tr('_', '-')
-path = commands.values.map { |cmds| cmds[name] }.compact.first
-unless path
-  warn "spinel-emi: unknown command '#{cmd}'"
-  usage($stderr)
-  exit 1
+COMMANDS.each_value do |scripts|
+  exec(RbConfig.ruby, scripts[name], *ARGV) if scripts.key?(name)
 end
 
-require 'rbconfig'
-exec(RbConfig.ruby, path, *ARGV)
+warn "spinel-emi: unknown command '#{cmd}'"
+usage($stderr)
+exit 1
