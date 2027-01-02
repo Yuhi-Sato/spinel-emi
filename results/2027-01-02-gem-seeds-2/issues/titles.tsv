@@ -1,0 +1,8 @@
+1	A lambda returned from a method with `rescue` or `ensure` reads its argument as an Integer
+2	`with_object` on an Enumerator of `yield 1, 2` passes only the first value to the block
+3	A Mutex or Monitor held by the caller is not owned inside an Enumerator walked by `to_a`, `each` or `map`
+4	`enum_for` of a private method raises NoMethodError when the program has `instance_eval(&pr)` and a Hash subclass
+5	`self.class.vp.any? { }` on a Set in an `instance_exec`'d proc does not compile: `sp___enum_any_p__0` undeclared
+6	`yield` and then `.each(&b)` in a method with `enum_for` is refused: uncaptured outer variable `__ey`
+7	A lambda parameter read by an inner lambda does not compile when `send` goes through the table
+8	`tally.each { }` on an Array known only at run time raises NoMethodError for `tally`
