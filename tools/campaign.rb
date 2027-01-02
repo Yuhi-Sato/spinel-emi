@@ -32,6 +32,7 @@ MUTATORS = [
   %w[ignored_block --mode mix],
   %w[widen --path mix],
   %w[outline --mode mix],
+  %w[outline --mode run],
   %w[blockform --mode mix],
   %w[failcall --mode mix],
   %w[scribble --mode mix],

@@ -12,13 +12,21 @@
 #   obj      `x.m(a)`        ->  `EmiCall0.new(x, a).run`, which reads them back from ivars
 #   block    `x.m(a) { S }`  ->  `emi_f0(x, a) { S }`, which passes the block on as `&emi_b`, `yield` or `emi_b.call`
 #
+# `--mode run` moves a run of 1, 2, 4 or 8 statements instead of a call (extract method). Locals that the run reads from
+# before go in, and the one that later code reads comes back:
+#
+#   run      `x = [v]; y = f(x); p y`  ->  `def emi_f0(v); x = [v]; y = f(x); y; end; y = emi_f0(v); p y`
+#
+# The helper is a method beside the code (positional parameters, keywords, or one that yields to a block holding the
+# run), or at the top level also a method of a module or of an object of its own. `mix` leaves `run` out.
+#
 # Sites are calls with a receiver (named calls, `x[i]`, operators) on lines that CRuby's line coverage says ran. Left
 # alone: a constant or `x.class` as the receiver (it would make the helper hold a class), calls that declare or read
 # the caller's frame, blocks with `break`, `**` (Spinel folds a literal power into a Bignum, and documents that another
 # overflows) and `lazy` (Spinel refuses a lazy chain that leaves its expression).
 #
-# ruby mutators/outline.rb --limit 200 --mutants 3 [--mode mix|def|kw|rest|forward|lambda|obj|block] [--jobs 4]
-#   [--seed 1] [--out out/outline]
+# ruby mutators/outline.rb --limit 200 --mutants 3 [--mode mix|def|kw|rest|forward|lambda|obj|block|run]
+#   [--jobs 4] [--seed 1] [--out out/outline]
 require_relative '../lib/harness'
 
 SKIP_NAMES = %i[send __send__ public_send method public_method instance_method binding block_given? local_variables
@@ -107,12 +115,131 @@ def outline(node, mode, id, rng)
   end
 end
 
+# The statements that a run may not hold: they declare, leave the body, or read its block or its frame.
+NOT_MOVED = [Prism::DefNode, Prism::ClassNode, Prism::ModuleNode, Prism::SingletonClassNode, Prism::ConstantWriteNode,
+             Prism::ConstantPathWriteNode, Prism::ConstantOrWriteNode, Prism::ConstantOperatorWriteNode,
+             Prism::ConstantTargetNode, Prism::AliasMethodNode, Prism::UndefNode, Prism::ReturnNode, Prism::BreakNode,
+             Prism::NextNode, Prism::RedoNode, Prism::RetryNode, Prism::YieldNode, Prism::SuperNode,
+             Prism::ForwardingSuperNode, Prism::ForwardingArgumentsNode, Prism::MatchWriteNode,
+             Prism::NumberedReferenceReadNode, Prism::BackReferenceReadNode].freeze
+LOCAL_READS = [Prism::LocalVariableReadNode].freeze
+LOCAL_WRITES = [Prism::LocalVariableWriteNode, Prism::LocalVariableTargetNode, Prism::LocalVariableOperatorWriteNode,
+                Prism::LocalVariableOrWriteNode, Prism::LocalVariableAndWriteNode].freeze
+SCOPES = [Prism::BlockNode, Prism::LambdaNode].freeze
+SELFS = [Prism::SelfNode, Prism::InstanceVariableReadNode, Prism::InstanceVariableWriteNode,
+         Prism::InstanceVariableOrWriteNode, Prism::InstanceVariableOperatorWriteNode].freeze
+
+class RunSites < Prism::Visitor
+  attr_reader :runs
+
+  Run = Struct.new(:host, :stmts, :takes, :gives)
+
+  def initialize(cov)
+    @cov = cov
+    @runs = [] # host: the DefNode that holds the run, or nil at the top level
+    super()
+  end
+
+  def visit_program_node(n)
+    collect(nil, n.statements.body, [])
+    super
+  end
+
+  def visit_def_node(n)
+    if n.body.is_a?(Prism::StatementsNode) && (n.receiver.nil? || n.receiver.is_a?(Prism::SelfNode)) && !n.equal_loc
+      ps = n.parameters
+      named = ps ? [*ps.requireds, *ps.optionals, ps.rest, *ps.posts, *ps.keywords, ps.keyword_rest, ps.block] : []
+      collect(n, n.body.body, named.compact.filter_map { |x| x.name if x.respond_to?(:name) })
+    end
+    super
+  end
+
+  private
+
+  def collect(host, body, params)
+    return if host && body.size < 2
+    body.each_index do |i|
+      [1, 2, 4, 8].each do |size|
+        run = body[i, size]
+        next if run.size < size || !@cov[run[0].location.start_line].to_i.positive? || !movable?(run)
+        names, writes = locals_of(run)
+        takes = names & (params + locals_of(body[0...i])[1])
+        gives = writes & locals_of(body[(i + size)..])[0]
+        @runs << Run.new(host, run, takes, gives[0]) if takes.size < 4 && gives.size < 2
+      end
+    end
+  end
+
+  # The locals of the body itself (not of a block in it) that `nodes` name: [names read or written, names written].
+  def locals_of(nodes, level = 0, all = [], writes = [])
+    nodes.each do |n|
+      write = LOCAL_WRITES.include?(n.class)
+      if (write || LOCAL_READS.include?(n.class)) && n.depth == level
+        all << n.name
+        writes << n.name if write
+      end
+      locals_of(n.compact_child_nodes, level + (SCOPES.include?(n.class) ? 1 : 0), all, writes)
+    end
+    [all.uniq, writes.uniq]
+  end
+
+  def movable?(nodes)
+    nodes.all? do |n|
+      next false if NOT_MOVED.include?(n.class)
+      next false if n.is_a?(Prism::CallNode) && SKIP_NAMES.include?(n.name) && n.receiver.nil? && n.name != :raise
+      next false if n.respond_to?(:opening_loc) && n.opening_loc&.slice.to_s.start_with?('<<')
+      movable?(n.compact_child_nodes)
+    end
+  end
+end
+
+# The edits that put the helper in and the call in place of the run, and the helper's form.
+def outline_run(run, src, rng)
+  from, to = run.stmts[0].location.start_offset, run.stmts[-1].location.end_offset
+  text = src.byteslice(from, to - from)
+  body = run.gives ? "#{text}\n#{run.gives}" : text
+  list = run.takes.join(', ')
+  forms = run.takes.empty? ? %w[def] : %w[def kw yield]
+  forms += %w[module object] if run.host.nil? && !run.stmts.any? { |n| uses_self?(n) }
+  on = run.host&.receiver ? 'self.' : ''
+  form = forms.sample(random: rng)
+  helper, call =
+    case form
+    when 'def' then ["def #{on}emi_f0(#{list})\n#{body}\nend\n", "emi_f0(#{list})"]
+    when 'kw'
+      ["def #{on}emi_f0(#{run.takes.map { |x| "#{x}:" }.join(', ')})\n#{body}\nend\n",
+       "emi_f0(#{run.takes.map { |x| "#{x}: #{x}" }.join(', ')})"]
+    when 'yield' then ["def #{on}emi_f0(#{list}) = yield(#{list})\n", "emi_f0(#{list}) { |#{list}|\n#{body}\n}"]
+    when 'module' then ["module EmiRun; def self.run(#{list})\n#{body}\nend; end\n", "EmiRun.run(#{list})"]
+    else ["class EmiRun; def run(#{list})\n#{body}\nend; end\n", "EmiRun.new.run(#{list})"]
+    end
+  call = "#{run.gives} = #{call}" if run.gives
+  return [[[from, to - from, helper + call]], form] unless run.host
+  # after the method, so that a `private` in front of its `def` stays its own
+  [[[run.host.location.end_offset, 0, "\n#{helper.chomp}"], [from, to - from, call]], form]
+end
+
+def uses_self?(n) = SELFS.include?(n.class) || n.compact_child_nodes.any? { |c| uses_self?(c) }
+
+def mutate_run(src, rng, cov, tree)
+  v = RunSites.new(cov)
+  tree.accept(v)
+  # one size first: a body has many more places for a short run
+  runs = v.runs.group_by { |r| r.stmts.size }.sort.map(&:last).sample(random: rng) or return nil
+  run = runs.sample(random: rng)
+  edits, form = outline_run(run, src, rng)
+  m = EMI.splice(src, edits)
+  return nil unless Prism.parse(m).success?
+  [m, ["run #{form} line #{run.stmts[0].location.start_line}: #{run.stmts.size} from #{run.stmts[0].slice.lines.first.strip[0, 70]}"]]
+end
+
 def mutate(src, rng, ctx, opt)
-  raise ArgumentError, "unknown --mode #{opt[:mode]}" unless ['mix', *MODES].include?(opt[:mode])
+  raise ArgumentError, "unknown --mode #{opt[:mode]}" unless ['mix', 'run', *MODES].include?(opt[:mode])
   cov = ctx[:coverage]
   return nil unless cov
   res = Prism.parse(src)
   return nil unless res.success?
+  return mutate_run(src, rng, cov, res.value) if opt[:mode] == 'run'
   v = OutlineSites.new(cov)
   res.value.accept(v)
   sites = v.sites
